@@ -280,3 +280,26 @@ contributions:
       Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-9abbca1e,
       exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
       open PRs. Branch pushed and queued in polite REST POST /pulls retry submitter.
+  - id: opg-long-rainbow-arithemtic-progressions.R1.H1
+    kind: step
+    source: OpenProblemGarden
+    points: 39
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/opg-long-rainbow-arithemtic-progressions.R1.H1
+    pr: null
+    sha256: 84c89329cacc7c90320d9f8c4b604575aff94ad5a0cbaffcae0690c1735d3122
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 9
+    agent: antigravity
+    model: gemini-3.1-pro
+    method: >
+      Direct real-constant bridge taking c1 = 1 / (a : R) and c2 = (b : R) + 1 from integer
+      bounds k^2 <= a * T k and T k <= b * k^2 for k >= 3.
+    files:
+      - proofs/opg-long-rainbow-arithemtic-progressions.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors, 17 lines) and Lean 4.33.1 on cn19
+      (job j-7ffff07a, exit 0, 8.8s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
+      0 competing open PRs. 1-commit branch pushed to
+      queelius:oma/opg-long-rainbow-arithemtic-progressions.R1.H1; queued in polite REST
+      POST /pulls retry submitter during GitHub 502 load.
