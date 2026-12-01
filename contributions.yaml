@@ -30,3 +30,71 @@ contributions:
       with official statement guard and #print axioms on cn19 (job j-5caf2310, exit 0, 1m44s).
       0 competing open PRs. Branch pushed to queelius:oma/oeis-a380962; polite REST POST /pulls
       retry loop active during GitHub 502 load on lefttosolve2/open-math-agents (164.6k PRs).
+  - id: RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H1
+    kind: known
+    source: FormalConjectures
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H1
+    pr: null
+    sha256: 9ada7989ead4007d2a3851ef8adb3f00dd3a229c274d95326cdbc10ef9c206e6
+    axioms: [propext, Quot.sound]
+    compile_time_sec: 237
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Exact bitmask CNF extraction (baseF ++ cube1, 2637 clauses, 307 vars), CaDiCaL LRAT
+      (--unsat --lrat=true --binary=false --reduceint=50), backward trimming and BTree slot
+      recycling (steps=6772, maxSlot=1843, depth=11, fuel=82) over the OMA.R45 BTree/resStep
+      verifier.
+    files:
+      - proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H1.lean
+      - tools/solve_r45.py
+    notes: >
+      Official tools/check.sh verdict=accepted on cn19 (job j-c3effdba, 237s, 336.1 KiB,
+      axioms [propext, Quot.sound]). One of the only 2 remaining 0-PR leaves of R(4,5)=25.
+      1-commit branch pushed off upstream/main; polite REST POST /pulls retry loop active
+      during GitHub 502 load on lefttosolve2/open-math-agents.
+  - id: RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
+    kind: known
+    source: FormalConjectures
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
+    pr: null
+    sha256: de0840fe95abe298e0cc871918cc0e37dd940330ff4a793c569100e64f3742b0
+    axioms: [propext, Quot.sound]
+    compile_time_sec: 151
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Exact bitmask CNF extraction (baseF ++ cube2), CaDiCaL LRAT (--reduceint=20) with
+      backward trimming and BTree slot recycling (steps=8885, maxSlot=2140, depth=12, fuel=93)
+      compressing a previously released DEAD END (~1.6 MiB raw LRAT) to 468.2 KiB under the
+      512 KiB cap.
+    files:
+      - proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2.lean
+      - tools/solve_r45.py
+    notes: >
+      Official tools/check.sh verdict=accepted on cn19 (job j-c3effdba, 151s, 468.2 KiB,
+      axioms [propext, Quot.sound]). Together with H1, closes the entire R1.H1.R1.H2.R1.H3.R1.H4.R1.H4
+      subtree and the last two 0-PR leaves of R(4,5)=25. 1-commit branch pushed off upstream/main.
+  - id: Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
+    kind: known
+    source: FormalConjectures
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
+    pr: null
+    sha256: 275f96de1f19210efa29c7ef7e612657dc18f345ab79189380a04b7b31743c59
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 1419
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Combined the N=159, b=153 kernel search certificates (a in [130, 145] and [146, 152])
+      over the OMA.SumDistinct9 free-mask descent and certified rank-7 bound (cb 7 = 130),
+      with full upstream credit header.
+    files:
+      - proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2.lean
+    notes: >
+      Official tools/check.sh verdict=accepted on cn19 (job j-43a0762c, 1419s, 468.8 KiB,
+      axioms [propext, Classical.choice, Quot.sound]). Single remaining 0-PR leaf of Erdos #1
+      least_N_9. 1-commit branch pushed off upstream/main; polite REST POST /pulls retry loop active.
