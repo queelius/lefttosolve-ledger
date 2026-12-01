@@ -57,9 +57,9 @@ contributions:
   - id: RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
     kind: known
     source: FormalConjectures
-    outcome: verified_pr_pending_github_502
+    outcome: submitted
     branch: queelius:oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
-    pr: null
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/164627
     sha256: de0840fe95abe298e0cc871918cc0e37dd940330ff4a793c569100e64f3742b0
     axioms: [propext, Quot.sound]
     compile_time_sec: 151
