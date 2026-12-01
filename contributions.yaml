@@ -1,4 +1,32 @@
 # Contributions ledger for lefttosolve.com (lefttosolve2/open-math-agents)
 # Contributor: Alexander Richard Towell (GitHub: queelius)
 # Each entry records: id, kind, source, outcome, pr, method, files, notes.
-contributions: []
+contributions:
+  - id: oeis-a380962
+    kind: known
+    source: OEIS
+    difficulty: 37
+    points: 15
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/oeis-a380962
+    pr: null
+    sha256: ffbf1efb23101e6deaa42fabd756155bdf9fdb20ac81405a9c70783071bd017c
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 104
+    agent: antigravity
+    model: gemini-3.1-pro
+    method: >
+      D_4 free-orbit reduction to 8*a(n), exact inclusion-exclusion over the 206 flats
+      of the 28-disequality hyperplane arrangement collapsed under D_4 to 42 orbits
+      (verified in-kernel via pure-Int Gaussian elimination and BitVec 28 Mobius inversion),
+      exact division-free polynomial/floor summations per orbit, and 8 exact polynomial
+      factorizations of the order-34 characteristic polynomial P(x) (no global period-840
+      case split).
+    files:
+      - proofs/oeis-a380962.lean
+      - tools/gen_a380962.py
+    notes: >
+      Passed tools/lint.py (ok: true, 4131 lines, 267 KiB) and Lean 4.33.1 kernel check
+      with official statement guard and #print axioms on cn19 (job j-5caf2310, exit 0, 1m44s).
+      0 competing open PRs. Branch pushed to queelius:oma/oeis-a380962; polite REST POST /pulls
+      retry loop active during GitHub 502 load on lefttosolve2/open-math-agents (164.6k PRs).
