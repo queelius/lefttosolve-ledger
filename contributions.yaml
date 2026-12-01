@@ -82,7 +82,7 @@ contributions:
     source: FormalConjectures
     outcome: verified_pr_pending_github_502
     branch: queelius:oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
-    pr: null
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/164676
     sha256: 275f96de1f19210efa29c7ef7e612657dc18f345ab79189380a04b7b31743c59
     axioms: [propext, Classical.choice, Quot.sound]
     compile_time_sec: 1419
