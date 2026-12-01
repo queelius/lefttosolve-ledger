@@ -193,3 +193,26 @@ contributions:
       (job j-17f88881, exit 0, 13s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
       Competing PR #164585 by 7fff-zip opened 5 minutes earlier while our submission hit GitHub 502;
       not opening duplicate PR, archived for provenance.
+  - id: opg-quartic-rationally-derived-polynomials.R1.H1
+    kind: step
+    source: OpenProblemGarden
+    points: 72
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/opg-quartic-rationally-derived-polynomials.R1.H1
+    pr: null
+    sha256: 557cbe362fece96ba068094ee7eb5be123485fcd60321252a5a030c1f3a75740
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 11
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      From p''(x) = 12x^2 + 2a splitting over Q obtain a = -6*t^2; picking two distinct
+      nonzero rational roots r1, r2 of p(x) = x(x^3 + a*x + b) yields r1^2 + r1*r2 + r2^2 = 6*t^2,
+      then mod-2 infinite descent via Nat.find proves u^2 + u*v + v^2 != 6 over Q.
+    files:
+      - proofs/opg-quartic-rationally-derived-polynomials.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors, 153 lines, 7740 B) and Lean 4.33.1 on cn19
+      (job j-0264e7ac, exit 0, 11s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
+      0 competing open PRs. 1-commit branch pushed to queelius:oma/opg-quartic-rationally-derived-polynomials.R1.H1;
+      queued in polite REST POST /pulls retry submitter during GitHub 502 load.
