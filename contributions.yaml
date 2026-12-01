@@ -320,7 +320,7 @@ contributions:
   - id: DirichletCharacter.simple_prop_one_hundred.R2.H1
     kind: step
     points: 47
-    status: verified_branch_pushing_pr_pending
+    status: verified_branch_pushed_pr_pending
     branch: queelius:oma/DirichletCharacter.simple_prop_one_hundred.R2.H1
     sha256: d0248d202e2e4140b64dc001c7bfb0ab8bd977fda5e1aae2e531839735f7aee9
     verified_job: j-eb8fb483
@@ -333,7 +333,7 @@ contributions:
   - id: riemannZeta.simple_prop_lt.R2.H1
     kind: step
     points: 44
-    status: verified_branch_pushing_pr_pending
+    status: verified_branch_pushed_pr_pending
     branch: queelius:oma/riemannZeta.simple_prop_lt.R2.H1
     sha256: 1d91eda09d43c5c2ed74331b7e9ead4c9159812aec659f7dd565376f9b2f81ca
     verified_job: j-b965e231
@@ -346,7 +346,7 @@ contributions:
   - id: oeis-a379061.R1.H1
     kind: step
     points: 29
-    status: verified_branch_pushing_pr_pending
+    status: verified_branch_pushed_pr_pending
     branch: queelius:oma/oeis-a379061.R1.H1
     sha256: e44ab8dfcedb4b7122cb91b9e3884333de548389f345b3e7f32ce6feba9def42
     verified_job: j-b965e231
@@ -359,7 +359,7 @@ contributions:
   - id: oeis-a294647.R1.H1
     kind: step
     points: 14
-    status: verified_branch_pushing_pr_pending
+    status: verified_branch_pushed_pr_pending
     branch: queelius:oma/oeis-a294647.R1.H1
     sha256: 968b0ac21301d25dd43c7cf0abec6d18f9cfc9b7d4376851391643934844ea33
     verified_job: j-b965e231
@@ -372,7 +372,7 @@ contributions:
   - id: oeis-a356591.R1.H1
     kind: step
     points: 14
-    status: verified_branch_pushing_pr_pending
+    status: verified_branch_pushed_pr_pending
     branch: queelius:oma/oeis-a356591.R1.H1
     sha256: eb452f1c88009cd112f01349d5e6cd1dd628172205fd47f757555e600815065e
     verified_job: j-6d261237
@@ -385,7 +385,7 @@ contributions:
   - id: arxiv-1807.00908.R1.H1.R1.H1
     kind: step
     points: 56
-    status: verified_branch_pushing_pr_pending
+    status: verified_branch_pushed_pr_pending
     branch: queelius:oma/arxiv-1807.00908.R1.H1.R1.H1
     sha256: 434934a9ef5784eed0267478a43e43da984c77979bbf0d7980760a7a62b983fc
     verified_job: j-f52e430f
