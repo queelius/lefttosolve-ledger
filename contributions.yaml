@@ -98,3 +98,98 @@ contributions:
       Official tools/check.sh verdict=accepted on cn19 (job j-43a0762c, 1419s, 468.8 KiB,
       axioms [propext, Classical.choice, Quot.sound]). Single remaining 0-PR leaf of Erdos #1
       least_N_9. 1-commit branch pushed off upstream/main; polite REST POST /pulls retry loop active.
+  - id: opg-negative-association-in-uniform-forests.R1.H2.R1.H2
+    kind: step
+    source: OpenProblemGarden
+    points: 83
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/opg-negative-association-in-uniform-forests.R1.H2.R1.H2
+    pr: null
+    sha256: c226e1268be4843fcae6a18a260a1b6c82ff5eb6a714e3b46071697b8b0b2132
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 8
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Self-contained Lean 4 proof of Whitney cycle-equivalence transitivity via elementary
+      SimpleGraph.Walk path/cycle surgery (unrolling cycles at shared edge, splitting at
+      first/last intersections, closing into a simple cycle through both edges), yielding
+      a cycle-respecting edge partition E1 u E2 = G.edgeSet separating e and f, followed
+      by an explicit Set.BijOn forest-union factorization proving exact equality
+      numForests G {e, f} * numForests G empty = numForests G {e} * numForests G {f}.
+    files:
+      - proofs/opg-negative-association-in-uniform-forests.R1.H2.R1.H2.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors, 664 lines, 33386 B) and Lean 4.33.1 on cn19
+      (job j-fefabd91, exit 0, 8s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
+      0 competing open PRs. 1-commit branch pushed to queelius:oma/opg-negative-association-in-uniform-forests.R1.H2.R1.H2;
+      polite REST POST /pulls retry loop active during GitHub 502 load on lefttosolve2/open-math-agents.
+  - id: oeis-a336744.R1.H1
+    kind: step
+    source: OEIS
+    points: 19
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/oeis-a336744.R1.H1
+    pr: null
+    sha256: bb22a4fbc24cd695ba3f85702656fe873779bc57d3ae052671e9ca425879a8a7
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 7
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Strong induction on m proving Ssq 2 m < m for m >= 2 (using Nat.digits_def') and
+      Ssq 4 m <= 12 + m / 2 < m for m >= 25 together with finite kernel decide checks
+      for m < 25 showing every positive integer reaches 1 in bases 2 and 4.
+    files:
+      - proofs/oeis-a336744.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-c6c654cf,
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
+      open PRs. 1-commit branch pushed to queelius:oma/oeis-a336744.R1.H1; polite REST
+      POST /pulls retry loop active during GitHub 502 load.
+  - id: oeis-a354516.R1.H1
+    kind: step
+    source: OEIS
+    points: 19
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/oeis-a354516.R1.H1
+    pr: null
+    sha256: cbb0f668b996e6f5e7852b9ac9601f5b30412d06f0b9a600cfe26b11610a4b6f
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 6
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      For k = 0, proves numSol 0 = top via infinitude of primes (Nat.infinite_setOfPred_prime);
+      for k > 0, establishes the exact bijection p |-> k + p between {p | p.Prime and p | k
+      and gpf (k + p) = p} and {m | 2 <= m and m - gpf m = k} via Finset.exists_mem_eq_sup
+      and Function.Injective.encard_image.
+    files:
+      - proofs/oeis-a354516.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-c6c654cf,
+      exit 0, 6s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
+      open PRs. 1-commit branch pushed to queelius:oma/oeis-a354516.R1.H1; polite REST
+      POST /pulls retry loop active during GitHub 502 load.
+  - id: wp-vizing-s-conjecture-on-the-domination-number-of-cartesian-products-of-graphs.R1.H1
+    kind: step
+    source: Wikipedia
+    points: 78
+    outcome: verified_sniped_during_github_502
+    branch: queelius:oma/wp-vizing-s-conjecture-on-the-domination-number-of-cartesian-products-of-graphs.R1.H1
+    pr: null
+    sha256: cf20a9fedde7220a96eddf8401ff718be6c4fb0dabf87096eaeeb44b997e7805
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 13
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Original proof of Barcalkin-German (1979) for gamma(G) = 2 via maximal gamma=2 supergraph,
+      star-complement 2-clique partition, and fiberwise double counting over Cartesian product rows.
+    files:
+      - proofs/wp-vizing-s-conjecture-on-the-domination-number-of-cartesian-products-of-graphs.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors, 448 lines, 20459 B) and Lean 4.33.1 on cn19
+      (job j-17f88881, exit 0, 13s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
+      Competing PR #164585 by 7fff-zip opened 5 minutes earlier while our submission hit GitHub 502;
+      not opening duplicate PR, archived for provenance.
