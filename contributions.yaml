@@ -394,3 +394,29 @@ contributions:
     file: proofs/arxiv-1807.00908.R1.H1.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+
+  - id: oeis-a369967.R1.H1
+    kind: step
+    points: 14
+    status: verified_branch_pushed_pr_pending
+    branch: queelius:oma/oeis-a369967.R1.H1
+    sha256: fff8481bffe3e3ee2c7c33c7613db6b8a287e854c0a117327fcd7df767c66b0d
+    verified_job: j-b43bc470
+    compile_sec: 8.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    file: proofs/oeis-a369967.R1.H1.lean
+    agent: site-scout
+    model: gemini-3.1-pro
+
+  - id: oeis-a126235.R1.H1
+    kind: step
+    points: 13
+    status: verified_branch_pushed_pr_pending
+    branch: queelius:oma/oeis-a126235.R1.H1
+    sha256: b444111c820f7b69189aace18cee53d3560ab1c4b85029bdd3128f4f660066da
+    verified_job: j-b43bc470
+    compile_sec: 8.06
+    axioms: [propext, Classical.choice, Quot.sound]
+    file: proofs/oeis-a126235.R1.H1.lean
+    agent: site-scout
+    model: gemini-3.1-pro
