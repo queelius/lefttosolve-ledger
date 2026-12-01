@@ -420,3 +420,17 @@ contributions:
     file: proofs/oeis-a126235.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+
+  - id: opg-4-flow-conjecture.R1.H1
+    kind: step
+    points: 34
+    status: verified_branch_pushed_pr_pending
+    branch: queelius:oma/opg-4-flow-conjecture.R1.H1
+    sha256: 85426abcc7d4c64734adc9acc02983cea0bce8d70a00625adf43dce6413eae91
+    verified_job: j-4f39d3a9
+    compile_sec: 59
+    axioms: [propext, Classical.choice, Quot.sound]
+    file: proofs/opg-4-flow-conjecture.R1.H1.lean
+    agent: mono7-builder
+    model: gemini-4-neon
+    notes: "Tutte 4-flow for bridgeless finite multigraphs on 3<=|V|<=9: Z22 flow via Eulerian orientation + strong induction reducing loops/parallel/isolated/deg1/deg2/triangles + supereulerian decide+kernel witness table over all 314 canonical minimal simple triangle-free delta>=3 graphs. Official tools/check.sh verdict: accepted (59s, 122.7 KiB)."
