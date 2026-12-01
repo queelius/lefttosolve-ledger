@@ -303,3 +303,16 @@ contributions:
       0 competing open PRs. 1-commit branch pushed to
       queelius:oma/opg-long-rainbow-arithemtic-progressions.R1.H1; queued in polite REST
       POST /pulls retry submitter during GitHub 502 load.
+
+  - id: oeis-a159843.R1.H1
+    kind: step
+    points: 18
+    status: verified_branch_pushed_pr_pending
+    branch: queelius:oma/oeis-a159843.R1.H1
+    sha256: 4714a65f15a323c2268789ab6f72722e7a28c2b403b2b373b0aa1a0bc2e42776
+    verified_job: j-0dd3e447
+    compile_sec: 7.7
+    axioms: [propext, Classical.choice, Quot.sound]
+    file: proofs/oeis-a159843.R1.H1.lean
+    agent: site-scout
+    model: gemini-3.1-pro
