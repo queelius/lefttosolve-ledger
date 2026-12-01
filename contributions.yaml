@@ -216,3 +216,67 @@ contributions:
       (job j-0264e7ac, exit 0, 11s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
       0 competing open PRs. 1-commit branch pushed to queelius:oma/opg-quartic-rationally-derived-polynomials.R1.H1;
       queued in polite REST POST /pulls retry submitter during GitHub 502 load.
+  - id: opg-diracs-conjecture.R1.H1
+    kind: step
+    source: OpenProblemGarden
+    points: 41
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/opg-diracs-conjecture.R1.H1
+    pr: null
+    sha256: 598f471f0ef5c0032d342cdbb560e56d14fbc478f0cff3c4c0baece52c4f6971
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 7
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Direct real-cast bridge taking c = (C : Real) / 2 from the integer core
+      |P| <= 2 * linesThrough P p + C.
+    files:
+      - proofs/opg-diracs-conjecture.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-9abbca1e,
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
+      open PRs. Branch pushed and queued in polite REST POST /pulls retry submitter.
+  - id: opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1
+    kind: step
+    source: OpenProblemGarden
+    points: 41
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1
+    pr: null
+    sha256: 4e937ee685d19322834f7d561dd115b1485dc59c2fe70d2d7ba8f9f2d0153d68
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 7
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Takes d' = max d 1 (eliminating empty graphs |V| = 0 vacuously) and bridges
+      cross-multiplied integer average-degree bounds to real quotients via le_div_iff0
+      and Set.ncard_pos on nonempty finite vertex sets.
+    files:
+      - proofs/opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-9abbca1e,
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
+      open PRs. Branch pushed and queued in polite REST POST /pulls retry submitter.
+  - id: oeis-a355187.R1.H1
+    kind: step
+    source: OEIS
+    points: 12
+    outcome: verified_pr_pending_github_502
+    branch: queelius:oma/oeis-a355187.R1.H1
+    pr: null
+    sha256: 76efff7501f6a3e458fd7402419efd75a3c48fc95e763dbead47f4faea65d13f
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 7
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Metric.tendsto_atTop bridge using exists_nat_one_div_lt and casting
+      (k + 1) * |16 * a n - 15 * 10^n| < 16 * 10^n to Real.
+    files:
+      - proofs/oeis-a355187.R1.H1.lean
+    notes: >
+      Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-9abbca1e,
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
+      open PRs. Branch pushed and queued in polite REST POST /pulls retry submitter.
