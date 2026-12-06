@@ -823,3 +823,35 @@ contributions:
       warnings) returned verdict=accepted with axioms strictly [propext,
       Classical.choice, Quot.sound]. Note: shortest-proof replacement (not a
       first solve, so no separate Zenodo DOI minted).
+
+  - id: mo-447365
+    kind: open
+    source: MathOverflow 447365
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-447365
+    branch_commit: cc867b7aefb21447395a920e01481b628c3fead5
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/217972
+    pr_number: 217972
+    sha256: 388abf327e8555972e2a0df86111b3ed66b3a093b16d414748e676c74962303e
+    bytes: 1552
+    lines: 26
+    prooflen_chars: 1021
+    upstream_prooflen_chars: 2041
+    lean_version: 4.33.1
+    verified_job: j-98fd836e
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-447365 (disproof via direct inline linear
+      equivalence between tensor-product invariants and intertwining maps into
+      the smooth contragredient): 1021 vs 2041 non-comment/non-whitespace chars
+      (50.0% shorter).
+    files:
+      - proofs/mo-447365.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-98fd836e, zero
+      warnings) returned verdict=accepted with axioms strictly [propext,
+      Classical.choice, Quot.sound]. Shortest-proof record replacement (no
+      separate Zenodo DOI minted).
