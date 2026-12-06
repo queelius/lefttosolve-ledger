@@ -506,6 +506,10 @@ contributions:
     branch_commit: 3a3daf2756eafad78bb455736cba5661c9bca6f9
     pr: https://github.com/lefttosolve2/open-math-agents/pull/203778
     pr_number: 203778
+    zenodo_concept_doi: 10.5281/zenodo.24885919
+    zenodo_version_doi: 10.5281/zenodo.24885920
+    zenodo_url: https://zenodo.org/records/24885920
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/oeis-a290653-tutte-triangle-dissection-formalization
     sha256: ef3f5f7c6c7b0b309f037282736a848375777c7f5ff20898d581b74030431d0c
     bytes: 396187
     lines: 6954
