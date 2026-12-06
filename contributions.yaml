@@ -787,3 +787,39 @@ contributions:
       j-15de3544, rc=0) proving that dropping 1 < d falsifies the theorem.
       Archived and byte-verified on Zenodo (10.5281/zenodo.24908737, concept
       10.5281/zenodo.24908736).
+
+  - id: mo-411871
+    kind: open
+    source: MathOverflow 411871
+    points: 47
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-411871
+    branch_commit: 880c23151f39c4cc1a8fc987a33def046bc0a3ae
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/217893
+    pr_number: 217893
+    sha256: fc7e04aec9cf7e8644e6feb707cc08b8d839b714ad0ff9ed6670b1a9b62632bc
+    bytes: 1450
+    lines: 29
+    prooflen_chars: 924
+    upstream_prooflen_chars: 1020
+    lean_version: 4.33.1
+    verified_job: j-032c9dbe
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Direct proof of mo-411871 (two-cell half-space partition for the forward
+      direction; structural induction on Cell for the backward direction using
+      closure of Stable a b under negation and finite conjunction). Upstream merged
+      a 1020-char proof minutes before our PR opened; compressed our proof to 924
+      non-comment/non-whitespace characters (9.4% / 96 chars shorter) for the
+      shortest-proof record.
+    files:
+      - proofs/mo-411871.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-032c9dbe, 16s, zero
+      warnings) returned verdict=accepted with axioms strictly [propext,
+      Classical.choice, Quot.sound]. Note: shortest-proof replacement (not a
+      first solve, so no separate Zenodo DOI minted).
