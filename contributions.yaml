@@ -466,6 +466,10 @@ contributions:
     branch_commit: 8225888ed0de767525508f8f620143180435a032
     pr: https://github.com/lefttosolve2/open-math-agents/pull/202569
     pr_number: 202569
+    zenodo_concept_doi: 10.5281/zenodo.24884352
+    zenodo_version_doi: 10.5281/zenodo.24884353
+    zenodo_url: https://zenodo.org/records/24884353
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/oeis-a135064-a5-quintic-lucas-formalization
     sha256: e1c0289b6c33006e539e83f4491a7a0f55cf004db0874714e6dbba479edb1ddb
     bytes: 122252
     lines: 2488
