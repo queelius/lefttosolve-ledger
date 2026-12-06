@@ -980,3 +980,34 @@ contributions:
       warnings) returned verdict=accepted with axioms strictly [propext,
       Classical.choice, Quot.sound]. Shortest-proof record replacement (no
       separate Zenodo DOI minted).
+
+  - id: mo-302636
+    kind: open
+    source: MathOverflow 302636
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-302636
+    branch_commit: 647f3552647e2c44948cf4d60627e3ff08f07fd4
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/218030
+    pr_number: 218030
+    sha256: 1d1898c0b270ff9ce61024e5b535ea3097f4c5ff81532358cc7befaccaff380a
+    bytes: 1974
+    lines: 25
+    prooflen_chars: 1372
+    upstream_prooflen_chars: 2446
+    lean_version: 4.33.1
+    verified_job: j-9e60c4d2
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-302636 (non-uniqueness of potential from
+      initial/final Schrödinger states): 1372 vs 2446 non-comment/non-whitespace
+      chars (43.9% shorter).
+    files:
+      - proofs/mo-302636.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-9e60c4d2, zero
+      warnings) returned verdict=accepted with axioms strictly [propext,
+      Classical.choice, Quot.sound]. Shortest-proof record replacement (no
+      separate Zenodo DOI minted).
