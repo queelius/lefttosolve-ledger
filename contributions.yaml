@@ -622,6 +622,9 @@ contributions:
     files:
       - proofs/mo-436279.lean
       - tools/build_mo436279.py
+    zenodo_version_doi: 10.5281/zenodo.24891665
+    zenodo_concept_doi: 10.5281/zenodo.24891664
+    zenodo_record_url: https://zenodo.org/records/24891665
     notes: >
       Official tools/lint.py + tools/check.sh on cn19 (job j-a4000963) returned
       verdict=accepted in 360s (510.12 KiB, 1,928 bytes below 512 KiB cap) with
