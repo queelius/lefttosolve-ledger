@@ -434,25 +434,60 @@ contributions:
     agent: mono7-builder
     model: gemini-4-neon
     notes: "Tutte 4-flow for bridgeless finite multigraphs on 3<=|V|<=9: Z22 flow via Eulerian orientation + strong induction reducing loops/parallel/isolated/deg1/deg2/triangles + supereulerian decide+kernel witness table over all 314 canonical minimal simple triangle-free delta>=3 graphs. Official tools/check.sh verdict: accepted (59s, 122.7 KiB)."
-- id: mse-4941096.R2.H1
-  points: 38
-  status: verified_branch_pushed
-  pr: null
-  branch: queelius:oma/mse-4941096.R2.H1
-  branch_commit: fcb4c93e08
-  sha256: b53ff5abc9f142c469de0b00ef22bce7550bc70cb9083973612c469805151b58
-  bytes: 99653
-  lines: 24
-  lean_version: 4.33.1
-  verify_job: j-d9b622e0
-  verify_seconds: 43
-  axioms: [propext, Classical.choice, Quot.sound]
-  lint_ok: true
-  agent: antigravity
-  model: gemini-4-neon
-  method: >-
-    Self-contained 3-block invariant (GoodBlock) + cyclic second-neighborhood
-    budget inequality + complete 6-class case refutation (2-cycle killer and
-    7-vertex closed-set refutation contradicting strong connectivity on Z) +
-    bounded-step chain periodicity/half-line trap.
-  archived_proof: proofs/mse-4941096.R2.H1.lean
+  - id: mse-4941096.R2.H1
+    points: 38
+    status: verified_branch_pushed
+    pr: null
+    branch: queelius:oma/mse-4941096.R2.H1
+    branch_commit: fcb4c93e08
+    sha256: b53ff5abc9f142c469de0b00ef22bce7550bc70cb9083973612c469805151b58
+    bytes: 99653
+    lines: 24
+    lean_version: 4.33.1
+    verify_job: j-d9b622e0
+    verify_seconds: 43
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >-
+      Self-contained 3-block invariant (GoodBlock) + cyclic second-neighborhood
+      budget inequality + complete 6-class case refutation (2-cycle killer and
+      7-vertex closed-set refutation contradicting strong connectivity on Z) +
+      bounded-step chain periodicity/half-line trap.
+    archived_proof: proofs/mse-4941096.R2.H1.lean
+  - id: oeis-a135064
+    kind: known
+    source: OEIS
+    points: 17
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/oeis-a135064
+    branch_commit: 8225888ed0de767525508f8f620143180435a032
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/202569
+    pr_number: 202569
+    sha256: e1c0289b6c33006e539e83f4491a7a0f55cf004db0874714e6dbba479edb1ddb
+    bytes: 122252
+    lines: 2488
+    lean_version: 4.33.1
+    verified_job: j-c4adfd47
+    compile_time_sec: 86
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Self-contained algebraic formalization of Siman Wong (PAMS 2017) for
+      x^5 - 10*n*x^2 - 24*n over Q: Pell/Lucas bisection equivalence, 3-prime
+      irreducibility cover (p in {17, 19, 23}) via pure-Nat mod-p check + Gauss lemma,
+      kernel-reflected triangular Groebner normalizer proving the sextic pentagon
+      resolvent t^6 = 6000*n^2*t^2 + 10000*n^4 + Delta*t, elementary valuation +
+      9 all-positive polynomial certificates proving the Diophantine obstruction
+      (unique rational root at n=4), and explicit quadratic factorization over Q(R)
+      ruling out A_5 at n=4.
+    files:
+      - proofs/oeis-a135064.lean
+    notes: >
+      Official tools/check.sh on cn19 (job j-c4adfd47) returned verdict=accepted
+      in 86s with axioms [propext, Classical.choice, Quot.sound]. Known mathematical
+      result (Siman Wong, Proc. AMS 145 (2017), 3741-3754); formalized in Lean 4 with
+      0 competing open PRs and submitted as PR #202569.
