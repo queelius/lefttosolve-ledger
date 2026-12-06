@@ -949,3 +949,34 @@ contributions:
       warnings) returned verdict=accepted with axioms strictly [propext,
       Classical.choice, Quot.sound]. Shortest-proof record replacement (no
       separate Zenodo DOI minted).
+
+  - id: mo-104924
+    kind: open
+    source: MathOverflow 104924
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-104924
+    branch_commit: 4a9aaffdbbfb0756d304592c64499b25180757f9
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/218024
+    pr_number: 218024
+    sha256: 54e51064cfc8552b80298ae1c028310368b44160dac2d43a2e6fa327a13a9dba
+    bytes: 1359
+    lines: 21
+    prooflen_chars: 1014
+    upstream_prooflen_chars: 2882
+    lean_version: 4.33.1
+    verified_job: j-aa49ca47
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-104924 via linear_combination of the
+      2x2 eigenvector equations and HasDerivAt.unique of (E * E) vs (z^2 + 1)
+      at I: 1014 vs 2882 non-comment/non-whitespace chars (65% shorter).
+    files:
+      - proofs/mo-104924.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-aa49ca47, zero
+      warnings) returned verdict=accepted with axioms strictly [propext,
+      Classical.choice, Quot.sound]. Shortest-proof record replacement (no
+      separate Zenodo DOI minted).
