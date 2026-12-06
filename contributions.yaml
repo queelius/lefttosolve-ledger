@@ -539,3 +539,45 @@ contributions:
       Known published computational theorem (W. T. Tutte 1948; A. Drápal & C. Hämäläinen 2010);
       complete self-contained Lean 4 formalization with 0 competing open root PRs, submitted
       as PR #203778.
+  - id: arxiv-1905.06208
+    kind: known
+    source: arXiv
+    difficulty: 70
+    points: 37
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/arxiv-1905.06208
+    branch_commit: c036a929b35d55cfb0c7b9472e7e36473bd8f6b0
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/205893
+    pr_number: 205893
+    sha256: 36c0b6eb6ece2b8f6746a988573bd3690058debe5af1a6f455d7f1157691753e
+    bytes: 258081
+    lines: 4688
+    lean_version: 4.33.1
+    verified_job: j-23e3a59a
+    negative_controls_job: j-cb25af33
+    compile_time_sec: 37
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained Lean 4 formalization of Learned-Miller & Thomas (2019)
+      Conjecture 1 / Gaffke (2005) Conjecture, following the elementary proof of
+      Nikos Vlassis & Philip S. Thomas (July 2026, arXiv:2607.08415). Uses a 4-point
+      log-concavity (IsTP2) formulation and exact 1D Stein identities to prove Lemma 3
+      (Monge exponential transfer without Prékopa-Leindler), sorted chain insertion for
+      two-point Bernoulli validity (Lemma 4 & Proposition 2), a direct 1D integral
+      mixture identity + product-measure induction for general [0, 1] laws (Lemma 5 &
+      Theorem 1), and elementary translation shears (shearStep/partialSums) + radial
+      scaling + Real.Gamma_nat_eq_factorial bridging Uniform[0, 1] order-statistic
+      spacings to normalized Exp(1) sums.
+    files:
+      - proofs/arxiv-1905.06208.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-23e3a59a) returned
+      verdict=accepted in 37s with axioms [propext, Classical.choice, Quot.sound].
+      Three negative controls (sorry injection, altered target statement, perturbed
+      bound in lmt_coverage) all rejected on cn19 (job j-cb25af33). Known published
+      theorem (conjectured by Gaffke 2005 and Learned-Miller & Thomas 2019; proved by
+      Vlassis & Thomas July 2026, arXiv:2607.08415); complete self-contained Lean 4
+      formalization with 0 competing open root PRs, submitted as PR #205893.
