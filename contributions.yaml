@@ -918,3 +918,34 @@ contributions:
       verdict=accepted with axioms strictly [propext, Classical.choice,
       Quot.sound]. Shortest-proof record replacement (no separate Zenodo DOI
       minted).
+
+  - id: mo-200132
+    kind: open
+    source: MathOverflow 200132
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-200132
+    branch_commit: ae045286016f66f0deb28754aea4c08a5475688c
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/217989
+    pr_number: 217989
+    sha256: 509ed73b1ef05073cae5c39eee72f657ff282781bbb7aeb52ed5c32af2c39be2
+    bytes: 1298
+    lines: 17
+    prooflen_chars: 976
+    upstream_prooflen_chars: 2284
+    lean_version: 4.33.1
+    verified_job: j-316011a5
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-200132 (profinite inverse limit of
+      regular finite-group torsors): 976 vs 2284 non-comment/non-whitespace
+      chars (57.3% shorter).
+    files:
+      - proofs/mo-200132.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-316011a5, zero
+      warnings) returned verdict=accepted with axioms strictly [propext,
+      Classical.choice, Quot.sound]. Shortest-proof record replacement (no
+      separate Zenodo DOI minted).
