@@ -573,6 +573,9 @@ contributions:
       spacings to normalized Exp(1) sums.
     files:
       - proofs/arxiv-1905.06208.lean
+    zenodo_version_doi: 10.5281/zenodo.24891279
+    zenodo_concept_doi: 10.5281/zenodo.24891278
+    zenodo_record_url: https://zenodo.org/records/24891279
     notes: >
       Official tools/lint.py + tools/check.sh on cn19 (job j-23e3a59a) returned
       verdict=accepted in 37s with axioms [propext, Classical.choice, Quot.sound].
@@ -580,4 +583,51 @@ contributions:
       bound in lmt_coverage) all rejected on cn19 (job j-cb25af33). Known published
       theorem (conjectured by Gaffke 2005 and Learned-Miller & Thomas 2019; proved by
       Vlassis & Thomas July 2026, arXiv:2607.08415); complete self-contained Lean 4
-      formalization with 0 competing open root PRs, submitted as PR #205893.
+      formalization with 0 competing open root PRs, submitted as PR #205893 and
+      archived on Zenodo (10.5281/zenodo.24891279, concept 10.5281/zenodo.24891278).
+
+  - id: mo-436279
+    kind: open
+    mathematical_status: known_published_theorem
+    source: mathoverflow
+    points: 31
+    outcome: proved
+    status: pr_open
+    branch: queelius:oma/mo-436279
+    branch_commit: 71b50c82de08f71481909c52830752e74a57b91e
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/209425
+    pr_number: 209425
+    sha256: 95e6a3c8675e9a121921192920a916081ff5b7166ff2aff19321031a622fa262
+    bytes: 522360
+    lines: 9717
+    lean_version: 4.33.1
+    verified_job: j-a4000963
+    negative_controls_job: j-555f627e
+    compile_time_sec: 360
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained Lean 4 formalization of Zhi-Wei Sun's three
+      second-order harmonic zeta(5) series (MathOverflow 436279, Conjecture 1,
+      Eqs. (4)-(6)), proved mathematically by Chuanan Wei (arXiv:2303.07887,
+      Theorems 1.2 & 1.4) and Kam Cheong Au (arXiv:2212.02986, Example 9).
+      Eqs. (4) & (5) use a unified Chu-Zhang (2014) Omega-telescoping engine
+      (Lemmas S and L2, Whipple transformation, Theorems 9 & 31). Eq. (6)
+      formalizes Wendel's Gamma ratio limit, Gauss's 2F1(1), Clausen's finite-sum
+      identity, Watson's 3F2(1) evaluation, Au's Example 9 WZ-pair and factorized
+      2D Beta integral limit via 1D DCT, Watson subtraction + sine-power ODE +
+      radial Fourier integrals, and a log-convexity digamma engine extracting the
+      x^2 coefficient.
+    files:
+      - proofs/mo-436279.lean
+      - tools/build_mo436279.py
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-a4000963) returned
+      verdict=accepted in 360s (510.12 KiB, 1,928 bytes below 512 KiB cap) with
+      axioms [propext, Classical.choice, Quot.sound]. Three negative controls
+      (sorry injection rejected by tools/lint.py; altered target statement rejected
+      by tools/lint.py in j-555f627e; perturbed constant -31 -> -30 in eq6 rejected
+      by Lean kernel in j-555f627e) all rejected. Catalog kind=open on lefttosolve;
+      mathematically a known published theorem (Sun 2022/2023; Wei arXiv:2303.07887;
+      Au arXiv:2212.02986). Submitted with 0 competing open root PRs as PR #209425.
