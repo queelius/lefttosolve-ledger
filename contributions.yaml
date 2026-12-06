@@ -855,3 +855,34 @@ contributions:
       warnings) returned verdict=accepted with axioms strictly [propext,
       Classical.choice, Quot.sound]. Shortest-proof record replacement (no
       separate Zenodo DOI minted).
+
+  - id: mo-337573
+    kind: open
+    source: MathOverflow 337573
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-337573
+    branch_commit: 4173e9f1d713a718e41db83b72fd5f57210784b7
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/217975
+    pr_number: 217975
+    sha256: f66fd05ed6950e9b66c050eb516c8f2e33f2663f2a61eaad588ab794bf52b2d7
+    bytes: 962
+    lines: 15
+    prooflen_chars: 700
+    upstream_prooflen_chars: 1911
+    lean_version: 4.33.1
+    verified_job: j-98fd836e
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-337573 via direct monotonicity of
+      ξ1(t)^2 - ξ2(t)^2 (HasDerivAt.mul + monotone_of_deriv_nonneg):
+      700 vs 1911 non-comment/non-whitespace chars (63.4% shorter).
+    files:
+      - proofs/mo-337573.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-98fd836e, zero
+      warnings) returned verdict=accepted with axioms strictly [propext,
+      Classical.choice, Quot.sound]. Shortest-proof record replacement (no
+      separate Zenodo DOI minted).
