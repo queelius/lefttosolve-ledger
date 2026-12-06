@@ -739,3 +739,51 @@ contributions:
       injection rejection, and weakened 1<=m refutation via G=![![X^2+1]]).
       Archived and byte-verified on Zenodo (10.5281/zenodo.24907430, concept
       10.5281/zenodo.24907429).
+
+  - id: mo-145533
+    kind: open
+    source: MathOverflow 145533
+    points: 47
+    outcome: proof
+    status: pr_open
+    branch: queelius:oma/mo-145533
+    branch_commit: 77ca5b11d660aa71f0a7c75d4a998350d2203c77
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/217679
+    pr_number: 217679
+    sha256: 1851c3171768d8d2c093cfe5cd6c4ccb22db13d00a1b9c1c8e638d9ecc7612a2
+    bytes: 220632
+    lines: 4194
+    lean_version: 4.33.1
+    verified_job: j-25c058c1
+    negative_controls_jobs: [j-ab68f3ab, j-15de3544]
+    compile_time_sec: 29
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained Lean 4.33.1 formalization of uniqueness of superlevel
+      sets {f >= 1} = {g >= 1} (with nonempty interior) for finite linear combinations
+      of isotropic Gaussians of common bandwidth sigma > 0 in dimension d > 1
+      (MathOverflow 145533, genuinely open). Formalizes the Ax-Schanuel proof strategy
+      outlined on the lefttosolve.com problem board by @lozeio (notes #912882, #912936,
+      #913735; see also @JJYYY-JJY #1620081). Includes a from-scratch formalization of
+      the differential Ax-Schanuel theorem (ax_schanuel_dim_le) over LaurentSeries K
+      using the Lie-bracket derivation trick, primitive-element derivation extension
+      via PowerBasis, connection matrices and Jacobi's determinant derivative formula,
+      and formal Laurent residues, paired with 2D affine reduction, Rolle exponential-sum
+      finiteness, Cantor nested intervals, 2D C^infty IFT, and the Borel Taylor-jet map.
+    files:
+      - proofs/mo-145533.lean
+      - tools/mo-145533-d1-control.lean
+    zenodo_version_doi: 10.5281/zenodo.24908737
+    zenodo_concept_doi: 10.5281/zenodo.24908736
+    zenodo_record_url: https://zenodo.org/records/24908737
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-25c058c1, 29s compile)
+      returned verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
+      Three negative controls passed: (1) sorry injection rejected by lint.py (j-ab68f3ab),
+      (2) OMA.disproof polarity mismatch rejected by lint.py (j-ab68f3ab), and (3)
+      machine-checked Lean 4 sharpness counterexample in d=1 (tools/mo-145533-d1-control.lean,
+      j-15de3544, rc=0) proving that dropping 1 < d falsifies the theorem.
+      Archived and byte-verified on Zenodo (10.5281/zenodo.24908737, concept
+      10.5281/zenodo.24908736).
