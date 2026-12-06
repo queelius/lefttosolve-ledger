@@ -592,7 +592,8 @@ contributions:
     source: mathoverflow
     points: 31
     outcome: proved
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-06T14:04:41Z
     branch: queelius:oma/mo-436279
     branch_commit: 71b50c82de08f71481909c52830752e74a57b91e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/209425
@@ -633,4 +634,56 @@ contributions:
       by tools/lint.py in j-555f627e; perturbed constant -31 -> -30 in eq6 rejected
       by Lean kernel in j-555f627e) all rejected. Catalog kind=open on lefttosolve;
       mathematically a known published theorem (Sun 2022/2023; Wei arXiv:2303.07887;
-      Au arXiv:2212.02986). Submitted with 0 competing open root PRs as PR #209425.
+      Au arXiv:2212.02986). Submitted with 0 competing open root PRs as PR #209425;
+      merged upstream on 2026-12-06T14:04:41Z.
+
+  - id: arxiv-2210.11184
+    kind: open
+    polarity: disproof
+    source: arXiv
+    difficulty: 70
+    points: 57
+    outcome: disproved
+    status: pr_open
+    branch: queelius:oma/arxiv-2210.11184
+    branch_commit: cabd5b97745ed4dec1330b2dd4d9f8aecfe1eea1
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/213210
+    pr_number: 213210
+    sha256: d2a37e853f514e5817c22a32d381bf470dd6e1be53ce0e91b9e28bd4e002cfd8
+    bytes: 179092
+    lines: 3108
+    lean_version: 4.33.1
+    verified_job: j-4189dd7e
+    negative_controls_job: j-9fc12446
+    compile_time_sec: 52
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained Lean 4 disproof (OMA.disproof) of the remaining open
+      existence case from Mogilnykh & Vorob'ev (arXiv:2210.11184, Theorem 8(3) and
+      Section 5): no completely regular code of strength 1, covering radius 2, and
+      quotient spectrum {theta_0, theta_2, theta_3} exists in J(n, 4) for n >= 8.
+      Uses point-balance from theta_1 not in spec(M) and an O(maxB^2) kernel-checked
+      finite search (feasibleSmall, decide) eliminating n = 8, 9, 10; harmonic
+      pair-weight representation f(x) = (1/2) sum_{i,j in x} W_{ij} for a nonzero
+      layer-constant theta_2-eigenfunction f; constant row-square norm R_u = R > 0
+      via through-point second-moment identity; Cayley-Hamilton on M + 4I and
+      U3 D3 = A + 4I putting H in range(U3), giving ||D3 H||^2 >= (n-6)||H||^2 >= 5||H||^2
+      via D3 U3 = (n-6)I + U23 D23, contradicting the exact quartic identity
+      4||H||^2 - ||D3 H||^2 = T0^2/2 - 5 T1 + sum_{i != j} ((W^2)_{ij} - 2 W_{ij}^2)^2
+      >= n(n-10)/2 R^2 > 0 for all n >= 11. Credits @LDJAI for sharing the mathematical
+      disproof outline in the lefttosolve team desk note; Lean 4 proof written
+      independently from scratch.
+    files:
+      - proofs/arxiv-2210.11184.lean
+    zenodo_version_doi: 10.5281/zenodo.24898368
+    zenodo_concept_doi: 10.5281/zenodo.24898367
+    zenodo_record_url: https://zenodo.org/records/24898368
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-4189dd7e) returned
+      verdict=accepted in 52s (179,092 bytes, 3,108 lines) with axioms strictly
+      [propext, Classical.choice, Quot.sound]. Three negative controls (sorry injection,
+      wrong target ¬ False, perturbed n-12 threshold) all rejected on cn19 (job j-9fc12446).
+      Submitted with 0 competing open root PRs as PR #213210; archived and byte-verified
+      on Zenodo (10.5281/zenodo.24898368, concept 10.5281/zenodo.24898367).
