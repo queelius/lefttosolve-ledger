@@ -460,8 +460,9 @@ contributions:
     kind: known
     source: OEIS
     points: 17
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-06T04:05:30Z"
     branch: queelius:oma/oeis-a135064
     branch_commit: 8225888ed0de767525508f8f620143180435a032
     pr: https://github.com/lefttosolve2/open-math-agents/pull/202569
@@ -494,4 +495,43 @@ contributions:
       Official tools/check.sh on cn19 (job j-c4adfd47) returned verdict=accepted
       in 86s with axioms [propext, Classical.choice, Quot.sound]. Known mathematical
       result (Siman Wong, Proc. AMS 145 (2017), 3741-3754); formalized in Lean 4 with
-      0 competing open PRs and submitted as PR #202569.
+      0 competing open PRs, submitted as PR #202569, and merged upstream on 2026-12-06.
+  - id: oeis-a290653
+    kind: known
+    source: OEIS
+    points: 26
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/oeis-a290653
+    branch_commit: 3a3daf2756eafad78bb455736cba5661c9bca6f9
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/203778
+    pr_number: 203778
+    sha256: ef3f5f7c6c7b0b309f037282736a848375777c7f5ff20898d581b74030431d0c
+    bytes: 396187
+    lines: 6954
+    lean_version: 4.33.1
+    verified_job: j-dc4d4e2a
+    compile_time_sec: 524
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained formalization of Tutte's 1948 conjecture / Drápal &
+      Hämäläinen (2010, arXiv:0910.5199) proving IsLeast {n | 2 <= n ∧ HasPerfectDissection n} 15.
+      Combines (1) side-39 oblique-coordinate 15-tile witness (adapted from Drápal–Hämäläinen
+      Fig. 8 / @HainanZhao / upstream reductions/oeis-a290653.R1.lean), (2) geometric
+      alignment theorem via 60-degree linear rotation and generic-direction extreme-vertex
+      analysis, (3) oblique homeomorphism + critical-height slab slicing to alternating
+      horizontal-segment rewrites (ValidRawSeq) normalized by well-founded lexicographic
+      adjacent swaps into canonical ValidTrace, and (4) verified single-pass DFS linear-combination
+      certificate checker (checkN_sound) refuting all 4,739 pruned combinatorial leaves across
+      2 <= n <= 14 via kernel decide.
+    files:
+      - proofs/oeis-a290653.lean
+      - tools/oeis-a290653_gen_wits.cpp
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-dc4d4e2a) returned
+      verdict=accepted in 8m 44s (524s) with axioms [propext, Classical.choice, Quot.sound].
+      Known published computational theorem (W. T. Tutte 1948; A. Drápal & C. Hämäläinen 2010);
+      complete self-contained Lean 4 formalization with 0 competing open root PRs, submitted
+      as PR #203778.
