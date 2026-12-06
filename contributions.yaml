@@ -886,3 +886,35 @@ contributions:
       warnings) returned verdict=accepted with axioms strictly [propext,
       Classical.choice, Quot.sound]. Shortest-proof record replacement (no
       separate Zenodo DOI minted).
+
+  - id: mo-330412
+    kind: open
+    source: MathOverflow 330412
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-330412
+    branch_commit: 91862aeedc124d508fd0b8dffcad79b02d8374d1
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/217984
+    pr_number: 217984
+    sha256: 2ef6536a9e0ae71fa6fefcf1c4dd3d0e5d330d133f0f42ebce05d76c285e3141
+    bytes: 1426
+    lines: 23
+    prooflen_chars: 1055
+    upstream_prooflen_chars: 1924
+    lean_version: 4.33.1
+    verified_job: j-a4f9bcb6
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-330412 using Continuous.matrix_det,
+      intermediate_value_uIcc along a nonzero quadratic path from e_0 to -e_0,
+      and Matrix.det_neg: 1055 vs 1924 non-comment/non-whitespace chars
+      (45.2% shorter).
+    files:
+      - proofs/mo-330412.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-a4f9bcb6) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no separate Zenodo DOI
+      minted).
