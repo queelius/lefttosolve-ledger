@@ -1103,3 +1103,52 @@ contributions:
       24.9s total) returned verdict=accepted with axioms strictly [propext,
       Classical.choice, Quot.sound]. Three negative/sharpness controls passed
       (j-203985e6, j-39de8160). Published and byte-verified on Zenodo (10.5281/zenodo.24940923).
+
+  - id: mo-402576
+    kind: open
+    source: mathoverflow
+    points: 47
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/mo-402576
+    branch_commit: 9643f5eae017c916bdc7b82b34a5d09bf9008a28
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/222689
+    pr_number: 222689
+    zenodo_concept_doi: 10.5281/zenodo.24943405
+    zenodo_version_doi: 10.5281/zenodo.24943406
+    zenodo_url: https://zenodo.org/records/24943406
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-402576-multivariate-variation-diminution
+    sha256: d9196d0da9eedb4c8f7f5d83dcca41f235347de93970b07f532830916dac5f39
+    bytes: 84314
+    lines: 1578
+    lean_version: 4.33.1
+    verified_job: j-f2dcd82d
+    negative_controls_jobs: [j-4d48d8a1, j-274c2a9f]
+    compile_time_sec: 33
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained Lean 4 proof of OMA.S_mo_402576.main (MathOverflow 402576:
+      generalizations of variation diminution to the 2D heat semigroup): (1) explicit
+      moments of gaussianReal 0 (1/2) via odd symmetry and FTC giving heat polynomial
+      and heat affine identities, (2) path-connectedness of {0 < polynomial z} versus
+      disconnection of {0 < heat polynomial z} across z.1 = 0, (3) smooth injective
+      curve path u = (sin u, u) alternating infinitely often while monotone affine
+      projections are preserved, (4) rotational invariance of gaussian.prod gaussian
+      under rotEquiv theta (det = 1, volume- and density-preserving) reducing heat f
+      along any line to 1D Gaussian convolution of transverse f, and (5) strict total
+      positivity det(exp(v_i t_j)) > 0 via Rolle's theorem and t_m -> +infty asymptotics
+      + IVT combined with a finite alternating sign-change partition and determinant
+      test-function contradiction to prove 1D Gaussian variation diminution.
+    files:
+      - proofs/mo-402576.lean
+      - tools/mo-402576-control.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on SIUE an21 (job j-f2dcd82d) returned
+      verdict=accepted in 40.10s total (32.59s Lean) with axioms [propext, Classical.choice,
+      Quot.sound]. 0 competing open PRs; submitted cleanly as PR #222689. Three negative/sharpness
+      controls passed on an21 (j-4d48d8a1, j-274c2a9f): sorry rejected by lint, OMA.disproof
+      rejected by check.sh, and Lean 4 sharpness control mo-402576-control.lean (rc=0) proving
+      affine 1 0 0 has at most 1 sign change on any line yet alternates arbitrarily along path.
+      Published and byte-verified on Zenodo (10.5281/zenodo.24943406, concept 10.5281/zenodo.24943405).
