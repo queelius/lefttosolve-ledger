@@ -1020,3 +1020,42 @@ contributions:
       warnings) returned verdict=accepted with axioms strictly [propext,
       Classical.choice, Quot.sound]. Shortest-proof record replacement (no
       separate Zenodo DOI minted).
+
+  - id: mo-66904
+    kind: open
+    source: MathOverflow 66904
+    points: 48
+    outcome: proof
+    status: pr_open
+    branch: queelius:oma/mo-66904
+    branch_commit: 242bbb942f87a6c3f17c61ca7027d8bdbfcb755b
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/222117
+    pr_number: 222117
+    zenodo_doi: 10.5281/zenodo.24939162
+    zenodo_concept_doi: 10.5281/zenodo.24939161
+    sha256: 84e8c1b488ee1e4fce3b4046bb1f69a3b34c7db30b5077a109b3e7d37f68bbfc
+    bytes: 65870
+    compile_time_sec: 30
+    lean_version: 4.33.1
+    verified_job: j-a5f78376
+    controls_job: j-39fa0b0f
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Self-contained finite-dimensional convex duality and Parseval-frame proof of
+      OMA.S_mo_66904.main: Caratheodory compactness of d * convexHull {(u u^T, ||T u||^2)}
+      yields finite Parseval-frame attainment; geometric_hahn_banach_point_closed on
+      (I_d, infL2Sq T - eps) yields exact SDP strong duality (infL2Sq T = dualSupSq T)
+      and universal L^2-isometry lower bound; exists_dual_vector rank-1 majorant gives
+      injective-norm bound; explicit frames and dual matrices certify l^infty_2 (= 1),
+      Mercedes-Benz l^infty_3 (= 3/2), and l^1_4 triangle-inequality failure.
+    files:
+      - proofs/mo-66904.lean
+      - tools/mo-66904-hilbert-control.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on cn19 (job j-a5f78376, 30s) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
+      Three negative/sharpness controls passed (j-39fa0b0f): sorry rejection, wrong-polarity
+      rejection, and Lean 4 verification that alpha satisfies the triangle inequality on
+      Hilbert space E = R. Published and byte-verified on Zenodo (10.5281/zenodo.24939162).
