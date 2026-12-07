@@ -1699,3 +1699,111 @@ contributions:
       Official tools/lint.py + tools/check.sh on an21 (job j-c0a885ad) returned
       verdict=accepted with axioms strictly [propext, Classical.choice,
       Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-292048
+    kind: open
+    source: MathOverflow 292048
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-292048
+    branch_commit: cf300e30100779d5828ffd2eabaab0b4cfca32e0
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224752
+    pr_number: 224752
+    sha256: 5d2148e3fd9ba41ca382191529b5e9c2b5ea41d5d1c2419a3c5f9253d26a7345
+    prooflen_chars: 1375
+    upstream_prooflen_chars: 3398
+    lean_version: 4.33.1
+    verified_job: j-c83bf50f
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-292048 (integral-free proof using a single combined primitive W(t) with W'=(a-x)^2 G>=0 and monotone_of_deriv_nonneg): 1375 vs 3398 chars (59.5% shorter).
+    files:
+      - proofs/mo-292048.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-c83bf50f) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-120980
+    kind: open
+    source: MathOverflow 120980
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-120980
+    branch_commit: 997c282407eddc47855e6fd8dbcceb0f282ab030
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224754
+    pr_number: 224754
+    sha256: 7c88554c663992271c1305b03cd3815bfb14a9954262bf9a6a73a7bc6d88bf90
+    prooflen_chars: 2900
+    upstream_prooflen_chars: 3491
+    lean_version: 4.33.1
+    verified_job: j-c83bf50f
+    compile_time_sec: 39
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-120980 (6x6 matrix algebra generators with rank-4 UV factorization and degree-5 annihilating polynomial): 2900 vs 3491 chars (16.9% shorter).
+    files:
+      - proofs/mo-120980.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-c83bf50f) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-334606
+    kind: open
+    source: MathOverflow 334606
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-334606
+    branch_commit: 67db3a2fecaec88ecd10ab2f826616b9e8d19929
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224763
+    pr_number: 224763
+    sha256: f6b2aa0f3bf639dcf733ee5b408e18ce7153a5437afa30447d4f117202d70aec
+    prooflen_chars: 2889
+    upstream_prooflen_chars: 3902
+    lean_version: 4.33.1
+    verified_job: j-8ab31e21
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-334606 (disproof specialized directly at n=1 via Jacobi theta periodicity and entire-function identity theorem): 2889 vs 3902 chars (26.0% shorter).
+    files:
+      - proofs/mo-334606.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-8ab31e21) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-253058
+    kind: open
+    source: MathOverflow 253058
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-253058
+    branch_commit: 56670c174f69dc3c529c55ec66eaa033bb8fdcfc
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224779
+    pr_number: 224779
+    sha256: 373aac9df6264f9595a6468217360b7d56ffc8ade7e58f041050c6df2d6c7e9a
+    prooflen_chars: 2852
+    upstream_prooflen_chars: 3800
+    lean_version: 4.33.1
+    verified_job: j-01e2b626
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-253058 (2-generated non-solvable group S_5 x C_30 whose abelianization captures all prime divisors of |G|): 2852 vs 3800 chars (24.9% shorter).
+    files:
+      - proofs/mo-253058.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-01e2b626) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
