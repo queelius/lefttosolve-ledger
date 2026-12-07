@@ -1238,3 +1238,48 @@ contributions:
       opened shortly before verification completed, exploiting a missing 0 < t constraint in
       statements/mo-326854.lean via the vacuous witness (if t < 0 then 1 else 0) at t = -1.
       Archived locally and published/byte-verified on Zenodo (10.5281/zenodo.24944607, concept 10.5281/zenodo.24944606).
+
+  - id: mo-230346
+    kind: open
+    source: MathOverflow 230346
+    points: 45
+    outcome: proof
+    status: pr_open
+    branch: queelius:oma/mo-230346
+    branch_commit: 06a7a0b5025f1d159027b60d75f839b3cf5ac963
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/223391
+    pr_number: 223391
+    zenodo_version_doi: 10.5281/zenodo.24946182
+    zenodo_concept_doi: 10.5281/zenodo.24946181
+    zenodo_record_url: https://zenodo.org/records/24946182
+    sha256: 54ede6d3d2d589c7c85bcc6863c3384b6d60180e072c2d9efb0ae5ab179d1f67
+    bytes: 89826
+    lines: 1765
+    lean_version: 4.33.1
+    verified_job: j-d9598418
+    negative_controls_jobs: [j-d9a0174f, j-9c47b6ff]
+    compile_time_sec: 38
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained Lean 4.33.1 proof of OMA.S_mo_230346.main
+      (MathOverflow 230346; Grishkov-Logachev arXiv:1807.08675 Sec. 4) for
+      non-uniformizable Anderson T-motives in characteristic 2. Vanishing of
+      rowSol(A) and colSol(A^T) via char-2 Frobenius cancellation and forward
+      ultrametric polynomial invariants (1 <= ||d_n||, ||d_n||^4 <= 8,
+      8||c_n||^4 < ||d_n||^2; and 1/2 <= ||a_n||, ||a_n||^2 <= 2, ||b_n||^4 <= 128).
+      Existence of nonzero small colSol(A) and rowSol(A^T) via self-contained
+      Banach fixed-point contractions at n=0 and scaled closed balls in K x K.
+    files:
+      - proofs/mo-230346.lean
+      - tools/mo-230346-control.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-d9598418, 45.32s
+      total / 38.24s Lean) returned verdict=accepted with axioms strictly
+      [propext, Classical.choice, Quot.sound]. Three controls passed (j-d9a0174f,
+      j-9c47b6ff): sorry rejected by lint.py, OMA.disproof rejected by check.sh,
+      and Lean 4 sharpness control tools/mo-230346-control.lean (rc=0) proving
+      diagonal !![theta^4, 0; 0, 0] admits a nonzero small rowSol. Submitted as
+      PR #223391 (0 competing open PRs) and archived on Zenodo
+      (10.5281/zenodo.24946182, concept 10.5281/zenodo.24946181).
