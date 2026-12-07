@@ -1201,3 +1201,40 @@ contributions:
       rejected by check.sh, and Lean 4 sharpness control mo-132786-control.lean (rc=0) proving
       sigma = 0 breaks scale invariance of gain. Published and byte-verified on Zenodo
       (10.5281/zenodo.24943844, concept 10.5281/zenodo.24943843).
+
+  - id: mo-326854
+    kind: open
+    mathematical_status: known_classical_theorem_tychonoff_1935
+    source: mathoverflow
+    points: 0
+    outcome: verified_local_archived
+    status: verified_local_archived
+    zenodo_concept_doi: 10.5281/zenodo.24944606
+    zenodo_version_doi: 10.5281/zenodo.24944607
+    zenodo_url: https://zenodo.org/records/24944607
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-326854-tychonoff-heat-nonuniqueness
+    sha256: fc5e6eedc08132852e7411ced9c49e949a918ef54ce93093ae4b6e6c8313aaf7
+    bytes: 41488
+    lines: 772
+    lean_version: 4.33.1
+    verified_job: j-8ecef827
+    compile_time_sec: 27
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete zero-warning Lean 4 formalization of Tychonoff's (1935) classical nonzero
+      solution to the 1D heat/Kolmogorov equation u_t = u_xx, u(0, x) = 0 on [0, infty) x R:
+      u(t, x) = sum_{n>=0} g^(n)(t)/(2n)! * x^(2n) for t > 0 with g(t) = exp(-1/t^2), via
+      complex analyticity of G(z) = exp(-1/z^2) on C \ {0}, Cauchy integral bounds on the
+      circle |z - t| = t/4, Weierstrass M-test termwise differentiation using (n!)^2 <= (2n)!,
+      uniform vanishing as t -> 0+, and genuine positive-time witness u(1, 0) = exp(-1) != 0.
+    files:
+      - proofs/mo-326854.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on SIUE an21 (job j-8ecef827) returned
+      verdict=accepted in 33.79s total (26.62s Lean, 0 warnings) with axioms [propext,
+      Classical.choice, Quot.sound]. Not filed as a competing PR because PR #222815 was
+      opened shortly before verification completed, exploiting a missing 0 < t constraint in
+      statements/mo-326854.lean via the vacuous witness (if t < 0 then 1 else 0) at t = -1.
+      Archived locally and published/byte-verified on Zenodo (10.5281/zenodo.24944607, concept 10.5281/zenodo.24944606).
