@@ -1152,3 +1152,52 @@ contributions:
       rejected by check.sh, and Lean 4 sharpness control mo-402576-control.lean (rc=0) proving
       affine 1 0 0 has at most 1 sign change on any line yet alternates arbitrarily along path.
       Published and byte-verified on Zenodo (10.5281/zenodo.24943406, concept 10.5281/zenodo.24943405).
+
+  - id: mo-132786
+    kind: open
+    source: mathoverflow
+    points: 47
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/mo-132786
+    branch_commit: 6b85ca7d5cc4d47da9a198ecd6bfc56199c44434
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/222769
+    pr_number: 222769
+    zenodo_concept_doi: 10.5281/zenodo.24943843
+    zenodo_version_doi: 10.5281/zenodo.24943844
+    zenodo_url: https://zenodo.org/records/24943844
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-132786-regression-contrast-scan
+    sha256: fb0f38388577be069e4d97ba27593e71b26ffb6b4bd7c0c1be8f553cbb4ae9b2
+    bytes: 48520
+    lines: 952
+    lean_version: 4.33.1
+    verified_job: j-2d6bbf60
+    negative_controls_jobs: [j-2107f610, j-f7aed430]
+    compile_time_sec: 12
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained Lean 4 proof of OMA.S_mo_132786.main (MathOverflow 132786:
+      two-intercept common-slope regression contrast scan): (1) crossing-slope bound
+      |crossingSlopes| <= n*(n-1)/2 via injection into powersetCard 2, rank bijection
+      Fin n -> range n giving properness of all candidates, and interval-sample order
+      preservation showing every proper (T, s', a', b') is dominated by a candidate;
+      (2) exact attainment of nullRSS and alternativeRSS via starProjection onto
+      span{x, 1_S, 1_{S^c}} in EuclideanSpace R (Fin n), giving continuity of alternativeRSS
+      as a finite minimum over proper subsets, Borel measurability of gain, and exact
+      affine/scale invariance for sigma > 0; (3) tie-safe upper-tail pValue calibration via
+      upward-closedness and continuity of measure from below; and (4) tie-safe finite Monte
+      Carlo calibration via exchangeability of Measure.pi under Equiv.swap 0 j and the
+      deterministic pointwise rank bound |{j | R(u, j) <= k}| <= k.
+    files:
+      - proofs/mo-132786.lean
+      - tools/mo-132786-control.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on SIUE an21 (job j-2d6bbf60) returned
+      verdict=accepted in 19.74s total (12.29s Lean) with axioms [propext, Classical.choice,
+      Quot.sound]. 0 competing open PRs; submitted cleanly as PR #222769. Three negative/sharpness
+      controls passed on an21 (j-2107f610, j-f7aed430): sorry rejected by lint, OMA.disproof
+      rejected by check.sh, and Lean 4 sharpness control mo-132786-control.lean (rc=0) proving
+      sigma = 0 breaks scale invariance of gain. Published and byte-verified on Zenodo
+      (10.5281/zenodo.24943844, concept 10.5281/zenodo.24943843).
