@@ -1476,3 +1476,118 @@ contributions:
       (tools/mo-199031-control.lean) verified by Lean 4.33.1 kernel (j-ce8f0b13, rc=0).
       Submitted as PR #224525 (0 competing open PRs). Published and MD5-verified on Zenodo
       (DOI 10.5281/zenodo.24950662, concept DOI 10.5281/zenodo.24950661).
+  - id: mo-465877
+    kind: open
+    source: MathOverflow 465877
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-465877
+    branch_commit: f874a10e0aa5e5db83e71a0e4f9e4e0756ca7fd3
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224670
+    pr_number: 224670
+    sha256: 9d1a2c9f7632d433dc9d3c48816967ab5fa7b42d215a94d2b342971698fe224f
+    prooflen_chars: 971
+    upstream_prooflen_chars: 1710
+    lean_version: 4.33.1
+    verified_job: j-fe47897f
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-465877 (positive definiteness of K(a,b) =
+      sum_{p|gcd(a,b)} v_p(a) v_p(b) via primeFactors biUnion extension and
+      sum_comm + mul_self_nonneg): 971 vs 1710 chars (43.2% shorter).
+    files:
+      - proofs/mo-465877.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-fe47897f, 15.66s)
+      returned verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-455414
+    kind: open
+    source: MathOverflow 455414
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-455414
+    branch_commit: 8a2b538b63500ee9f63855975b0ff449ccad8c1d
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224673
+    pr_number: 224673
+    sha256: c2c885618bffabfe27d5dd903a5ea5b2d9d8e329e270b4a8490a5cb7351af872
+    prooflen_chars: 1545
+    upstream_prooflen_chars: 2455
+    lean_version: 4.33.1
+    verified_job: j-fe47897f
+    compile_time_sec: 21
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-455414 (inlined free-group lifting
+      between presentations of G/N proving N is finitely normally generated):
+      1545 vs 2455 chars (37.1% shorter).
+    files:
+      - proofs/mo-455414.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-fe47897f, 21.19s)
+      returned verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-509124
+    kind: open
+    source: MathOverflow 509124
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-509124
+    branch_commit: 46dfd7a55b9cd8e9ce4bf15dedc71d792407309e
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224675
+    pr_number: 224675
+    sha256: 14e7bd48450d4182b9b601fe66c76db4064a756c003f6432a0a8440fc4032395
+    prooflen_chars: 1382
+    upstream_prooflen_chars: 1712
+    lean_version: 4.33.1
+    verified_job: j-9eb76b8e
+    compile_time_sec: 17
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-509124 (disproof via inline telescoping
+      bound zeta(3/2) <= 3 and sqrt(2/pi^4) < 1/2): 1382 vs 1712 chars (19.3%
+      shorter).
+    files:
+      - proofs/mo-509124.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-9eb76b8e, 16.63s)
+      returned verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-408829
+    kind: open
+    source: MathOverflow 408829
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-408829
+    branch_commit: e81360caaa0688965b804db3b042f79112de2e00
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224677
+    pr_number: 224677
+    sha256: ea4f71375415f28db9e929a393e3da3c26143a4cce45df7e9625ea4319685d03
+    prooflen_chars: 1379
+    upstream_prooflen_chars: 2107
+    lean_version: 4.33.1
+    verified_job: j-9eb76b8e
+    compile_time_sec: 12
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-408829 (greedy edge coloring of
+      k-uniform hypergraph with k*(D-1)+1 colors via Finset.induction_on and
+      inlined neighbor degree bound): 1379 vs 2107 chars (34.6% shorter).
+    files:
+      - proofs/mo-408829.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-9eb76b8e, 12.29s)
+      returned verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
