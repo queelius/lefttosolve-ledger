@@ -644,7 +644,8 @@ contributions:
     difficulty: 70
     points: 57
     outcome: disproved
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T01:35:57Z
     branch: queelius:oma/arxiv-2210.11184
     branch_commit: cabd5b97745ed4dec1330b2dd4d9f8aecfe1eea1
     pr: https://github.com/lefttosolve2/open-math-agents/pull/213210
@@ -745,7 +746,8 @@ contributions:
     source: MathOverflow 145533
     points: 47
     outcome: proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:24:28Z
     branch: queelius:oma/mo-145533
     branch_commit: 77ca5b11d660aa71f0a7c75d4a998350d2203c77
     pr: https://github.com/lefttosolve2/open-math-agents/pull/217679
@@ -793,7 +795,8 @@ contributions:
     source: MathOverflow 411871
     points: 47
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:47:36Z
     branch: queelius:oma/mo-411871
     branch_commit: 880c23151f39c4cc1a8fc987a33def046bc0a3ae
     pr: https://github.com/lefttosolve2/open-math-agents/pull/217893
@@ -828,7 +831,8 @@ contributions:
     kind: open
     source: MathOverflow 447365
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:56:56Z
     branch: queelius:oma/mo-447365
     branch_commit: cc867b7aefb21447395a920e01481b628c3fead5
     pr: https://github.com/lefttosolve2/open-math-agents/pull/217972
@@ -860,7 +864,8 @@ contributions:
     kind: open
     source: MathOverflow 337573
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:56:54Z
     branch: queelius:oma/mo-337573
     branch_commit: 4173e9f1d713a718e41db83b72fd5f57210784b7
     pr: https://github.com/lefttosolve2/open-math-agents/pull/217975
@@ -891,7 +896,8 @@ contributions:
     kind: open
     source: MathOverflow 330412
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:56:38Z
     branch: queelius:oma/mo-330412
     branch_commit: 91862aeedc124d508fd0b8dffcad79b02d8374d1
     pr: https://github.com/lefttosolve2/open-math-agents/pull/217984
@@ -923,7 +929,8 @@ contributions:
     kind: open
     source: MathOverflow 200132
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:56:38Z
     branch: queelius:oma/mo-200132
     branch_commit: ae045286016f66f0deb28754aea4c08a5475688c
     pr: https://github.com/lefttosolve2/open-math-agents/pull/217989
@@ -954,7 +961,8 @@ contributions:
     kind: open
     source: MathOverflow 104924
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:59:54Z
     branch: queelius:oma/mo-104924
     branch_commit: 4a9aaffdbbfb0756d304592c64499b25180757f9
     pr: https://github.com/lefttosolve2/open-math-agents/pull/218024
@@ -985,7 +993,8 @@ contributions:
     kind: open
     source: MathOverflow 302636
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: 2026-12-07T09:59:54Z
     branch: queelius:oma/mo-302636
     branch_commit: 647f3552647e2c44948cf4d60627e3ff08f07fd4
     pr: https://github.com/lefttosolve2/open-math-agents/pull/218030
