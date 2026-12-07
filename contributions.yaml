@@ -1591,3 +1591,111 @@ contributions:
       Official tools/lint.py + tools/check.sh on an21 (job j-9eb76b8e, 12.29s)
       returned verdict=accepted with axioms strictly [propext, Classical.choice,
       Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-291806
+    kind: open
+    source: MathOverflow 291806
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-291806
+    branch_commit: a062bc12608b890a00b8e9632bb45b0dd34cb5e3
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224706
+    pr_number: 224706
+    sha256: 7047cc8e22878d2addc8d0ec2fd5864c4b79832f897c7f76e3e8d107a36349fc
+    prooflen_chars: 1402
+    upstream_prooflen_chars: 1605
+    lean_version: 4.33.1
+    verified_job: j-60d96414
+    compile_time_sec: 17
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-291806 (valuation ring quotient isomorphism O_{C_K}/p via dense range and ultrametric norm): 1402 vs 1605 chars (12.6% shorter).
+    files:
+      - proofs/mo-291806.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-60d96414) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-383141
+    kind: open
+    source: MathOverflow 383141
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-383141
+    branch_commit: 10abe484aef6ab11134134da2cdc8c05a663dc6d
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224711
+    pr_number: 224711
+    sha256: 0795a91cbe423685263b818256318d79fb51f80ec19d5244ab02dd15982fefcf
+    prooflen_chars: 2652
+    upstream_prooflen_chars: 3026
+    lean_version: 4.33.1
+    verified_job: j-a3abf7b9
+    compile_time_sec: 15
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-383141 (2F1(a,2;c;(c-2)/(a-1)) evaluation via Pochhammer recurrence and linear_combination): 2652 vs 3026 chars (12.4% shorter).
+    files:
+      - proofs/mo-383141.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-a3abf7b9) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-139071
+    kind: open
+    source: MathOverflow 139071
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-139071
+    branch_commit: 5b6dfc0f409dd1a4738c14591b234235dcb7f69e
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224716
+    pr_number: 224716
+    sha256: 6a0afd723ef017096ee15eef42e5739244240352def6e4f7b8274565985172a5
+    prooflen_chars: 2488
+    upstream_prooflen_chars: 3266
+    lean_version: 4.33.1
+    verified_job: j-c0a885ad
+    compile_time_sec: 17
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-139071 (Vandermonde factorization of alternating polynomials via inline variable-collapse induction): 2488 vs 3266 chars (23.8% shorter).
+    files:
+      - proofs/mo-139071.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-c0a885ad) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-402825
+    kind: open
+    source: MathOverflow 402825
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-402825
+    branch_commit: 7b0d726f7634bc1c9a4655aa1482f788e79c34bf
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224719
+    pr_number: 224719
+    sha256: 0199baa220621650f01bbe818f1f5d5604032749117b455500a4226a41aafea0
+    prooflen_chars: 2531
+    upstream_prooflen_chars: 3150
+    lean_version: 4.33.1
+    verified_job: j-c0a885ad
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-402825 (n!(a-1)^n | a^(n-1) prod (a^i-1) via prime valuation split and Fermat/Legendre bounds): 2531 vs 3150 chars (19.7% shorter).
+    files:
+      - proofs/mo-402825.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-c0a885ad) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
