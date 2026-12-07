@@ -1434,3 +1434,45 @@ contributions:
       verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
       Reduced prooflen from 5078 to 3228 non-comment/non-whitespace chars
       (-36.4%). Submitted as PR #223851 (0 competing open PRs).
+  - id: mo-199031
+    kind: open
+    source: MathOverflow 199031
+    points: 47
+    outcome: disproof
+    status: pr_open
+    branch: queelius:oma/mo-199031
+    branch_commit: 34ad72e570
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224525
+    pr_number: 224525
+    zenodo_doi: 10.5281/zenodo.24950662
+    zenodo_concept_doi: 10.5281/zenodo.24950661
+    zenodo_url: https://zenodo.org/records/24950662
+    sha256: 17ad686286cc366b69cbe6673709f0f52b295a6a239d09c8b496057d17489897
+    control_sha256: e77a20f2b0bdb85d7f03fa0127e3f35779f8649e99fc7b12e62de9a926df0090
+    bytes: 261336
+    lines: 4116
+    lean_version: 4.33.1
+    verified_job: j-5dbb96dc
+    compile_time_sec: 172
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Proved OMA.disproof of OMA.S_mo_199031.main (trigonometric multiple integral identity,
+      MathOverflow 199031, kind=open, 47 pts) by developing Fresnel integral asymptotics and exact
+      F(0) = sqrt(pi/8)*(1+I), showing logarithmic divergence of gAlt n for n=2,3 yields
+      total 2 (gAlt 2) = c0 = total 3 (gAlt 3) for Lean Filter.limUnder default c0, deriving
+      exact global L^1(R) formulas and analytic tail bounds for total 2 (gProd 2) and
+      total 3 (gProd 3), and verifying strict inequality total 3 (gProd 3) < total 2 (gProd 2)
+      via an O(N) kernel-checked fixed-point integer interval certificate (S=10^6, T=5/2, N=200).
+    files:
+      - proofs/mo-199031.lean
+      - tools/mo-199031-control.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-5dbb96dc) returned verdict=accepted
+      (lean=172.32s, total=179.59s) with axioms strictly [propext, Classical.choice, Quot.sound].
+      Passed 3 controls: (1) sorry injection rejected by tools/lint.py, (2) wrong polarity
+      OMA.solution rejected by tools/check.sh (j-ce8f0b13), (3) sharpness control at n=1
+      (tools/mo-199031-control.lean) verified by Lean 4.33.1 kernel (j-ce8f0b13, rc=0).
+      Submitted as PR #224525 (0 competing open PRs). Published and MD5-verified on Zenodo
+      (DOI 10.5281/zenodo.24950662, concept DOI 10.5281/zenodo.24950661).
