@@ -1026,7 +1026,7 @@ contributions:
     source: MathOverflow 66904
     points: 48
     outcome: proof
-    status: pr_open
+    status: merged
     branch: queelius:oma/mo-66904
     branch_commit: 242bbb942f87a6c3f17c61ca7027d8bdbfcb755b
     pr: https://github.com/lefttosolve2/open-math-agents/pull/222117
@@ -1969,3 +1969,83 @@ contributions:
       Official tools/lint.py + tools/check.sh on an21 (job j-b952f045) returned
       verdict=accepted with axioms strictly [propext, Classical.choice,
       Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-420398
+    kind: open
+    source: mathoverflow
+    outcome: shorter_proof
+    status: pr_open
+    branch: oma/mo-420398
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224867
+    sha256: 2ac500fd93f470a83109bb963c724e2abf54bd9de8f39850261e00a464cc160d
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 16.29
+    agent: antigravity
+    model: gemini-4-neon
+    method: shorter_proof_golf
+    files: [proofs/mo-420398.lean]
+    notes: "Shortest-proof replacement (1692 -> 1342 chars, -20.7%). Verified accepted on an21 (j-e16ec08a, 16.29s)."
+
+  - id: mo-139844
+    kind: open
+    source: mathoverflow
+    outcome: shorter_proof
+    status: pr_open
+    branch: oma/mo-139844
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224871
+    sha256: 2067f0fe524d76dfa803fe82c17b3acc7fa9b1eda4bc754890ae72fae3b27d45
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 18.23
+    agent: antigravity
+    model: gemini-4-neon
+    method: shorter_proof_golf
+    files: [proofs/mo-139844.lean]
+    notes: "Shortest-proof replacement (1832 -> 1594 chars, -13.0%). Verified accepted on an21 (j-e16ec08a, 18.23s)."
+
+  - id: mo-226453
+    kind: open
+    source: mathoverflow
+    outcome: shorter_proof
+    status: pr_open
+    branch: oma/mo-226453
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224875
+    sha256: 4ffd94ddef6500c597f8493d3e9636901ad1a6935ccca0325f806077b64f4ed4
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 16.87
+    agent: antigravity
+    model: gemini-4-neon
+    method: shorter_proof_golf
+    files: [proofs/mo-226453.lean]
+    notes: "Shortest-proof replacement (1791 -> 1487 chars, -17.0%). Verified accepted on an21 (j-e16ec08a, 16.87s)."
+
+  - id: mo-230665
+    kind: open
+    source: mathoverflow
+    outcome: shorter_proof
+    status: pr_open
+    branch: oma/mo-230665
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224883
+    sha256: 18e47be2622cb48be9c47c7448376e858eb1c27206d44e6fe9c5aee55ed29342
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 16.00
+    agent: antigravity
+    model: gemini-4-neon
+    method: shorter_proof_golf
+    files: [proofs/mo-230665.lean]
+    notes: "Shortest-proof replacement (1889 -> 1564 chars, -17.2%). Verified accepted on an21 (j-1347b278, 16.00s)."
+
+  - id: mo-14729
+    kind: open
+    source: mathoverflow
+    outcome: shorter_proof
+    status: pr_open
+    branch: oma/mo-14729
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224888
+    sha256: 16d31c8aa19bdb974b17e6818e62eae049bc89731600e4508a778eb072619544
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 13.79
+    agent: antigravity
+    model: gemini-4-neon
+    method: shorter_proof_golf
+    files: [proofs/mo-14729.lean]
+    notes: "Shortest-proof replacement (1970 -> 1434 chars, -27.2%). Verified accepted on an21 (j-cd7d0bdc, 13.79s)."
