@@ -1064,7 +1064,7 @@ contributions:
     kind: open
     source: MathOverflow 334008
     points: 45
-    outcome: proof
+    outcome: shorter_proof
     status: pr_open
     branch: queelius:oma/mo-334008
     branch_commit: 6809e22184a671f40acbeb5d4bc4332ed30b8e23
@@ -1076,6 +1076,13 @@ contributions:
     bytes: 25842
     lines: 451
     compile_time_sec: 17
+    prooflen_chars: 12127
+    upstream_prooflen_chars: 13412
+    shortened_verified_job: j-2775addd
+    shortened_commit: 1c8bda833de4516211d21301bfac859155734799
+    shortened_sha256: 5ea4e769a13be2e946ead94e2ecc255bf90452ba3cc93d05793768ef762085fc
+    shortened_bytes: 17293
+    shortened_lines: 24
     lean_version: 4.33.1
     verified_job: j-ef28be13
     controls_jobs: [j-203985e6, j-39de8160]
