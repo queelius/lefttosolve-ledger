@@ -1807,3 +1807,84 @@ contributions:
       Official tools/lint.py + tools/check.sh on an21 (job j-01e2b626) returned
       verdict=accepted with axioms strictly [propext, Classical.choice,
       Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-491917
+    kind: open
+    source: MathOverflow 491917
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-491917
+    branch_commit: 880f8deec496ecdbcd6dcb43c327657af2cafeb9
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224806
+    pr_number: 224806
+    sha256: b18ccbd229e17c4feed9455b9e8e1ba7440e3dd3c4b7a28c7f5907c5d3e40228
+    prooflen_chars: 2560
+    upstream_prooflen_chars: 3537
+    lean_version: 4.33.1
+    verified_job: j-1977b012
+    compile_time_sec: 19
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-491917 (quotient-norm attainment equivalence and finite-dimensional kernel criterion): 2560 vs 3537 chars (27.6% shorter).
+    files:
+      - proofs/mo-491917.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-1977b012) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-421887
+    kind: open
+    source: MathOverflow 421887
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-421887
+    branch_commit: ebc7ce34cb57ee8a15f2fcfbcb915e609692c6e3
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224808
+    pr_number: 224808
+    sha256: 2b12becd7961dd8807414b573b832f8c05970600bc73b0eec5a713eb6df39988
+    prooflen_chars: 3262
+    upstream_prooflen_chars: 3523
+    lean_version: 4.33.1
+    verified_job: j-1977b012
+    compile_time_sec: 32
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-421887 (trigonometric inequality < 3/2 via rational interval cover and sin(kx)^2 reductions): 3262 vs 3523 chars (7.4% shorter).
+    files:
+      - proofs/mo-421887.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-1977b012) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-110147
+    kind: open
+    source: MathOverflow 110147
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-110147
+    branch_commit: c9e8a2bc74bd2a5cec22cd6e90e236497ecb3ca7
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224809
+    pr_number: 224809
+    sha256: 35c1b8587c38f6f2396eb51bcd825809c00585fdabf41c1e233ddbeb9367e5b6
+    prooflen_chars: 2330
+    upstream_prooflen_chars: 3044
+    lean_version: 4.33.1
+    verified_job: j-c33a840f
+    compile_time_sec: 19
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-110147 (deltoid area-bisector series via harmonic telescoping and Euler-Mascheroni cancellation): 2330 vs 3044 chars (23.5% shorter).
+    files:
+      - proofs/mo-110147.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-c33a840f) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
