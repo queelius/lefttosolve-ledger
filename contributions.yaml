@@ -1888,3 +1888,84 @@ contributions:
       Official tools/lint.py + tools/check.sh on an21 (job j-c33a840f) returned
       verdict=accepted with axioms strictly [propext, Classical.choice,
       Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-395107
+    kind: open
+    source: MathOverflow 395107
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-395107
+    branch_commit: 296a380a2b3272a131c470a43a578bf35dcf09b0
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224838
+    pr_number: 224838
+    sha256: 66e4344c1971df61595a936701d25f2e72c0c5088faaaa7b7985867a0aa8f542
+    prooflen_chars: 2057
+    upstream_prooflen_chars: 2451
+    lean_version: 4.33.1
+    verified_job: j-b952f045
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-395107 (disproof via 1D compact-operator embedding into tempered distributions with unbounded x*b(y-x) pairing): 2057 vs 2451 chars (16.1% shorter).
+    files:
+      - proofs/mo-395107.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-b952f045) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-438749
+    kind: open
+    source: MathOverflow 438749
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-438749
+    branch_commit: 768bc1108132b6e70220c9464481838a46ddc95e
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224840
+    pr_number: 224840
+    sha256: d187a62fdf47eeede4cb396dafbafbe7f080b55bc69b009f68b8d4ae46966cb2
+    prooflen_chars: 1674
+    upstream_prooflen_chars: 2364
+    lean_version: 4.33.1
+    verified_job: j-b952f045
+    compile_time_sec: 16
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-438749 (disproof at nu=1/2 via exact K_{1/2}(x)^(-2) = (2/pi)*x*exp(2x) derivative contradiction at 0+): 1674 vs 2364 chars (29.2% shorter).
+    files:
+      - proofs/mo-438749.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-b952f045) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
+
+  - id: mo-297472
+    kind: open
+    source: MathOverflow 297472
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-297472
+    branch_commit: dac5f290e62e377b6dbac37f0bd99b3acef91a90
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/224836
+    pr_number: 224836
+    sha256: 7e5ffcdd880c245c60099ca43d365451dd300a17b092aff581acbfc3253e0699
+    prooflen_chars: 2082
+    upstream_prooflen_chars: 2236
+    lean_version: 4.33.1
+    verified_job: j-b952f045
+    compile_time_sec: 18
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Shortest-proof replacement for mo-297472 (module length of O/Z_p[x] via basis coordinate quotient and DVR maximal-ideal power length): 2082 vs 2236 chars (6.9% shorter).
+    files:
+      - proofs/mo-297472.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-b952f045) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice,
+      Quot.sound]. Shortest-proof record replacement (no Zenodo DOI minted).
