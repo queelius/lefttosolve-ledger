@@ -1059,3 +1059,40 @@ contributions:
       Three negative/sharpness controls passed (j-39fa0b0f): sorry rejection, wrong-polarity
       rejection, and Lean 4 verification that alpha satisfies the triangle inequality on
       Hilbert space E = R. Published and byte-verified on Zenodo (10.5281/zenodo.24939162).
+
+  - id: mo-334008
+    kind: open
+    source: MathOverflow 334008
+    points: 45
+    outcome: proof
+    status: pr_open
+    branch: queelius:oma/mo-334008
+    branch_commit: 6809e22184a671f40acbeb5d4bc4332ed30b8e23
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/222271
+    pr_number: 222271
+    zenodo_doi: 10.5281/zenodo.24940923
+    zenodo_concept_doi: 10.5281/zenodo.24940922
+    sha256: 723c7d6bd345863b91c9632dfb562f92bec63cc3b353a742aec4f321dec29571
+    bytes: 25842
+    lines: 451
+    compile_time_sec: 17
+    lean_version: 4.33.1
+    verified_job: j-ef28be13
+    controls_jobs: [j-203985e6, j-39de8160]
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Induction on m via DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul,
+      uniform 1D Cauchy derivative bounds along coordinate basis directions on
+      compact sub-polydiscs, pointwise-limit AEStronglyMeasurable of fderiv,
+      hasFDerivAt_integral_of_dominated_of_fderiv_le, and DifferentiableOn.analyticOnNhd.
+      Thanks to @sbkoth for board note #1284575.
+    files:
+      - proofs/mo-334008.lean
+      - tools/mo-334008-conj-control.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-ef28be13, 17.3s Lean /
+      24.9s total) returned verdict=accepted with axioms strictly [propext,
+      Classical.choice, Quot.sound]. Three negative/sharpness controls passed
+      (j-203985e6, j-39de8160). Published and byte-verified on Zenodo (10.5281/zenodo.24940923).
