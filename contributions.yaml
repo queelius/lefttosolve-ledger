@@ -1283,3 +1283,154 @@ contributions:
       diagonal !![theta^4, 0; 0, 0] admits a nonzero small rowSol. Submitted as
       PR #223391 (0 competing open PRs) and archived on Zenodo
       (10.5281/zenodo.24946182, concept 10.5281/zenodo.24946181).
+
+  - id: mo-212557
+    kind: shortest_proof
+    source: MathOverflow 212557
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-212557
+    branch_commit: 74c0ad2912
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/223801
+    pr_number: 223801
+    sha256: 9615a877e48ab1b458020448a832d8abed3d20623c790aa1e13934c1c84b53b8
+    bytes: 1866
+    lines: 30
+    prooflen_old: 1792
+    prooflen_new: 1356
+    prooflen_reduction: -24.3%
+    lean_version: 4.33.1
+    verified_job: j-41d802b9
+    compile_time_sec: 11
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Inlined Vandermonde determinant and cosine injectivity directly into OMA.solution.
+    files:
+      - proofs/mo-212557.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-41d802b9) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
+      Reduced prooflen from 1792 to 1356 non-comment/non-whitespace chars
+      (-24.3%). Submitted as PR #223801 (0 competing open PRs).
+  - id: mo-207749
+    kind: shortest_proof
+    source: MathOverflow 207749
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-207749
+    branch_commit: 6c1021aa16
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/223813
+    pr_number: 223813
+    sha256: 70f10f47cd0965bdedfef61265d1d231f6cc2482e58e4ca2bc9cb258ac863cbb
+    bytes: 3387
+    lines: 49
+    prooflen_old: 3459
+    prooflen_new: 2181
+    prooflen_reduction: -36.9%
+    lean_version: 4.33.1
+    verified_job: j-e30b1b7d
+    compile_time_sec: 21
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Replaced set-based disconnectedness predicate with order-constant predicate p : alpha -> Prop and reused isomorphism closure for empty-summand disjoint unions.
+    files:
+      - proofs/mo-207749.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-e30b1b7d) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
+      Reduced prooflen from 3459 to 2181 non-comment/non-whitespace chars
+      (-36.9%). Submitted as PR #223813 (0 competing open PRs).
+  - id: mo-218280
+    kind: shortest_proof
+    source: MathOverflow 218280
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-218280
+    branch_commit: 922858949d
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/223817
+    pr_number: 223817
+    sha256: 2e65f92bf4a3ff5d09bc03fc0c77127a1ef3aa54c62d9089b44bd4346746aa97
+    bytes: 4934
+    lines: 88
+    prooflen_old: 6039
+    prooflen_new: 3474
+    prooflen_reduction: -42.5%
+    lean_version: 4.33.1
+    verified_job: j-e30b1b7d
+    compile_time_sec: 12
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Replaced 65-line manual list-length finiteness induction with a direct injection into Fin (2*n) -> Bool and inlined metric checks.
+    files:
+      - proofs/mo-218280.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-e30b1b7d) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
+      Reduced prooflen from 6039 to 3474 non-comment/non-whitespace chars
+      (-42.5%). Submitted as PR #223817 (0 competing open PRs).
+  - id: mo-190705
+    kind: shortest_proof
+    source: MathOverflow 190705
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-190705
+    branch_commit: 96e425f515
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/223830
+    pr_number: 223830
+    sha256: d20678a6a28e96229ba2adce48e2c020aa6701747722eb56f5cccf05e5686846
+    bytes: 4433
+    lines: 75
+    prooflen_old: 4322
+    prooflen_new: 3033
+    prooflen_reduction: -29.8%
+    lean_version: 4.33.1
+    verified_job: j-82d69020
+    compile_time_sec: 11
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Inlined 2^n-torsion subgroup, surjectivity on AddCircle torsion, and dyadic floor approximation directly into OMA.solution.
+    files:
+      - proofs/mo-190705.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-82d69020) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
+      Reduced prooflen from 4322 to 3033 non-comment/non-whitespace chars
+      (-29.8%). Submitted as PR #223830 (0 competing open PRs).
+  - id: mo-231734
+    kind: shortest_proof
+    source: MathOverflow 231734
+    outcome: shorter_proof
+    status: pr_open
+    branch: queelius:oma/mo-231734
+    branch_commit: 70380c20aa
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/223851
+    pr_number: 223851
+    sha256: 353d49f80fc0012edaaf6f4a9cbf1fcf3f8f970d200e5159de84b039b6164c60
+    bytes: 4793
+    lines: 89
+    prooflen_old: 5078
+    prooflen_new: 3228
+    prooflen_reduction: -36.4%
+    lean_version: 4.33.1
+    verified_job: j-9299f90c
+    compile_time_sec: 11
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Replaced 130-line manual Todd-Coxeter surjectivity closure with explicit inverse homomorphism psi : QuaternionGroup 3 ->* B3S2 and eqLocus verification.
+    files:
+      - proofs/mo-231734.lean
+    notes: >
+      Official tools/lint.py + tools/check.sh on an21 (job j-9299f90c) returned
+      verdict=accepted with axioms strictly [propext, Classical.choice, Quot.sound].
+      Reduced prooflen from 5078 to 3228 non-comment/non-whitespace chars
+      (-36.4%). Submitted as PR #223851 (0 competing open PRs).
