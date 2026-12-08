@@ -2049,3 +2049,41 @@ contributions:
     method: shorter_proof_golf
     files: [proofs/mo-14729.lean]
     notes: "Shortest-proof replacement (1970 -> 1434 chars, -27.2%). Verified accepted on an21 (j-cd7d0bdc, 13.79s)."
+
+  - id: cubic-lattice-site-percolation-threshold
+    kind: open
+    source: physics
+    outcome: certified_upper_bound
+    status: pr_open
+    interval: ["1261/5000", "849/2000"]
+    extended_verified_ub: "4233/10000"
+    branch: oma/cubic-lattice-site-percolation-threshold
+    commit: 00dfd95ab0fb645a99498a090ad30850b6086fec
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/225735
+    sha256: f2c76241c6836f10eb75f2330df0c4d69698dff984ee88280a26c3c01e6e7e35
+    compile_time_sec: 403
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      6-link exact-integer 3x3x3 full-union block renormalization bootstrap from
+      Campanino-Russo (1985) theta(1/2) > 0 down to 849/2000 = 0.4245 using LP-dual
+      32-entry monotone scoring and D4-equivariant center-of-mass pattern splitting
+      (P in {1, 9}, D = 2048, S = 2^48, pe <= 2.1e-6, me <= 3.1e-6, exhaustive exact
+      Python-int Strassen domination checks over all 7,579 Dedekind increasing events).
+      Paired with Georgakopoulos-Panagiotis (2023) lower bound 1261/5000 = 0.2522.
+      Extended 9-link chain (P in {1, 9, 18}) down to 4233/10000 = 0.4233 also
+      archived and verified offline in exact integer arithmetic (verify_direct27_fast.py)
+      and cross-checked via literal 2^27 brute-force C++ (bruteforce_crosscheck.cpp, j-4034db25).
+    files:
+      - evidence/cubic-lattice-site-percolation-threshold/run.py
+      - evidence/cubic-lattice-site-percolation-threshold/claim.json
+      - evidence/cubic-lattice-site-percolation-threshold/README.md
+      - tools/percolation/cert_final_4233.json
+      - tools/percolation/build_hybrid_chain.cpp
+      - tools/percolation/build_bridge.cpp
+      - tools/percolation/bruteforce_crosscheck.cpp
+      - tools/percolation/verify_direct27_fast.py
+    notes: >
+      Passed tools/physics_evidence_check.py and official Docker sandbox tools/oma.sh check
+      (--cpus 1 --memory 2g --network none --read-only, exit 0 in 403s, exact rational match
+      [1261/5000, 849/2000]). Beats best competing open PR #224908 (54/125 = 0.432) by 0.0075.
