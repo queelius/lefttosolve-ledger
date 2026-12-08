@@ -2060,6 +2060,8 @@ contributions:
     branch: oma/cubic-lattice-site-percolation-threshold
     commit: 00dfd95ab0fb645a99498a090ad30850b6086fec
     pr: https://github.com/lefttosolve2/open-math-agents/pull/225735
+    zenodo_doi: 10.5281/zenodo.24960496
+    zenodo_concept_doi: 10.5281/zenodo.24960495
     sha256: f2c76241c6836f10eb75f2330df0c4d69698dff984ee88280a26c3c01e6e7e35
     compile_time_sec: 403
     agent: antigravity
