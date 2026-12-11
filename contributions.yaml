@@ -57,7 +57,7 @@ contributions:
   - id: RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
     kind: known
     source: FormalConjectures
-    outcome: submitted
+    outcome: closed_superseded
     branch: queelius:oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
     pr: https://github.com/lefttosolve2/open-math-agents/pull/164627
     sha256: de0840fe95abe298e0cc871918cc0e37dd940330ff4a793c569100e64f3742b0
@@ -693,8 +693,8 @@ contributions:
     kind: open
     source: mathoverflow
     points: 47
-    outcome: statement_fix_pr_open_proof_ready
-    status: pr_open
+    outcome: closed_superseded_upstream
+    status: pr_closed
     branch: queelius:oma/mo-68365-stmt-fix
     branch_commit: 974457b333a018a4ca7c211d1d08191e421e2213
     pr: https://github.com/lefttosolve2/open-math-agents/pull/216636
