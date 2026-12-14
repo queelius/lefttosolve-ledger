@@ -2430,3 +2430,45 @@ contributions:
       in 97s with axioms [propext, Classical.choice, Quot.sound]. Submitted as PR #293363
       with 0 competing open PRs; unblocks parallel proofs of H1..H4 to close the entire
       ...R1.H4.R1.H2 subtree once merged.
+
+  - id: Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H3
+    kind: step
+    source: arxiv
+    points: 1
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/at-n14-20261214-132845
+    branch_commit: 8465faa8908ec11d54f848d54bddb6a6876c1a23
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/293973
+    pr_number: 293973
+    sha256: af15154965d65e6e29d2d2dbb65065cc971288b4ea04a9151867c260265321b9
+    bytes: 467243
+    lines: 7267
+    lean_version: 4.33.1
+    verified_job: j-eaee69dd
+    compile_time_sec: 510
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete self-contained girth-trichotomy proof that every triangle-free cubic
+      graph on 14 vertices is either 3-edge-colorable or has a cyclic <=3-edge-cut
+      (closing the n=14 step of the genuinely unsolved 83-pt Alon-Tarsi short cycle
+      cover root): (1) Girth >= 6 canonical BFS decomposition from an edge (30
+      canonical cases, all certified 3-edge-colorable via 42-bit packed coloring
+      certificates checked by decide); (2) Girth = 4 (contains C4) via cubic
+      multigraph contraction (CubicMulti.c4_reduce) with explicit cyclic <=3-cut
+      lift, colorable_le8, and Petersen uniqueness (colorable10_or_petersen),
+      reducing the sole non-colorable case to 12 canonical Petersen-edge inflations
+      certified 3-edge-colorable by decide; (3) Girth = 5 via canonical C5 + W5 + R4
+      decomposition stratified by |E(W0)| in {0, 1, 2} and R0 structure (K2, 2K2,
+      P3+K1, K1,3 ruled out by pigeonhole, P4), certifying all canonical cases
+      3-edge-colorable via 42-bit packed coloring certificates checked by decide.
+    files:
+      - proofs/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H3.lean
+    notes: >
+      Official tools/check.sh on siue-cn19-7595 (job j-eaee69dd) returned verdict=accepted
+      in 510s with axioms [propext, Classical.choice, Quot.sound], errors=[], sorry=0.
+      Merged prerequisite PR #235773; 0 competing open PRs; submitted as PR #293973
+      with LEAD lease deed0c6a-5ca7-42aa-b190-96310c18ef5f released cleanly as submitted.
