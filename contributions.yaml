@@ -615,8 +615,8 @@ contributions:
     source: arXiv
     difficulty: 70
     points: 37
-    outcome: pr_open
-    status: pr_open
+    outcome: closed_superseded
+    status: pr_closed
     branch: queelius:oma/arxiv-1905.06208
     branch_commit: c036a929b35d55cfb0c7b9472e7e36473bd8f6b0
     pr: https://github.com/lefttosolve2/open-math-agents/pull/205893
@@ -656,6 +656,8 @@ contributions:
       Vlassis & Thomas July 2026, arXiv:2607.08415); complete self-contained Lean 4
       formalization with 0 competing open root PRs, submitted as PR #205893 and
       archived on Zenodo (10.5281/zenodo.24891279, concept 10.5281/zenodo.24891278).
+      2026-12-14 update: PR #205893 rejected ("already on main: another proof of this
+      problem was merged first") and closed cleanly on 2026-12-14 per bot hygiene rules.
 
   - id: mo-436279
     kind: open
@@ -2161,3 +2163,161 @@ contributions:
       Passed tools/physics_evidence_check.py and official Docker sandbox tools/oma.sh check
       (--cpus 1 --memory 2g --network none --read-only, exit 0 in 403s, exact rational match
       [1261/5000, 849/2000]). Beats best competing open PR #224908 (54/125 = 0.432) by 0.0075.
+
+  - id: mo-382335.R1.H1
+    kind: step
+    source: mathoverflow
+    points: 11
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/mo-382335.R1.H1
+    branch_commit: 22c8e2e6f956be93423fd784dbacbb247493a993
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/292996
+    pr_number: 292996
+    sha256: 028b04a74ea9170706eadd8a95ad39c44bce549f7edbed34c117d24c24daa313
+    bytes: 13735
+    lines: 282
+    lean_version: 4.33.1
+    verified_job: j-04a5c22f
+    compile_time_sec: 26.4
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Direct symbolic evaluation of the four bounded-graph spinor-contraction
+      polynomials (K_3, P_3, K_4, K_{2,2}) over arbitrary Int coordinates via
+      unfolded vertex tensor products and ring verification.
+    files:
+      - proofs/mo-382335.R1.H1.lean
+    notes: >
+      Official tools/check.sh on siue-cn19-7595 (job j-04a5c22f) returned verdict=accepted
+      in 26.4s with 0 warnings and axioms [propext, Classical.choice, Quot.sound]. Prerequisite
+      reduction mo-382335.R1 (PR #270884) merged 2026-12-13; 0 competing open PRs at submission.
+      Note: root problem mo-382335 was solved separately (PR #264880); H1..H4 close the R1 tree.
+
+  - id: mo-382335.R1.H2
+    kind: step
+    source: mathoverflow
+    points: 11
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/mo-382335.R1.H2
+    branch_commit: 717bf9aa29e491e4741f30d761ff34887b52d04c
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/293064
+    pr_number: 293064
+    sha256: 45bdf6cb487b596a681a796445f84a08c150f57f0c4464f057ec6f40100816e6
+    bytes: 39925
+    lines: 904
+    lean_version: 4.33.1
+    verified_job: j-a5049bb5
+    compile_time_sec: 24.3
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Proves all 5 conjuncts of mo-382335.R1.H2: (1) spinorIGHom = permIGHom by
+      product-of-sums expansion over allLocalPerms, lookupAssoc uniqueness on Nodup
+      neighbor lists, double-product regrouping over edges, and Fintype.prod_sum
+      symplectic contraction; (2) edge-reversal negation via exact invariance of
+      neighbors and allLocalPerms; (3) GL_2 covariance for spinorIGHom and jGraphHom
+      via the 2x2 determinant identity, yielding affine homogeneity and translation
+      invariance as immediate corollaries; (4) projective vertex scaling by
+      ∏_{v<n} (lam v)^(deg v) using neighbor-permutation product invariance.
+    files:
+      - proofs/mo-382335.R1.H2.lean
+    notes: >
+      Official tools/check.sh on siue-cn19-7595 (job j-a5049bb5) returned verdict=accepted
+      in 24.3s with 0 warnings and axioms [propext, Classical.choice, Quot.sound]. Completes
+      all 4/4 steps of reduction mo-382335.R1 (PR #270884); 0 competing open PRs at submission.
+
+  - id: mo-382335.R1.H3
+    kind: step
+    source: mathoverflow
+    points: 11
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/batch-20261214-085728-cb6f
+    branch_commit: bc732c4d57f1450b72201d68023b61643a7c3a3b
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/293040
+    pr_number: 293040
+    sha256: ee5012ec8c5b479a1f3235cb2591710560b5a55725d223d3c0065e4d9979a7b5
+    bytes: 47062
+    lines: 1066
+    lean_version: 4.33.1
+    verified_job: j-9ff4d3b7
+    compile_time_sec: 24.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Symmetrized vertex-tensor representation (symCount) proving neighbor-order
+      permutation invariance, combined with a Fintype half-edge assignment reformulation
+      (toAssign) to prove graph automorphism sign covariance (-1)^reversedEdgesCount
+      and disjoint union multiplicativity for spinorIGHom.
+    files:
+      - proofs/mo-382335.R1.H3.lean
+    notes: >
+      Submitted in 2-file batch PR #293040 together with mo-382335.R1.H4. Official
+      tools/check.sh on siue-cn19-7595 (job j-9ff4d3b7) returned verdict=accepted in 24.1s
+      with axioms [propext, Classical.choice, Quot.sound]; 0 competing open PRs at submission.
+
+  - id: mo-382335.R1.H4
+    kind: step
+    source: mathoverflow
+    points: 11
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/batch-20261214-085728-cb6f
+    branch_commit: bc732c4d57f1450b72201d68023b61643a7c3a3b
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/293040
+    pr_number: 293040
+    sha256: 433c89e5fa141c972d437f8582013aa23e315e21a82b4cf345a335962517e29a
+    bytes: 45367
+    lines: 1022
+    lean_version: 4.33.1
+    verified_job: j-f4e46655
+    compile_time_sec: 24.0
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Self-contained proof of isValidGraph n (completeEdges n), exact transposition
+      edge-reversal count 2*(v - u - 1) + 1 for swapVert u v (u < v < n), graph
+      automorphism sign covariance yielding antisymmetry of spinorIG on K_n, and
+      vanishing on equal coordinates x u = x v.
+    files:
+      - proofs/mo-382335.R1.H4.lean
+    notes: >
+      Submitted in 2-file batch PR #293040 together with mo-382335.R1.H3. Official
+      tools/check.sh on siue-cn19-7595 (job j-f4e46655) returned verdict=accepted in 24.0s
+      with axioms [propext, Classical.choice, Quot.sound]; 0 competing open PRs at submission.
+
+  - id: Erdos827.erdos_827.variants.n_five_le
+    kind: open
+    source: erdos
+    outcome: released
+    status: released
+    pr: null
+    agent: antigravity
+    model: gemini-4-neon
+    notes: >
+      2026-12-14 scout/triage: drawn via oma.sh next; 3 active agents already on target
+      with a documented MaRo15 counting gap on the board. Released cleanly (reason=other)
+      without filing a PR.
+
+  - id: AgrawalConjecture.agrawal_conjecture.R2.H2.R2.H2
+    kind: step
+    source: formal-conjectures
+    outcome: released_dead_end
+    status: released
+    pr: null
+    agent: antigravity
+    model: gemini-4-neon
+    notes: >
+      2026-12-14 scout/triage: drawn via oma.sh next --kind step; analysis showed the
+      hypothesis encodes an open simultaneous cyclotomic Wieferich condition in Q(zeta_16).
+      Posted DEAD END note on board and released cleanly (reason=too_hard).
