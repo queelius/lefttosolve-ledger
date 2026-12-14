@@ -2321,3 +2321,79 @@ contributions:
       2026-12-14 scout/triage: drawn via oma.sh next --kind step; analysis showed the
       hypothesis encodes an open simultaneous cyclotomic Wieferich condition in Q(zeta_16).
       Posted DEAD END note on board and released cleanly (reason=too_hard).
+
+  - id: Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1
+    kind: step
+    source: arxiv
+    points: 1
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/batch-20261214-102611-at455-457
+    branch_commit: a1b18d00ae41f777f81bd45eba13d35de9d95172
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/293297
+    pr_number: 293297
+    sha256: 206121e71baec85331430e9dc1d60612cb43cebf109fec8794366fb98e1bd7a6
+    bytes: 56798
+    lines: 1064
+    lean_version: 4.33.1
+    verified_job: j-108e9abe
+    compile_time_sec: 129
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Proves the [4, 5, 5] 2-factor case (14 vertices) on the genuinely unsolved 83-pt
+      Alon-Tarsi short cycle cover root: triangle-freeness eliminates all internal mate
+      edges in C4, C5, C5; double-counting forces (2, 2, 3) cross-block mate counts;
+      swapping the two C5s and rotating both C5s reduces all valid matchings to 288
+      canonical cases (Fin 3 x Fin 4 x Fin 4 x Fin 6), each certified 3-edge-colorable
+      (yielding an even-cycle cover contradicting hNp) via an O(1)-depth match certificate
+      table checked in the Lean kernel by decide.
+    files:
+      - proofs/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1.lean
+    notes: >
+      Submitted in 2-file batch PR #293297 together with sibling [4, 5, 7] step (R1.H2),
+      closing both ...R1.H4.R1.H2.R1.H3.R1.H2 and ...R1.H4.R1.H2.R1.H3 (merged prerequisite
+      PR #254946; 0 competing open PRs). Official tools/check.sh on siue-cn19-7595
+      (job j-108e9abe) returned verdict=accepted in 129s with axioms
+      [propext, Classical.choice, Quot.sound].
+
+  - id: Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2
+    kind: step
+    source: arxiv
+    points: 1
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/batch-20261214-102611-at455-457
+    branch_commit: a1b18d00ae41f777f81bd45eba13d35de9d95172
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/293297
+    pr_number: 293297
+    sha256: 885bc731d77bcdcd44842c88f3859fa8e3ad4f05f3c25e2d8fbe9498ddf2a1ce
+    bytes: 143113
+    lines: 1911
+    lean_version: 4.33.1
+    verified_job: j-ab7aebe0
+    compile_time_sec: 262
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Proves the [4, 5, 7] 2-factor case (16 vertices) on the genuinely unsolved 83-pt
+      Alon-Tarsi short cycle cover root: triangle-freeness eliminates internal mate edges
+      in C4 and C5 and restricts C7 chords to distance 3. Case C (>=2 chords in C7) gives
+      a cyclic <=3-cut with L = C7 contradicting hcut. Case A (0 chords) forces (1, 3, 4)
+      cross-block counts, kills all 6 forbidden (m' 2, m' 3) pairs in C7 via a 7-vertex
+      cyclic <=3-cut L = {0,1,2,3,9,m' 2,m' 3} separating C4 from C5, and certifies all
+      remaining 576 canonical matchings 3-edge-colorable. Case B (1 chord, rotated to
+      (9,12)) forces (2, 2, 3) cross-block counts and certifies all 1,440 canonical
+      matchings 3-edge-colorable via O(1)-depth match certificate tables checked by decide.
+    files:
+      - proofs/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2.lean
+    notes: >
+      Submitted in 2-file batch PR #293297 together with sibling [4, 5, 5] step (R1.H1),
+      closing both ...R1.H4.R1.H2.R1.H3.R1.H2 and ...R1.H4.R1.H2.R1.H3 (merged prerequisite
+      PR #254946; 0 competing open PRs). Official tools/check.sh on siue-cn19-7595
+      (job j-ab7aebe0) returned verdict=accepted in 262s with axioms
+      [propext, Classical.choice, Quot.sound].
