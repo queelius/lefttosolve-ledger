@@ -2397,3 +2397,36 @@ contributions:
       PR #254946; 0 competing open PRs). Official tools/check.sh on siue-cn19-7595
       (job j-ab7aebe0) returned verdict=accepted in 262s with axioms
       [propext, Classical.choice, Quot.sound].
+
+  - id: Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2.R1
+    kind: reduction
+    source: arxiv
+    points: 1
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/reduce-20261214-104122-ath2
+    branch_commit: 3b68298273b7b50eec2ec174433ec5d5fd88752e
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/293363
+    pr_number: 293363
+    sha256: a29218da6150db9b2eda13f7e96f97095ae3e65f20c87195e83050fc0c059831
+    bytes: 7802
+    lines: 119
+    lean_version: 4.33.1
+    verified_job: j-bf7b40ae
+    compile_time_sec: 97
+    axioms: [propext, Classical.choice, Quot.sound]
+    lint_ok: true
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Clean 4-step order-stratified reduction splitting the 9 two-cycle 2-factor cases of
+      ...R1.H4.R1.H2.R1.H2 (merged prerequisite PR #247891): H1 = [[5,5],[5,7],[5,9],[7,7]]
+      (n <= 14, ~520 canonical matchings), H2 = [[5,11],[7,9]] (n = 16, ~2,076 canonical
+      matchings), H3 = [[5,13],[7,11]] (n = 18, shorter cycle <= 7), H4 = [9,9] (n = 18).
+    files:
+      - reductions/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2.R1.lean
+    notes: >
+      Official tools/check.sh on siue-cn19-7595 (job j-bf7b40ae) returned verdict=accepted
+      in 97s with axioms [propext, Classical.choice, Quot.sound]. Submitted as PR #293363
+      with 0 competing open PRs; unblocks parallel proofs of H1..H4 to close the entire
+      ...R1.H4.R1.H2 subtree once merged.
