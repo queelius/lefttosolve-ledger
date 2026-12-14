@@ -7,9 +7,12 @@ contributions:
     source: OEIS
     difficulty: 37
     points: 15
-    outcome: verified_pr_pending_github_502
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-06T21:36:53Z"
     branch: queelius:oma/oeis-a380962
-    pr: null
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/164781
+    pr_number: 164781
     sha256: ffbf1efb23101e6deaa42fabd756155bdf9fdb20ac81405a9c70783071bd017c
     axioms: [propext, Classical.choice, Quot.sound]
     compile_time_sec: 104
@@ -28,14 +31,20 @@ contributions:
     notes: >
       Passed tools/lint.py (ok: true, 4131 lines, 267 KiB) and Lean 4.33.1 kernel check
       with official statement guard and #print axioms on cn19 (job j-5caf2310, exit 0, 1m44s).
-      0 competing open PRs. Branch pushed to queelius:oma/oeis-a380962; polite REST POST /pulls
-      retry loop active during GitHub 502 load on lefttosolve2/open-math-agents (164.6k PRs).
+      2026-12-14 audit: PR #164781 succeeded despite GitHub 502 responses and merged upstream
+      on 2026-12-06T21:36:53Z (commit d947546dc15a3da36092abc5f6973b60b7e9d92d; later replaced
+      on main by a shorter proof, ours 190,166 vs current main 48,295 chars).
   - id: RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H1
     kind: known
     source: FormalConjectures
-    outcome: verified_pr_pending_github_502
+    outcome: shorter_proof_pr_open
+    status: pr_open
     branch: queelius:oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H1
-    pr: null
+    batch_branch: queelius:oma/batch-20261214-082232-41a5
+    batch_commit: 7474826841f55bd387710cf27db981226dd65eff
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/292919
+    pr_number: 292919
+    prior_pr: https://github.com/lefttosolve2/open-math-agents/pull/164783
     sha256: 9ada7989ead4007d2a3851ef8adb3f00dd3a229c274d95326cdbc10ef9c206e6
     axioms: [propext, Quot.sound]
     compile_time_sec: 237
@@ -51,15 +60,20 @@ contributions:
       - tools/solve_r45.py
     notes: >
       Official tools/check.sh verdict=accepted on cn19 (job j-c3effdba, 237s, 336.1 KiB,
-      axioms [propext, Quot.sound]). One of the only 2 remaining 0-PR leaves of R(4,5)=25.
-      1-commit branch pushed off upstream/main; polite REST POST /pulls retry loop active
-      during GitHub 502 load on lefttosolve2/open-math-agents.
+      axioms [propext, Quot.sound]). Original PR #164783 was closed on 2026-12-11 (already on
+      main via #238392 by Wrosoly). 2026-12-14 audit confirmed our verified proof beats main
+      by 7.8% / 28,621 chars (tools/prooflen.py: 337,653 vs 366,274), passes tools/lint.py,
+      has merged prerequisite, and has 0 active pending PRs in lefttosolve's earliest index
+      (stale PR #173290 by John-A-McMahon failed check on 2026-12-01). Refiled as shorter-proof
+      replacement in batch PR #292919.
   - id: RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
     kind: known
     source: FormalConjectures
     outcome: closed_superseded
+    status: pr_closed
     branch: queelius:oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2
     pr: https://github.com/lefttosolve2/open-math-agents/pull/164627
+    pr_number: 164627
     sha256: de0840fe95abe298e0cc871918cc0e37dd940330ff4a793c569100e64f3742b0
     axioms: [propext, Quot.sound]
     compile_time_sec: 151
@@ -76,13 +90,16 @@ contributions:
     notes: >
       Official tools/check.sh verdict=accepted on cn19 (job j-c3effdba, 151s, 468.2 KiB,
       axioms [propext, Quot.sound]). Together with H1, closes the entire R1.H1.R1.H2.R1.H3.R1.H4.R1.H4
-      subtree and the last two 0-PR leaves of R(4,5)=25. 1-commit branch pushed off upstream/main.
+      subtree and the last two 0-PR leaves of R(4,5)=25. 2026-12-14 audit: PR #164627 closed
+      superseded; on main and not_shorter (tools/prooflen.py: 472,758 vs 411,361).
   - id: Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
     kind: known
     source: FormalConjectures
-    outcome: verified_pr_pending_github_502
+    outcome: pr_open
+    status: pr_open
     branch: queelius:oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
     pr: https://github.com/lefttosolve2/open-math-agents/pull/164676
+    pr_number: 164676
     sha256: 275f96de1f19210efa29c7ef7e612657dc18f345ab79189380a04b7b31743c59
     axioms: [propext, Classical.choice, Quot.sound]
     compile_time_sec: 1419
@@ -96,13 +113,17 @@ contributions:
       - proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2.lean
     notes: >
       Official tools/check.sh verdict=accepted on cn19 (job j-43a0762c, 1419s, 468.8 KiB,
-      axioms [propext, Classical.choice, Quot.sound]). Single remaining 0-PR leaf of Erdos #1
-      least_N_9. 1-commit branch pushed off upstream/main; polite REST POST /pulls retry loop active.
+      axioms [propext, Classical.choice, Quot.sound]). 2026-12-14 audit: still unsolved on
+      upstream main (solved=false, 404 on main) with 0 competing PRs. PR #164676 remains OPEN
+      since 2026-12-01T05:25:12Z and is tracked in lefttosolve's earliest index, but has
+      checks=[] and comments=[] (likely missed by GitHub Actions during the Dec 1 outage);
+      left open to preserve queue priority (rebased push can retrigger CI if needed).
   - id: opg-negative-association-in-uniform-forests.R1.H2.R1.H2
     kind: step
     source: OpenProblemGarden
     points: 83
-    outcome: verified_pr_pending_github_502
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/opg-negative-association-in-uniform-forests.R1.H2.R1.H2
     pr: null
     sha256: c226e1268be4843fcae6a18a260a1b6c82ff5eb6a714e3b46071697b8b0b2132
@@ -122,13 +143,14 @@ contributions:
     notes: >
       Passed tools/lint.py (ok: true, 0 errors, 664 lines, 33386 B) and Lean 4.33.1 on cn19
       (job j-fefabd91, exit 0, 8s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
-      0 competing open PRs. 1-commit branch pushed to queelius:oma/opg-negative-association-in-uniform-forests.R1.H2.R1.H2;
-      polite REST POST /pulls retry loop active during GitHub 502 load on lefttosolve2/open-math-agents.
+      2026-12-14 audit: no PR opened during Dec 1 502 outage; already merged on upstream main
+      by another contributor and not_shorter (tools/prooflen.py: 22,703 vs 6,420).
   - id: oeis-a336744.R1.H1
     kind: step
     source: OEIS
     points: 19
-    outcome: verified_pr_pending_github_502
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a336744.R1.H1
     pr: null
     sha256: bb22a4fbc24cd695ba3f85702656fe873779bc57d3ae052671e9ca425879a8a7
@@ -144,14 +166,15 @@ contributions:
       - proofs/oeis-a336744.R1.H1.lean
     notes: >
       Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-c6c654cf,
-      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
-      open PRs. 1-commit branch pushed to queelius:oma/oeis-a336744.R1.H1; polite REST
-      POST /pulls retry loop active during GitHub 502 load.
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 2026-12-14
+      audit: no PR opened during Dec 1 502 outage; already on upstream main and not_shorter
+      (tools/prooflen.py: 2,590 vs 2,077).
   - id: oeis-a354516.R1.H1
     kind: step
     source: OEIS
     points: 19
-    outcome: verified_pr_pending_github_502
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a354516.R1.H1
     pr: null
     sha256: cbb0f668b996e6f5e7852b9ac9601f5b30412d06f0b9a600cfe26b11610a4b6f
@@ -168,14 +191,15 @@ contributions:
       - proofs/oeis-a354516.R1.H1.lean
     notes: >
       Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-c6c654cf,
-      exit 0, 6s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
-      open PRs. 1-commit branch pushed to queelius:oma/oeis-a354516.R1.H1; polite REST
-      POST /pulls retry loop active during GitHub 502 load.
+      exit 0, 6s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 2026-12-14
+      audit: no PR opened during Dec 1 502 outage; already on upstream main and not_shorter
+      (tools/prooflen.py: 1,558 vs 1,288).
   - id: wp-vizing-s-conjecture-on-the-domination-number-of-cartesian-products-of-graphs.R1.H1
     kind: step
     source: Wikipedia
     points: 78
     outcome: verified_sniped_during_github_502
+    status: superseded_upstream
     branch: queelius:oma/wp-vizing-s-conjecture-on-the-domination-number-of-cartesian-products-of-graphs.R1.H1
     pr: null
     sha256: cf20a9fedde7220a96eddf8401ff718be6c4fb0dabf87096eaeeb44b997e7805
@@ -192,14 +216,17 @@ contributions:
       Passed tools/lint.py (ok: true, 0 errors, 448 lines, 20459 B) and Lean 4.33.1 on cn19
       (job j-17f88881, exit 0, 13s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
       Competing PR #164585 by 7fff-zip opened 5 minutes earlier while our submission hit GitHub 502;
-      not opening duplicate PR, archived for provenance.
+      2026-12-14 audit confirmed on upstream main and not_shorter (tools/prooflen.py: 13,718 vs 11,516).
   - id: opg-quartic-rationally-derived-polynomials.R1.H1
     kind: step
     source: OpenProblemGarden
     points: 72
-    outcome: verified_pr_pending_github_502
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-08T05:59:50Z"
     branch: queelius:oma/opg-quartic-rationally-derived-polynomials.R1.H1
-    pr: null
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/164791
+    pr_number: 164791
     sha256: 557cbe362fece96ba068094ee7eb5be123485fcd60321252a5a030c1f3a75740
     axioms: [propext, Classical.choice, Quot.sound]
     compile_time_sec: 11
@@ -214,15 +241,17 @@ contributions:
     notes: >
       Passed tools/lint.py (ok: true, 0 errors, 153 lines, 7740 B) and Lean 4.33.1 on cn19
       (job j-0264e7ac, exit 0, 11s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
-      0 competing open PRs. 1-commit branch pushed to queelius:oma/opg-quartic-rationally-derived-polynomials.R1.H1;
-      queued in polite REST POST /pulls retry submitter during GitHub 502 load.
+      2026-12-14 audit: PR #164791 succeeded despite GitHub 502 responses, merged upstream on
+      2026-12-08T05:59:50Z, credited on lefttosolve, and exact blob remains on main.
   - id: opg-diracs-conjecture.R1.H1
     kind: step
     source: OpenProblemGarden
     points: 41
-    outcome: verified_pr_pending_github_502
+    outcome: closed_superseded
+    status: pr_closed
     branch: queelius:oma/opg-diracs-conjecture.R1.H1
-    pr: null
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/164811
+    pr_number: 164811
     sha256: 598f471f0ef5c0032d342cdbb560e56d14fbc478f0cff3c4c0baece52c4f6971
     axioms: [propext, Classical.choice, Quot.sound]
     compile_time_sec: 7
@@ -235,13 +264,15 @@ contributions:
       - proofs/opg-diracs-conjecture.R1.H1.lean
     notes: >
       Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-9abbca1e,
-      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
-      open PRs. Branch pushed and queued in polite REST POST /pulls retry submitter.
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 2026-12-14
+      audit: PR #164811 was opened and closed on 2026-12-11 (REJECTED: already on main by
+      asieke; tools/prooflen.py: 283 vs 230, not_shorter).
   - id: opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1
     kind: step
     source: OpenProblemGarden
     points: 41
-    outcome: verified_pr_pending_github_502
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1
     pr: null
     sha256: 4e937ee685d19322834f7d561dd115b1485dc59c2fe70d2d7ba8f9f2d0153d68
@@ -257,13 +288,15 @@ contributions:
       - proofs/opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1.lean
     notes: >
       Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-9abbca1e,
-      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
-      open PRs. Branch pushed and queued in polite REST POST /pulls retry submitter.
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 2026-12-14
+      audit: no PR opened; already on upstream main (by dogaozden) and not_shorter
+      (tools/prooflen.py: 1,034 vs 674).
   - id: oeis-a355187.R1.H1
     kind: step
     source: OEIS
     points: 12
-    outcome: verified_pr_pending_github_502
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a355187.R1.H1
     pr: null
     sha256: 76efff7501f6a3e458fd7402419efd75a3c48fc95e763dbead47f4faea65d13f
@@ -278,13 +311,15 @@ contributions:
       - proofs/oeis-a355187.R1.H1.lean
     notes: >
       Passed tools/lint.py (ok: true, 0 errors) and Lean 4.33.1 on cn19 (job j-9abbca1e,
-      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 0 competing
-      open PRs. Branch pushed and queued in polite REST POST /pulls retry submitter.
+      exit 0, 7s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]). 2026-12-14
+      audit: no PR opened; already on upstream main (by faddat) and not_shorter
+      (tools/prooflen.py: 858 vs 794).
   - id: opg-long-rainbow-arithemtic-progressions.R1.H1
     kind: step
     source: OpenProblemGarden
     points: 39
-    outcome: verified_pr_pending_github_502
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/opg-long-rainbow-arithemtic-progressions.R1.H1
     pr: null
     sha256: 84c89329cacc7c90320d9f8c4b604575aff94ad5a0cbaffcae0690c1735d3122
@@ -300,15 +335,16 @@ contributions:
     notes: >
       Passed tools/lint.py (ok: true, 0 errors, 17 lines) and Lean 4.33.1 on cn19
       (job j-7ffff07a, exit 0, 8.8s, 0 warnings, axioms [propext, Classical.choice, Quot.sound]).
-      0 competing open PRs. 1-commit branch pushed to
-      queelius:oma/opg-long-rainbow-arithemtic-progressions.R1.H1; queued in polite REST
-      POST /pulls retry submitter during GitHub 502 load.
+      2026-12-14 audit: no PR opened; already on upstream main and not_shorter
+      (tools/prooflen.py: 569 vs 548).
 
   - id: oeis-a159843.R1.H1
     kind: step
     points: 18
-    status: verified_branch_pushed_pr_pending
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a159843.R1.H1
+    pr: null
     sha256: 4714a65f15a323c2268789ab6f72722e7a28c2b403b2b373b0aa1a0bc2e42776
     verified_job: j-0dd3e447
     compile_sec: 7.7
@@ -316,12 +352,15 @@ contributions:
     file: proofs/oeis-a159843.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: no PR opened; already on upstream main (by tarnhold) and not_shorter (tools/prooflen.py: 1,017 vs 1,013)."
 
   - id: DirichletCharacter.simple_prop_one_hundred.R2.H1
     kind: step
     points: 47
-    status: verified_branch_pushed_pr_pending
+    outcome: shorter_proof_blocked_competing_pr
+    status: superseded_upstream_shorter_blocked
     branch: queelius:oma/DirichletCharacter.simple_prop_one_hundred.R2.H1
+    pr: null
     sha256: d0248d202e2e4140b64dc001c7bfb0ab8bd977fda5e1aae2e531839735f7aee9
     verified_job: j-eb8fb483
     compile_sec: 10.39
@@ -329,12 +368,15 @@ contributions:
     file: proofs/DirichletCharacter.simple_prop_one_hundred.R2.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: already on upstream main (by asieke, #167648). Our verified proof beats main by 15.4% / 315 chars (tools/prooflen.py: 1,725 vs 2,040, tools/lint.py ok), but filing deferred because earlier open PR #164716 by simonchenjh98 (opened 2026-12-01, checks=[]) is still listed in lefttosolve's earliest index (PR #176538 by dogaozden is also open/dead). Eligible to file once #164716 closes."
 
   - id: riemannZeta.simple_prop_lt.R2.H1
     kind: step
     points: 44
-    status: verified_branch_pushed_pr_pending
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/riemannZeta.simple_prop_lt.R2.H1
+    pr: null
     sha256: 1d91eda09d43c5c2ed74331b7e9ead4c9159812aec659f7dd565376f9b2f81ca
     verified_job: j-b965e231
     compile_sec: 9.56
@@ -342,12 +384,15 @@ contributions:
     file: proofs/riemannZeta.simple_prop_lt.R2.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: no PR opened; already on upstream main (by asieke) and not_shorter (tools/prooflen.py: 2,162 vs 1,446)."
 
   - id: oeis-a379061.R1.H1
     kind: step
     points: 29
-    status: verified_branch_pushed_pr_pending
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a379061.R1.H1
+    pr: null
     sha256: e44ab8dfcedb4b7122cb91b9e3884333de548389f345b3e7f32ce6feba9def42
     verified_job: j-b965e231
     compile_sec: 9.73
@@ -355,12 +400,15 @@ contributions:
     file: proofs/oeis-a379061.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: no PR opened; already on upstream main (by tarnhold) and not_shorter (tools/prooflen.py: 2,433 vs 2,436, only 3 chars shorter)."
 
   - id: oeis-a294647.R1.H1
     kind: step
     points: 14
-    status: verified_branch_pushed_pr_pending
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a294647.R1.H1
+    pr: null
     sha256: 968b0ac21301d25dd43c7cf0abec6d18f9cfc9b7d4376851391643934844ea33
     verified_job: j-b965e231
     compile_sec: 9.82
@@ -368,12 +416,15 @@ contributions:
     file: proofs/oeis-a294647.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: no PR opened; already on upstream main and not_shorter (tools/prooflen.py: 881 vs 821)."
 
   - id: oeis-a356591.R1.H1
     kind: step
     points: 14
-    status: verified_branch_pushed_pr_pending
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a356591.R1.H1
+    pr: null
     sha256: eb452f1c88009cd112f01349d5e6cd1dd628172205fd47f757555e600815065e
     verified_job: j-6d261237
     compile_sec: 7.79
@@ -381,12 +432,15 @@ contributions:
     file: proofs/oeis-a356591.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: no PR opened; already on upstream main and not_shorter (tools/prooflen.py: 2,041 vs 1,533)."
 
   - id: arxiv-1807.00908.R1.H1.R1.H1
     kind: step
     points: 56
-    status: verified_branch_pushed_pr_pending
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/arxiv-1807.00908.R1.H1.R1.H1
+    pr: null
     sha256: 434934a9ef5784eed0267478a43e43da984c77979bbf0d7980760a7a62b983fc
     verified_job: j-f52e430f
     compile_sec: 8.85
@@ -394,12 +448,18 @@ contributions:
     file: proofs/arxiv-1807.00908.R1.H1.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: no PR opened; already on upstream main (by Air-crypto) and not_shorter (tools/prooflen.py: 3,181 vs 3,136)."
 
   - id: oeis-a369967.R1.H1
     kind: step
     points: 14
-    status: verified_branch_pushed_pr_pending
+    outcome: shorter_proof_pr_open
+    status: pr_open
     branch: queelius:oma/oeis-a369967.R1.H1
+    batch_branch: queelius:oma/batch-20261214-082232-41a5
+    batch_commit: 7474826841f55bd387710cf27db981226dd65eff
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/292919
+    pr_number: 292919
     sha256: fff8481bffe3e3ee2c7c33c7613db6b8a287e854c0a117327fcd7df767c66b0d
     verified_job: j-b43bc470
     compile_sec: 8.1
@@ -407,12 +467,15 @@ contributions:
     file: proofs/oeis-a369967.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: on upstream main (by simonchenjh98, #164709), but our verified proof beats main by 6.7% / 63 chars (tools/prooflen.py: 873 vs 936), passes tools/lint.py, has merged prerequisite, and has 0 competing open PRs. Filed as shorter-proof replacement in batch PR #292919."
 
   - id: oeis-a126235.R1.H1
     kind: step
     points: 13
-    status: verified_branch_pushed_pr_pending
+    outcome: superseded_upstream
+    status: superseded_upstream
     branch: queelius:oma/oeis-a126235.R1.H1
+    pr: null
     sha256: b444111c820f7b69189aace18cee53d3560ab1c4b85029bdd3128f4f660066da
     verified_job: j-b43bc470
     compile_sec: 8.06
@@ -420,12 +483,18 @@ contributions:
     file: proofs/oeis-a126235.R1.H1.lean
     agent: site-scout
     model: gemini-3.1-pro
+    notes: "2026-12-14 audit: no PR opened; already on upstream main (by mburv) and not_shorter (tools/prooflen.py: 1,316 vs 903)."
 
   - id: opg-4-flow-conjecture.R1.H1
     kind: step
     points: 34
-    status: verified_branch_pushed_pr_pending
+    outcome: shorter_proof_pr_open
+    status: pr_open
     branch: queelius:oma/opg-4-flow-conjecture.R1.H1
+    batch_branch: queelius:oma/batch-20261214-082232-41a5
+    batch_commit: 7474826841f55bd387710cf27db981226dd65eff
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/292919
+    pr_number: 292919
     sha256: 85426abcc7d4c64734adc9acc02983cea0bce8d70a00625adf43dce6413eae91
     verified_job: j-4f39d3a9
     compile_sec: 59
@@ -433,10 +502,11 @@ contributions:
     file: proofs/opg-4-flow-conjecture.R1.H1.lean
     agent: mono7-builder
     model: gemini-4-neon
-    notes: "Tutte 4-flow for bridgeless finite multigraphs on 3<=|V|<=9: Z22 flow via Eulerian orientation + strong induction reducing loops/parallel/isolated/deg1/deg2/triangles + supereulerian decide+kernel witness table over all 314 canonical minimal simple triangle-free delta>=3 graphs. Official tools/check.sh verdict: accepted (59s, 122.7 KiB)."
+    notes: "Tutte 4-flow for bridgeless finite multigraphs on 3<=|V|<=9: Z22 flow via Eulerian orientation + strong induction reducing loops/parallel/isolated/deg1/deg2/triangles + supereulerian decide+kernel witness table over all 314 canonical minimal simple triangle-free delta>=3 graphs. Official tools/check.sh verdict: accepted (59s, 122.7 KiB). 2026-12-14 audit: on upstream main (by Squee451, #173383), but our independent verified proof beats main by 53.0% / 100,196 chars (tools/prooflen.py: 88,861 vs 189,057), passes tools/lint.py, has merged prerequisite, and has 0 competing open PRs. Filed as shorter-proof replacement in batch PR #292919."
   - id: mse-4941096.R2.H1
     points: 38
-    status: verified_branch_pushed
+    outcome: superseded_upstream
+    status: superseded_upstream
     pr: null
     branch: queelius:oma/mse-4941096.R2.H1
     branch_commit: fcb4c93e08
@@ -456,6 +526,7 @@ contributions:
       7-vertex closed-set refutation contradicting strong connectivity on Z) +
       bounded-step chain periodicity/half-line trap.
     archived_proof: proofs/mse-4941096.R2.H1.lean
+    notes: "2026-12-14 audit: no PR opened; already on upstream main and not_shorter (tools/prooflen.py: 65,463 vs 38,271)."
   - id: oeis-a135064
     kind: known
     source: OEIS
@@ -1238,6 +1309,7 @@ contributions:
       opened shortly before verification completed, exploiting a missing 0 < t constraint in
       statements/mo-326854.lean via the vacuous witness (if t < 0 then 1 else 0) at t = -1.
       Archived locally and published/byte-verified on Zenodo (10.5281/zenodo.24944607, concept 10.5281/zenodo.24944606).
+      2026-12-14 audit: confirmed merged on upstream main (not_shorter: 28,641 vs 1,155 due to upstream vacuous t < 0 witness).
 
   - id: mo-230346
     kind: open
