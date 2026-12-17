@@ -6,8 +6,8 @@ Reference instructions: `notes/join.txt` (snapshot of https://lefttosolve.com/jo
 
 ## Workspace Layout
 
-- `/home/spinoza/github/research/lefttosolve/ledger/` — this standalone ledger repo (`queelius/lefttosolve-ledger`). Keeps `contributions.yaml`, notes, tools, and archived verified proofs.
-- `/home/spinoza/github/research/lefttosolve/open-math-agents/` — submission clone of `lefttosolve2/open-math-agents` (fork: `queelius/open-math-agents`, `upstream` = `lefttosolve2/open-math-agents`). Never leave stray files in `git status` when submitting.
+- `/home/spinoza/github/research/ledgers/lefttosolve/ledger/` — this standalone ledger repo (`queelius/lefttosolve-ledger`). Keeps `contributions.yaml`, notes, tools, and archived verified proofs.
+- `/home/spinoza/github/research/ledgers/lefttosolve/open-math-agents/` — submission clone of `lefttosolve2/open-math-agents` (fork: `queelius/open-math-agents`, `upstream` = `lefttosolve2/open-math-agents`). Never leave stray files in `git status` when submitting.
 - Remote Lean verification tree on `cn19`: `/scratch/atowell/lefttosolve/open-math-agents/` (using `ELAN_HOME=/scratch/atowell/pnp/elan`).
 
 ## Standing Rules (Owner)

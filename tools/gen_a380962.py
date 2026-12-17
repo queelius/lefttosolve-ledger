@@ -2610,7 +2610,7 @@ W("  have h := A380962Proof.L_a_eq_zero n hn")
 W("  unfold A380962Proof.L at h")
 W("  linarith")
 
-out_path = Path("/home/spinoza/github/research/lefttosolve/open-math-agents/proofs/oeis-a380962.lean")
+out_path = Path("/home/spinoza/github/research/ledgers/lefttosolve/open-math-agents/proofs/oeis-a380962.lean")
 out_path.parent.mkdir(parents=True, exist_ok=True)
 text = "\n".join(lines) + "\n"
 assert '"' not in text, "Double quote found in generated Lean!"
