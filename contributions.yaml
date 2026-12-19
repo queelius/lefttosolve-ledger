@@ -97,6 +97,9 @@ contributions:
     source: FormalConjectures
     outcome: pr_open
     status: pr_open
+    branch_commit: 547c95e7a25dee30ddb50945322aa8c9fd818e55
+    original_commit: 37d5b993d759070ec322dd83f517f922aed49520
+    rescue: Rebased in place on 2026-12-19 with identical proof bytes.
     branch: queelius:oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
     pr: https://github.com/lefttosolve2/open-math-agents/pull/164676
     pr_number: 164676
@@ -1138,7 +1141,8 @@ contributions:
     source: MathOverflow 334008
     points: 45
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-07T21:21:25Z"
     branch: queelius:oma/mo-334008
     branch_commit: 6809e22184a671f40acbeb5d4bc4332ed30b8e23
     pr: https://github.com/lefttosolve2/open-math-agents/pull/222271
@@ -1181,8 +1185,9 @@ contributions:
     kind: open
     source: mathoverflow
     points: 47
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-07T22:35:09Z"
     branch: queelius:oma/mo-402576
     branch_commit: 9643f5eae017c916bdc7b82b34a5d09bf9008a28
     pr: https://github.com/lefttosolve2/open-math-agents/pull/222689
@@ -1230,8 +1235,9 @@ contributions:
     kind: open
     source: mathoverflow
     points: 47
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-07T23:48:54Z"
     branch: queelius:oma/mo-132786
     branch_commit: 6b85ca7d5cc4d47da9a198ecd6bfc56199c44434
     pr: https://github.com/lefttosolve2/open-math-agents/pull/222769
@@ -1318,7 +1324,8 @@ contributions:
     source: MathOverflow 230346
     points: 45
     outcome: proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T01:21:23Z"
     branch: queelius:oma/mo-230346
     branch_commit: 06a7a0b5025f1d159027b60d75f839b3cf5ac963
     pr: https://github.com/lefttosolve2/open-math-agents/pull/223391
@@ -1362,7 +1369,8 @@ contributions:
     kind: shortest_proof
     source: MathOverflow 212557
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T01:37:54Z"
     branch: queelius:oma/mo-212557
     branch_commit: 74c0ad2912
     pr: https://github.com/lefttosolve2/open-math-agents/pull/223801
@@ -1392,7 +1400,8 @@ contributions:
     kind: shortest_proof
     source: MathOverflow 207749
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T01:44:40Z"
     branch: queelius:oma/mo-207749
     branch_commit: 6c1021aa16
     pr: https://github.com/lefttosolve2/open-math-agents/pull/223813
@@ -1422,7 +1431,8 @@ contributions:
     kind: shortest_proof
     source: MathOverflow 218280
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T01:37:54Z"
     branch: queelius:oma/mo-218280
     branch_commit: 922858949d
     pr: https://github.com/lefttosolve2/open-math-agents/pull/223817
@@ -1452,7 +1462,8 @@ contributions:
     kind: shortest_proof
     source: MathOverflow 190705
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T02:33:06Z"
     branch: queelius:oma/mo-190705
     branch_commit: 96e425f515
     pr: https://github.com/lefttosolve2/open-math-agents/pull/223830
@@ -1482,7 +1493,8 @@ contributions:
     kind: shortest_proof
     source: MathOverflow 231734
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T01:37:40Z"
     branch: queelius:oma/mo-231734
     branch_commit: 70380c20aa
     pr: https://github.com/lefttosolve2/open-math-agents/pull/223851
@@ -1513,7 +1525,8 @@ contributions:
     source: MathOverflow 199031
     points: 47
     outcome: disproof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T03:36:10Z"
     branch: queelius:oma/mo-199031
     branch_commit: 34ad72e570
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224525
@@ -1554,7 +1567,8 @@ contributions:
     kind: open
     source: MathOverflow 465877
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-12T18:02:36Z"
     branch: queelius:oma/mo-465877
     branch_commit: f874a10e0aa5e5db83e71a0e4f9e4e0756ca7fd3
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224670
@@ -1583,7 +1597,8 @@ contributions:
     kind: open
     source: MathOverflow 455414
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-12T21:26:49Z"
     branch: queelius:oma/mo-455414
     branch_commit: 8a2b538b63500ee9f63855975b0ff449ccad8c1d
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224673
@@ -1612,7 +1627,8 @@ contributions:
     kind: open
     source: MathOverflow 509124
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T03:50:34Z"
     branch: queelius:oma/mo-509124
     branch_commit: 46dfd7a55b9cd8e9ce4bf15dedc71d792407309e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224675
@@ -1641,7 +1657,8 @@ contributions:
     kind: open
     source: MathOverflow 408829
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T03:46:01Z"
     branch: queelius:oma/mo-408829
     branch_commit: e81360caaa0688965b804db3b042f79112de2e00
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224677
@@ -1670,7 +1687,8 @@ contributions:
     kind: open
     source: MathOverflow 291806
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T03:46:03Z"
     branch: queelius:oma/mo-291806
     branch_commit: a062bc12608b890a00b8e9632bb45b0dd34cb5e3
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224706
@@ -1697,7 +1715,8 @@ contributions:
     kind: open
     source: MathOverflow 383141
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T03:50:37Z"
     branch: queelius:oma/mo-383141
     branch_commit: 10abe484aef6ab11134134da2cdc8c05a663dc6d
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224711
@@ -1724,7 +1743,8 @@ contributions:
     kind: open
     source: MathOverflow 139071
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T03:50:35Z"
     branch: queelius:oma/mo-139071
     branch_commit: 5b6dfc0f409dd1a4738c14591b234235dcb7f69e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224716
@@ -1751,7 +1771,8 @@ contributions:
     kind: open
     source: MathOverflow 402825
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T03:50:38Z"
     branch: queelius:oma/mo-402825
     branch_commit: 7b0d726f7634bc1c9a4655aa1482f788e79c34bf
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224719
@@ -1778,7 +1799,8 @@ contributions:
     kind: open
     source: MathOverflow 292048
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:04:39Z"
     branch: queelius:oma/mo-292048
     branch_commit: cf300e30100779d5828ffd2eabaab0b4cfca32e0
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224752
@@ -1805,7 +1827,8 @@ contributions:
     kind: open
     source: MathOverflow 120980
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:04:23Z"
     branch: queelius:oma/mo-120980
     branch_commit: 997c282407eddc47855e6fd8dbcceb0f282ab030
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224754
@@ -1832,7 +1855,8 @@ contributions:
     kind: open
     source: MathOverflow 334606
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:43:55Z"
     branch: queelius:oma/mo-334606
     branch_commit: 67db3a2fecaec88ecd10ab2f826616b9e8d19929
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224763
@@ -1859,7 +1883,8 @@ contributions:
     kind: open
     source: MathOverflow 253058
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:04:23Z"
     branch: queelius:oma/mo-253058
     branch_commit: 56670c174f69dc3c529c55ec66eaa033bb8fdcfc
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224779
@@ -1886,7 +1911,8 @@ contributions:
     kind: open
     source: MathOverflow 491917
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:13:17Z"
     branch: queelius:oma/mo-491917
     branch_commit: 880f8deec496ecdbcd6dcb43c327657af2cafeb9
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224806
@@ -1913,7 +1939,8 @@ contributions:
     kind: open
     source: MathOverflow 421887
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:04:23Z"
     branch: queelius:oma/mo-421887
     branch_commit: ebc7ce34cb57ee8a15f2fcfbcb915e609692c6e3
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224808
@@ -1940,7 +1967,8 @@ contributions:
     kind: open
     source: MathOverflow 110147
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:13:28Z"
     branch: queelius:oma/mo-110147
     branch_commit: c9e8a2bc74bd2a5cec22cd6e90e236497ecb3ca7
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224809
@@ -1967,7 +1995,8 @@ contributions:
     kind: open
     source: MathOverflow 395107
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-11T21:38:01Z"
     branch: queelius:oma/mo-395107
     branch_commit: 296a380a2b3272a131c470a43a578bf35dcf09b0
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224838
@@ -1994,7 +2023,8 @@ contributions:
     kind: open
     source: MathOverflow 438749
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:04:21Z"
     branch: queelius:oma/mo-438749
     branch_commit: 768bc1108132b6e70220c9464481838a46ddc95e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224840
@@ -2021,7 +2051,8 @@ contributions:
     kind: open
     source: MathOverflow 297472
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    merged_at: "2026-12-08T04:17:20Z"
     branch: queelius:oma/mo-297472
     branch_commit: dac5f290e62e377b6dbac37f0bd99b3acef91a90
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224836
@@ -2048,7 +2079,9 @@ contributions:
     kind: open
     source: mathoverflow
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    pr_number: 224867
+    merged_at: "2026-12-08T04:04:47Z"
     branch: oma/mo-420398
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224867
     sha256: 2ac500fd93f470a83109bb963c724e2abf54bd9de8f39850261e00a464cc160d
@@ -2064,7 +2097,9 @@ contributions:
     kind: open
     source: mathoverflow
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    pr_number: 224871
+    merged_at: "2026-12-08T04:04:22Z"
     branch: oma/mo-139844
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224871
     sha256: 2067f0fe524d76dfa803fe82c17b3acc7fa9b1eda4bc754890ae72fae3b27d45
@@ -2080,7 +2115,9 @@ contributions:
     kind: open
     source: mathoverflow
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    pr_number: 224875
+    merged_at: "2026-12-08T04:04:19Z"
     branch: oma/mo-226453
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224875
     sha256: 4ffd94ddef6500c597f8493d3e9636901ad1a6935ccca0325f806077b64f4ed4
@@ -2096,7 +2133,9 @@ contributions:
     kind: open
     source: mathoverflow
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    pr_number: 224883
+    merged_at: "2026-12-08T04:13:22Z"
     branch: oma/mo-230665
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224883
     sha256: 18e47be2622cb48be9c47c7448376e858eb1c27206d44e6fe9c5aee55ed29342
@@ -2112,7 +2151,9 @@ contributions:
     kind: open
     source: mathoverflow
     outcome: shorter_proof
-    status: pr_open
+    status: merged
+    pr_number: 224888
+    merged_at: "2026-12-08T04:04:53Z"
     branch: oma/mo-14729
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224888
     sha256: 16d31c8aa19bdb974b17e6818e62eae049bc89731600e4508a778eb072619544
@@ -2129,6 +2170,7 @@ contributions:
     source: physics
     outcome: certified_upper_bound
     status: pr_open
+    pr_number: 225735
     interval: ["1261/5000", "849/2000"]
     extended_verified_ub: "4233/10000"
     branch: oma/cubic-lattice-site-percolation-threshold
@@ -2168,8 +2210,9 @@ contributions:
     kind: step
     source: mathoverflow
     points: 11
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-16T11:57:06Z"
     branch: queelius:oma/mo-382335.R1.H1
     branch_commit: 22c8e2e6f956be93423fd784dbacbb247493a993
     pr: https://github.com/lefttosolve2/open-math-agents/pull/292996
@@ -2200,8 +2243,9 @@ contributions:
     kind: step
     source: mathoverflow
     points: 11
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-16T13:05:36Z"
     branch: queelius:oma/mo-382335.R1.H2
     branch_commit: 717bf9aa29e491e4741f30d761ff34887b52d04c
     pr: https://github.com/lefttosolve2/open-math-agents/pull/293064
@@ -2238,8 +2282,10 @@ contributions:
     points: 11
     outcome: pr_open
     status: pr_open
+    original_commit: bc732c4d57f1450b72201d68023b61643a7c3a3b
+    rescue: Rebased and retitled on 2026-12-19. Only the original H3 proof remains.
     branch: queelius:oma/batch-20261214-085728-cb6f
-    branch_commit: bc732c4d57f1450b72201d68023b61643a7c3a3b
+    branch_commit: 886004b05df64e730f3ca5799f764976d0ed2dda
     pr: https://github.com/lefttosolve2/open-math-agents/pull/293040
     pr_number: 293040
     sha256: ee5012ec8c5b479a1f3235cb2591710560b5a55725d223d3c0065e4d9979a7b5
@@ -2268,8 +2314,9 @@ contributions:
     kind: step
     source: mathoverflow
     points: 11
-    outcome: pr_open
-    status: pr_open
+    outcome: superseded_upstream
+    status: superseded_upstream
+    resolution: Removed from the batch on 2026-12-19. Main already had H4 (blob f89404a5372431c29fcdf61914f273c898a0020f).
     branch: queelius:oma/batch-20261214-085728-cb6f
     branch_commit: bc732c4d57f1450b72201d68023b61643a7c3a3b
     pr: https://github.com/lefttosolve2/open-math-agents/pull/293040
@@ -2402,8 +2449,10 @@ contributions:
     kind: reduction
     source: arxiv
     points: 1
-    outcome: pr_open
-    status: pr_open
+    outcome: closed_superseded_upstream
+    status: pr_closed
+    closed_at: "2026-12-19T23:31:37Z"
+    resolution: Another reduction at the same path landed on main (blob d86e748a2f9f2273e801f0ab5b245fb42ae53b77).
     branch: queelius:oma/reduce-20261214-104122-ath2
     branch_commit: 3b68298273b7b50eec2ec174433ec5d5fd88752e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/293363
