@@ -97,7 +97,8 @@ contributions:
     source: FormalConjectures
     outcome: pr_open
     status: pr_open
-    branch_commit: 547c95e7a25dee30ddb50945322aa8c9fd818e55
+    branch_commit: a8e6f9900898827740f5bd01a159a2357b7c37e2
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50555587617
     original_commit: 37d5b993d759070ec322dd83f517f922aed49520
     rescue: Rebased in place on 2026-12-19 with identical proof bytes.
     branch: queelius:oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
@@ -2296,6 +2297,8 @@ contributions:
     rescue: Rebased and retitled on 2026-12-19. Only the original H3 proof remains.
     branch: queelius:oma/batch-20261214-085728-cb6f
     branch_commit: 886004b05df64e730f3ca5799f764976d0ed2dda
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50554574181
+    check_verdict: accepted
     pr: https://github.com/lefttosolve2/open-math-agents/pull/293040
     pr_number: 293040
     sha256: ee5012ec8c5b479a1f3235cb2591710560b5a55725d223d3c0065e4d9979a7b5
