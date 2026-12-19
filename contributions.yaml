@@ -585,7 +585,7 @@ contributions:
     zenodo_url: https://zenodo.org/records/24885920
     research_record_url: https://github.com/queelius/research-records/tree/main/records/oeis-a290653-tutte-triangle-dissection-formalization
     sha256: ef3f5f7c6c7b0b309f037282736a848375777c7f5ff20898d581b74030431d0c
-    bytes: 396187
+    bytes: 405383
     lines: 6954
     lean_version: 4.33.1
     verified_job: j-dc4d4e2a
@@ -624,6 +624,7 @@ contributions:
     branch_commit: c036a929b35d55cfb0c7b9472e7e36473bd8f6b0
     pr: https://github.com/lefttosolve2/open-math-agents/pull/205893
     pr_number: 205893
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/arxiv-1905-06208-lmt-gaffke-formalization
     sha256: 36c0b6eb6ece2b8f6746a988573bd3690058debe5af1a6f455d7f1157691753e
     bytes: 258081
     lines: 4688
@@ -674,6 +675,7 @@ contributions:
     branch_commit: 71b50c82de08f71481909c52830752e74a57b91e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/209425
     pr_number: 209425
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-436279-sun-zeta5-formalization
     sha256: 95e6a3c8675e9a121921192920a916081ff5b7166ff2aff19321031a622fa262
     bytes: 522360
     lines: 9717
@@ -726,8 +728,9 @@ contributions:
     branch_commit: cabd5b97745ed4dec1330b2dd4d9f8aecfe1eea1
     pr: https://github.com/lefttosolve2/open-math-agents/pull/213210
     pr_number: 213210
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/arxiv-2210-11184-johnson-cr-disproof
     sha256: d2a37e853f514e5817c22a32d381bf470dd6e1be53ce0e91b9e28bd4e002cfd8
-    bytes: 179092
+    bytes: 187030
     lines: 3108
     lean_version: 4.33.1
     verified_job: j-4189dd7e
@@ -775,6 +778,7 @@ contributions:
     branch_commit: 974457b333a018a4ca7c211d1d08191e421e2213
     pr: https://github.com/lefttosolve2/open-math-agents/pull/216636
     pr_number: 216636
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-68365-branden-interlacing-formalization
     sha256: c3e43e7c9fd5df3b47623073329d8976628e7b55632cb5f35d507fe200d139e0
     bytes: 120041
     lines: 2294
@@ -828,6 +832,7 @@ contributions:
     branch_commit: 77ca5b11d660aa71f0a7c75d4a998350d2203c77
     pr: https://github.com/lefttosolve2/open-math-agents/pull/217679
     pr_number: 217679
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-145533-gaussian-superlevel-uniqueness
     sha256: 1851c3171768d8d2c093cfe5cd6c4ccb22db13d00a1b9c1c8e638d9ecc7612a2
     bytes: 220632
     lines: 4194
@@ -1107,6 +1112,7 @@ contributions:
     branch_commit: 242bbb942f87a6c3f17c61ca7027d8bdbfcb755b
     pr: https://github.com/lefttosolve2/open-math-agents/pull/222117
     pr_number: 222117
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-66904-vector-valued-l2-infimum
     zenodo_doi: 10.5281/zenodo.24939162
     zenodo_concept_doi: 10.5281/zenodo.24939161
     sha256: 84e8c1b488ee1e4fce3b4046bb1f69a3b34c7db30b5077a109b3e7d37f68bbfc
@@ -1147,6 +1153,7 @@ contributions:
     branch_commit: 6809e22184a671f40acbeb5d4bc4332ed30b8e23
     pr: https://github.com/lefttosolve2/open-math-agents/pull/222271
     pr_number: 222271
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-334008-hartogs-taylor-coefficients
     zenodo_doi: 10.5281/zenodo.24940923
     zenodo_concept_doi: 10.5281/zenodo.24940922
     sha256: 723c7d6bd345863b91c9632dfb562f92bec63cc3b353a742aec4f321dec29571
@@ -1159,7 +1166,7 @@ contributions:
     shortened_commit: 1c8bda833de4516211d21301bfac859155734799
     shortened_sha256: 5ea4e769a13be2e946ead94e2ecc255bf90452ba3cc93d05793768ef762085fc
     shortened_bytes: 17293
-    shortened_lines: 24
+    shortened_lines: 272
     lean_version: 4.33.1
     verified_job: j-ef28be13
     controls_jobs: [j-203985e6, j-39de8160]
@@ -1330,6 +1337,7 @@ contributions:
     branch_commit: 06a7a0b5025f1d159027b60d75f839b3cf5ac963
     pr: https://github.com/lefttosolve2/open-math-agents/pull/223391
     pr_number: 223391
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-230346-anderson-t-motive-pairing
     zenodo_version_doi: 10.5281/zenodo.24946182
     zenodo_concept_doi: 10.5281/zenodo.24946181
     zenodo_record_url: https://zenodo.org/records/24946182
@@ -1531,6 +1539,7 @@ contributions:
     branch_commit: 34ad72e570
     pr: https://github.com/lefttosolve2/open-math-agents/pull/224525
     pr_number: 224525
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/mo-199031-trigonometric-multiple-integral-refutation
     zenodo_doi: 10.5281/zenodo.24950662
     zenodo_concept_doi: 10.5281/zenodo.24950661
     zenodo_url: https://zenodo.org/records/24950662
@@ -2171,6 +2180,7 @@ contributions:
     outcome: certified_upper_bound
     status: pr_open
     pr_number: 225735
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/cubic-lattice-site-percolation-ub-2026
     interval: ["1261/5000", "849/2000"]
     extended_verified_ub: "4233/10000"
     branch: oma/cubic-lattice-site-percolation-threshold
@@ -2521,3 +2531,34 @@ contributions:
       in 510s with axioms [propext, Classical.choice, Quot.sound], errors=[], sorry=0.
       Merged prerequisite PR #235773; 0 competing open PRs; submitted as PR #293973
       with LEAD lease deed0c6a-5ca7-42aa-b190-96310c18ef5f released cleanly as submitted.
+
+  - id: wp-improving-lower-and-upper-bounds-for-the-heilbronn-triangle-problem.R1
+    kind: reduction
+    source: Wikipedia
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-11T18:39:33Z"
+    branch: queelius:contribution/queelius-heilbronn-bounds-reduction
+    branch_commit: 525069c0944e3d70bf7d24f94af8d67332b0070c
+    merge_commit: f01cfe90657e84b408dffba826c8498415837133
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/254685
+    pr_number: 254685
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/family191-heilbronn-bounds
+    zenodo_version_doi: 10.5281/zenodo.25096367
+    zenodo_concept_doi: 10.5281/zenodo.25096366
+    sha256: d5bc076e91b664114d85ce9a116f59cdf4753c69fdbc63bb2fd407c8dedfbf7e
+    bytes: 2576
+    lines: 53
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    agent: codex
+    method: >
+      An eventual power-law improvement over n⁻² implies the logarithmic
+      lower bound because log n is eventually bounded by n^η for each η > 0.
+      The reduction takes both geometric estimates as hypotheses.
+    files:
+      - reductions/wp-improving-lower-and-upper-bounds-for-the-heilbronn-triangle-problem.R1.lean
+    notes: >
+      The arithmetic audit in OpenAI Math Counterexamples PR #78 and the Lean
+      implication have separate scopes. The upper-bound premise follows
+      Cohen, Pohoata and Zakharov (arXiv:2409.07658).
