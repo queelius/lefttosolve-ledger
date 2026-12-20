@@ -2578,9 +2578,11 @@ contributions:
     outcome: shorter_proof_pr_open
     status: pr_open
     branch: queelius:oma/Green14.W_3_12-prefix-20261219
-    branch_commit: 054cb775bdab7c20af2f4d070df1afd9ab0d28ec
+    branch_commit: 5719523bb979e16322c3b9924543375fabb8453d
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325195
     pr_number: 325195
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50560378101
+    first_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50557251910
     submitted_at: "2026-12-20T00:04:42Z"
     prior_blob: d2f6a61bcdc7000b69bbf618dd924eb4106bb258
     prior_chars: 428167
