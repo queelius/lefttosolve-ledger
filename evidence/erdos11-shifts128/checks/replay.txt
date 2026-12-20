@@ -1,0 +1,16 @@
+21 60 rows, least observed 2480923840360173938927401859191777
+23 8 rows, least observed 3556228673342869624667526270771157483
+25 64 rows, least observed 118243799041057426178634083173305874841
+Checked exponents 0 through 25.
+2 schedules of length 25
+row 20 best 1746994721553601564227323846501173870829 131 bits 9.65 s
+row 21 best 118243799041057426178634083173305874841 127 bits 18.62 s
+complete 25 best 118243799041057426178634083173305874841 18.62
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7c11eb41c9c8cb7342c68c170af805f301110f731d4f6641c70a9e1f1590545d  Shifts25.lean
+'Shifts25.size' depends on axioms: [propext]
+'Shifts25.positive' depends on axioms: [propext, Quot.sound]
+'Shifts25.N_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts25.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts25.first_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Shifts25

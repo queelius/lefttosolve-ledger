@@ -2,6 +2,8 @@
 
 **Alexander Richard Towell · 20 December 2026 UTC**
 
+A [later search through entry 25](../erdos11-shifts128/README.md) gives a 127-bit squarefree integer whose first squarefree remainder occurs at exponent 26, even allowing exponent zero.
+
 Let a(r) be the least odd n greater than one such that n − 2ᵏ is not squarefree for each positive k ≤ r. This is the convention of [OEIS A377587](https://oeis.org/A377587). We obtain
 
     a(16) ≤ a(17) ≤ 5,570,800,711,667,488,571,843
