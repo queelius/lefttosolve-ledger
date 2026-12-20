@@ -27,6 +27,18 @@ The proof does not require correctness of the scores, the hash tables used for f
 
 Induction on the recursion fuel proves soundness. Exhausting the fuel returns failure. An explicit coloring on the interval one shorter proves the lower bound. The bridge to the formal statement shifts zero-based positions by one, preserving the common difference. Lean checks both inequalities.
 
+## Three cases for W(3,11) = 114
+
+[Halldon's reduction](https://github.com/lefttosolve2/open-math-agents/pull/1046) supplies a lower coloring, then uses reflection to put the nearest central red point at index 56−j of 114 sites numbered from zero. It divides the upper bound into three cases. Each row below proves one of those hypotheses. All three are needed.
+
+| Case | j | Earlier length | New length | Proof | Upstream |
+|:--|:--|--:|--:|:--|:--|
+| H1 | 0 or 1 | 474,600 | 15,206 | [Lean](../../proofs/Green14.W_3_11.R1.H1.lean) | [#326103](https://github.com/lefttosolve2/open-math-agents/pull/326103) |
+| H2 | 2 or 3 | 411,508 | 15,206 | [Lean](../../proofs/Green14.W_3_11.R1.H2.lean) | [#326105](https://github.com/lefttosolve2/open-math-agents/pull/326105) |
+| H3 | 4 or 5 | 173,106 | 15,206 | [Lean](../../proofs/Green14.W_3_11.R1.H3.lean) | [#326095](https://github.com/lefttosolve2/open-math-agents/pull/326095) |
+
+For a pair {a, a+1} of distances, take the 113-site subinterval starting at a+1−j. The red point is now at 55−a in either case. Both possibilities force at least the next 2a sites to be blue. Discard the extra information in one case and run a single search with this initial state. This adapts the window argument of [MrSeizy #1879](https://github.com/lefttosolve2/open-math-agents/pull/1879) to all three cases and uses the same direct kernel search as for k = 7, 8 and 9. Earlier proofs also include Vincent T. Mossman's [#1419](https://github.com/lefttosolve2/open-math-agents/pull/1419) and [#1192](https://github.com/lefttosolve2/open-math-agents/pull/1192).
+
 ## The 12-term certificate
 
 The original proof uses a 134-position window to force two central points to agree, then a second overlapping window to force three equal points. Three red points give the desired progression. A 131-position argument excludes the remaining blue case. This revision keeps both original searches, re-encodes 396 chunks and checks forced points before reading a decision. A six-bit prefix selects a symbol or a group with one, two or four more bits. Each old byte sequence survives encoding and decoding, including the zero tail. The seven-bit score here gives a selected point **one** extra vote. Lean still checks all intersections, both branches and every reused subtree.
@@ -45,6 +57,10 @@ for k in 7 8 9; do
     python3 tools/greedy_green.py "$out/base.lean" "$k" "$out/$k.lean"
     cmp "$out/$k.lean" "proofs/Green14.W_3_$k.lean"
     python3 "$OMA/tools/prooflen.py" "$OMA/proofs/Green14.W_3_$k.lean" "$out/$k.lean"
+done
+for i in 1 2 3; do
+    python3 tools/eleven_green.py "$out/base.lean" "$i" "$out/H$i.lean"
+    cmp "$out/H$i.lean" "proofs/Green14.W_3_11.R1.H$i.lean"
 done
 ~~~
 

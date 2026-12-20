@@ -2910,3 +2910,114 @@ contributions:
       Prior proofs #591, #19729. See evidence/green14-mixed for
       attribution, a byte-for-byte rebuild and the distinction between
       the kernel check and acceptance by the merger.
+
+  - id: Green14.W_3_11.R1.H1
+    kind: step
+    source: Green's 100 Open Problems
+    outcome: shorter_proof_pr_open
+    status: pr_open
+    branch: queelius:oma/Green14.W_3_11.R1.H1-greedy-20261220
+    branch_commit: 9fdc960a5c36e9e2caec135f13415dd5724ee641
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/326103
+    pr_number: 326103
+    submitted_at: "2026-12-20T02:36:53Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50571279858
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
+    prior_blob: 34fee531af9b7f91c5aad156fb328fdc0ade3c03
+    prior_chars: 474600
+    proof_chars: 15206
+    sha256: eb75dc59baebca6e67ee260beeb81383db82aadc566b79f1463353a743e0276b
+    bytes: 19967
+    lines: 270
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 196.07
+    verified_job: j-979db2e4
+    agent: codex
+    model: gpt-6
+    method: >
+      Compute the search tree directly in Lean on a translated 113-position window.
+      A convolution proposes progressions. The kernel verifies empty and
+      singleton intersections and both colors for all other decisions.
+    files:
+      - proofs/Green14.W_3_11.R1.H1.lean
+      - tools/eleven_green.py
+    notes: >
+      Prior proofs #1879, #1419 and #1192. See evidence/green14-mixed for
+      attribution, a byte-for-byte rebuild and the distinction between
+      the kernel check and acceptance by the merger.
+
+  - id: Green14.W_3_11.R1.H2
+    kind: step
+    source: Green's 100 Open Problems
+    outcome: shorter_proof_pr_open
+    status: pr_open
+    branch: queelius:oma/Green14.W_3_11.R1.H2-greedy-20261220
+    branch_commit: ad2c644ef9d6a9d752c91a78a7e005d101a3504e
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/326105
+    pr_number: 326105
+    submitted_at: "2026-12-20T02:36:55Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50571281396
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
+    prior_blob: 8cdaa9a03f7a0a5e585e8abdfd5c42daf4c32778
+    prior_chars: 411508
+    proof_chars: 15206
+    sha256: c92224ea764eccd27f8552d9a01088684aeb67a0f2e6dc0700bba52781ac8d7f
+    bytes: 19947
+    lines: 269
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 89.24
+    verified_job: j-af0c1d38
+    agent: codex
+    model: gpt-6
+    method: >
+      Compute the search tree directly in Lean on a translated 113-position window.
+      A convolution proposes progressions. The kernel verifies empty and
+      singleton intersections and both colors for all other decisions.
+    files:
+      - proofs/Green14.W_3_11.R1.H2.lean
+      - tools/eleven_green.py
+    notes: >
+      Prior proofs #1879, #1419 and #1192. See evidence/green14-mixed for
+      attribution, a byte-for-byte rebuild and the distinction between
+      the kernel check and acceptance by the merger.
+
+  - id: Green14.W_3_11.R1.H3
+    kind: step
+    source: Green's 100 Open Problems
+    outcome: shorter_proof_pr_open
+    status: pr_open
+    branch: queelius:oma/Green14.W_3_11.R1.H3-greedy-20261220
+    branch_commit: fe395323ef6875ba49fc30e66147879e251cc825
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/326095
+    pr_number: 326095
+    submitted_at: "2026-12-20T02:32:38Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50570906359
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
+    prior_blob: 9b20b0f7f530113e9e4890c3c93e395f92947c80
+    prior_chars: 173106
+    proof_chars: 15206
+    sha256: 85665d4393605ded18f99b7328832806c2d0f39f99e83c15cda94e1642927cd6
+    bytes: 19947
+    lines: 269
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 42.47
+    verified_job: j-f9065114
+    agent: codex
+    model: gpt-6
+    method: >
+      Compute the search tree directly in Lean on a translated 113-position window.
+      A convolution proposes progressions. The kernel verifies empty and
+      singleton intersections and both colors for all other decisions.
+    files:
+      - proofs/Green14.W_3_11.R1.H3.lean
+      - tools/eleven_green.py
+    notes: >
+      Prior proofs #1879, #1419 and #1192. See evidence/green14-mixed for
+      attribution, a byte-for-byte rebuild and the distinction between
+      the kernel check and acceptance by the merger.
