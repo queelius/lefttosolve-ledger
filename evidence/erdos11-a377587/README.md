@@ -20,7 +20,23 @@ For the variant allowing k = 0, take Z = 69745347826230911880161. Here are the p
 
 Consequently any representation of Z as a squarefree number plus a power of two must use exponent at least 17. This variant uses the exponents in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/11.lean). Neither bound refutes [Erdős problem 11](https://www.erdosproblems.com/11). The original finite bound through 2⁵⁰ is a separate, known assertion.
 
-Run `lake env lean -j1 Upper.lean` in a Mathlib environment. The checked version used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Job `j-6bbbc721` on cn19.siue printed only `propext`, `Classical.choice` and `Quot.sound` for all three main statements. The proof checks the divisor lists independently of the search.
+## Exact lengths of the two runs
+
+The same Lean file proves all three entries in this table. Each theorem gives a positive squarefree remainder at the specified exponent and excludes every smaller allowed exponent.
+
+| Witness | Allowed exponents | First success | Formal theorem |
+|---|---|---:|---|
+| N | 1, 2, … | 18 | `N_positive` |
+| N | 0, 1, … | 0 | `N_nonnegative` |
+| Z | 0, 1, … | 17 | `Z_nonnegative` |
+
+The proof uses the following factorizations, with distinct primes certified using Mathlib's Lucas primality criterion. The integer power evaluations are proved correct by induction and reduced by the kernel.
+
+    N − 2¹⁸ = 31 · 2473 · 13681 · 5311460661733
+    N − 1   = 2 · 2785400355833744285921
+    Z − 2¹⁷ = 3 · 7 · 3321207039344329130909
+
+Run `lake env lean -j1 Upper.lean` in a Mathlib environment. The checked version used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Job `j-6bbbc721` on cn19.siue checked the upper bounds. Job `j-299695ff` checked the complete file, including both runs and exponent zero. All six printed axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. The proof checks the divisor lists independently of the search.
 
 ## How the search found them
 

@@ -73,8 +73,284 @@ theorem zero_to_sixteen : ∀ i ≤ 16, ¬ Squarefree (Z - 2^i) := by
 theorem exponent_lower_bound :
     1 < Z ∧ Odd Z ∧ ∀ s i : ℕ, Squarefree s → Z = s + 2^i → 16 < i :=
   ⟨by decide,Nat.odd_iff.mpr (by decide),fun _ _ => no_sum zero_to_sixteen⟩
+private def power (a p : ℕ) : ℕ → ℕ → ℕ
+  | 0, _ => 1
+  | bits + 1, e =>
+    let s := power a p bits (e/2)
+    (s * s * (if e%2=1 then a else 1)) % p
+
+private lemma power_cast (a p bits e : ℕ) (h : e < 2^bits) :
+    (power a p bits e : ZMod p) = (a : ZMod p)^e := by
+  induction bits generalizing e with
+  | zero =>
+    rw [pow_zero] at h
+    have : e = 0 := by omega
+    simp [this,power]
+  | succ b ih =>
+    rw [pow_succ] at h
+    have t := ih (e/2) (by omega)
+    simp only [power,ZMod.natCast_mod,Nat.cast_mul,t,← pow_add]
+    split_ifs with r
+    · rw [← pow_succ, show e / 2 + e / 2 + 1 = e by omega]
+    · rw [Nat.cast_one,mul_one, show e / 2 + e / 2 = e by omega]
+
+private lemma power_ne (a p bits e : ℕ) (h : e < 2^bits)
+    (bad : power a p bits e % p ≠ 1 % p) : (a : ZMod p)^e ≠ 1 := by
+  intro h'
+  rw [← power_cast a p bits e h,← Nat.cast_one (R := ZMod p)] at h'
+  exact bad ((ZMod.natCast_eq_natCast_iff _ _ _).mp h')
+
+private lemma member {q : ℕ} (pq : q.Prime) (ps : List ℕ)
+    (prime : ∀ p ∈ ps, p.Prime) (h : q ∣ ps.prod) : q ∈ ps := by
+  induction ps with
+  | nil => exact (pq.not_dvd_one (by simpa using h)).elim
+  | cons p ps ih =>
+    rw [List.prod_cons, pq.dvd_mul] at h
+    rcases h with left|right
+    · exact List.mem_cons.mpr (.inl ((Nat.prime_dvd_prime_iff_eq pq (prime p (by simp))).mp left))
+    exact List.mem_cons.mpr (.inr (ih (fun u hu => prime u (by simp [hu])) right))
+
+private lemma certificate (p a bits : ℕ) (ps : List ℕ)
+    (prime : ∀ q ∈ ps, q.Prime)
+    (prod : ps.prod = p-1)
+    (lt : p-1 < 2^bits)
+    (yes : power a p bits (p-1) = 1)
+    (no : ∀ q ∈ ps, power a p bits ((p-1)/q) % p ≠ 1 % p) : p.Prime := by
+  apply lucas_primality p (a : ZMod p)
+  · rw [← power_cast a p bits (p-1) lt,yes,Nat.cast_one]
+  intro q pq h
+  apply power_ne a p bits _ (lt_of_le_of_lt (Nat.div_le_self _ _) lt)
+  exact no q (member pq ps prime (prod.symm ▸ h))
+
+private lemma square_free_of_prime {p : ℕ} (h : Nat.Prime p) : Squarefree p :=
+  h.prime.squarefree
+
+private lemma cons_prime {x : ℕ} {xs : List ℕ} (h : Nat.Prime x)
+    (t : ∀ p ∈ xs, Nat.Prime p) : ∀ p ∈ x::xs, Nat.Prime p := by
+  exact List.forall_mem_cons.mpr ⟨h,t⟩
+
+private lemma no_primes : ∀ p ∈ ([] : List ℕ), Nat.Prime p := by simp
+
+/- Prove the matching upper bounds on the first usable exponents using
+Lucas primality certificates for the distinct factors of the remainders. -/
+
+private theorem p31 : Nat.Prime 31 := by norm_num
+
+private theorem p103 : Nat.Prime 103 := by norm_num
+
+private theorem p3 : Nat.Prime 3 := by norm_num
+
+private theorem p2 : Nat.Prime 2 := by norm_num
+
+private theorem p2473 : Nat.Prime 2473 := by
+  apply certificate 2473 5 12 [2, 2, 2, 3, 103]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p103 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p19 : Nat.Prime 19 := by norm_num
+
+private theorem p5 : Nat.Prime 5 := by norm_num
+
+private theorem p13681 : Nat.Prime 13681 := by
+  apply certificate 13681 22 14 [2, 2, 2, 2, 3, 3, 5, 19]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p3 (cons_prime p5 (cons_prime p19 no_primes))))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p487 : Nat.Prime 487 := by norm_num
+
+private theorem p23 : Nat.Prime 23 := by norm_num
+
+private theorem p17 : Nat.Prime 17 := by norm_num
+
+private theorem p1142503 : Nat.Prime 1142503 := by
+  apply certificate 1142503 3 21 [2, 3, 17, 23, 487]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p17 (cons_prime p23 (cons_prime p487 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p6855019 : Nat.Prime 6855019 := by
+  apply certificate 6855019 2 23 [2, 3, 1142503]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p1142503 no_primes)))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p211 : Nat.Prime 211 := by norm_num
+
+private theorem p21523 : Nat.Prime 21523 := by
+  apply certificate 21523 2 15 [2, 3, 17, 211]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p17 (cons_prime p211 no_primes))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p5311460661733 : Nat.Prime 5311460661733 := by
+  apply certificate 5311460661733 2 43 [2, 2, 3, 3, 21523, 6855019]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p3 (cons_prime p21523 (cons_prime p6855019 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+theorem N_at_eighteen : Squarefree (N - 2^18) := by
+  change Squarefree (5570800711667488309699 : ℕ)
+  rw [show (5570800711667488309699 : ℕ) = 31 * 179703248763467364829 from rfl]
+  refine (Nat.squarefree_mul (m := 31) (n := 179703248763467364829) (by decide +kernel)).2 ⟨square_free_of_prime p31,?_⟩
+  rw [show (179703248763467364829 : ℕ) = 2473 * 72666093313169173 from rfl]
+  refine (Nat.squarefree_mul (m := 2473) (n := 72666093313169173) (by decide +kernel)).2 ⟨square_free_of_prime p2473,?_⟩
+  rw [show (72666093313169173 : ℕ) = 13681 * 5311460661733 from rfl]
+  refine (Nat.squarefree_mul (m := 13681) (n := 5311460661733) (by decide +kernel)).2 ⟨square_free_of_prime p13681,?_⟩
+  exact square_free_of_prime p5311460661733
+
+private theorem p13 : Nat.Prime 13 := by norm_num
+
+private theorem p13183 : Nat.Prime 13183 := by
+  apply certificate 13183 3 14 [2, 3, 13, 13, 13]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p13 (cons_prime p13 (cons_prime p13 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p227 : Nat.Prime 227 := by norm_num
+
+private theorem p131 : Nat.Prime 131 := by norm_num
+
+private theorem p484540268557 : Nat.Prime 484540268557 := by
+  apply certificate 484540268557 2 39 [2, 2, 3, 103, 131, 227, 13183]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p103 (cons_prime p131 (cons_prime p227 (cons_prime p13183 no_primes)))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p421 : Nat.Prime 421 := by norm_num
+
+private theorem p143141 : Nat.Prime 143141 := by
+  apply certificate 143141 2 18 [2, 2, 5, 17, 421]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p5 (cons_prime p17 (cons_prime p421 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p251 : Nat.Prime 251 := by norm_num
+
+private theorem p2785400355833744285921 : Nat.Prime 2785400355833744285921 := by
+  apply certificate 2785400355833744285921 6 72 [2, 2, 2, 2, 2, 5, 251, 143141, 484540268557]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p5 (cons_prime p251 (cons_prime p143141 (cons_prime p484540268557 no_primes)))))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+theorem N_at_zero : Squarefree (N - 2^0) := by
+  change Squarefree (5570800711667488571842 : ℕ)
+  rw [show (5570800711667488571842 : ℕ) = 2 * 2785400355833744285921 from rfl]
+  refine (Nat.squarefree_mul (m := 2) (n := 2785400355833744285921) (by decide +kernel)).2 ⟨square_free_of_prime p2,?_⟩
+  exact square_free_of_prime p2785400355833744285921
+
+private theorem p7 : Nat.Prime 7 := by norm_num
+
+private theorem p97 : Nat.Prime 97 := by norm_num
+
+private theorem p29 : Nat.Prime 29 := by norm_num
+
+private theorem p16879 : Nat.Prime 16879 := by
+  apply certificate 16879 3 15 [2, 3, 29, 97]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p29 (cons_prime p97 no_primes))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p79 : Nat.Prime 79 := by norm_num
+
+private theorem p150708168703 : Nat.Prime 150708168703 := by
+  apply certificate 150708168703 3 38 [2, 3, 3, 3, 7, 13, 23, 79, 16879]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p3 (cons_prime p3 (cons_prime p7 (cons_prime p13 (cons_prime p23 (cons_prime p79 (cons_prime p16879 no_primes)))))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p1597 : Nat.Prime 1597 := by
+  apply certificate 1597 11 11 [2, 2, 3, 7, 19]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p7 (cons_prime p19 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p233 : Nat.Prime 233 := by norm_num
+
+private theorem p744203 : Nat.Prime 744203 := by
+  apply certificate 744203 2 20 [2, 233, 1597]
+  · exact (cons_prime p2 (cons_prime p233 (cons_prime p1597 no_primes)))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p673 : Nat.Prime 673 := by norm_num
+
+private theorem p11 : Nat.Prime 11 := by norm_num
+
+private theorem p3321207039344329130909 : Nat.Prime 3321207039344329130909 := by
+  apply certificate 3321207039344329130909 2 72 [2, 2, 11, 673, 744203, 150708168703]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p11 (cons_prime p673 (cons_prime p744203 (cons_prime p150708168703 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+theorem Z_at_seventeen : Squarefree (Z - 2^17) := by
+  change Squarefree (69745347826230911749089 : ℕ)
+  rw [show (69745347826230911749089 : ℕ) = 3 * 23248449275410303916363 from rfl]
+  refine (Nat.squarefree_mul (m := 3) (n := 23248449275410303916363) (by decide +kernel)).2 ⟨square_free_of_prime p3,?_⟩
+  rw [show (23248449275410303916363 : ℕ) = 7 * 3321207039344329130909 from rfl]
+  refine (Nat.squarefree_mul (m := 7) (n := 3321207039344329130909) (by decide +kernel)).2 ⟨square_free_of_prime p7,?_⟩
+  exact square_free_of_prime p3321207039344329130909
+
+/-- The first exponent in an actual representation, with the lower limit
+chosen to distinguish positive from nonnegative exponents. -/
+def First (lo n k : ℕ) : Prop :=
+  lo ≤ k ∧ (∃ s : ℕ, 0 < s ∧ Squarefree s ∧ n = s + 2^k) ∧
+  ∀ s i : ℕ, lo ≤ i → Squarefree s → n = s + 2^i → k ≤ i
+
+private lemma at_power {n k : ℕ} (gt : 2^k < n) (h : Squarefree (n - 2^k)) :
+    ∃ s : ℕ, 0 < s ∧ Squarefree s ∧ n = s + 2^k :=
+  ⟨_, Nat.sub_pos_of_lt gt, h, (Nat.sub_add_cancel gt.le).symm⟩
+
+theorem N_positive : First 1 5570800711667488571843 18 := by
+  refine ⟨by decide, at_power (by decide) N_at_eighteen, ?_⟩
+  intro s i hi hs e
+  by_contra! b
+  apply first_seventeen.2.2 i hi (by omega)
+  change Squarefree (5570800711667488571843 - 2^i : ℕ)
+  simpa [e] using hs
+
+theorem N_nonnegative : First 0 5570800711667488571843 0 :=
+  ⟨le_rfl, at_power (by decide) N_at_zero, fun _ _ _ _ _ => Nat.zero_le _⟩
+
+theorem Z_nonnegative : First 0 69745347826230911880161 17 :=
+  ⟨by decide, at_power (by decide) Z_at_seventeen,
+    fun _ _ _ => no_sum zero_to_sixteen⟩
 
 end PowerRemainders
 #print axioms PowerRemainders.upper_seventeen
 #print axioms PowerRemainders.upper_sixteen
 #print axioms PowerRemainders.exponent_lower_bound
+#print axioms PowerRemainders.N_positive
+#print axioms PowerRemainders.N_nonnegative
+#print axioms PowerRemainders.Z_nonnegative
