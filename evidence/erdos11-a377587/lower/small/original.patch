@@ -1,0 +1,19 @@
+--- progression.cpp
++++ original.cpp
+@@ -179,12 +179,11 @@
+     void finish(U n) {
+         ++t.flagged;
+-        if constexpr (small || which==Part::A) {
+-            // At least 11 (C) or 6 (A) distinct primes from 5 through X
+-            // witness distinct exponents. Test the actual set of bits,
+-            // as counting marks may overcount repeated exponents.
++        if constexpr (small) {
++            // In the last case at least 11 distinct primes up to X must
++            // witness distinct exponents. This can only reject impossibilities.
+             I mask=primes.prefix_mask(n,primes.nx);
+             if (primes.nx>primes.tiny.size())
+                 mask|=Primes::mask(n,List(primes.items).subspan(primes.tiny.size(),primes.nx-primes.tiny.size()));
+-            if (std::popcount(mask)<(small ? 11 : 6)) return;
++            if (std::popcount(mask)<11) return;
+         }
+         ++t.thinned;

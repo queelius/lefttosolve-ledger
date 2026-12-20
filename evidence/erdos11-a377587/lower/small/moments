@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+export OMP_NUM_THREADS="$1"
+shift
+g++ -std=c++20 -O3 -fopenmp -Wall -Wextra -Werror -march=native crt_audit.cpp -o moments-check
+mkdir -p results
+for branch in "$@"; do
+    time ./moments-check "$branch" >"results/$branch.csv"
+    tail -1 "results/$branch.csv"
+done
+tar -czf moments.tar.gz results

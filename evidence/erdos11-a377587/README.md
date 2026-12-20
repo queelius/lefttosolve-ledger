@@ -1,8 +1,10 @@
-# Upper bounds through entry 19 of A377587
+# A377587 and the worst waiting time below 2⁶⁴
 
 **Alexander Richard Towell · 20 December 2026 UTC**
 
-The [later search](../erdos11-shifts128/README.md) gives a(26) ≤ 97525007016164598008703626625932955841. This 127-bit input first succeeds at 27 under either starting convention.
+**The [exhaustive search](lower/README.md) gives a(16) > 2⁶⁴.** Every odd input between 3 and 2⁶⁴ has a positive squarefree remainder at some positive exponent through 16. The maximum first success is exactly 16, even if zero is also allowed. The lower bound depends on computational coverage. The [ten final candidates](lower/small/Candidates.lean) and the [upper bounds](Upper.lean) have Lean proofs.
+
+The [later search](https://github.com/queelius/lefttosolve-ledger/blob/bb4c9cf859338927ad16e377aa93ce9945c0e214/evidence/erdos11-shifts128/README.md) gives a(26) ≤ 97525007016164598008703626625932955841. This 127-bit input first succeeds at 27 under either starting convention.
 
 Let a(r) be the least odd n greater than one such that n − 2ᵏ is not squarefree for each positive k ≤ r. This is the convention of [OEIS A377587](https://oeis.org/A377587). We obtain
 

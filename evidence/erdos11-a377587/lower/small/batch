@@ -1,0 +1,17 @@
+#!/bin/bash
+# Usage: bash batch CASE NCPU NSHARDS BEGIN END
+set -euo pipefail
+branch=$1
+threads=$2
+shards=$3
+start=$4
+end=$5
+g++ -O3 -march=native -Wall -Wextra -Werror -std=c++20 -fopenmp progression.cpp -o prog
+python3 regression.py ./prog
+mkdir -p stats
+for ((i=start;i<end;i++)); do
+    echo "$branch $i $shards $(date +%s)"
+    time ./prog "$branch" 160000 1800 113 41 "$threads" "$shards" "$i" "$((i+1))" 28 32768 9223372036854775808 > "stats/$branch-$i.csv"
+    tail -n1 "stats/$branch-$i.csv" | cut -c1-200
+done
+tar -czf stats.tar.gz stats
