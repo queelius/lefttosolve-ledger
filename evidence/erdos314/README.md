@@ -29,6 +29,11 @@ to $o(\log\log\log N)$ for every superpolynomial saving in
 $\log n$, including this last case. The argument also covers any
 fixed real center for $n^2 E(n,m)$. No assertion of finiteness is made.
 
+The [explicit pair estimates](pairs.md) give additional constants
+for $A>3$. For $A=6$ a congruence modulo 32 forces quadratic gaps in
+the convergent index. At $A=192$ the corresponding power is 64.
+The higher powers use 33 finite linear systems checked in two ways.
+
 There is a complementary [asymptotic formula](counts.md) for
 $0<A<5/4$. Taking one side only, the number of $n\le N$ with
 $0< n^2(\log n)^A\epsilon_n\le1$ is asymptotic to
