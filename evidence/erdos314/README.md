@@ -27,6 +27,19 @@ In particular, for each fixed $\delta>0$ the same order bound holds for
 $n\le N$ with $n^{2+\delta}\epsilon_n\le1$. No assertion of finiteness
 is made.
 
+There is a complementary [asymptotic formula](counts.md) for
+$0<A<5/4$. Taking one side only, the number of $n\le N$ with
+$0< n^2(\log n)^A\epsilon_n\le1$ is asymptotic to
+
+$$
+  \frac{e}{\sqrt{(e-e^{-1})/12}\,(3-2A)}
+    \frac{(\log N)^{3/2-A}}{(\log\log N)^{3/2}}.
+$$
+
+At the singular center of the fixed-window distribution,
+[the finite limit points](resonance.md) at a finer scale are
+the signed odd squares divided by $8e$.
+
 ## Relation to earlier work
 
 [Erdős and Graham’s question 314](https://erdosproblems.ai/wiki/problems/unit_fractions/E0314)
