@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from math import prod
 from pathlib import Path
 from typing import NamedTuple
 
@@ -91,6 +92,46 @@ def certificate(
     return n, ds
 
 
+class LucasStep(NamedTuple):
+    p: int
+    base: int
+
+    def verify(self, known: list[int]) -> None:
+        # Starting with 2, certify the exact order p-1 using its full factorization.
+        p, a = self
+        if not known[-1] < p < 2**127 or not 1 < a < p or pow(a, p - 1, p) != 1:
+            raise ValueError(self)
+        remaining = p - 1
+        for q in known:
+            if remaining % q == 0:
+                if pow(a, (p - 1) // q, p) == 1:
+                    raise ValueError((p, q))
+                while remaining % q == 0:
+                    remaining //= q
+        if remaining != 1:
+            raise ValueError((self, remaining))
+
+
+def check_boundary(n: int, last: int, path: Path) -> None:
+    data = json.loads(path.read_bytes())
+    if int(data["n"]) != n or n.bit_length() != 127:
+        raise ValueError(n)
+    known = [2]
+    for p, a in data["certificate"]:
+        step = LucasStep(int(p), int(a))
+        step.verify(known)
+        known.append(step.p)
+    for key, target in (("factors", n), ("next_factors", n - 2 ** (last + 1))):
+        factors = tuple(map(int, data[key]))
+        if (
+            prod(factors) != target
+            or len(factors) != len(set(factors))
+            or not set(factors).issubset(known)
+        ):
+            raise ValueError((target, factors))
+    print("verified squarefree input and squarefree difference at", last + 1)
+
+
 def main(batches: Sequence[Batch]) -> None:
     for batch in batches:
         items = runs(batch, BASE / batch.folder / f"r{batch.k}.jsonl")
@@ -102,7 +143,12 @@ def main(batches: Sequence[Batch]) -> None:
             if (n, ds) != (int(best.n), best.divisors):
                 raise ValueError("witness mismatch")
     selected = trials(26)
-    for index, includes_zero in ((4853, False), (5014, True), (5464, True)):
+    for index, includes_zero in (
+        (4853, False),
+        (5014, True),
+        (5464, True),
+        (7798, True),
+    ):
         row = selected[index]
         n, ds = certificate(f"w26-{index}", 26, include_zero=includes_zero)
         path = BASE / "checks" / f"trial-{index}.jsonl"
@@ -120,6 +166,8 @@ def main(batches: Sequence[Batch]) -> None:
             raise ValueError(hit)
         if tuple(ds[i - 1] for i in row.starts) != (3, 5, 7):
             raise ValueError(row)
+        if index == 7798:
+            check_boundary(n, 26, BASE / "boundary-7798.json")
     for k in (20, 23):
         n, _ = certificate(f"mod7_{k}", k)
         if n % 36 != 7:

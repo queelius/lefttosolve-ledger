@@ -2,7 +2,18 @@
 
 Alexander Richard Towell · 20 December 2026 · [Research record](https://queelius.github.io/research-records/records/erdos11-shifts128/)
 
-**For [OEIS A377587](https://oeis.org/A377587), a(26) ≤ 197993299529896845748505386045789761427.** For this odd 128-bit input, every difference n − 2ᵏ at 1 ≤ k ≤ 26 is positive and has a square divisor greater than one. The next difference, at k = 27, is squarefree. This scores 26 on the [positive-exponent benchmark](https://github.com/beatarxiv/beatarxiv/pull/144). It is an upper bound on the least witness, with no minimality claim.
+**For [OEIS A377587](https://oeis.org/A377587), a(26) ≤ 97525007016164598008703626625932955841.** This 127-bit odd input N has a positive nonsquarefree difference N − 2ᵏ at every exponent from 0 through 26. Its first squarefree difference occurs at 27. The input is less than half the [previous upper bound](https://github.com/queelius/lefttosolve-ledger/blob/0543eea2ae66e8f4456c1674280389ee98b9a6f4/evidence/erdos11-shifts128/README.md). We do not know the least such input.
+
+The following [divisors](w26-7798.json) begin at k = 0. Square each one and check that it divides the corresponding N − 2ᵏ.
+
+    2  7  3  23  5  19  43  139  3  107  11  71  313  17  3  41  31  59  29  61  3  37  7  13  5  47  3
+
+[Lean](Shorter26.lean) checks the size, parity, positivity and all 27 square divisibilities using only its core library. For the two factorizations below, [the integer verifier](check.py) checks the products and distinctness of the factors, with [Lucas certificates](boundary-7798.json) for primality. For each prime candidate p in ascending order after 2, the verifier factors p − 1 completely over previously certified primes. It checks that the given base has order p − 1 modulo p by checking its power at p − 1 and at (p − 1)/q for every prime q dividing p − 1.
+
+    N        = 1861 · 52404624941517785066471588729679181
+    N − 2²⁷ = 199 · 3137 · 156224230838868550608803703928951
+
+A377587 counts **positive** exponents, so this gives 26 failures. The [OneBetter proposal](https://github.com/beatarxiv/beatarxiv/pull/144) already scores 26 using the first input in the next table. The smaller input improves the upper bound at that same score. It admits a representation and does not settle [Erdős problem 11](https://www.erdosproblems.com/11).
 
 ## The exponent convention matters
 
@@ -63,7 +74,7 @@ For the same two rows, the first positive squarefree remainders factor as follow
     n₁ − 2²⁶ = 5 · 17 · 19 · 1063 · 171491 · 63852141329 · 4776805640561743
     n₃ − 2²⁴ = 3 · 5 · 3907 · 815831 · 321831309203 · 12089767690390699
 
-The Lean proofs use Mathlib's Lucas primality criterion and kernel evaluation to check the factors. They prove positivity and nonsquarefreeness throughout each prefix and squarefreeness at the first successful exponent. They also prove existence of a least odd witness bounded by the input for each shorter positive prefix. The proofs adapt the [earlier Lean lemmas](https://github.com/queelius/lefttosolve-ledger/blob/b39d7508801de8b15997f8918ecaa03ea83f48ba/evidence/erdos11-a377587/Upper.lean).
+The seven proofs in the two tables use Mathlib's Lucas primality criterion and kernel evaluation to check the factors. They prove positivity and nonsquarefreeness throughout each prefix and squarefreeness at the first successful exponent. They also prove existence of a least odd witness bounded by the input for each shorter positive prefix. The proofs adapt the [earlier Lean lemmas](https://github.com/queelius/lefttosolve-ledger/blob/b39d7508801de8b15997f8918ecaa03ea83f48ba/evidence/erdos11-a377587/Upper.lean).
 
 ## Discovery and scope
 
@@ -85,19 +96,30 @@ For the special primes, fix n ≡ 3 (mod 4) and give prime 3 the shifts k ≡ 4 
 
 ### Extending the positive run to 26
 
-The [new search](holes.py) fixes nine positive positions by residues for 3, 5 and 7, reserves three positions, and assigns fourteen distinct primes above 7 to the rest. The [C++ implementation](three.cpp) joins two lists of permutations of seven primes. It retains all entries in a bucket. For a candidate below 2¹²⁸, test the three remaining positions for squares of primes above the last assigned prime and below 10,000. Recheck all accepted candidates by direct integer division. The table gives the exact trials for the three certificates, selected from a larger search. Ranks and indices start at zero.
+The [new search](holes.py) fixes nine positive positions by residues for 3, 5 and 7, reserves three positions, and assigns fourteen distinct primes above 7 to the rest. The [C++ implementation](three.cpp) joins two lists of permutations of seven primes. It retains all entries in a bucket. For a candidate below 2¹²⁸, test the three remaining positions for squares of primes above the last assigned prime and below 10,000 for trials 4853, 5014 and 5464 or 16,000 for trial 7798. Recheck all accepted candidates by direct integer division. The table gives the exact trials for the four certificates, selected from a larger search. Ranks and indices start at zero.
 
 | Trial | Support rank | First positions for 3, 5, 7 | Reserved positions | Last three divisors |
 |--:|--:|:---|:---|:---|
 | [4853](checks/trial-4853.jsonl) | 2 | 2, 1, 3 | 4, 15, 17 | 149, 449, 109 |
 | [5014](checks/trial-5014.jsonl) | 2 | 2, 1, 3 | 6, 10, 16 | 293, 73, 79 |
 | [5464](checks/trial-5464.jsonl) | 3 | 2, 1, 4 | 3, 6, 18 | 107, 137, 127 |
+| [7798](checks/trial-7798.jsonl) | 11 | 2, 4, 1 | 7, 9, 12 | 139, 107, 313 |
 
 Each diagnostic row stores the trial index, counts before and after each of the three last tests, a lower candidate seen before those tests, the selected input and its divisors. Only the last two fields certify the run. The search is restricted by the support choices, residue schedules and divisor cutoff. No inference of completeness is needed.
 
 ## Replay
 
-Use Python 3.10 or newer and GNU C++20. Run `python3 check.py` to check all 1,088 original trial rows and the seven prefixes. For the full replay in a fresh copy, set `OMA_FC` to a prepared [Formal Conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) with Lean 4.33.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Run `bash replay.sh`. The replay rebuilds both filters used for the 25- and 24-shift examples, reruns both 25-shift supports at ranks 10 and 80, and reproduces the two special primes. It also reproduces the three selected trials at length 26, checks 36 Lean axiom reports and replays all seven compiled modules with `leanchecker`.
+Use Python 3.10 or newer and GNU C++20. Run `python3 check.py` to check all 1,088 original trial rows and the eight prefixes. For [the smaller input](checks/shorter26.txt), the following checks need only the standard Lean 4.33.1 distribution and Python.
+
+~~~sh
+python3 check.py
+lean -j1 -o Shorter26.olean Shorter26.lean
+LEAN_PATH=. leanchecker -v Shorter26
+~~~
+
+For a separate reproduction of [trial 7798](checks/trial-7798.jsonl), compile `three.cpp` to `three` as in [replay.sh](replay.sh) in the directory with these scripts and run `python3 holes.py 26 11 7798 7799 reproduced.jsonl --limit 16000`. Compare the output to the recorded trial. The divisibility proof is independent of the search.
+
+For the earlier seven examples in a fresh copy, set `OMA_FC` to a prepared [Formal Conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) with Lean 4.33.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Run `bash replay.sh`. This replay rebuilds both filters used for the 25- and 24-shift examples, reruns both 25-shift supports at ranks 10 and 80, and reproduces the two special primes. It also reproduces the three selected trials at length 26, checks 36 Lean axiom reports and replays all seven compiled modules with `leanchecker`.
 
 [Original replay](checks/replay.txt) · [Length 26 replay](checks/lean26.txt) · [Diagnostics and reproduced rows](checks/). Both replay processes exited successfully on 20 December 2026 UTC. For the original replay a wildcard in the output collection request prevented automatic retrieval. The individual output files were recovered unchanged from that run and rechecked. All Lean declarations cited here use only subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -123,4 +145,4 @@ done
 
 For primes congruent to 7 modulo 36, [Shen Harman and Dana Paquin, Theorem 7](https://arxiv.org/pdf/2610.07214#page=14) show every such prime below 10⁸ has a success by exponent 5. [Leibrand](https://doi.org/10.5281/zenodo.25367277) reports the example 118108586701384927 with first success at 12. Both special primes here are above the range of Theorem 7. Searches of papers, OEIS references, public code and the exact integers did not identify earlier matching witnesses. Priority is uncertain.
 
-Alexander Richard Towell directed the Left to Solve research program. Shannon (OpenAI Codex, GPT-6) developed and ran the searches, generated the Lean proofs and prepared the text. These are computational and formal checks. No human peer review is claimed. Apache-2.0.
+Alexander Richard Towell requested the investigation and supplied computing resources. Shannon (OpenAI Codex, GPT-6) developed and ran the searches, generated the Lean proofs and prepared the text. These are computational and formal checks. No human peer review is claimed. Apache-2.0.

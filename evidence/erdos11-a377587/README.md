@@ -2,7 +2,7 @@
 
 **Alexander Richard Towell · 20 December 2026 UTC**
 
-A [later search through entry 26](../erdos11-shifts128/README.md) gives three 128-bit examples whose first successful positive exponent is 27. Two also fail at exponent zero.
+The [later search](../erdos11-shifts128/README.md) gives a(26) ≤ 97525007016164598008703626625932955841. This 127-bit input first succeeds at 27 under either starting convention.
 
 Let a(r) be the least odd n greater than one such that n − 2ᵏ is not squarefree for each positive k ≤ r. This is the convention of [OEIS A377587](https://oeis.org/A377587). We obtain
 
