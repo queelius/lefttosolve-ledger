@@ -3,7 +3,8 @@
 Run with Python 3.10 or later, passing the old proof and a new output path.
 The input is proofs/Green14.W_3_12.lean at commit
 a673e1c4a00b6e1abe911399624e6268e5e17563 of lefttosolve2/open-math-agents.
-The output is the file checked in PR #325195. Keep the source file intact.
+The output is the first version of PR #325195. For the faster revision,
+pass that output to verify_green_3_12.py. Keep the source file intact.
 
 Alexander Richard Towell with Shannon (Codex, GPT-6).
 No inference relies on the encoder. Lean verifies each branch, every forced
