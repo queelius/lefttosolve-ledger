@@ -24,8 +24,10 @@ For every two of these solutions write $x=X_1<y=X_2$.
 The second result follows from explicit rational polynomials. We give
 the smallest polynomial by hand and check solvability of the systems
 for the others by exact modular arithmetic. No cutoff on $x$ is computed.
-For arbitrarily high powers without a specified $A$ see the
-[divergence argument](supergap.md).
+For every integer $k_0\ge2$ the [moment argument](allpowers.md)
+gives a gap with exponent $k_0$ at $A=4k_0-2$. It uses
+an irrationality exponent. For arbitrary real centers without a
+specified $A$ see the [divergence argument](supergap.md).
 
 Either gap $y\gg x^\lambda$, $\lambda>1$, bounds the number of
 qualifying pairs by
