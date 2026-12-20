@@ -45,7 +45,9 @@ $$
 
 about the **random** limiting level $Z$. A [finite computation with explicit tail bounds](variance/README.md) gives $\operatorname{Var}(Z)=0.00589862842772\ldots$ and encloses the first 110 fluctuation variances. Twice differentiable tests with bounded second derivative, and all fixed inverse moments on the positive part, have quantitative convergence rates.
 
-The [distribution function estimate](concentration.md) uses [Bachmann's recent determinant lemmas](https://arxiv.org/pdf/2612.09531v1#page=4) for a non-Wieferich proportion. Away from the possible atom at zero, intervals of radius $h$ have mass $O(h^{1/16}\sqrt{\log(2/h)})$. This gives a uniform distribution function error $O_\epsilon((\log X)^{-1/22}(\log\log X)^{5/11+\epsilon})$ on odd integers through $X$. The [19 December paper in Scott Leibrand's repository](https://github.com/scottleibrand/squarefree-remainders/blob/ec1e617d172e4c0eebe7abca439032e3cdd390b9/papers/one-power-law/one-power.tex) already proved the qualitative statement. We use its activity argument for primes with a proper subgroup and pair even and odd classes for the maximal-order case.
+The [positive part of the limiting law has a smooth density](smooth.md), using the [determinant estimates in Bachmann's recent preprint](https://arxiv.org/pdf/2612.09531v1#page=4). The law may also have an atom at zero. The distribution function error on odd integers through $X$ is $O_\epsilon((\log X)^{-3/4+\epsilon})$, uniformly in the threshold. The proof uses two sets of primes at different scales and a uniform bound on Fourier transforms with prescribed successes.
+
+The [19 December paper in Scott Leibrand's repository](https://github.com/scottleibrand/squarefree-remainders/blob/ec1e617d172e4c0eebe7abca439032e3cdd390b9/papers/one-power-law/one-power.tex) already proved qualitative convergence and absence of positive atoms under a non-Wieferich input. Our [earlier interval estimate](concentration.md) uses its activity argument for primes with a proper subgroup and pairs even and odd classes for the maximal-order case.
 
 ## The model and its permanent obstructions
 

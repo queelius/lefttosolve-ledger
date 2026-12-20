@@ -2,6 +2,8 @@
 
 **Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6) · 20 December 2026 UTC**
 
+For a stronger conclusion by a different method see the [smooth density proof](smooth.md). The argument below also supplies its determinant calculation.
+
 Let $Z$ be the [limiting fraction of successful positive powers](transfer.md#moments), with its possible atom at zero. We use the following arithmetic input, deduced below from Bachmann’s recent preprint.
 
 > **(NW)** A positive lower proportion of primes $p$ satisfy $2^{p-1}\not\equiv1\bmod p^2$.
