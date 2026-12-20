@@ -25,6 +25,8 @@ $$
 
 For example, take $D\ge1$, put $m=2D+2$ and delete any $D$-regular bipartite graph on each pair of a perfect matching. Then $t=\kappa+2$ and $\alpha-\kappa=D$, which is unbounded. Each thinned join has degree exactly $m/2+1$. Dropping the degree on those joins by one violates the hypothesis.
 
+A [full classification and count of the largest induced trees](counts.md) includes irregular joins. At the threshold on 96 vertices, the counts range from 13,824 to 55,296 for regular deletions. The [replay driver](replay.sh) checks explicit instances independently.
+
 ## Notation and elementary facts
 
 Use the five generators of $\mathbb F_2^4$ consisting of the four coordinate vectors and their sum. Any four are a basis and their only nonempty zero sum uses all five. Permuting the generators and translating labels are graph automorphisms. Relative to a specified origin $q$, the labels are $q$, five singletons (its neighbors), and ten unordered pairs of generators. A singleton and pair are adjacent just for incidence. Two pairs are adjacent just when disjoint. Thus $Q$ has no triangles and distinct nonadjacent labels have two common neighbors.
