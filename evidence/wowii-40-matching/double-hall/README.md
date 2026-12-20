@@ -2,9 +2,13 @@
 
 **Every two-sided double Hall matrix with at most 14 matched pairs admits a path through all pairs in their prescribed direction.** The finite argument combines a mathematical reduction with 85 SAT refutations verified by LRAT. An independent Lean theorem shows that an affirmative answer at **all** orders would imply [Written on the Wall II, Conjecture 40](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=23). The unrestricted question remains open.
 
-Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6), 20 December 2026. The finite proof uses ordinary mathematical reasoning about the encoder. Lean verifies the conditional implication only.
+Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6), 20 December 2026. The finite proof uses ordinary mathematical reasoning about the encoder. Lean verifies the conditional implication and a separate restriction on three covering cycles.
 
 [An implication from s-quadrangular digraphs](QUADRANGULAR.md) relates the unrestricted question to Conjecture 1.1 of Gutin, Rafiey, Severini and Yeo. Lean proves that even their Hamilton path conclusion would suffice for Conjecture 40.
+
+[Three covering cycles](THREE-CYCLES.md) must have a central cycle of at least four vertices in any counterexample. Lean checks the star restriction for a factor that can be opened at every gap. The finite computation is independent of this restriction.
+
+[Two-checker replay](TWO-CHECKERS.md) records a new run of every case. Both lrat-trim and the Isabelle/LLVM checker accepted all 85 regenerated proofs. Every formula and proof digest matched.
 
 ## A directed question
 
