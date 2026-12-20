@@ -46,6 +46,10 @@ column is cut off directly.
 | $10^{10000}$ | 1,384 | 48,547 | 53 | 48,600 |
 | $10^{100000}$ | 11,077 | 1,099,172 | 149 | 1,099,321 |
 
+The [Lean development](lean.md) checks the characterization, uniqueness,
+formula (1) and the numerical result through $10^{100000}$. The proof
+uses only Mathlib and the local lemmas.
+
 ## 1. Midpoint inequalities
 
 Write $u=2l+1,\ v=2n-1,\ W=v(u-ev)$. We have

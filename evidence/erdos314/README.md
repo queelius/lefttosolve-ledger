@@ -25,6 +25,10 @@ A new multiplier appears at each triangular number. There are exactly
 windows [two lower-order terms](window.md) identify the odd-divisor
 contribution and the rounding oscillation.
 
+A [Lean proof and replay](lean.md) verify this exact window, uniqueness,
+the counting formula and the large numerical example. The asymptotic
+bounds are paper arguments.
+
 ## The three-point gap at a logarithmic saving
 
 **Theorem.** For every fixed $A>2$ and $C>0$, the number of integer pairs

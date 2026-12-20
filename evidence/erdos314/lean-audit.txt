@@ -1,0 +1,36 @@
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking EMoment
+checking EColumns
+checking ELattice
+checking EMidpoint
+checking EApprox
+checking ESmall
+checking EWindow
+checking EIndex
+checking EWidths
+checking ECount
+checking EExamples
+checking EAudit
+checked HarmonicWindow.moment_pos with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.moment_step with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.sign_identity with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.scale_bounds with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.column_only with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.midpoint with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.harmonic_bridge with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.window_start with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.triangular_window with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.index_unique with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.unique_end with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.sum_width with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.hits_eq with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.hits_count with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.starts_count with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.certified_count with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.first_jump with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.googol_count with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.thousand_count with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.ten_thousand_count with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.hundred_thousand_count with [propext, Classical.choice, Quot.sound]
