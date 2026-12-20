@@ -2762,6 +2762,8 @@ contributions:
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325766
     pr_number: 325766
     submitted_at: "2026-12-20T01:46:06Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50566795682
+    check_verdict: accepted
     prerequisite: reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.lean
     hypothesis_count: 2
     sha256: d10bd25dccfc69b59503407023f35dec251ee17e644b925812d978b29539a8ee
