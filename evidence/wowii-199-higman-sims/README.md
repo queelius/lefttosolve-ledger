@@ -12,6 +12,8 @@ A [second construction](resilience.md) replaces the matchings between classes wi
 
 The [general result](joins.md) allows **fifty arbitrary bipartite graphs** on the matched pairs of classes. It gives an exact formula for the largest induced tree and its multiplicity, and a criterion for the tree bound using only the largest and smallest degrees within these joins. The [Clebsch analogue](../wowii-199-clebsch-joins) forces strict majorities instead.
 
+The [enumeration and limiting law](law.md) count the admissible assignments and the resulting graphs up to isomorphism. Along $n=100m$, the obstructions give $2^{(1/200+o(1))n^2}$ isomorphism classes. The proportion with the obstruction has different limits for even and odd class sizes.
+
 ## The family
 
 Write $\kappa$ for vertex connectivity, $\alpha$ for independence number, and $t$ for the largest number of vertices inducing a tree. A labeled graph $Q$ on 100 vertices and a perfect matching $M$ are given below. Call the edges of $Q-M$ solid. Replace label $i$ by an independent class $V_i$ of size $m$ indexed from 0 to $m-1$. Use complete joins for solid edges. For an edge of $M$ join equal indices only. Use no other edges. Call the result $G_m$.
@@ -97,7 +99,7 @@ Use Python 3.10 or newer. From this directory the following checks take a few se
 bash replay.sh
 ~~~
 
-The optional full audit, `bash replay.sh full`, also requires Bash, GNU coreutils and a C++20 compiler with unsigned 128-bit integers. It checks [every large label set](census.csv) and reproduces the counts of the largest trees. It takes about ten seconds on a single compute core.
+The optional full audit, `bash replay.sh full`, also requires Bash, GNU coreutils and a C++20 compiler with unsigned 128-bit integers. It checks [every large label set](census.csv) and reproduces the counts of the largest trees. The full run includes an exact matrix count through class size 14 and can take about a minute on one compute core.
 
 To export the order-300 graph and a Hamiltonian cycle as integer lists, use
 
