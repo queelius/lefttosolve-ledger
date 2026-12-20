@@ -2,6 +2,8 @@
 
 **Alexander Richard Towell · 20 December 2026 UTC**
 
+[Read the 23-page paper](paper/output/pdf/arctangent.pdf) or [rebuild it](paper/README.md).
+
 The [all-orders argument](subpower.md) gives the stronger
 $E(N)\ll_\epsilon (\log N)^\epsilon$ for every $\epsilon>0$.
 The fixed-order proof below gives an explicit leading constant and

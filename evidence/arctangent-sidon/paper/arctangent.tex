@@ -1,0 +1,1048 @@
+% Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6). Apache-2.0.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=438bp,top=26mm,bottom=25mm,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,newtxmath}
+\usepackage[scaled=.93]{sourcesanspro}
+\usepackage[scaled=.93]{inconsolata}
+\usepackage{graphicx,xcolor,booktabs,array,fancyhdr,microtype}
+\usepackage[unicode,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{142C42}
+\definecolor{blue}{HTML}{00665D}
+\definecolor{rust}{HTML}{A13B19}
+\definecolor{muted}{HTML}{465F77}
+\definecolor{faint}{HTML}{C0D0DA}
+\hypersetup{pdftitle={Integer tangents of arctangent sums},
+ pdfauthor={Alexander Richard Towell},pdfsubject={Sparsity of pole labels and the height of the reduced fraction},
+ colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\renewcommand{\headrule}{\color{faint}\hrule height .5pt}
+\renewcommand{\footrule}{\color{faint}\hrule height .5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\footnotesize\bfseries\color{blue}NUMBER THEORY\quad / \quad ARCTANGENT SUMS}
+\rhead{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{muted}Alexander Richard Towell\hspace{8pt}$\cdot$\hspace{8pt}20 December 2026}
+\rfoot{\sffamily\footnotesize\color{blue}\bfseries\thepage}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{7pt}
+\raggedbottom
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[0]{#2}{topic#1}%
+  {\sffamily\bfseries\color{rust}\small #1\par}\vspace{-1pt}%
+  {\sffamily\bfseries\fontsize{21}{23}\selectfont\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{blue}#1\par}\vspace{-2pt}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{blue}#1}\enspace}
+\newcommand{\result}[2]{\par\begingroup
+  \leftskip=12pt\rightskip=5pt\parskip=5pt
+  {\sffamily\bfseries\color{rust}#1}\enspace #2\par\endgroup}
+\newcommand{\fig}[2]{\par\vspace{3pt}\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+  \begingroup\sffamily\small\color{muted}#2\par\endgroup\vspace{1pt}}
+\newcommand{\smt}[1]{\par\begingroup\sffamily\small\color{muted}#1\par\endgroup}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\textcolor{blue}{$\blacksquare$}}
+\newcommand{\ptr}[1]{\hyperlink{ref#1}{\textsf{[#1]}}}
+\newcommand{\jump}[1]{\hyperlink{topic#1.0}{\textsf{\S#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\alg}{\overline{\mathbb Q}}
+\newcommand{\ledger}{https://github.com/queelius/lefttosolve-ledger}
+\newcommand{\pin}{cf98d7a6cbd10d828ea56a78f11f41eda9b152f4}
+\newcommand{\project}{\ledger/tree/\pin/evidence/arctangent-sidon}
+\newcommand{\file}[1]{\href{\ledger/blob/\pin/evidence/arctangent-sidon/#1}{\texttt{#1}}}
+\newcommand{\source}[2]{\par\begingroup\hangindent=26pt\hangafter=1
+  \makebox[26pt][l]{\hypertarget{ref#1}{\textsf{\bfseries\color{blue}[#1]}}}#2\par\endgroup}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\color{ink}
+\pdfbookmark[0]{Results}{intro}
+\markboth{Results}{}
+{\sffamily\bfseries\color{rust}\small PREPRINT\quad / \quad VERSION 1.0.0\hfill
+\href{\project}{Proofs and reproducible checks}\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{27}{29}\selectfont
+Integer tangents of arctangent sums\par}
+\vspace{5pt}
+{\sffamily\large\bfseries Alexander Richard Towell}\hfill
+{\sffamily\small\href{https://orcid.org/0000-0001-6443-9897}{ORCID 0000-0001-6443-9897}}\par
+\vspace{9pt}
+The tangent of $\arctan 1+\cdots+\arctan n$ starts with
+$1,-3,0,4,-9/19$. Amdeberhan, Medina and Moll conjectured that no
+integer occurs after the fourth term. We bound the number $E(N)$ of
+exceptions among $5\le n\le N$. For every $\eps>0$,
+\[
+                 \boxed{\displaystyle E(N)\ll_\eps(\log N)^\eps.}
+\]
+\fig{phase}{The sum of the complementary angles $\arctan(1/k)$ passes successive
+multiples of $\pi/2$ very slowly. Each dot in rust marks the first index
+at or above a level. A late integer tangent would require an extraordinarily
+close approach to one of these levels.}
+\sub{Additive structure}
+Call the nearest level the label of an exception. Fix $h\ge2$ and $\lambda>1$.
+On every sufficiently late interval $[J,\lambda J]$, the sum of any $h$ labels
+determines their multiset. A separate argument gives the subpower bound uniformly
+for visits of harmonic numbers to sufficiently small targets, even when
+the center is chosen after the observations.
+\sub{Height}
+The squared length of the reduced Gaussian product lies between the
+squarefree part of $\prod_{k\le n}(1+k^2)$ and the least common multiple of
+its factors. The logarithmic loss from the latter is $n\log(\pi/2)+o(n)$.
+This determines the linear term for both lower quantities.
+\sub{Scope}
+A finite expansion gives $E(N)=O(\sqrt{\log N})$ in Lean. The sharper
+bounds and the height asymptotic are paper proofs. All these bounds
+allow isolated exceptions. The conjecture remains open.
+
+\topic{1}{The question and previous work}{Which indices count?}
+Write
+\[
+ Z_n=A_n+iB_n=\prod_{k=1}^n(1+ik),\qquad
+ \theta_n=\sum_{k=1}^n\arctan(1/k).
+\]
+The argument of $Z_n$ is $n\pi/2-\theta_n$ modulo $2\pi$. Hence the tangent
+of the original sum is $B_n/A_n$ whenever defined. The convention
+\[
+             E(N)=\#\{5\le n\le N:A_n\mid B_n\}
+\]
+automatically excludes poles because $Z_n\ne0$. It counts indices, so two
+occurrences of the same integer would count twice. For instance,
+$Z_3=-10$ and $Z_4=-10-40i$ explain the two last known integers.
+\sub{The route through nearly vertical angles}
+Amdeberhan, Medina and Moll \ptr{1} gave arithmetic exclusions.
+Ono \ptr{2} showed that an integer slope at a large index must have large
+absolute value. The angle is then so close to a tangent pole that there
+can be at most one such index per late label, giving $E(N)\ll\log N$.
+
+Correia \ptr{3} obtained $O((\log N)^{3/4})$. His argument uses a
+midpoint expansion and compares two translated configurations of labels.
+We retain this choice of midpoint. In \jump{17}--\jump{19} two more
+inverse coefficients yield a rational polynomial that excludes a single
+repeated pair sum. The Lean development in \jump{20} adapts parts of
+Correia's MIT-licensed code.
+
+The approach in \jump{5}--\jump{16} uses arbitrarily many terms.
+A determinant gives bounded multiplicity for any fixed sum length. A second
+proof uses the growth of the coefficients to rule out even one repeated
+sum when the parameters are fixed and the shift and shape are algebraic.
+Neither argument requires the exponential base to be transcendental.
+\sub{An unresolved comparison}
+Ashfaque \ptr{4}, Theorem 4.1, states an eventual exclusion. We could
+not verify the asserted lower estimate for the regulator in that family.
+The class number formula controls a product involving the class number.
+The posted consequence of the estimate leaves the derivation of the
+estimate unclear to us. We do not rely on it.
+\result{Reading guide.}{The height calculation in \jump{2}--\jump{4} supplies
+the arithmetic input. For the finite proof, continue with \jump{5} and
+then \jump{17}. For general shrinking targets, begin at \jump{5}.}
+
+\topic{2}{The primitive norm}{Three measures of arithmetic size}
+Remove the rational content $g_n=\gcd(A_n,B_n)$. Put
+\[
+ \Omega_n=\prod_{k\le n}(1+k^2),\qquad H_n=\frac{\Omega_n}{g_n^2},\qquad
+ \Lambda_n=\lcm_{1\le k\le n}(1+k^2).
+\]
+Throughout, a product indexed by $k\le n$ starts at 1. Let $K_n$ be
+the squarefree part of $\Omega_n$, the product of the primes occurring
+to an \emph{odd} exponent. Ono \ptr{2}, Lemma 2.3, established
+$\log K_n\sim n\log n$. We identify the next term.
+\result{Theorem A.}{For every $0<\vartheta<4/9$ one has}
+\begin{align*}
+ K_n&\mid H_n\mid\Lambda_n,\\
+ \log(H_n/K_n)&=O(n^{2/3}\log n),\\
+ \log(\Lambda_n/H_n)&=n\log(\pi/2)+O_\vartheta(n/(\log n)^\vartheta).
+\end{align*}
+\sub{Prime by prime}
+The first divisibility follows from $\Omega_n=g_n^2H_n$. At 2 each
+factor has valuation at most one, as does the sum of the squares of
+two coprime integers. Every odd prime $p\mid\Lambda_n$ splits in $\ZZ[i]$.
+Choose compatible roots $r_a$ of $-1$ modulo $p^a$. Write $N_a^\pm$ for
+the counts of $1\le k\le n$ in the classes $\pm r_a\bmod p^a$.
+
+The two valuations of $Z_n$ at the Gaussian primes above $p$ equal
+$\sum_a N_a^+$ and $\sum_a N_a^-$ in some order. Indeed $1+ik=0$
+modulo a power of one Gaussian prime exactly when $k=i$ there.
+Conjugation interchanges the roots. Removing rational content subtracts
+the smaller valuation from both. Thus
+\[
+   v_p(H_n)=\left|\sum_{a\ge1}(N_a^+-N_a^-)\right|
+           \le\sum_{a\le v_p(\Lambda_n)}1=v_p(\Lambda_n).
+\]
+The inequality uses consecutive indices. Counts in any two residue
+classes of the same modulus differ by at most one.
+\sub{Where the kernel differs}
+Each prime contributes at most $\log(1+n^2)$ to $\log\Lambda_n$. Set
+aside primes $p\le n^{2/3}$ and those larger primes with
+$p^2\mid\Lambda_n$. There are $O(n^{2/3})$ in the second set by
+Rué, Šarka and Zumalacárregui \ptr{6}, Lemma 4.2. Outside these
+sets $v_p(H_n)\le1$ and its parity is fixed by $K_n$. This proves
+the second estimate.
+
+\topic{3}{Cancellation at split primes}{What disappears on reduction?}
+For $p>2n$ the two conjugate classes together occur at most once.
+If $p$ occurs, all its powers in the product come from that same
+factor. Reduction therefore leaves its full exponent in the lcm.
+
+For a split prime $p\le 2n$, the smaller root occurs because it is
+below $p/2$. Outside the exceptional sets of \jump{2} only the first
+power matters. Put $s=\{n/p\}$, where braces denote fractional part.
+The two normalized roots are $y,1-y$. Every complete period supplies
+both once. The remaining indices supply one copy for each normalized
+root at most $s$.
+\fig{residues}{The primitive norm loses a prime exactly when the final partial period
+contains both roots or neither root. At $s=0.28$ the roots both miss
+when $0.28<y<0.72$, an interval of length $0.44$.}
+\sub{A weighted count of roots}
+The indicator for losing the prime is
+\[
+ \chi_s(y)=\ind_{\{y\le s,\ 1-y\le s\}\,\cup\,\{y>s,\ 1-y>s\}}.
+\]
+Its support is an interval centered at $1/2$ of length $|1-2s|$, with
+the appropriate endpoint convention. Both roots give the same value.
+Restoring the discarded primes with the previous error gives
+\[
+ \log\frac{\Lambda_n}{H_n}
+    =\frac12\sum_{2<p\le2n}\ \sum_{r^2\equiv-1\bmod p}
+       \chi_{\{n/p\}}(r/p)\log p +O(n^{2/3}\log n). \tag{1}
+\]
+Here $0<r<p$ in each inner sum. The factor $1/2$ accounts for the two
+roots of a split prime. No inner terms occur at inert primes.
+\result{Example.}{At $p=13$ the roots are 5 and 8. For $n=9$ both occur,
+and $13$ disappears. For $n=7$ just 5 occurs, and $13$ survives. Neither
+range meets a root modulo $169$.}
+
+\topic{4}{The linear coefficient}{A moving interval gives the constant}
+For a fixed interval $I\subset[0,1]$, uniformly in its endpoints,
+Homma's discrepancy estimate \ptr{7} in the form of \ptr{6}, Theorem 2.1,
+yields for $0<\delta<8/9$
+\[
+ \sum_{2<p\le X}\ \sum_{r^2\equiv-1\bmod p}\ind_I(r/p)\log p
+   =|I|X+O_\delta(X/(\log X)^\delta). \tag{2}
+\]
+Use two roots for each $p\equiv1\bmod4$, the prime number theorem
+in this progression and partial summation. A fixed endpoint can equal
+at most one normalized root, since each fraction is reduced.
+\sub{Bracketing the changing interval}
+Choose $2\vartheta<\delta<8/9$ and $M=\lceil(\log n)^\vartheta\rceil$.
+The primes $p<n/M$ in (1) cost $O(n/M)$. Partition
+$u=n/p\in[1/2,M]$ at multiples of $1/(2M)$. In each cell bracket the
+support of $\chi_{\{u\}}$ by two fixed intervals centered at $1/2$.
+Their lengths differ by $O(1/M)$ since $|1-2\{u\}|$ is continuous
+and piecewise linear. Include endpoints in the upper interval and
+omit them in the lower one.
+
+Apply (2) by subtraction at the ends of each prime range. The
+bracketing costs $O(n/M)$ in the main terms. The discrepancy errors total
+\[
+ \ll_\delta \frac n{(\log n)^\delta}
+       \sum_{j=M}^{2M^2}\frac{2M}{j}
+       \ll_\vartheta\frac n{(\log n)^\vartheta}.
+\]
+Divide the main term of (1) by $n$. Up to the stated errors we obtain
+\[
+ \tfrac12\int_0^2 |1-2\{1/x\}|\,dx
+     =1-\int_{1/2}^\infty \frac{\dist(u,\ZZ)}{u^2}\,du .
+\]
+Integrate the last integral by parts. The lower endpoint contributes
+one. On the two half intervals around each positive integer $k$, the
+derivative of the distance has signs $-,+$, respectively. The other terms
+sum to $\sum_{k\ge1}\log(1-1/(4k^2))=\log(2/\pi)$ by the sine product.
+This proves Theorem A.\qedmark
+\sub{The two-term estimate}
+By Cilleruelo \ptr{5} and \ptr{6}, Theorem 1.1, both $\log H_n$ and
+$\log K_n$ equal
+\[
+ n\log n+(\mathcal B-\log(\pi/2))n+O_\vartheta(n/(\log n)^\vartheta),
+ \qquad \mathcal B\simeq-0.0662756342. \tag{3}
+\]
+At an integer slope $m$, $H_n=1+m^2$. In particular $|m|$ eventually
+exceeds every fixed power of $n$.
+
+\topic{5}{The inverse expansion}{From close angles to lattice points}
+We use a common expansion for harmonic numbers and reciprocal angles.
+For $a\ge0$ and $b>-1$ put
+\[
+ d_a(x)=
+ \begin{cases}\arctan(a/x)/a,&a>0,\\1/x,&a=0,\end{cases}
+ \qquad S_n(a,b)=\sum_{k=1}^n d_a(k+b).
+\]
+In particular $S_n(1,0)=\theta_n$. The original problem asks for integer
+tangents of $n\pi/2-\theta_n$. At a late exception with slope $m$
+there is a unique $j\equiv n-1\bmod 2$ with
+$|\theta_n-j\pi/2|=\arctan(1/|m|)\le1/|m|$.
+\sub{A central difference}
+Put $z=n+b+1/2$. There is a unique formal expansion
+\[
+ f_a(z)=\log z+\sum_{k\ge1}g_{2k}z^{-2k},\qquad
+ f_a(z+1/2)-f_a(z-1/2)=d_a(z). \tag{4}
+\]
+Both sides of the difference involve only odd inverse powers. At order
+$z^{-2k-1}$ the new contribution is $-2k g_{2k}$. This determines the
+coefficients in $\QQ(a^2)$. Truncation after $g_{2m}$ leaves a difference
+error $O_{a,m}(z^{-2m-3})$ by finite Taylor expansions. Summing the
+tail gives
+\[
+ S_n(a,b)=C(a,b)+\log z+\sum_{k=1}^m g_{2k}z^{-2k}
+            +O_{a,I,m}(z^{-2m-2}). \tag{5}
+\]
+Here $b$ ranges over a fixed compact interval $I\subset(-1,\infty)$.
+Uniform convergence after subtracting the logarithm makes $C(a,b)$
+bounded there. The constant is the same at every order.
+\sub{The inverse is transcendental}
+Formally set $W(z)=\exp f_a(z)$ and $W^{-1}(t)=tF(1/t)$. Then $F$ is
+even, $F(0)=1$, and inversion determines its coefficients recursively.
+If $F$ were algebraic over $\CC(x)$, then $W$ would be algebraic by
+interchanging the variables in a polynomial equation. Consequently
+\[
+                 W(z+1/2)/W(z-1/2)=\exp d_a(z)
+\]
+would be algebraic. But its logarithmic derivative $-1/(z^2+a^2)$
+has nonreal residues for $a>0$ and a double pole for $a=0$.
+A local Puiseux expansion of a nonzero algebraic function allows
+at most a simple pole with rational residue in a rational logarithmic
+derivative. This contradiction uses only formal identities at infinity.
+
+\topic{6}{Shrinking targets}{How many visits can one center receive?}
+For a spacing $\tau>0$, call $n$ a hit if
+\[
+         |S_n(a,b)-\alpha-j\tau|\le n^{-R}
+                 \quad\text{for some }j\in\ZZ. \tag{6}
+\]
+The label $j$ is unique for all large $n$. This section states the
+uniform counting result. A stronger restriction on label sums for fixed
+parameters follows in \jump{12}.
+\result{Theorem B.}{Fix $a\ge0$, $\tau>0$, a compact interval
+$I\subset(-1,\infty)$ and $\eps>0$. There exist $R\ge2$ and $C>0$ such
+that for every $N\ge2$,}
+\[
+ \sup_{b\in I,\,\alpha\in\RR}
+ \#\{n\le N:\dist(S_n(a,b)-\alpha,\tau\ZZ)\le n^{-R}\}
+                  \le C(\log N)^\eps .
+\]
+For $a=b=0$ and $\tau=1$ this bounds visits of the fractional parts
+of harmonic numbers to any one shrinking target. In particular the
+center may depend on $N$. Taking the center to be the harmonic sum
+through $m-1$ treats right endpoints of $\sum_{k=m}^n1/k$ uniformly in
+a fixed left endpoint. Lim and Steinerberger \ptr{10} let both endpoints
+vary and find infinitely many approximations to one on the much wider
+scale $o(m^{-2})$.
+\sub{Uniform inversion}
+Take $0\le\alpha<\tau$ by translating the labels. Put
+\[
+     q=e^\tau,\qquad D=e^{\alpha-C(a,b)},\qquad t_j=Dq^j.
+\]
+Then $D$ ranges over a compact positive interval. At hits with $R\ge2$,
+(5) gives $z\sim t_j$, then $z=t_j+O(1/t_j)$, uniformly. For a common $b$, the
+values $z=n+b+1/2$ are spaced by one, so the labeling is
+injective on a fixed tail. Also $j\le\tau^{-1}\log N+O(1)$ for $n\le N$.
+
+Write $F(x)=\sum_{k\ge0}f_k x^k$ for the inverse in \jump{5}.
+For every fixed $m\ge1$, at all hits with $R\ge m$ and $R\ge2$,
+\[
+        z/t_j=\sum_{k=0}^{m-1}f_k t_j^{-k}+O_m(t_j^{-m}). \tag{7}
+\]
+Indeed the formal inverse truncated at that order gives an error
+$O_m(t_j^{-m})$ on substitution into the truncated phase equation.
+The derivative of the truncated phase is asymptotic to $1/z$.
+The mean value theorem gives (7) with constants uniform in $b,\alpha$.
+
+\topic{7}{Extracting a family of tuples}{An additive constraint on the labels}
+We prove Theorem B by bounding the multiplicity of sums of labels.
+The argument needs only (7), transcendence of $F$, a fixed $q>1$,
+a scale $D$ in a compact positive interval, and a common
+translate of the integer lattice for the values $z$.
+\result{Local bound.}{For every fixed $h\ge2$, some $R,\delta,B$ with
+$R\ge2,\ 0<\delta\le1$ give at most $B$ ordered representations of
+any integer as a sum of $h$ hit labels in $[J,(1+\delta)J]$, for all
+$J\ge1$. Repetitions are allowed. The parameters $b,\alpha$ are common
+to each block.}
+If this fails, take $R=\nu+2,\delta=1/\nu,B=\nu$. There are sets of
+distinct tuples $\mathbf j$ in $[J,J+o(J)]^h$ with a common sum within
+each set and cardinalities tending to infinity. Necessarily $J\to\infty$.
+Equation (7) holds uniformly at each fixed order eventually along this
+sequence. We allow passage to subsequences throughout.
+\sub{Removing concentration in affine subspaces}
+Take a largest possible family of fixed independent rational linear
+forms, including the sum, that are constant on each set after passing
+to subsets and subsequences with cardinalities still tending to infinity.
+Values may vary between sets. Fewer than $h$ forms occur since $h$
+would specify a point. Take an integer lattice basis of the common kernel
+intersected with $\ZZ^h$. For a reference tuple $\mathbf j^0$ in each set,
+\[
+      j_i=j_i^0+b_i\cdot m,\quad 1\le i\le h,\qquad
+               m\in\mathcal M\subset\ZZ^p .
+\]
+Here the fixed rows $b_i$ of the basis matrix sum to zero and span
+$\QQ^p$, $p\ge1$. A rational left inverse gives $m=o(J)$ uniformly and
+allows any form in $m$ to be read as an affine form in $\mathbf j$. Hence
+for each fixed nonzero $v\in\ZZ^p$,
+\[
+     \sup_{c\in\ZZ}\#\{m\in\mathcal M:v\cdot m=c\}=O_v(1). \tag{8}
+\]
+Otherwise growing fibers would add another independent form.
+\sub{The coordinates that matter}
+Discard zero rows. Among the remaining rows choose a positive dependence
+of minimal support, possible since their sum vanishes. Relabel its rows
+$b_1,\ldots,b_s$. Then $s\ge2$ and any $s-1$ are independent. A second
+independent dependence could be added to the positive one up to the
+first zero coefficient, contradicting minimality.
+
+\topic{8}{The small determinant}{Why a lattice forces vanishing}
+Following the determinant method \ptr{8}, use only the $s$ selected coordinates. Write
+\[
+ T=Dq^{j_1^0},\quad c_i=q^{j_i^0-j_1^0},\quad
+ v(m)=(q^{m_1},\ldots,q^{m_p}),\quad t_{j_i}=T c_i v(m)^{b_i}.
+\]
+Here $v^\beta$ denotes a Laurent monomial. We have
+$\log T\sim J\log q$. Every fixed Laurent monomial in $c_i$ and the
+components of $v(m)$ has magnitude $T^{o(1)}$, uniformly in the rows.
+
+Choose a large fixed integer $d$ and put $M=d^s$. Take $M$ distinct
+tuples in the set. Construct a matrix with one row per tuple and a
+column per $\gamma\in\{0,\ldots,d-1\}^s$, with entries
+\[
+                         \prod_{i=1}^s z_{j_i}^{\gamma_i}.
+\]
+Its determinant is an integer. In fact we may subtract the common
+translation $b+1/2$ in each coordinate. By the binomial theorem this
+changes the columns by a triangular matrix with diagonal one, since
+all lower powers belong to the same box. The resulting entries are integers.
+\sub{A rank estimate}
+Divide each column by $T^{|\gamma|}$, where $|\gamma|=\sum_i\gamma_i$.
+Its entries have the formal expansion at $x=T^{-1}$
+\[
+ G_\gamma(x,v;c)=
+ \prod_{i=1}^s \left(c_i v^{b_i} F(xc_i^{-1}v^{-b_i})\right)^{\gamma_i}.
+ \tag{9}
+\]
+Truncating before any fixed degree $k$ leaves $O(T^{-k+o(1)})$ by (7).
+Take $k=2sd$. The Laurent monomials in $v$ that remain have exponents
+$\sum_i(\gamma_i-a_i)b_i$ with $a_i\ge0,\ \sum_i a_i<2sd$.
+These are integer vectors of size $O_b(d)$ in a fixed space of rank
+$s-1$. Projecting to $s-1$ independent coordinates shows that there
+are $O_b(d^{s-1})$ possibilities, at most $M/2$ for large enough $d$.
+
+The truncated columns lie in the span of the corresponding monomial
+evaluation vectors. By multilinearity at least $M/2$ columns in each
+surviving determinant term must come from the errors. All other entries
+are $T^{o(1)}$. Restoring the column factors gives the bound
+\[
+                    T^{Ms(d-1)/2-sdM+o(1)}=o(1).
+\]
+The integer determinant is therefore zero for every choice of rows
+in every sufficiently late set.
+
+\topic{9}{Formal independence}{A weight that keeps one entire series}
+We now show that for every fixed $c\in(\CC^\times)^s$ the expressions
+(9) are linearly independent over $\CC((x))$. Entries of each series
+in $x$ are Laurent polynomials in $v$. This assertion is purely formal.
+\sub{Selecting a face}
+Choose $\ell\in\ZZ^p$ with
+\[
+ u=b_1\cdot\ell>0,\qquad b_i\cdot\ell=0\ (2\le i<s),\qquad
+ b_s\cdot\ell<0.
+\]
+Solve for a rational vector using independence of the first $s-1$ rows
+and clear denominators. The last inequality follows from the positive
+dependence. Give $x^n v^\beta$ the weight $un+\ell\cdot\beta$.
+In the $i$th factor a correction of order $a$ raises the weight by
+$a(u-b_i\cdot\ell)$. All corrections to the first factor have zero
+increment. Those of positive order in every other factor raise the weight.
+
+Suppose $\sum_\gamma A_\gamma(x)G_\gamma(x,v;c)=0$ is a nontrivial
+relation over $\CC((x))$. The least weight in each nonzero summand is
+\[
+        u\ord_x A_\gamma+\ell\cdot\sum_i\gamma_i b_i .
+\]
+Take the global least weight. At that weight only the leading coefficient
+of each participating $A_\gamma$ matters. Keep the entire first factor
+and the leading monomials of the others. Suppressing $x$ gives a
+nontrivial polynomial relation among
+\[
+     c_1 v^{b_1} F(c_1^{-1}v^{-b_1}),\qquad
+                 c_2 v^{b_2},\ldots,c_s v^{b_s}. \tag{10}
+\]
+This extraction is coefficientwise. The weight and $v$ exponent determine
+the $x$ exponent. The infinite tails at the selected weight all run
+along the same ray $-b_1$, so the substitution does not sum infinitely
+many coefficients at one monomial.
+\sub{Why the relation is impossible}
+The last $s-1$ monomials are algebraically independent because their
+exponent vectors are independent. An invertible integral change of
+Laurent variables sends $v^{b_1}$ to a positive power of one variable.
+The first expression is then a series at infinity in that variable.
+Algebraicity over its rational function field would imply algebraicity
+of $F$ by a finite extension. Adjoining the other independent variables
+cannot produce a relation, by clearing denominators and comparing their
+coefficients. This contradicts (10).\qedmark
+
+\topic{10}{Choosing actual rows}{Why some determinant survives}
+Take the determinant of (9) with independent Laurent variables
+$v_1,\ldots,v_M$, each a $p$-tuple. For every fixed nonzero choice of
+the $c_i$ this is a nonzero formal series. Indeed the matrix of Laurent
+coefficients in $v$ with columns $G_\gamma$ over $\CC((x))$ has an
+invertible finite $M$-row minor by \jump{9}. That minor is a coefficient
+in the separate row variables.
+\sub{A uniform finite order}
+All coefficients of $x^k\prod_r v_r^{\beta_r}$ are Laurent polynomials
+in $c$. Their ideal in the Laurent polynomial ring is generated by a finite
+subset of those coefficients by the Hilbert basis theorem. Let $k_0$
+be the largest order in that subset. For every admissible $c$ some
+coefficient through order $k_0$ survives, since otherwise all would vanish.
+
+At the present $c_i=q^{j_i^0-j_1^0}$ take the first such order $k$.
+After substituting $v_r=v(m_r)$, each term is a fixed real coefficient
+times an integer power of $q$. Separate the exponents of terms from
+different row monomials by more than $H=\lfloor|\mathcal M|^{1/2}\rfloor$.
+Indeed, a forbidden choice satisfies
+\[
+       \left|\sum_{r=1}^M(\beta_r-\beta'_r)\cdot m_r-w\right|\le H
+\]
+where $w$ is an integer from the $c$ powers. Fix all but a row with
+nonzero difference vector. By (8) each band costs
+$O((2H+1)|\mathcal M|^{M-1})$ choices. There are finitely many patterns.
+Coincident rows cost $O(|\mathcal M|^{M-1})$. Some distinct rows remain.
+\sub{Control of cancellation}
+Pass to a subsequence fixing $k$, the list of summands in exponent
+order and a row monomial with nonzero coefficient before substitution.
+Each consecutive gap can be taken constant or tending to infinity.
+Cut the list at the latter gaps. Each group uses a single row monomial
+since $H\to\infty$. Its sum is a fixed constant times its largest power
+of $q$. Some group survives by the choice of row monomial. The highest
+surviving group dominates because $q>1$, even for algebraic $q$.
+
+All exponents are $o(J)$. The normalized determinant therefore has
+a leading term of magnitude at least $T^{-k-o(1)}$, and remainder
+$O(T^{-k-1+o(1)})$. This contradicts \jump{8}, proving the local bound.
+With $K$ labels in a block we have $K^h\ll_h BJ$ by counting sums.
+Summing over geometric blocks up to $\tau^{-1}\log N+O(1)$ and taking
+$h>1/\eps$ proves Theorem B.\qedmark
+
+\topic{11}{Applications to slopes}{The size of both reduced coordinates}
+\result{Corollary.}{For every $\eps>0$ there exists $R\ge2$ such that}
+\[
+ \#\{n\le N:\min(|A_n|,|B_n|)\le n^{-R}\max(|A_n|,|B_n|)\}
+ \ll_\eps (\log N)^\eps . \tag{11}
+\]
+At such an index the angle of $Z_n$ is within $\arctan(n^{-R})$ of
+a coordinate axis, including the case of a zero coordinate. Use Theorem B
+with $a=1,b=0,\alpha=0,\tau=\pi/2$. Theorem A puts all sufficiently
+late integer tangents in (11), proving the bound on $E(N)$. Off (11)
+the logarithm of each absolute primitive coordinate is
+$\frac12\log H_n+O_\eps(\log n)$, so (3) gives both leading terms.
+\sub{Arithmetic progressions}
+Fix real $c>0,d>-c$. Set $a=1/c,\ b=d/c$. Then
+\[
+             \sum_{k=1}^n\arctan(ck+d)=n\pi/2-aS_n(a,b).
+\]
+Thus Theorem B bounds approaches within $n^{-R}$ of any fixed angle
+modulo $\pi$, uniformly in the center. Use the larger set of angles
+modulo $\pi/2$ and increase $R$ by one to absorb the fixed factor $1/a$.
+
+For rational $c=u/f,\ d=v/f$ with integers $u,f>0,\ v>-u$, put
+$Z'_n=\prod_{k\le n}(f+i(uk+v))$. Then $\log|Z'_n|=n\log n+O(n)$.
+Its rational content has log $\tfrac12 n\log n+O(n)$. Indeed, outside
+$p\mid 2uf$, a prime dividing a norm splits. Both conjugate classes
+for every split prime occur at least $\lfloor n/p\rfloor$ times.
+Primes above $X=2(un+|v|)$ outside the fixed exceptions cannot divide
+the content since at most one factor can be noninvertible modulo $p$.
+Two roots at each split prime power bound the log content from above by
+\[
+     n\sum_{p\le X,\ p\equiv1\bmod4}\frac{\log p}{p-1}
+                            +O(\pi(X)\log n+n).
+\]
+For fixed exceptional $p$ let $e=v_p(f)$. At levels $m>2e$ one needs
+$p^e\mid uk+v$ and the quotient squared congruent to $-(f/p^e)^2$
+modulo $p^{m-2e}$. There are at most two roots for odd $p$ and none
+at 2 beyond the first reduced level. This gives $O_{p,u,f}(n/p^m+1)$
+indices per level, costing $O(n)$. Partial summation of the prime number
+theorem modulo 4 now gives matching bounds. Hence both primitive
+coordinates have magnitude $\exp(\tfrac12 n\log n+O(n))$ outside
+$O_\eps((\log N)^\eps)$ indices, including all late integer slopes
+and poles in the exceptional set.
+
+\topic{12}{Unique sums of every order}{One equality would already be too many}
+The determinant argument treats arbitrary real shape and shift, and
+allows the center to vary between blocks. Now fix the center and take
+the shape and shift algebraic. We can then consider a single tuple
+and any fixed ratio of largest to smallest label.
+\result{Theorem C.}{Fix real algebraic $a\ge0,\ b>-1$, real $\tau>0$
+and $\alpha$, an integer $h\ge2$ and a real $\lambda>1$. There are
+$R\ge2$ and $J_0$ such that for $J\ge J_0$ every integer has at most
+one representation as an unordered sum of $h$ labels from (6) in
+$[J,\lambda J]$. Repetitions are allowed.}
+This is the $B_h$ property of the set of labels on that interval.
+The result includes late integral slopes and even the larger exceptional
+set in (11) for a suitable $R$. In those applications use $a=1,b=0$,
+$\alpha=0,\tau=\pi/2$. A finite interval of length $m$ containing $K$
+labels then satisfies
+\[
+            \binom{K+h-1}{h}\le hm+1.
+\]
+Geometric summation gives the subpower estimate again. The statement
+is local in the ratio of labels. It allows a relation among widely
+separated scales whose ratio grows without bound.
+\sub{Two steps in the proof}
+After canceling common labels, a repeated sum gives distinct labels
+$j_1,\dots,j_s$ and a nonzero integer vector $v$ with
+\[
+   \sum_i v_i=0,\qquad \sum_i v_i j_i=0,\qquad
+            \prod_i(Dq^{j_i})^{v_i}=1. \tag{12}
+\]
+The last identity reduces by one the number of free exponents in an
+auxiliary polynomial. Linear algebra over a number field makes the
+polynomial so small that its integer value has to vanish.
+
+The obstacle is that the polynomial might have vanished for a reason
+unrelated to the lattice. We rule this out first. The coefficients of
+the inverse expansion have factorial growth. This distinguishes all
+its distinct positive rescalings and power substitutions. It then rules
+out a fixed polynomial vanishing along actual tuples even if they
+satisfy further label relations besides (12).
+\result{Quantifiers.}{The argument is by contradiction along a sequence
+of increasing orders of approximation. It supplies neither an explicit
+threshold $J_0$ nor a numerical exponent $R$.}
+
+\topic{13}{Growth of the inverse coefficients}{The nearest two poles}
+Write $f_a(z)=\log z+G(1/z)$ as in (4). Both $G(u)=\sum_{n\ge2}g_nu^n$
+and the inverse factor $F(x)=\sum_{n\ge0}f_nx^n$ are even. For even
+$n\to\infty$ we claim
+\begin{align*}
+ -g_n&\sim 2\frac{\sinh(2\pi a)}{2\pi a}
+          (-1)^{n/2}(2\pi)^{-n}(n-1)!,\\
+ f_n&=-g_n(1+O_a(1/n)). \tag{13}
+\end{align*}
+The quotient involving $\sinh$ has value one at $a=0$ by continuity.
+The argument below uses a direct coefficient estimate. For broader
+results on factorially divergent series see Borinsky \ptr{9}.
+\sub{Transforming the difference}
+Send $z^{-k}$ to $w^{k-1}/(k-1)!$ for $k\ge1$. The shift by $c$ multiplies
+this formal transform by $e^{-cw}$. Differentiate (4) before applying it.
+The right side is $-1/(z^2+a^2)$ and we obtain
+\[
+ 1-\sum_{n\ge2}\frac{g_n w^n}{(n-1)!}
+                    =\frac{\sin(aw)}{2a\sinh(w/2)} .
+\]
+Read $\sin(aw)/a$ as $w$ at zero. The closest singularities are the
+simple poles at $\pm2\pi i$. At $2\pi i$ the residue is
+$-i\sinh(2\pi a)/a$, with the conjugate at the other pole. Subtract
+both principal parts. The remainder is analytic on any closed disk
+of radius less than $4\pi$. Coefficient estimation gives the first line.
+\sub{Reversion preserves the leading term}
+Put $x=u\exp(-G(u))$. Then $F(x)=\exp(-G(u))$. Lagrange inversion gives
+\[
+ f_n=-\frac{1}{n-1}[u^n]\exp((n-1)G(u)),\qquad n\ge2 .
+\]
+The linear term is $-g_n$. Induction gives
+$|[u^n]G^k|\le C^k(2\pi)^{-n}(n-2k+1)!$ for $1\le k\le n/2$.
+Use $\sum_{j=1}^{m-1}j!(m-j)!\ll(m-1)!$, separating the endpoints
+and bounding each interior term by $2!(m-2)!$.
+The largest $2k-2$ integers up to $n-1$ have geometric mean at least
+$((n-1)!)^{1/(n-1)}\gg n$. After division by $(2\pi)^{-n}(n-1)!$
+the higher terms therefore cost at most
+$\sum_{k\ge2} C_1^k n^{1-k}/k!=O(1/n)$. This proves (13).\qedmark
+
+\topic{14}{Independence across scales}{Different scales cannot cancel}
+\result{Lemma.}{Let $(d_i,c_i)$ be distinct pairs of positive integers
+$d_i$ and positive real numbers $c_i$. For any fixed real $a\ge0$, the
+series $Y_i=F(w^{d_i}/c_i)$ are algebraically independent over $\CC(w)$.}
+Suppose a nonzero polynomial $P(w,Y_1,\ldots,Y_s)$ vanishes on the
+series, with the least possible total degree in $Y$ after clearing
+denominators. Discard unused variables. Let $(d,c)$ be the lexicographically
+smallest pair, indexed by 1. The evaluated derivative $P_{Y_1}$ is
+nonzero by minimality. Denote its order by $r$.
+\sub{Choose the fastest coefficients}
+Put $B=(2\pi c d)^{-1/d}$ and $U(m)=B^m(m!)^{1/d}$. All coefficients
+of the $Y_i$ at degree $m$ are $O(U(m))$ by (13) and Stirling's
+formula. For $N$ tending to infinity through multiples of $2d$,
+\[
+              |[w^N]Y_1|\asymp N^{-1/2-1/(2d)}U(N).
+\]
+Every other variable has coefficients exponentially smaller than $U(m)$.
+A larger $d_i$ lowers the factorial exponent, and for the same $d_i$ a
+larger $c_i$ lowers the exponential base.
+\sub{Isolate one large degree}
+Consider degree $n=N+r$ in the polynomial relation. Choose a fixed
+integer $L>r+d(\deg_Y P+3)$. If one factor contributes degree
+$n-k$ with $0\le k<L$, it is unique for large $n$. All such terms sum to
+\[
+             \sum_i\sum_{0\le k<L}
+                    ([w^{n-k}]Y_i)([w^k]P_{Y_i}).
+\]
+After division by $[w^N]Y_1$ the limit is the nonzero coefficient of
+$w^r$ in $P_{Y_1}$. Terms with $i=1,k<r$ vanish exactly. Those with
+$i=1,k>r$ have ratio $O(N^{-(k-r)/d})$ or vanish by the support
+restriction. The other variables remain negligible after any fixed shift.
+
+For the remaining terms regard the explicit power of $w$ as one more
+factor of bounded degree. The largest degree lies between $L$ and $n-L$
+for large $n$, so the multinomial coefficient is at least $\binom nL$.
+The $O(n^{\deg_Y P})$ choices thus cost in total
+\[
+           O\left(n^{\deg_Y P}U(n)\binom nL^{-1/d}\right)
+                            =o(|[w^N]Y_1|).
+\]
+This contradicts the relation and proves the lemma. Multiplication of
+each $Y_i$ by a nonzero Laurent monomial preserves independence.\qedmark
+
+\topic{15}{Specialization to integer labels}{No fixed polynomial can vanish}
+Fix $q>1,D>0$. For distinct labels $j_i\in[J,\lambda J]$ along a
+sequence $J\to\infty$, write $t_i=Dq^{j_i}$. Suppose $z_i$ have (7)
+at each fixed order eventually. We claim that every fixed nonzero
+$P\in\CC[Z_1,\ldots,Z_s]$ satisfies $P(z_1,\ldots,z_s)\ne0$ eventually.
+\sub{Accounting for bounded differences of exponents}
+Pass to a subsequence of zeros if there are infinitely many. Arrange
+$\mathbf j/J\to\rho\in[1,\lambda]^s$. By a countable diagonal selection
+each form $v\cdot\mathbf j$ for $v\in\ZZ^s$ is eventually constant or
+tends to signed infinity. The forms of the first kind constitute a
+subgroup $V$. Choose a tuple $\mathbf j^0$ at which a finite generating
+set takes its eventual values. Then every element of $V$ takes its
+eventual value there. Since $\rho\in V^\perp$, this rational space contains
+a positive integer vector $d$ by approximation and scaling.
+
+Form the Laurent expansion
+\[
+      P\big((t_i F(1/t_i))_{i=1}^s\big)=\sum_\nu p_\nu t^\nu .
+\]
+Each coordinate of $\nu$ is bounded above. Group exponents modulo $V$.
+Each class is finite in the support since $d\cdot\nu$ is constant on
+the class and $d_i>0$. Put $c_i=Dq^{j_i^0}$. At least one class has
+$\sum_{\nu\text{ in class}}p_\nu c^\nu\ne0$. Otherwise substituting
+$t_i=c_i w^{-d_i}$ would give the zero series, contrary to \jump{14}.
+The $c_i$ are distinct and each coefficient in the specialization is
+a finite sum.
+\sub{Select the leading class}
+Among nonzero classes take the greatest value $\sigma$ of $\rho\cdot\nu$.
+Every upper level set in the support is finite. Retain
+$|\nu|_-=\sum_i\max(0,-\nu_i)\le M$, where
+$M>\lambda\deg P-\sigma+1$. This retains all terms at levels
+$\ge\sigma$. Each complete class eventually contributes its fixed sum
+times $q^{\nu\cdot(\mathbf j-\mathbf j^0)}$. At level $\sigma$, exponents
+from different classes have differences tending to signed infinity.
+One class dominates with magnitude $q^{\sigma J+o(J)}$. Higher classes
+cancel exactly and the finitely many lower terms are exponentially smaller.
+
+Expansion to sufficiently high fixed order in (7) costs an additional
+$O(q^{(\lambda\deg P-M)J})$ including the omitted terms. Positive
+exponents total at most $\deg P$, and each negative power costs at least
+a factor $q^{-J}$ up to fixed constants. Thus the leading term survives.\qedmark
+
+\topic{16}{Eliminating an equality}{Fewer equations than coefficients}
+Return to (12) with fixed nonzero $v$. The values $z_i$ in \jump{15}
+now lie in $b+1/2+\ZZ$. We show that (12) along an infinite sequence
+of increasing orders of approximation forces a polynomial to vanish.
+\sub{A rational auxiliary polynomial}
+Choose a large fixed integer $m$. Start with a polynomial $Q$ over $\QQ$
+of total degree at most $m$ in $s$ variables, with coefficients to be
+chosen. Expand
+\[
+             Q\big((t_i F(1/t_i)-b-1/2)_{i=1}^s\big)
+\]
+in Laurent monomials $t^\nu$. Keep the terms with
+$|\nu|_-\le\lceil(\lambda+1)m\rceil$. Group them modulo $\ZZ v$
+and require the coefficient sum in each group to vanish.
+
+There are $O_{v,\lambda}(m^{s-1})$ groups. Indeed reduce one coordinate
+modulo a nonzero $|v_i|$ by adding a multiple of $v$. Each other coordinate
+is still $O_{v,\lambda}(m)$. The coefficient equations are linear over
+the fixed number field $\QQ(a^2,b)$. Each therefore gives a bounded
+number of rational equations. The number of unknowns,
+$\binom{m+s}s$, eventually exceeds the number of equations. Fix a
+nonzero solution and clear denominators.
+\sub{Integer values}
+Since $t^v=1$, the retained terms sum to zero. By (7), as in \jump{15},
+\[
+                 Q\big((z_i-b-1/2)_{i=1}^s\big)=O(q^{-mJ}).
+\]
+The left side is an integer and hence vanishes eventually. But the
+polynomial $P(Z)=Q((Z_i-b-1/2)_i)$ is nonzero, contradicting \jump{15}.
+\sub{Returning to a fixed target exponent}
+If Theorem C failed, take $R=\ell+2$ and a failure with $J\ge\ell$
+for every $\ell$. After cancellation of common labels, only finitely
+many patterns of multiplicity differences $v$ can result. Pass to one
+fixed pattern. The parameters $q=e^\tau$ and $D=e^{\alpha-C(a,b)}$
+are fixed. Formula (7) holds eventually at each fixed order. The preceding
+contradiction proves Theorem C.\qedmark
+\result{Why two proofs?}{The count in \jump{10} is uniform in the center
+and shift. In this proof the center fixes the scale of the specialization,
+and algebraicity bounds the number of rational equations. These extra
+hypotheses buy uniqueness of the unordered representation.}
+
+\topic{17}{The finite expansion}{A route using only four corrections}
+We now give a separate proof that needs no arbitrary-order argument.
+It exposes the arithmetic cancellation behind the formalized bound.
+Theorem C already handles every fixed ratio. Here four coefficients
+suffice for the ratio $\lambda<3/2$.
+\result{Theorem D.}{The exceptional labels in $[J,\lambda J]$ form a
+Sidon set for fixed $1<\lambda<3/2$ and all sufficiently large $J$.
+The finite argument gives}
+\[
+       E(N)\le(\sqrt3+\sqrt2+o(1))\sqrt{(2/\pi)\log N}.
+\]
+\sub{The four corrections}
+Take $a=1,b=0$ in \jump{5} and write $z=n+1/2$. The truncation is
+\[
+ f(z)=\log z+\frac5{24z^2}-\frac{19}{192z^4}
+             +\frac{755}{8064z^6}-\frac{2537}{18432z^8}.
+\]
+Its central difference equals $\arctan(1/z)+O(z^{-11})$. At a large
+exception put $t_j=\exp(j\pi/2-C(1,0))$. Reuse $a,b,c,d$ locally to
+denote the four inverse coefficients. Direct substitution gives
+\begin{align*}
+ z&=t_j+a t_j^{-1}+b t_j^{-3}+c t_j^{-5}+d t_j^{-7}+O(t_j^{-9}),\\
+ (a,b,c,d)&=\left(-\frac5{24},\frac{13}{384},
+                 -\frac{16385}{580608},\frac{359393}{7962624}\right).
+                 \tag{14}
+\end{align*}
+Indeed substituting the displayed polynomial into $f$ gives
+$\log t_j+O(t_j^{-10})$. Use $f'(z)\sim1/z$ as in (7).
+\sub{What a repeated pair sum would imply}
+If two different unordered pairs have equal sum, the labels sort as
+$j_1<j_2\le j_3<j_4$ with $j_1+j_4=j_2+j_3$. Write $t_i=t_{j_i}$ and put
+\[
+ M=t_1 t_4=t_2 t_3,\quad
+ S=t_4/t_1+t_1/t_4,\quad T=t_3/t_2+t_2/t_3,\quad
+ u=S-T,\quad v=S+T .
+\]
+The outer and inner label gaps differ by at least two. Thus
+$S\ge e^\pi$, $2\le T\le2 e^{-\pi}S$, and $u,v\asymp S$.
+Crucially, as $J\to\infty$,
+\[
+ S/M\ll t_1^{-2},\qquad S^5/M\ll t_4^4/t_1^6
+                      \ll\exp((4\lambda-6)J\pi/2)\to0 . \tag{15}
+\]
+
+\topic{18}{The obstruction polynomial}{A rational value too small to exist}
+For each pair let $x,y$ be the actual half-integers $n+1/2$. Put
+\[
+       P=xy,\quad Q=x^2+y^2,\quad R=(x^2-2a)(y^2-2a).
+\]
+Use subscripts $S,T$ for the outer and inner pairs and a bar for their
+arithmetic mean. Define
+\[
+ \gamma=2b+a^2=\tfrac19,\quad \eta=2c+2ab=-\tfrac{40}{567},\quad
+ \kappa=2d+2ac+b^2=\tfrac{13}{126}.
+\]
+In this calculation take $D=(P_S-P_T)/a$ and $F=(R_S-R_T)/\gamma$.
+Consider the polynomial
+\[
+ \mathcal W=D^2\bar Q-\tfrac12 DF\bar P
+        -\tfrac{117}{560}F^2-\tfrac5{63}D^4+\tfrac{25}{14}D^2 . \tag{16}
+\]
+Its inputs are half-integers and its coefficients rational. Thus
+$\mathcal W$ belongs to a fixed discrete lattice, independent of the labels.
+\sub{Three expansions}
+For $s=S$ or $T$ the two squared reciprocal parameters are at most $s/M$.
+Multiplication in (14) gives, uniformly,
+\begin{align*}
+ P_s&=M+as+\frac{a^2+b(s^2-2)}{M}
+              +\frac{c(s^3-3s)+ab s}{M^2}+O(s^4/M^3),\\
+ Q_s&=Ms+4a+\frac{\gamma s}{M}+O(s^2/M^2),\\
+ R_s&=M^2+\gamma(s^2-2)+\frac{\eta(s^3-3s)}{M}\\
+    &\hspace{12mm}+\frac{\kappa(s^4-4s^2+2)+\gamma^2}{M^2}
+                  +O(s^5/M^3).
+\end{align*}
+The leading terms of $D,F$ are $u,uv$. In $D^2\bar Q-DF\bar P/2$ the
+order-$M$ terms cancel. The constant term is
+$117u^2v^2/560+5u^4/63-25u^2/14$. Subtracting it in the leading values
+of $D,F$ gives (16). The next term is
+\[
+ \mathcal W=-\frac{13u^2 v(53275u^2+19692v^2-385200)}{5644800\,M}
+                  +O(S^6/M^2). \tag{17}
+\]
+The omitted products cost $O(MS^3(S/M)^3)$ for the first two terms
+of (16) and $O(S^4(S/M)^2)$ for the remainder. The rational coefficient
+calculation is reproduced in \file{check.py}.
+
+\topic{19}{Counting the labels}{From a forbidden pair to a count}
+Since $v\ge e^\pi$ and $u,v\asymp S$, the main term in (17) is negative
+of size $\asymp S^5/M$. Its relative error tends to zero by (15).
+The absolute value also tends to zero. This is impossible for a nonzero
+element of the fixed lattice in (16). Thus every sufficiently late block
+of the stated ratio is Sidon, including the case of a repeated middle
+label.
+\sub{The interval estimate}
+We use Lindström’s proof of the Erd\H os--Turán estimate \ptr{11}. If
+$a_1<\cdots<a_k$ belong to a Sidon set in an interval of length $m\ge1$,
+set $h=\lceil m^{1/4}\rceil$. For $k>h$ the positive differences
+\[
+          a_{i+r}-a_i,\qquad 1\le r\le h,\quad 1\le i\le k-r
+\]
+are all distinct. Indeed equality of two positive differences gives
+a repeated pair sum unless the ordered pairs agree. There are
+$D_0=hk-h(h+1)/2$ differences. For fixed $r$ the sum telescopes to
+at most $rm$. Consequently
+\[
+      D_0^2/2\le\sum_{r=1}^h\sum_{i=1}^{k-r}(a_{i+r}-a_i)
+                                     \le mh(h+1)/2 .
+\]
+Solving gives $k\le\sqrt m+O(m^{1/4}+1)$. The same bound is immediate
+if $k\le h$.
+\sub{The leading constant from four corrections}
+The labels for $n\le N$ have upper bound $Y=(2/\pi)\log N+O(1)$.
+For fixed $1<\lambda<3/2$ group them into
+$(Y/\lambda^{r+1},Y/\lambda^r]$ until the lower endpoint is bounded.
+All earlier exceptions cost $O_\lambda(1)$. Each remaining label
+corresponds to at most one exceptional index. The leading terms total
+at most
+\[
+           \frac{\sqrt{1-1/\lambda}}{1-\lambda^{-1/2}}\,\sqrt Y ,
+\]
+and the errors total $O_\lambda(Y^{1/4}+\log Y)$. Take a limsup and
+then let $\lambda\uparrow3/2$. The coefficient tends to
+$\sqrt3+\sqrt2$, proving Theorem D.\qedmark
+\result{Comparison.}{The formal proof uses narrower blocks and a coarser
+count. Theorem C would permit arbitrary fixed $\lambda$ here and also
+permits sums longer than two.}
+
+\topic{20}{Lean verification}{What the kernel checks}
+\result{Formal result.}{For the predicate \texttt{IsIntegerValue} of
+Formal Conjectures \ptr{12}, Lean proves $E(N)=O(\sqrt{\log N})$.
+This result has no hypotheses from the open conjecture.}
+The definition is exactly $A_n\mid B_n$. In \file{Upstream.lean} the
+declaration \texttt{AMMSidon.upstream\_sqrt} connects the local theorem
+in \file{Integral.lean} to this predicate by definitional equality. The
+local count imports only Mathlib and the proof modules. The upstream
+problem file is needed only at the final comparison.
+\sub{The proof in four parts}
+\tagline{Arithmetic and phase.}
+\file{Amplitude.lean} and \file{Phase.lean} prove the large-slope input,
+pole localization and a midpoint error at most $50000/n^{10}$ on the
+relevant tail. The arithmetic lower bound uses a finite block of inert
+primes, avoiding the analytic estimates in Theorem A.
+
+\tagline{Inversion.}
+\file{Five.lean}, \file{Inverse.lean} and \file{Localize.lean} implement
+(14). A sixth slot stores the exact remainder of a five-term expansion,
+including all discarded products.
+
+\tagline{Cancellation and integrality.}
+\file{Rectangle.lean}, \file{Control.lean} and \file{Grid.lean} establish
+the cancellation, a uniform sign and the lattice inclusion
+$3584000\mathcal W\in\ZZ$. For two positive label steps $h,k$ put
+$r=q^{-h},s=q^{-k}$, $q=e^{\pi/2}$, $l=1/t_1$. The compact estimate
+applies to $l^2r^4s^4\mathcal W$. For small enough $l$ the condition
+$40000000l^2<r^4s^4$ gives a contradiction.
+
+\tagline{Count.}
+\file{Block.lean} and \file{Count.lean} exclude a repeated positive
+difference on blocks $[rJ,(r+1)J)$ with integral $4\le r<16$ and
+sufficiently large labels. Twelve blocks cover
+$[4\cdot4^k,4\cdot4^{k+1})$. The count includes the finite prefix.
+\sub{Dependency audit}
+\file{Audit.lean} computes the axiom closure of 13 declarations, including
+both final bounds, and checks exact agreement with \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The upstream problem
+file emits warnings for admitted statements. None appears in these
+dependency closures. Lean verifies the order in Theorem D. The leading
+constant and Theorems A, B and C are paper results.
+
+\topic{21}{Reproduction and credits}{Checking the calculations}
+The \href{\project}{source snapshot} pins the exact proof files and
+small checks. Run the following from the directory containing
+\file{replay-lean.sh}. No search tables or floating-point decisions
+enter the proofs.
+\sub{Height and inverse-series checks}
+Run \texttt{python3 -B height.py}. The \file{height.py} calculation
+compares both integer quotients from Theorem A at 304 inputs through
+1024. Direct Gaussian multiplication, factorization and lcm agree with
+a calculation using lifted roots and counts in conjugate classes.
+The latter method also gives the following illustrations.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & $(\log(\Lambda_n/H_n))/n$ & $(\log(H_n/K_n))/n$\\
+\midrule
+$1\,000$ & 0.431093 & 0.027513\\
+$10\,000$ & 0.456022 & 0.009005\\
+$100\,000$ & 0.450865 & 0.003542\\
+\midrule
+Limit & $\log(\pi/2)\simeq0.451583$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{python3 -B growth.py}. The \file{growth.py} check compares
+the phase from the difference and transform, and direct composition
+against Lagrange inversion, through degree 64 for $a=0,1/2,1$.
+With SymPy 1.14.0, \texttt{python3 -B check.py} verifies the coefficients
+of (14) and the cancellation in (16)--(17) over the rationals.
+\sub{Lean 4.33.1}
+Use the pinned Formal Conjectures checkout \ptr{12}, including its
+Mathlib cache and a build of \texttt{FormalConjecturesUtil}. Run
+\texttt{bash replay-lean.sh /path/to/formal-conjectures}. The script
+checks the revisions, builds in a fresh directory and runs the audit.
+Two clean builds on 20 December 2026 produced identical output.
+The \file{verification.txt} transcript removes only the absolute
+checkout prefix in warnings.
+\sub{Contributions}
+Shannon (OpenAI Codex, GPT-6), acting as Alexander Richard Towell's AI
+agent, developed the arguments, formal proofs, checks, artwork and text.
+The arithmetic lemmas, parts of the analysis and pair counting adapt
+MIT-licensed work by Tomás Correia \ptr{3}. Retain the notice in
+\file{Amplitude.lean} with derived files. No independent human review
+or priority claim is implied.
+
+\topic{22}{References}{Sources and prior work}
+\begingroup\small
+\source{1}{Tewodros Amdeberhan, Luis A. Medina and Victor H. Moll.
+\href{https://doi.org/10.1016/j.jnt.2007.05.008}{Arithmetical properties
+of a sequence arising from an arctangent sum}. \emph{J. Number Theory}
+128 (2008), 1807--1846. Original problem.}
+\source{2}{Ken Ono.
+\href{https://arxiv.org/abs/2607.05739}{Integer values of
+$\tan(\arctan 1+\arctan 2+\dots+\arctan n)$ are rare}. 2026.
+\href{https://arxiv.org/pdf/2607.05739\#page=3}{Theorem 1.1} and
+\href{https://arxiv.org/pdf/2607.05739\#page=5}{Lemma 2.3}.}
+\source{3}{Tomás Correia (Toolbloxindex).
+\href{https://doi.org/10.5281/zenodo.24877021}{A sublogarithmic bound
+for integral arctangent-sum values}. 2026.
+\href{https://github.com/Toolbloxindex/solved-problems/tree/9900b069615904b4fc96dbb947c78d1e1b037bbe/results/sparsity-of-integral-arctangent-sums}{Lean sources
+and MIT license}, revision \texttt{9900b06}.}
+\source{4}{Johar M. Ashfaque.
+\href{https://www.researchgate.net/publication/408577418_Real_Quadratic_Obstructions_and_Asymptotic_Diophantine_Divergence_for_Exceptional_Arctangent_Sums}{Real
+quadratic obstructions and asymptotic Diophantine divergence for exceptional
+arctangent sums}. Preprint, 8 July 2026. See the caveat in \jump{1}.}
+\source{5}{Javier Cilleruelo.
+\href{https://doi.org/10.1112/S0010437X10005191}{The least common multiple
+of a quadratic sequence}. \emph{Compos. Math.} 147 (2011), 1129--1150.}
+\source{6}{Juanjo Rué, Paulius Šarka and Ana Zumalacárregui.
+\href{https://doi.org/10.5802/jtnb.843}{On the error term of the logarithm
+of the lcm of a quadratic sequence}. \emph{J. Théor. Nombres Bordeaux}
+25 (2013), 457--470. \href{https://arxiv.org/pdf/1110.0939\#page=2}{Theorems
+1.1 and 2.1}, \href{https://arxiv.org/pdf/1110.0939\#page=5}{Lemma 4.2}.}
+\source{7}{Kosuke Homma.
+\href{https://doi.org/10.1016/j.jnt.2007.09.003}{On the discrepancy of
+uniformly distributed roots of quadratic congruences}. \emph{J. Number
+Theory} 128 (2008), 500--508.}
+\source{8}{Enrico Bombieri and Jonathan Pila.
+\href{https://doi.org/10.1215/S0012-7094-89-05915-2}{The number of integral
+points on arcs and ovals}. \emph{Duke Math. J.} 59 (1989), 337--357.
+Background for the small-determinant argument in \jump{8}.}
+\source{9}{Michael Borinsky.
+\href{https://arxiv.org/abs/1603.01236}{Generating asymptotics for
+factorially divergent sequences}. Version 4, 2018.}
+\source{10}{Jeck Lim and Stefan Steinerberger.
+\href{https://doi.org/10.1112/mtk.70009}{On differences of two harmonic
+numbers}. \emph{Mathematika} (2025).
+\href{https://arxiv.org/abs/2405.11354}{Preprint}.}
+\source{11}{József Balogh, Zoltán Füredi and Souktik Roy.
+\href{https://arxiv.org/pdf/2103.15850v2\#page=2}{An upper bound on the size
+of Sidon sets}. Section 2 reviews Lindström's proof of the interval estimate.}
+\source{12}{The Formal Conjectures Authors.
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean\#L57}{Arctangent
+problem and integral-value predicate}, revision \texttt{9097e2f}, with
+\href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib
+\texttt{0df444a}}. \href{\project}{Companion proofs, notes and checks}.}
+\endgroup
+\end{document}
