@@ -4,6 +4,14 @@
 
 [Read the 14-page research note](output/pdf/pentagons.pdf). It proves the pentagon-coloring case of [Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), gives a finite exclusion at degrees five through seven and counts maximum induced trees in two families. The full conjecture remains open.
 
+## Published version
+
+[Zenodo, version 1.0.0](https://doi.org/10.5281/zenodo.25437805) was published on 20 December 2026 after a clean replay of [ledger revision f10fe2a](https://github.com/queelius/lefttosolve-ledger/tree/f10fe2a28eb0ce1a6423be68dd9258addd259484). The central record is [`wowii-199-pentagons`](https://github.com/queelius/research-records/tree/main/records/wowii-199-pentagons). Future versions belong to the [same Zenodo concept](https://doi.org/10.5281/zenodo.25437804).
+
+The [archive](https://zenodo.org/records/25437805/files/pentagons-199-v1.0.0.zip) supplies the predecessor reductions, credits, build instructions, replay drivers, verification logs and checksums. The Lean replay (`j-70baf26a`) rebuilt the four predecessors and checked exactly the three permitted axioms for each of four declarations. The finite replay (`j-64c75567`) reproduced all seven tables. The archive describes upstream status as of 04:02 UTC. Later PR activity is tracked separately in [the ledger](../../contributions.yaml).
+
+Both [public downloads](https://github.com/queelius/research-records/blob/11af965cc91b8aaf66ff7e4df3a91b59bc199d36/records/wowii-199-pentagons/publication-receipt.json) matched the sealed inputs byte for byte. SHA-256 for the ZIP is `ff4408c14040e312af858fa2d686a767064c7f3b33c25126ab288493b9079905`. The PDF digest appears below.
+
 ## Evidence
 
 The note uses evidence from ledger commit `c470206a3e87685d5a62980bcecbeec0904f4192`.
