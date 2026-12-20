@@ -9,6 +9,8 @@ Let a(r) be the least odd n greater than one such that n − 2ᵏ is not squaref
 
 [Upper.lean](Upper.lean) proves both upper bounds unconditionally. It proves existence of each least element. **Minimality of the displayed witnesses is unknown.** No exhaustive coverage assumption is used.
 
+For a complementary question, [the density table](density/README.md) gives certified intervals for the first 110 failure probabilities. This calculation identifies an apparent transcription error at exponent 13 in Hercher's Table 2. A [separate argument](density/variance.md) bounds the variance of the capped first exponent over blocks of odd inputs.
+
 ## Check the numbers
 
 For N = 5570800711667488571843 the following primes, in order starting at k = 1, satisfy p² ∣ N − 2ᵏ.
