@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <fstream>
 #include <utility>
 #include <vector>
 
@@ -39,6 +40,7 @@ bool connected(Mask s) {
 // pair form a perfect matching before puncturing. Any tree after puncturing is
 // also an induced tree of the original graph.
 struct Search {
+    std::ofstream occupancy;
     Counts c{};
     Counts cap{};
     std::vector<int> order;
@@ -52,6 +54,10 @@ struct Search {
             // must have sum-1 edges, even in the unpunctured graph.
             if (max_edges<sum-1) return;
             ++leaves;
+            if (occupancy.is_open()) {
+                for (int i=0; i<q; ++i) occupancy << (i ? "," : "") << c[i];
+                occupancy << '\n';
+            }
             if (sum>largest) {
                 largest=sum;
             }
@@ -106,9 +112,15 @@ struct Search {
 void require(bool x) { if (!x) std::abort(); }
 }
 
-int main() {
+int main(int argc, char **argv) {
+    require(argc==1 || argc==2);
     Search s;
+    if (argc==2) {
+        s.occupancy.exceptions(std::ios::failbit | std::ios::badbit);
+        s.occupancy.open(argv[1]);
+    }
     for (Mask v=1; v<=all; ++v) s.test(v);
+    if (argc==2) s.occupancy.close();
     std::cout << "connected_supports,potential_supports,nodes,terminal_bounds,max_bound\n"
               << s.supports << ',' << s.possible << ',' << s.nodes << ','
               << s.leaves << ',' << s.largest << std::endl;

@@ -16,6 +16,8 @@ For m ≥ 5 let Q be the folded 5-cube, also called the Clebsch graph. Label its
 
 where t denotes the largest order of an induced tree. It has a Hamiltonian cycle. Since 16m−1 > 3α, it has no 3-coloring and in particular does not map to a pentagon. The member m = 5 gives the example above.
 
+The [exact count](counts.md) of largest induced trees is 123,255 at m = 5. At every m ≥ 6 all 11m largest trees are stars.
+
 ### Facts about the base
 
 Equivalently, label Q by subsets of a five-set identified with their complements. Toggle one coordinate for an edge. Choosing representatives that omit the last coordinate gives the four-bit description. Q is triangle-free. Translate an independent set so it contains the empty set. The other members, written as two-subsets, must be pairwise intersecting. Three or more such pairs either share an element or form the three edges of a triangle. Thus every independent set has size at most five, and the independent sets of size five are precisely the neighborhoods. Each label outside a neighborhood N(q), other than q, has exactly two neighbors in N(q), as is seen by taking q to be the empty set.
@@ -70,6 +72,8 @@ Concatenate the first word and m−1 copies of the second. Use each word's index
 Run `bash replay.sh` with C++20 and Python 3.10 or later. [clebsch.cpp](clebsch.cpp) checks the order bound at m = 5 by enumerating connected label supports and possible occupancies before removing a vertex. It discards any choice forcing a square, a six-cycle on two triples or an impossible edge count. It only uses necessary conditions, so the surviving bounds need not all be attained. Every induced tree of order at least 25 passes these tests. The largest remaining value is 25. See [independent.csv](independent.csv).
 
 [audit.py](audit.py) works on the expanded graphs at m = 5 and 6. It checks triangle-freeness and the cycle directly, computes independence by include/exclude recursion and computes connectivity by augmenting paths for every nonadjacent pair in the vertex-split network. See [graph.csv](graph.csv). The checks ran on cn19.siue under Rackmutt job `j-6a4e631e`. A clean replay in job `j-8d7fc5de` reproduced both tables.
+
+A fresh replay with the maximum-tree counts, job `j-a3456501`, reproduced both tables and the [three types of trees](trees.csv). The count uses the C++ occupancy list and explicit adjacency in [exact.py](exact.py).
 
 ## Related work and scope
 
