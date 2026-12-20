@@ -2,6 +2,11 @@
 
 **Alexander Richard Towell · 20 December 2026 UTC**
 
+The [all-orders argument](subpower.md) gives the stronger
+$E(N)\ll_\epsilon (\log N)^\epsilon$ for every $\epsilon>0$.
+The fixed-order proof below gives an explicit leading constant and
+a short interval on which every label sum has a unique unordered pair.
+
 Let $A_n+iB_n=\prod_{k=1}^n(1+ik)$. Count
 
 $$
