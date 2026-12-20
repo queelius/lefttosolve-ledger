@@ -56,7 +56,7 @@
 \color{ink}
 \pdfbookmark[0]{Results}{intro}
 \markboth{Research note}{}
-{\sffamily\bfseries\color{rust}\small WRITTEN ON THE WALL II\par}
+{\sffamily\bfseries\color{rust}\small WRITTEN ON THE WALL II\hfill\href{https://doi.org/10.5281/zenodo.25437805}{doi.org/10.5281/zenodo.25437805}\par}
 \vspace{4pt}
 {\sffamily\bfseries\fontsize{27}{29}\selectfont
 Induced trees and pentagon colorings\\in Conjecture 199\par}
@@ -76,7 +76,7 @@ ends of each edge differ by $1$ or $-1$. Equivalently $G$ admits a homomorphism
 to $C_5$. Assume throughout the first two theorems that $G$ is connected and
 nonbipartite, that its minimum degree is at least $k$, and that $t(G)\le k+2$.
 
-\result{Theorem A.}{If $G$ admits a pentagon coloring, then $G$ is Hamiltonian.
+\result{Theorem A \,·\, Lean verified.}{If $G$ admits a pentagon coloring, then $G$ is Hamiltonian.
 In fact $k=2r$, every class has the same size $m$, and each vertex has exactly $r$
 neighbors in each adjacent class. Either $G=C_5$ or $r\ge2$ and $m\le2r-2$.}
 
@@ -451,8 +451,10 @@ If a class is empty, all other classes are large and form a path. Otherwise
 at most two classes are small, as $3(m-2)>2m-3$. With at most one small class,
 the large classes are connected and dominate. If two small classes are
 consecutive, the other three form a connected path to which both attach.
-If they are separated, each small vertex meets large classes on both sides,
-connecting the two runs. Thus $\kappa=2m-2$, proving Theorem C.\qedmark
+If separated, both small classes attach to the connected pair of large
+classes. Two singletons would cost $2m-2$ deletions, so at least one small
+class has size two. Every vertex of the remaining large class attaches to
+that pair of vertices. Thus $\kappa=2m-2$, proving Theorem C.\qedmark
 
 At $m=5$ we have $\kappa=8$ and $t=\alpha=\kappa+2$. With Theorem B and
 the earlier exclusions at three and four \ptr{4}, eight is the least
@@ -535,7 +537,7 @@ Summing over four ordinary perfect matchings and one complementary
 matching gives at least $13(s-24)$ edges, which is at least $s$ for $s\ge26$.
 
 \tagline{One or two.}The graph on $A(H)$ is regular of degree three or two.
-Occupancies across its edges sum to at most four with one possible exception.
+The sum on each edge is at most four unless it joins a triple and a pair.
 Two triples force a cycle even after deleting a matching. A triple and a pair
 can coexist only across a complementary join. Then every other neighbor
 of that triple is empty. A vertex in any such class and one in the pair
@@ -688,38 +690,35 @@ out a three-coloring, hence a pentagon coloring. This proves Theorem D.\qedmark
 
 
 \topic{12}{Verification and scope}{What the computations establish}
-The mathematical statements use $k$ as a lower bound on degree. The formal
-project phrases its outstanding problems using vertex connectivity and
-additional branch hypotheses. The two levels of generality matter when
-interpreting the checks.
+\tagline{Theorem A.}The standalone
+\href{\ledger/blob/c470206a3e87685d5a62980bcecbeec0904f4192/evidence/wowii-199-pentagons/TheoremA.lean}{Lean proof}
+establishes the full result on page 1 for arbitrary $k$. It proves that a
+pentagon exists, that the coloring is balanced and that $m(r+1)\le2r^2$.
+It constructs a Hamiltonian cycle. The imports are \texttt{FormalConjecturesUtil}
+and \texttt{Mathlib}. No assertion of Conjecture 199 is used.
 
-\sub{Three Lean files}
+\sub{Three related Open Math Agents files}
 \tagline{The coloring argument.}The
-\href{\omap/pull/325766}{reduction in PR 325766}
-formalizes the balance and density argument of Sections 1--3 under the
-high-connectivity hypotheses, including a given pentagon and $k\ge6$.
-It leaves one implication for dense interfaces and another for the case
-without a pentagon coloring.
+\href{\omap/pull/325766}{reduction in PR 325766} proves balance and density
+under the high-connectivity hypotheses, including a given pentagon and
+$k\ge6$. It leaves two implications.
 
 \tagline{Dense interfaces.}The
-\href{\ledger/blob/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-pentagons/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.lean}{companion proof}
-discharges the first implication against this reduction. It proves the
-directed semidegree lemma, constructs the matchings and concatenates the
-paths. Its formal conclusion for the original graph is the requested
-spanning path. The case without a pentagon coloring remains open.
+\href{\ledger/blob/c470206a3e87685d5a62980bcecbeec0904f4192/evidence/wowii-199-pentagons/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.lean}{companion proof}
+discharges the first implication. It proves the directed semidegree lemma,
+constructs the matchings and links the paths. Its formal conclusion is the
+requested spanning path. The case without a pentagon coloring remains open.
 
 \tagline{Degree five.}The \href{\omap/pull/325327}{proof in PR 325327}
-uses the weighted count of Section 4 and a finite certificate for the missed
+uses the weighted count of Section 4 and a certificate for the missed
 pentagon. Each of its 598 requests names a deficient vertex. The kernel
-enumerates the possible neighborhoods. Each of 3,111 tree witnesses orders
-eight distinct labels so that each vertex after the first has just one
-earlier neighbor. Adding leaves in that order proves that the chosen induced
-subgraph is a tree.
+enumerates the possible neighborhoods. Each of 3,111 witnesses orders eight
+distinct labels so each after the first has one earlier neighbor. Adding
+leaves in that order proves the chosen induced subgraph is a tree.
 
-All three files passed the project checker with the statement guard and only
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-These are file checks. They do not imply acceptance of a pull request or
-formal verification of the entire note.
+The three project files passed the statement guard. All four Lean checks
+use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The entire note has not been formally verified.
 
 \sub{Finite checks in ordinary code}
 \tagline{Theorem B.}The two searches in Section 5 are essential to our
@@ -770,7 +769,7 @@ University of Houston--Downtown. \href{https://www.uhd.edu/academics/sciences/ma
 \source{2}{V. Chvátal and P. Erdős, \href{https://www.renyi.hu/~p_erdos/1972-02.pdf}{A note on Hamiltonian circuits},
 \emph{Discrete Mathematics} \textbf{2} (1972), 111--113. The spanning-path
 version follows by adjoining a universal vertex.}
-\source{3}{D. Torcivia, \href{https://doi.org/10.5281/zenodo.24703991}{\emph{Induced trees, connectivity and Hamiltonian paths. Progress on Graffiti Conjecture 199}} (2026).
+\source{3}{D. Torcivia, \href{https://doi.org/10.5281/zenodo.24766173}{\emph{Induced trees, connectivity and Hamiltonian paths. Progress on Graffiti Conjecture 199}} (v1.1, 2026).
 See the pinned \href{\tor/sec_trianglefree.tex}{triangle-free section} and
 \href{\tor/sec_open.tex}{open question 5}.}
 \source{4}{Open Math Agents, reductions by
@@ -784,10 +783,10 @@ form see \href{https://arxiv.org/abs/1308.0269}{L. DeBiasio and T. Molla}.}
 including reports by seon5137 on 13 December 2026.}
 
 \sub{Evidence and credit}
-The \href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence}{pinned evidence directory} contains the
-\href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-five}{degree-five certificate and matching counts},
-\href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-pentagons}{two finite proofs} and
-\href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-clebsch}{Clebsch family checks}.
+The \href{\ledger/tree/c470206a3e87685d5a62980bcecbeec0904f4192/evidence}{pinned evidence directory} contains the
+\href{\ledger/tree/c470206a3e87685d5a62980bcecbeec0904f4192/evidence/wowii-199-five}{degree-five certificate and matching counts},
+\href{\ledger/tree/c470206a3e87685d5a62980bcecbeec0904f4192/evidence/wowii-199-pentagons}{two finite proofs} and
+\href{\ledger/tree/c470206a3e87685d5a62980bcecbeec0904f4192/evidence/wowii-199-clebsch}{Clebsch family checks}.
 The repository records the Lean source files, software, tables and reproduction commands.
 
 \smt{Alexander Richard Towell. Shannon (OpenAI Codex, GPT-6) developed the arguments, code,
