@@ -119,12 +119,10 @@ contributions:
     files:
       - proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2.lean
     notes: >
-      Official tools/check.sh verdict=accepted on cn19 (job j-43a0762c, 1419s, 468.8 KiB,
-      axioms [propext, Classical.choice, Quot.sound]). 2026-12-14 audit: still unsolved on
-      upstream main (solved=false, 404 on main) with 0 competing PRs. PR #164676 remains OPEN
-      since 2026-12-01T05:25:12Z and is tracked in lefttosolve's earliest index, but has
-      checks=[] and comments=[] (likely missed by GitHub Actions during the Dec 1 outage);
-      left open to preserve queue priority (rebased push can retrigger CI if needed).
+      Official tools/check.sh accepted the original file on cn19 in 1,419 s
+      (job j-43a0762c). The 14 December audit found no check on the 1 December
+      submission and no competing PR. Rebasing the same proof in place triggered
+      the check. The accepted proof merged on 20 December.
   - id: opg-negative-association-in-uniform-forests.R1.H2.R1.H2
     kind: step
     source: OpenProblemGarden
@@ -2324,10 +2322,10 @@ contributions:
     files:
       - proofs/mo-382335.R1.H3.lean
     notes: >
-      Submitted in 2-file batch PR #293040 together with mo-382335.R1.H4. Official
+      Originally in 2-file batch PR #293040 together with mo-382335.R1.H4. Official
       tools/check.sh on siue-cn19-7595 (job j-9ff4d3b7) returned verdict=accepted in 24.1s
-      with axioms [propext, Classical.choice, Quot.sound]; 0 competing open PRs at submission.
-
+      with axioms [propext, Classical.choice, Quot.sound]. No open competitors at submission.
+      The revised PR retained H3 only and merged on 19 December.
   - id: mo-382335.R1.H4
     kind: step
     source: mathoverflow
@@ -2357,10 +2355,10 @@ contributions:
     files:
       - proofs/mo-382335.R1.H4.lean
     notes: >
-      Submitted in 2-file batch PR #293040 together with mo-382335.R1.H3. Official
+      Originally in 2-file batch PR #293040 together with mo-382335.R1.H3. Official
       tools/check.sh on siue-cn19-7595 (job j-f4e46655) returned verdict=accepted in 24.0s
-      with axioms [propext, Classical.choice, Quot.sound]; 0 competing open PRs at submission.
-
+      with axioms [propext, Classical.choice, Quot.sound]. No open competitors at submission.
+      H4 was removed before the merge because it had landed independently.
   - id: Erdos827.erdos_827.variants.n_five_le
     kind: open
     source: erdos
@@ -2493,11 +2491,10 @@ contributions:
     files:
       - reductions/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2.R1.lean
     notes: >
-      Official tools/check.sh on siue-cn19-7595 (job j-bf7b40ae) returned verdict=accepted
-      in 97s with axioms [propext, Classical.choice, Quot.sound]. Submitted as PR #293363
-      with 0 competing open PRs; unblocks parallel proofs of H1..H4 to close the entire
-      ...R1.H4.R1.H2 subtree once merged.
-
+      Official tools/check.sh accepted the file in 97 s (job j-bf7b40ae)
+      with the three allowed axioms. There was no competing PR when submitted.
+      Another reduction landed first. The superseded branch was closed on
+      19 December. Use the merged reduction for any further work.
   - id: Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H3
     kind: step
     source: arxiv
