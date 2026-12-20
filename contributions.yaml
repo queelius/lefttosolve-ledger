@@ -2718,3 +2718,35 @@ contributions:
       until each branch contains an induced eight-vertex tree. Builds on
       @selius-lab’s parent reduction and @seon5137’s desk observation.
       See evidence/wowii-199-five. The parent conjecture remains open.
+
+  - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1
+    kind: reduction
+    source: FormalConjectures
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/lagarias-rh-red-3-1220
+    branch_commit: 14195421cf5547fcd331ab1d50f4509a27ce0b4c
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/325352
+    pr_number: 325352
+    submitted_at: "2026-12-20T01:04:23Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50562834820
+    sha256: 02bf041c09fa897531c7b15535ef4253c62332f9140c51fe3cbcbf86f758320f
+    bytes: 5567
+    lines: 121
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-158b9f1b
+    compile_time_sec: 9.74
+    agent: codex
+    model: gpt-6
+    method: >
+      The local exponent tests imply 4620 divides m, hence m ≥ 9240.
+      Recover the prime product and log identities, then apply the two
+      Robin bounds separated at log n = 74500.
+    files:
+      - reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.lean
+    notes: >
+      Known mathematics. Both bounds remain explicit hypotheses, the large
+      range assuming RH. Uses The-PotatoKing’s sibling arithmetic (a8f1e1c7b0ee)
+      and the cutoffs from Jonas Whidden’s Robin1984 v1.3.0 (b359826e62c5).
+      PR #211350 works on the separate H4.R2 branch.
