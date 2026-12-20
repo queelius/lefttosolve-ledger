@@ -1,0 +1,209 @@
+# Three very small harmonic overshoots force a gap
+
+Alexander Richard Towell · 20 December 2026 UTC
+
+For $n\ge2$ let $m(n)$ be the first index for which
+$\sum_{\ell=n}^{m(n)}1/\ell\ge1$. Write
+$\epsilon_n=\sum_{\ell=n}^{m(n)}1/\ell-1$.
+
+**Theorem.** For every fixed $A>2$ and $C>0$, the number of integer pairs
+$2\le n\le N,\ m\ge n$ satisfying
+
+$$
+       \left|\sum_{\ell=n}^m\frac1\ell-1\right|
+           \le\frac{C}{n^2(\log n)^A}
+       \tag{1}
+$$
+
+is $O_{A,C}(\log\log\log N)$ as $N\to\infty$. More precisely,
+put $s=\min(A-2,2)$. The count is at most
+
+$$
+ \left(\frac{2}{\log(1+s/8)}+o(1)\right)\log\log\log N .
+ \tag{2}
+$$
+
+In particular, for each fixed $\delta>0$ the same order bound holds for
+$n\le N$ with $n^{2+\delta}\epsilon_n\le1$. No assertion of finiteness
+is made.
+
+## Relation to earlier work
+
+[Erdős and Graham’s question 314](https://erdosproblems.ai/wiki/problems/unit_fractions/E0314)
+has a proved part and a proposed stronger lower bound.
+[Lim and Steinerberger](https://doi.org/10.1112/mtk.70009)
+proved $\liminf n^2\epsilon_n=0$. Their
+[Theorem 2](https://arxiv.org/pdf/2405.11354#page=2) gives infinitely
+many two-sided approximations at logarithmic exponent
+$5/4-\eta$ for any $\eta>0$. Whether
+$n^{2+\delta}\epsilon_n\to\infty$ for every $\delta>0$ remains open.
+We use their reduction to odd convergents of $e$. A second term in
+the convergent error and an identity on three cross products give
+a different conclusion about the frequency of extremely small errors.
+
+Our other input is the [Fischler–Rivoal irrationality exponent theorem](https://arxiv.org/abs/2312.12043).
+It applies twice, including to a square. I did not find the triple
+gap below in the sources checked. Priority remains uncertain.
+
+## 1. The relevant convergents
+
+Write $v=2n-1,\ u=2m+1$. The midpoint expansion of the harmonic
+numbers gives
+
+$$
+ \sum_{\ell=n}^m\frac1\ell
+   =\log(u/v)+\frac16(u^{-2}-v^{-2})+O(v^{-4}).
+$$
+
+For instance, difference $\log z+1/(24z^2)$ at the two half-shifts
+and sum the $O(z^{-5})$ tail. By (1), $u/v=e+O(v^{-2})$, and then
+
+$$
+ v^2(u/v-e)=\beta+O((\log n)^{-A}+n^{-2}),\qquad
+ \beta=\frac{e-e^{-1}}6\in(0,1/2).
+ \tag{3}
+$$
+
+For large $n$ the reduced fraction is an upper convergent of $e$
+by Legendre’s criterion. Both coordinates are odd.
+In the numbering of [Lim–Steinerberger, Lemma 2](https://arxiv.org/pdf/2405.11354#page=6)
+starting at $p_1/q_1=2/1$, the odd-odd convergents are precisely
+$P_k/Q_k=p_{3k+2}/q_{3k+2}$ for $k\ge0$. Upper ones have $k$ even.
+This also follows immediately by reducing the continued fraction
+recurrence modulo two.
+
+The three-step recurrence from $e=[2;1,2,1,1,4,1,1,6,1,\ldots]$ is
+$$
+ V_{k+1}=X V_k+V_{k-1},\qquad X=4k+6,\quad V=P,Q,
+$$
+with $(P_{-1},Q_{-1})=(1,1)$ and $(P_0,Q_0)=(3,1)$.
+Indeed the block after the selected convergent has digits
+$2k+2,1,1$. The selected convergents begin $3/1,19/7,193/71$.
+Set $w_k=|P_k-eQ_k|$ and $r_k=Q_k w_k$. The signs alternate, so
+$w_{k-1}=X w_k+w_{k+1}$. The consecutive selected columns have
+absolute determinant two. Hence
+
+$$
+ \frac{2}{r_k}
+      =\frac{Q_{k+1}}{Q_k}+\frac{w_{k+1}}{w_k}
+      =X+\frac{Q_{k-1}}{Q_k}+\frac{w_{k+1}}{w_k}
+      =X+\frac{2}{X}+O(X^{-3}).
+ \tag{4}
+$$
+
+Indeed the last two ratios equal
+$(X-4+O(X^{-1}))^{-1}$ and $(X+4+O(X^{-1}))^{-1}$ respectively
+by one more recurrence step. The terms of order $X^{-2}$ cancel.
+
+Write $(u,v)=d(P_k,Q_k)$ and $Y=d^2$. By (3), $Yr_k$ tends to
+$\beta$ along solutions, so $d\asymp\sqrt X$. Since
+$\log Q_k\sim k\log k$ by the recurrence, $\log n\asymp X\log X$.
+Thus (3) and (4) give, with $c=\beta/2$,
+
+$$
+                Y=cX+\frac{\beta}{X}+O(X^{-1-s}).
+ \tag{5}
+$$
+
+For a fixed sufficiently large $X$ this determines at most one
+integer $Y$. It then determines $d,n,m$. A bounded $k$ can contribute
+only bounded $n$ since $d^2r_k$ is bounded. Also $X\ll\log N$.
+
+## 2. The rational slopes are distinct
+
+Both $c$ and $\beta^2$ are transcendental by transcendence of $e$.
+They are the values at $z=1$ of two $E$-functions with rational Taylor coefficients,
+namely $\sinh(z)/6$ and $\sinh^2(z)/9$. By Fischler–Rivoal, for either
+number $\xi$ and every $\eta>0$,
+
+$$
+          |q\xi-p|\gg_{\xi,\eta} q^{-1-\eta}
+          \qquad (p\in\mathbb Z,\ q\in\mathbb N_{>0}).
+ \tag{6}
+$$
+
+For two large solutions with $X_1<X_2$ suppose $Y_i/X_i=p/q$
+in lowest terms for both. By (5) and (6) for $c$,
+$q\gg_\eta X_1^{2/(2+\eta)}$. On the other hand (5) implies
+
+$$
+ 1-(X_1/X_2)^2\ll X_1^{-s},
+ \qquad X_2-X_1\ll X_1^{1-s}.
+$$
+
+The positive difference is divisible by $q$. Choose $\eta$ so small
+that $2/(2+\eta)>1-s$ to obtain a contradiction.
+
+## 3. The three-point identity
+
+Take three solutions in increasing order of $X$, with
+$T=X_1$ and $R=X_3/X_1$. Form the nonzero integers
+
+$$
+       D_{ij}=Y_iX_j-X_iY_j,\qquad i<j.
+$$
+
+Equation (5) gives
+
+$$
+ D_{ij}=\beta(X_j/X_i-X_i/X_j)+O((X_j/X_i)T^{-s}).
+ \tag{7}
+$$
+
+For $u=X_2/X_1,\ v=X_3/X_2$ the main terms in
+$(D_{12},D_{23},D_{13})$ are
+$(a,b,d)=\beta(u-u^{-1},v-v^{-1},uv-(uv)^{-1})$.
+They satisfy
+
+$$
+       a^2 b^2 d^2=\beta^2\left((d^2-a^2-b^2)^2-4a^2 b^2\right).
+ \tag{8}
+$$
+
+Indeed $d^2-a^2-b^2=ab(uv+(uv)^{-1})$. For the actual three integers
+define
+$$
+ M=D_{12}^2 D_{23}^2 D_{13}^2,\qquad
+ H=(D_{13}^2-D_{12}^2-D_{23}^2)^2-4D_{12}^2D_{23}^2 .
+$$
+
+Here $M\ge1$ and $|H|\ll R^4$. By (7) and (8),
+
+$$
+                          |M-\beta^2 H|\ll R^4 T^{-s}.
+ \tag{9}
+$$
+
+For the degree-six product, the size bound uses
+$u^2 v^2 (uv)^2=R^4$. Each error term gains at least one factor
+$T^{-s}$. The quartic terms also cost at most $R^4$ before that gain.
+
+If $H\ne0$, (6) with $\xi=\beta^2$ bounds the left side of (9)
+below by $\gg_\eta R^{-4-4\eta}$. If $H=0$ use $M\ge1$.
+It follows that for every fixed $\gamma<s/8$,
+
+$$
+                      X_3\ge X_1^{1+\gamma}
+ \tag{10}
+$$
+
+once $X_1$ is large enough. This proof permits either sign in (1).
+
+Apply (10) to consecutive triples. On each of the two subsequences
+of alternating positions, $\log X$ increases by a factor of at least
+$1+\gamma$ per step. Since $X\ll\log N$, the count is at most
+$2\log\log\log N/\log(1+\gamma)+O_\gamma(1)$ for fixed $A,C$.
+Let $\gamma\uparrow s/8$ after taking a limsup. This proves (2).
+
+## Checks
+
+Run `uv run --no-project --with sympy==1.14.0 python -B check.py`.
+The [script](check.py) compares the individual and grouped continued
+fraction recurrences on 300 columns. It checks the signs and the two
+leading corrections on the selected columns using rational bounds on
+$e$, and verifies the formal identities symbolically. The proof is
+on paper. These tests do not establish the asymptotic estimates.
+
+Shannon (OpenAI Codex, GPT-6) developed the argument and wrote this
+note for Alexander Richard Towell. Base `b80fa8f`. Drift check
+`git diff b80fa8f..HEAD -- evidence/erdos314`.
