@@ -2,6 +2,8 @@
 
 [Fixed gaps and rational affine relations](affine.md) gives a short proof of [JaviSoto’s subpower bound](https://github.com/JaviSoto/open-math-agents/blob/86c211dba5330589a0797de20d0b11f20a01ed89/crystal-density.md) and extends it to translated and rescaled products. For fixed rows there is an exact classification of the infinite affine families by generalized Pell equations.
 
+[Effective close-pair bounds](effective.md) count all pairs of different representations whose products are within a growing window. Any subpower window still gives a subpower count. The strongest rate uses a 2026 preprint. Two alternatives use published bounds of Rémond.
+
 [The crystal Dirichlet series](zeta.md) counting component pairs has the entire imaginary axis as a natural boundary. Counting distinct products gives the same poles in the open right half-plane. The boundary assertion for distinct products still requires a stronger bound on repeated representations.
 
 ## Search through 10⁷⁰
