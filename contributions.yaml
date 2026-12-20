@@ -3159,10 +3159,14 @@ contributions:
     outcome: pr_open
     status: pr_open
     branch: queelius:oma/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.H1
-    branch_commit: c28a87d26fdab5584dcf753b7c98b18ebb934bc5
+    branch_commit: 5c4cfe17cd7f5b6faecb5cb92cef003ee284dcd7
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326504
     pr_number: 326504
     submitted_at: "2026-12-20T05:11:11Z"
+    submitted_commit: c28a87d26fdab5584dcf753b7c98b18ebb934bc5
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50587317912
+    check_verdict: accepted
+    points: 2
     prerequisite: reductions/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.lean
     proof_chars: 317501
     sha256: 6fcfbf5f7f2eefaa1034089f55cd1e83918cb3d7c26b8750e5a36c699d7089e4
