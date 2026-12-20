@@ -355,7 +355,10 @@ and its predecessor.
 [A reverse computation](fibers.md) verified every rank and term in the
 large transcript. It recovers the digits from the high end and compares
 the same decimal hashes. The same construction gives exact histograms
-for the oscillating part of the ordinary count.
+for the oscillating part of the ordinary count. The [Bessel formula](bessel.md) reduces
+two such histograms to one scalar recurrence. It yields a
+[local estimate with a conditional phase law](tilt.md) for the
+integer in (5), including deviations proportional to $K$.
 
 ### Prior work
 

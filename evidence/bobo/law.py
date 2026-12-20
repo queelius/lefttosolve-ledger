@@ -77,6 +77,17 @@ def direct(j: int, law: Histograms) -> int:
     for even in range(2, cut, 2):
         h = even * p0 // q0
         regular += h - (even - 1) * p0 // q0
+        # Recover the same integer from the phase only (Section 6 in tilt.md).
+        phase = even * p0 % q0
+        z = bit = 0
+        for step, (p, _) in enumerate(cf):
+            digit = -(-phase // p)
+            phase = digit * p - phase
+            bit ^= digit % 2
+            z += (-1) ** step * bit
+            if phase == 0 and bit == 0:
+                break
+        assert z == 2 * regular - h
         pos = h
         for p, q in cf[1:j]:
             pos = pos * p // q
