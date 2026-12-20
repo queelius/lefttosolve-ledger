@@ -6,6 +6,8 @@ Among odd positive integers let $D_r$ be the limiting fraction for which none of
 
 [All 110 rows](densities.csv) give $D_r$, the density $D_{r-1}-D_r$ of first success at $r$, and the density $(D_{r-1}+D_r)/2$ of failure for **every** exponent from zero through $r-1$. Values are rounded to 18 significant figures. [The enclosures](intervals.csv) give rigorous lower and upper endpoints as integer multiples of $2^{-2304}$.
 
+[All 6,215 probabilities by number of successful exponents](counts.md) are available with a separate calculation and moment checks. At length 110 the four local maxima occur at 84, 97, 102 and 107 successes.
+
 | Positive powers tried | Density of no success |
 |---:|---:|
 | 1 | $1.89430530861297828\cdot10^{-1}$ |
