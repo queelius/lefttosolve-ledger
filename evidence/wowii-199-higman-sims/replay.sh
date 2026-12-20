@@ -29,3 +29,16 @@ with TemporaryDirectory() as work:
         raise ValueError("accepted an incompatible matching group")
 print("Verified the witnesses and rejected the invalid matching group.")
 PY
+python3 maxima.py | cmp maxima.json -
+case "${1:-quick}" in
+    quick) ;;
+    full)
+        work=$(mktemp -d)
+        trap 'rm -rf -- "$work"' EXIT
+        g++ -std=c++20 -O3 -march=native -Wall -Wextra -Wpedantic -Werror audit.cpp -o "$work/audit"
+        python3 check.py --neighborhoods | "$work/audit" >"$work/census.csv"
+        cmp census.csv "$work/census.csv"
+        echo "Reproduced the independent set counts, covers and lifted tree counts."
+        ;;
+    *) exit 2 ;;
+esac

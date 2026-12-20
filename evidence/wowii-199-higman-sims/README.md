@@ -28,7 +28,7 @@ In particular $\alpha-\kappa=m-1$ is unbounded, and $t\le\kappa+2$. For $m\ge5$ 
 | 5 | 500 | 106 | 110 | 107 | A star |
 | 7 | 700 | 148 | 154 | 149 | A star |
 
-The [tree argument](tree.md) proves the order bound using common-neighbor counts and a short matching certificate. The [direct checks](witness.csv) give independent finite examples of both kinds of tree. The two checks serve different purposes.
+The [tree argument](tree.md) proves the order bound using common-neighbor counts and a short matching certificate. The [direct checks](witness.csv) give independent finite examples of both kinds of tree. A [classification and a separate enumeration](counts.md) give **10,030,554** largest trees at $m=3$ and **54,757,776** at $m=4$. For $m\ge5$ there are exactly $100m$.
 
 ## A small certificate for the base
 
@@ -70,11 +70,13 @@ For the Hamiltonian cycle follow the word in the certificate at index zero, then
 
 ## Reproduction
 
-Use Python 3.10 or newer. From this directory the following checks take about a second on a recent laptop.
+Use Python 3.10 or newer. From this directory the following checks take a few seconds on a recent laptop.
 
 ~~~bash
 bash replay.sh
 ~~~
+
+The optional full audit, `bash replay.sh full`, also requires Bash, GNU coreutils and a C++20 compiler with unsigned 128-bit integers. It checks [every large label set](census.csv) and reproduces the counts of the largest trees. It takes about ten seconds on a single compute core.
 
 To export the order-300 graph and a Hamiltonian cycle as integer lists, use
 
