@@ -32,6 +32,23 @@ def harmonic(limit: int) -> Iterator[tuple[int, bool]]:
         value -= Fraction(1, n)
 
 
+def phase_identities(limit: int) -> None:
+    """Test the boundary shifts, including a split just beyond the cutoff."""
+    e = sum((Fraction(1, factorial(i)) for i in range(30)), Fraction())
+    d, beta = (3 - e) / 2, 7 * e - 19
+    first = [i * e % 1 for i in range(1, 8)]
+    second = [(i * e + beta / 2) % 1 for i in range(-3, 1)]
+    for n in itertools.chain(range(1, limit + 1), range(9039, 9050)):
+        a = count(n)
+        split = count(n + 4).exceptional
+        f = (2 * n * d) % 1
+        z = 2 * (a.total - a.exceptional) - (2 * n * d // 1)
+        u, v = sum(f > r for r in first), sum(f > r for r in second)
+        assert 2 * (a.four - split) - beta * n == z + 7 * f - 2 * v
+        assert 2 * (a.seven - a.exceptional - (d - beta) * n) == z - 15 * f + 2 * u
+        assert beta * n - 2 * (a.eleven + split) == z - 7 * f + 2 * (u - v)
+
+
 def compare(limit: int) -> None:
     starts = list(harmonic(limit + 11))
     gaps = {
@@ -106,6 +123,7 @@ def main() -> None:
     args = parser.parse_args()
     margins()
     compare(1100)
+    phase_identities(1100)
     published = count(5_000_000)
     assert published == Counts(704298, 2, 69935, 564434, 69929)
     print("Clancy and Kifowit, Table 2", published)

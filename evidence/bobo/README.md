@@ -359,6 +359,11 @@ for the oscillating part of the ordinary count. The [Bessel formula](bessel.md) 
 two such histograms to one scalar recurrence. It yields a
 [local estimate with a conditional phase law](tilt.md) for the
 integer in (5), including deviations proportional to $K$.
+[The laws of the four counts](law.md) depend on where the cutoff
+falls in the exceptional staircase. Ordinary Gaussian fluctuations
+combine with an explicit shift. Sampling by rank leaves a periodic
+local factor, and sampling with weights $1/N$ gives a single
+nonnormal law after subtracting the leading exceptional count.
 
 ### Prior work
 
