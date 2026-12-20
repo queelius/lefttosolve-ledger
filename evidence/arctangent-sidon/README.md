@@ -7,6 +7,11 @@ $E(N)\ll_\epsilon (\log N)^\epsilon$ for every $\epsilon>0$.
 The fixed-order proof below gives an explicit leading constant and
 a short interval on which every label sum has a unique unordered pair.
 
+The [height calculation](height.md) identifies the linear term
+in the logarithm of Ono’s squarefree kernel. The loss relative to
+the logarithm of $\mathrm{lcm}_{k\le n}(1+k^2)$ is
+$n\log(\pi/2)+o(n)$.
+
 Let $A_n+iB_n=\prod_{k=1}^n(1+ik)$. Count
 
 $$
