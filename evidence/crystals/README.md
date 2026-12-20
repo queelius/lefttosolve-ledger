@@ -2,6 +2,8 @@
 
 [Fixed gaps and rational affine relations](affine.md) gives a short proof of [JaviSoto’s subpower bound](https://github.com/JaviSoto/open-math-agents/blob/86c211dba5330589a0797de20d0b11f20a01ed89/crystal-density.md) and extends it to translated and rescaled products. For fixed rows there is an exact classification of the infinite affine families by generalized Pell equations.
 
+[The crystal Dirichlet series](zeta.md) counting component pairs has the entire imaginary axis as a natural boundary. Counting distinct products gives the same poles in the open right half-plane. The boundary assertion for distinct products still requires a stronger bound on repeated representations.
+
 ## Search through 10⁷⁰
 
 The search found **no collision involving a sparse pair** among 75,794,085,388,078 such pairs with product at most 10⁷⁰. This is finite computational evidence for [R3.H3](https://github.com/lefttosolve2/open-math-agents/blob/a28ff7d0ca92652c2869054b28d12d2085284f2c/reductions/Arxiv.1601.03081.crystals_components_unique.R3.lean#L41-L45). It leaves the unbounded conjecture open. No Lean certificate for this range is claimed.
