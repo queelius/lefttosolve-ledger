@@ -1,76 +1,91 @@
-# A 127-bit integer with first squarefree remainder at exponent 26
+# Long runs of nonsquarefree remainders below 2¹²⁸
 
 Alexander Richard Towell · 20 December 2026 · [Research record](https://queelius.github.io/research-records/records/erdos11-shifts128/)
 
-Let **N = 118243799041057426178634083173305874841**. The integer N is odd and squarefree. Subtract a single power of two from N. The first exponent leaving a positive squarefree remainder is **26**, whether the exponents begin at 0 or at 1.
+Subtract 2ᵏ from a fixed positive integer n, starting at k = 0. The **first success** is the least exponent leaving a positive squarefree integer. Four self-contained Lean files establish the exact first successes below. All four inputs also fail at exponent zero, so starting at k = 1 gives the same first success.
 
-This gives a certified run of 25 in [the proposed OneBetter benchmark](https://github.com/beatarxiv/beatarxiv/pull/144). The score counts positive exponents. In the convention of [OEIS A377587](https://oeis.org/A377587) it proves the upper bound **a(25) ≤ N**. Neither optimality under the 128-bit cap nor minimality for a(25) has been established. The example has a squarefree representation, so it does not refute [Erdős problem 11](https://www.erdosproblems.com/11).
+| Input n | Condition proved | First success | Proof | Divisors |
+|---:|:---|---:|:---|:---|
+| 89796655434089388190762012458034636229 | prime | 26 | [Prime25](Prime25.lean) | [p25](p25.json) |
+| 118243799041057426178634083173305874841 | squarefree | 26 | [Shifts25](Shifts25.lean) | [w25](w25.json) |
+| 186029201389631469777907725060177639451 | prime ≡ 7 (mod 36) | 24 | [Mod7Prime23](Mod7Prime23.lean) | [mod7_23](mod7_23.json) |
+| 55835018175591805415395492582985737051 | prime ≡ 7 (mod 36) | 21 | [Mod7Prime20](Mod7Prime20.lean) | [mod7_20](mod7_20.json) |
 
-## A short certificate
+The first row gives **a(25) ≤ 89796655434089388190762012458034636229** for [OEIS A377587](https://oeis.org/A377587). Its input is 127 bits. The second row was the [first disclosure](https://github.com/queelius/lefttosolve-ledger/tree/df9264afc4306007c26f4b0034b4d57ef632d070/evidence/erdos11-shifts128). Both score 25 on the [positive-exponent benchmark](https://github.com/beatarxiv/beatarxiv/pull/144). The third row scores 24 on the [separate prime benchmark](https://github.com/beatarxiv/beatarxiv/pull/146), which includes exponent zero and restricts the residue class. No optimality or minimality is claimed. All four examples eventually succeed. They do not refute [Erdős problem 11](https://www.erdosproblems.com/11).
 
-For k = 0 through 25 in order, the following d satisfy d² ∣ N − 2ᵏ.
+## How to check the arithmetic
 
-    2  3  7  89  5  31  59  3  53  29  11  43  41  3  47  61  13  23  37  3  17  19  67  7  5  3
+For the first and third rows the following entries d satisfy d² ∣ n − 2ᵏ in order, starting at k = 0.
 
-The [JSON witness](w25.json) omits the leading 2. A direct check with Python 3 is
+    2  3  5  7  73  23  101  3  19  43  17  11  29  3  31  13  59  47  37  3  53  67  5  41  7  3
+    5  43  7  113  3  23  83  37  31  11  3  61  53  17  29  19  3  47  59  41  5  13  3  7
 
-```python
+In each JSON file the array begins with exponent 1. The divisor for exponent zero defaults to 2 unless the file supplies a different one. Run the following in this directory to check all four prefixes.
+
+~~~python
 import json
 from pathlib import Path
 
-w = json.loads(Path("w25.json").read_text())
-n = int(w["n"])
-ds = [2, *map(int, w["divisors"])]
-print(n.bit_length() == 127 and n % 2 == 1 and len(ds) == 26 and
-      all(d > 1 and n > 2**k and (n - 2**k) % (d*d) == 0
-          for k, d in enumerate(ds)))
-```
+for file in ["p25", "w25", "mod7_23", "mod7_20"]:
+    w = json.loads(Path(file + ".json").read_text())
+    n = int(w["n"])
+    ds = [int(w.get("zero_divisor", 2)), *map(int, w["divisors"])]
+    print(file, len(ds), 1 < n < 2**128 and n % 2 == 1 and
+          all(d > 1 and n > 2**k and (n - 2**k) % (d*d) == 0
+              for k, d in enumerate(ds)))
+~~~
 
-For the positive result and the check on N itself, the factorizations are
+For the same two rows, the first positive squarefree remainders factor as follows.
 
-    N − 2²⁶ = 7 · 19751 · 138640273 · 6168816344117566521060857
-    N       = 73 · 479 · 184081787 · 18370000980225672665460029
+    n₁ − 2²⁶ = 5 · 17 · 19 · 1063 · 171491 · 63852141329 · 4776805640561743
+    n₃ − 2²⁴ = 3 · 5 · 3907 · 815831 · 321831309203 · 12089767690390699
 
-[Shifts25.lean](Shifts25.lean) proves the primality of the factors, the two squarefreeness claims, and the entire exclusion list. The proof uses Mathlib's Lucas primality criterion and kernel evaluation. It also proves that each set of eligible odd integers has a least member bounded by N for every r ≤ 25. The proof is self-contained over Mathlib. Its square-divisor and primality lemmas adapt the [earlier Lean certificates](https://github.com/queelius/lefttosolve-ledger/blob/b39d7508801de8b15997f8918ecaa03ea83f48ba/evidence/erdos11-a377587/Upper.lean).
+The Lean proofs use Mathlib's Lucas primality criterion and kernel evaluation to check the factors. They prove positivity and nonsquarefreeness throughout each prefix and squarefreeness at the first successful exponent. They also prove existence of a least odd witness bounded by the input for each shorter positive prefix. The proofs adapt the [earlier Lean lemmas](https://github.com/queelius/lefttosolve-ledger/blob/b39d7508801de8b15997f8918ecaa03ea83f48ba/evidence/erdos11-a377587/Upper.lean).
 
-## Search and evidence
+## Discovery and scope
 
-The orders of 2 modulo 9, 25 and 49 are 6, 20 and 21. In the successful case, assign the respective primes 3, 5 and 7 to the residue classes starting at shifts 1, 4 and 2. The three classes cover nine of the 25 positions. Assign the remaining 16 positions distinct primes larger than 7.
+The orders of 2 modulo 9, 25 and 49 are 6, 20 and 21. To produce a run through exponent 25, fix the three residue classes beginning at 1, 2 and 3 respectively for the first row, or 1, 4 and 2 for the second. This covers nine positions. Assign the remaining 16 positions distinct primes greater than 7.
 
-Let M be twice the product of the squares of the distinct primes. For each modulus q use residue b = 2ᵏ mod q, with b = 1 for q = 2. Write t for b times the inverse of M/q modulo q, reduced modulo q. The positive CRT solution divided by M is the fractional part of the sum of t/q. Each free term depends on an assigned prime and exponent. Split the primes into two groups of eight. For each split of the positions, join the permutation sums of the two groups near an integer.
+Let M be twice the product of the squares of the distinct odd primes. For each modulus q use residue b = 2ᵏ mod q, with b = 1 for q = 2. Let t be b times the inverse of M/q modulo q, reduced modulo q. The least positive CRT solution divided by M is the fractional part of the sum of t/q. Each free term depends on a prime and an exponent. Split the primes into two groups of eight. For each split of the positions, join permutation sums near an integer.
 
-[The filter](permute.cpp) retains one value per hash bucket and uses 64-bit approximations. Collisions, overwrites and rounding can lose solutions. For every retained candidate [the decoder](decode.py) reconstructs the odd representative with exact integers and checks all divisibilities. No completeness or lower bound follows from these trials.
+[The first filter](permute.cpp) retains one entry per hash bucket and uses 64-bit approximations. Collisions, overwrites and rounding can lose solutions. [The decoder](decode.py) independently reconstructs retained candidates with exact integers. Some trial outputs exceed the benchmark cap. The two recorded runs below give constructive **upper bounds**. No lower bound follows from either search.
 
-[The recorded trials](run1/) cover 60 assignments of repeat classes and prime sets for r = 21, eight for r = 23 and 64 for r = 25. The least observed integer in each file gives the following **upper bounds**. Each row is a constructive certificate. The shorter runs can be checked by integer arithmetic in [check.py](check.py). The supplied Lean certificate concerns N.
+| Positive shifts | [First run](run1/) | [Second run](run2/) | Smallest n in these files |
+|---:|---:|---:|---:|
+| 21 | [60](run1/r21.jsonl) | [420](run2/r21.jsonl) | 150992685305416731216790016436127 |
+| 23 | [8](run1/r23.jsonl) | [376](run2/r23.jsonl) | 168681166678877923028076444787653733 |
+| 25 | [64](run1/r25.jsonl) | [160](run2/r25.jsonl) | 89796655434089388190762012458034636229 |
 
-| r | Upper bound on a(r) | Trial data |
-|---:|---:|---|
-| 21 | 2480923840360173938927401859191777 | [r21](run1/r21.jsonl) |
-| 23 | 3556228673342869624667526270771157483 | [r23](run1/r23.jsonl) |
-| 25 | 118243799041057426178634083173305874841 | [r25](run1/r25.jsonl) |
+The two runs use successive ranges of prime supports ranked by product. Rows store a zero-based trial index, a support rank, the three start positions, an approximate filter score, n as a string and a divisor list beginning at exponent 1. Only the last two fields are needed for checking a positive run. The filter score has no role in either benchmark.
 
-Rows give a zero-based trial index, prime-set rank by increasing product, the three start positions, an approximate filter score, n as a decimal string and the divisor list from exponent 1. Only the last two fields are needed for checking a run. The filter score is unrelated to the OneBetter score.
+For the special primes, fix n ≡ 3 (mod 4) and give prime 3 the shifts k ≡ 4 (mod 6), so n ≡ 7 (mod 36). Include exponent zero. The [first search](residue.py) with [zero.cpp](zero.cpp) found the 21-shift example. A [second filter](extend.cpp) keeps all entries in each bucket, places fourteen small primes and reserves a few positions for later. For the 24-shift example use starts 4, 0, 2. Place seven small primes on each side and try unused primes above 61 and below 10000 at exponents 3 and 6. The two squares 113² and 83² finish the prefix. [The search](extend.py) screens candidates with modular powers. A passing screen is only a lead for the independent primality proof.
 
 ## Replay
 
-Use Python 3.10 or newer and GNU C++20. Run `python3 check.py` in this directory to replay all 132 integer certificates. For a full check in a clean scratch copy, set `OMA_FC` to a prepared [Formal Conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) with Lean 4.33.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Run `bash replay.sh`. It reconstructs the 132 records, repeats both trials for prime-set rank 10, compares the JSON lines byte for byte, checks five Lean axiom reports and replays the compiled module with `leanchecker`.
+Use Python 3.10 or newer and GNU C++20. Run `python3 check.py` to check all 1,088 trial rows and the four prefixes. For the full replay in a fresh copy, set `OMA_FC` to a prepared [Formal Conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) with Lean 4.33.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Run `bash replay.sh`. The replay rebuilds both filters used for the 25- and 24-shift examples, reruns both 25-shift supports at ranks 10 and 80, and reproduces the two special primes. It checks 20 Lean axiom reports and replays all four compiled modules with `leanchecker`.
 
-The search for the two rank-10 cases takes about twenty seconds on one CPU. To regenerate the whole first run instead, use a fresh directory containing these sources and run
+[Replay output](checks/replay.txt) · [Diagnostics and reproduced rows](checks/). The replay process exited successfully on 20 December 2026 UTC. A wildcard in the output collection request prevented automatic retrieval. The individual output files were recovered unchanged from that run and rechecked. All Lean declarations cited here use only subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
-```sh
+To regenerate the full two runs separately, start in a fresh directory containing the source files and use
+
+~~~sh
 g++ -std=c++20 -O3 -Wall -Wextra -Werror permute.cpp -o permute
-python3 plan.py 21 0 4 r21.jsonl
-python3 plan.py 23 0 4 r23.jsonl
-python3 plan.py 25 0 32 r25.jsonl
-for k in 21 23 25; do cmp "r$k.jsonl" "run1/r$k.jsonl"; done
-```
+python3 plan.py 21 0 4 first21.jsonl
+python3 plan.py 23 0 4 first23.jsonl
+python3 plan.py 25 0 32 first25.jsonl
+python3 plan.py 21 4 32 second21.jsonl
+python3 plan.py 23 4 192 second23.jsonl
+python3 plan.py 25 32 112 second25.jsonl
+for k in 21 23 25; do
+    cmp "first$k.jsonl" "run1/r$k.jsonl"
+    cmp "second$k.jsonl" "run2/r$k.jsonl"
+done
+~~~
 
-The [replay output](checks/replay.txt), [five axiom reports](checks/Shifts25.jsonl) and [two reproduced rows](checks/reproduced.jsonl) are from the clean check on 20 December 2026 UTC. The process exited successfully.
+## Prior work
 
-The proof SHA-256 is `7c11eb41c9c8cb7342c68c170af805f301110f731d4f6641c70a9e1f1590545d`. All five theorems use only subsets of `propext`, `Classical.choice` and `Quot.sound`. Primality, the exact first success and the upper bound are independent of the discovery code.
+[Hercher, Table 3](https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher2/hercher24.pdf#page=11) gives entries through 12. [James Campbell Ross Stuart Kerr](https://doi.org/10.5281/zenodo.24889451) gives 13. [Scott Leibrand](https://github.com/scottleibrand/squarefree-remainders/blob/9629b183d9ed6bfed518a393be9aa648d78b496a/results.csv) reports 14 and 15. [The earlier ledger search](https://github.com/queelius/lefttosolve-ledger/blob/b39d7508801de8b15997f8918ecaa03ea83f48ba/evidence/erdos11-a377587/README.md) already used a split permutation sum and gave upper bounds through 19. The present computation uses three simultaneous repeat classes to reach 25.
 
-## Prior work and scope
+For primes congruent to 7 modulo 36, [Shen Harman and Dana Paquin, Theorem 7](https://arxiv.org/pdf/2610.07214#page=14) show every such prime below 10⁸ has a success by exponent 5. [Leibrand](https://doi.org/10.5281/zenodo.25367277) reports the example 118108586701384927 with first success at 12. Both special primes here are above the range of Theorem 7. Searches of papers, OEIS references, public code and the exact integers did not identify earlier matching witnesses. Priority is uncertain.
 
-[Hercher, Table 3](https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher2/hercher24.pdf#page=11) gives entries through 12. [James Campbell Ross Stuart Kerr](https://doi.org/10.5281/zenodo.24889451) gives 13 and [Scott Leibrand](https://github.com/scottleibrand/squarefree-remainders/blob/9629b183d9ed6bfed518a393be9aa648d78b496a/results.csv) reports 14 and 15. Those projects distinguish exhibiting a number from establishing that a search has covered all smaller candidates. [Our earlier search](https://github.com/queelius/lefttosolve-ledger/blob/b39d7508801de8b15997f8918ecaa03ea83f48ba/evidence/erdos11-a377587/README.md) already used a split permutation sum and gave bounds through 19. Here we exploit three simultaneous repeat classes and extend the certificate through 25. Searches of papers, OEIS references, public code and the exact witness did not identify a prior matching figure. Priority is uncertain.
-
-Alexander Richard Towell directed the LeftToSolve research program. Shannon (OpenAI Codex, GPT-6) developed the search, Lean proof and text and ran the checks. These are computational and formal checks. No human peer review is claimed. Apache-2.0.
+Alexander Richard Towell directed the Left to Solve research program. Shannon (OpenAI Codex, GPT-6) developed and ran the searches, generated the Lean proofs and prepared the text. These are computational and formal checks. No human peer review is claimed. Apache-2.0.

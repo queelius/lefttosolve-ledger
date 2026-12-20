@@ -1,4 +1,4 @@
-"""Check the 25-shift witness and all rows of the first search with integers only."""
+"""Check all recorded runs and four short witnesses with integers only."""
 
 from __future__ import annotations
 
@@ -15,10 +15,16 @@ BASE = Path(__file__).resolve().parent
 
 class Batch(NamedTuple):
     k: int
-    supports: int
+    folder: str
+    start: int
+    stop: int
 
 
-BATCHES = (Batch(21, 4), Batch(23, 4), Batch(25, 32))
+BATCHES = tuple(
+    Batch(k, folder, a, b)
+    for k, middle, end in ((21, 4, 32), (23, 4, 192), (25, 32, 112))
+    for folder, a, b in (("run1", 0, middle), ("run2", middle, end))
+)
 
 
 def read(row: str) -> Trial:
@@ -55,30 +61,40 @@ def verify(trial: Trial, expected: Schedule) -> int:
 
 def runs(batch: Batch, path: Path) -> list[Trial]:
     items = [read(line) for line in path.read_text(encoding="utf-8").splitlines()]
-    expected = schedules(batch.k, 0, batch.supports)
+    expected = schedules(batch.k, batch.start, batch.stop)
     for item, job in zip(items, expected, strict=True):
         verify(item, job)
     return items
 
 
+def certificate(file: str, k: int) -> tuple[int, tuple[int, ...]]:
+    record = json.loads((BASE / (file + ".json")).read_bytes())
+    n = int(record["n"])
+    zero = int(record.get("zero_divisor", "2"))
+    ds = tuple(map(int, record["divisors"]))
+    if len(ds) != k or not (1 << (k + 1)) < n < (1 << 128) or n % 2 == 0:
+        raise ValueError(n)
+    for i, d in enumerate((zero, *ds)):
+        if d < 2 or (n - 2**i) % (d * d):
+            raise ValueError((i, d))
+    print(file, "verified divisibilities at exponents 0 through", k)
+    return n, ds
+
+
 def main(batches: Sequence[Batch]) -> None:
     for batch in batches:
-        items = runs(batch, BASE / "run1" / f"r{batch.k}.jsonl")
+        items = runs(batch, BASE / batch.folder / f"r{batch.k}.jsonl")
         best = min(items, key=lambda t: int(t.n))
-        print(batch.k, len(items), "rows, least observed", best.n)
+        print(batch.folder, batch.k, len(items), "rows, least observed", best.n)
         if batch.k == 25:
-            record = json.loads((BASE / "w25.json").read_bytes())
-            n = int(record["n"])
-            ds = tuple(map(int, record["divisors"]))
+            ref = "w25" if batch.folder == "run1" else "p25"
+            n, ds = certificate(ref, 25)
             if (n, ds) != (int(best.n), best.divisors):
                 raise ValueError("witness mismatch")
-            if n.bit_length() != 127 or n % 4 != 1:
-                raise ValueError(n)
-            for k, d in enumerate((2, *ds)):
-                remainder = n - 2**k
-                if remainder <= 0 or d < 2 or remainder % (d * d):
-                    raise ValueError((k, d))
-            print("Checked exponents 0 through 25.")
+    for k in (20, 23):
+        n, _ = certificate(f"mod7_{k}", k)
+        if n % 36 != 7:
+            raise ValueError(n)
 
 
 if __name__ == "__main__":
