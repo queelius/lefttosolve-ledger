@@ -2655,10 +2655,13 @@ contributions:
     outcome: shorter_proof_pr_open
     status: pr_open
     branch: queelius:oma/mo-298479
-    branch_commit: d76d1066265d8c51cc24fe65b2d87826ca5ce2ec
+    branch_commit: 4fd5e89e7ba406bd578af51a297346f707d1235d
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325245
     pr_number: 325245
     submitted_at: "2026-12-20T00:22:20Z"
+    submitted_commit: d76d1066265d8c51cc24fe65b2d87826ca5ce2ec
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50560461842
+    check_verdict: accepted
     prior_blob: dce6b58dd58abe73b45017fdbd0fdfd7efc6b529
     prior_chars: 676
     proof_chars: 487
@@ -2691,6 +2694,8 @@ contributions:
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325327
     pr_number: 325327
     submitted_at: "2026-12-20T00:52:14Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50561820664
+    points: 17
     prerequisite: reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.lean
     proof_chars: 74460
     sha256: 15f0c562acc7a30f5e3d4a1b9ec261d7c2ef537d862f414a129c431001c460bf
