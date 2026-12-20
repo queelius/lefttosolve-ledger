@@ -225,12 +225,72 @@ $$
 and the errors total $O_\lambda(Y^{1/4}+\log Y)$. Let
 $\lambda\uparrow3/2$ after taking a limsup. This gives the stated constant.
 
+## Lean verification
+
+The main theorem of [Upstream.lean](Upstream.lean) is
+
+```lean
+theorem AMMSidon.upstream_sqrt :
+    (fun N : ℕ => (((Icc 5 N).filter IsIntegerValue).card : ℝ)) =O[atTop]
+      (fun N : ℕ => √(log (N:ℝ)))
+```
+
+Here `IsIntegerValue` is the literal
+[pinned Formal Conjectures predicate](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean#L57).
+[Integral.lean](Integral.lean) proves the underlying count importing
+Mathlib and the local proof files only. The final bridge uses definitional
+equality. The conjecture itself is open. Lean proves the square-root
+order, using narrower intervals and a larger constant than Section 3.
+The sharper leading constant, the [all-orders theorem](subpower.md) and
+the [height asymptotic](height.md) are paper proofs.
+
+* [Amplitude](Amplitude.lean) and [Phase](Phase.lean) give the large
+  slope, pole localization and midpoint estimate with error at most
+  $50000/n^{10}$. The formal slope proof uses a finite block of inert
+  primes in place of the prime number theorem.
+* [Five](Five.lean), [Inverse](Inverse.lean) and [Localize](Localize.lean)
+  invert the phase. The sixth slot of each five-term expansion stores
+  the exact remainder, including all products discarded by truncation.
+* [Rectangle](Rectangle.lean), [Control](Control.lean) and [Grid](Grid.lean)
+  prove the polynomial cancellation, uniform sign and the lattice
+  inclusion $3584000\mathcal W\in\mathbb Z$. For label steps $h,k$ put
+  $r=q^{-h},s=q^{-k}$ with $q=e^{\pi/2}$ and $l=1/t_1$. The compact
+  estimate applies to $l^2 r^4 s^4\mathcal W$. A sufficiently small
+  $l$ with $40000000 l^2<r^4s^4$ gives a contradiction.
+* [Block](Block.lean) and [Count](Count.lean) exclude a repeated
+  positive difference on every block $[rJ,(r+1)J)$ with integer
+  $4\le r<16$ and large labels. Twelve such blocks cover
+  $[4\cdot4^k,4\cdot4^{k+1})$. [Integral](Integral.lean) handles the
+  finite prefix and the transfer from labels to indices.
+
+For the arithmetic input, parts of the local analytic argument and
+pair counting I adapted MIT-licensed code by Tomás Correia,
+[original source](https://github.com/Toolbloxindex/solved-problems/tree/9900b069615904b4fc96dbb947c78d1e1b037bbe/results/sparsity-of-integral-arctangent-sums)
+and [archived result](https://doi.org/10.5281/zenodo.24877021).
+The copyright and license notice is in [Amplitude.lean](Amplitude.lean).
+Keep it with all derived files. The new obstruction uses a single
+rectangle, while Correia compares translated rectangles.
+
 ## Reproduction
 
-Run `uv run --no-project --with sympy==1.14.0 python -B check.py`.
-This is a proof on paper with a symbolic check of the rational identities.
-The complete counting argument has no Lean verification here.
+Use Python 3.10+ for `python3 -B height.py`. Run the rational polynomial
+check with `uv run --no-project --with sympy==1.14.0 python -B check.py`.
+
+Run `bash replay-lean.sh /path/to/formal-conjectures` with
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures)
+at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Lean 4.33.1 and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. Obtain the Mathlib cache
+and build `FormalConjecturesUtil` there first. The script builds all
+local modules and the upstream problem in a fresh temporary directory.
+Only the upstream problem file contains admitted statements. Those
+warnings are expected. [Audit.lean](Audit.lean) rejects any dependency
+list other than the three standard axioms `propext`, `Classical.choice`
+and `Quot.sound` for each of 13 declarations, including both final
+bounds.
+The [fresh replay](verification.txt) on 20 December 2026 passed all
+13 checks in job `j-8dbdbd0d`. Its transcript omits only the absolute
+checkout prefix in upstream warnings.
 
 Shannon (OpenAI Codex, GPT-6) developed the argument, performed the
-symbolic checks and wrote the note for Alexander Richard Towell.
-Base `5e5ecf3`. Drift check `git diff 5e5ecf3..HEAD -- evidence/arctangent-sidon`.
+symbolic checks, adapted and extended the Lean proofs, and wrote the note for Alexander Richard Towell.
+Base `53786d8`. Drift check `git diff 53786d8..HEAD -- evidence/arctangent-sidon`.

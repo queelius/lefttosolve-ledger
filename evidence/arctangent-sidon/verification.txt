@@ -1,0 +1,45 @@
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking Amplitude
+'ArctanPole.integral_slope_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Phase
+'ArctanPole.phase_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Five
+checking Rectangle
+checking Control
+checking Grid
+'AMMSidon.no_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Inverse
+'AMMSidon.inverse_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Localize
+'AMMSidon.phase_pole_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Count
+'AMMSidon.aggregate_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Block
+'AMMSidon.local_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Integral
+'AMMSidon.integral_count_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking FormalConjectures/Arxiv/2607.05739/TanArctanSum
+FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean:67:8: warning: declaration uses `sorry`
+FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean:74:8: warning: declaration uses `sorry`
+FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean:80:8: warning: declaration uses `sorry`
+FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean:106:8: warning: declaration uses `sorry`
+FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean:116:8: warning: declaration uses `sorry`
+FormalConjectures/Arxiv/2607.05739/TanArctanSum.lean:125:8: warning: declaration uses `sorry`
+checking Upstream
+'AMMSidon.upstream_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Audit
+checked ArctanPole.integral_slope_height with [propext, Classical.choice, Quot.sound]
+checked ArctanPole.phase_midpoint with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.low with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.box_bound with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.lattice with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.no_rectangle with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.inverse_fit with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.phase_pole_fits with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.local_sidon with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.aggregate_blocks with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.large_tangent_count with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.integral_count_isBigO with [propext, Classical.choice, Quot.sound]
+checked AMMSidon.upstream_sqrt with [propext, Classical.choice, Quot.sound]
