@@ -2680,3 +2680,36 @@ contributions:
       counterexample by @void-mian (#181995), following @jacklarmer. The
       oversight was already discussed in Canonne’s survey. The original question
       is https://mathoverflow.net/questions/298479.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H1
+    kind: step
+    source: Written on the Wall II
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H1
+    branch_commit: 82b66f2992a2525262d05718eb80d2acd7a285db
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/325327
+    pr_number: 325327
+    submitted_at: "2026-12-20T00:52:14Z"
+    prerequisite: reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.lean
+    proof_chars: 74460
+    sha256: 15f0c562acc7a30f5e3d4a1b9ec261d7c2ef537d862f414a129c431001c460bf
+    bytes: 98025
+    lines: 1494
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-341494d6
+    compile_time_sec: 86.62
+    agent: codex
+    model: gpt-6
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H1.lean
+    method: >
+      Settles the triangle-free connectivity-five step by proving a stronger
+      induced-tree bound. A pentagon and seven independent vertices in a
+      connected triangle-free graph of minimum degree five force an induced
+      tree of order at least eight. A weighted count finds a vertex missing
+      the pentagon. A kernel-checked certificate extends small neighborhoods
+      until each branch contains an induced eight-vertex tree. Builds on
+      @selius-lab’s parent reduction and @seon5137’s desk observation.
+      See evidence/wowii-199-five. The parent conjecture remains open.
