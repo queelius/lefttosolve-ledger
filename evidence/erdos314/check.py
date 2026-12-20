@@ -65,7 +65,37 @@ def identities() -> None:
     assert expand(series_left-series_left.subs(t,-t))==2*t+30*t**3+164*t**5
 
 
+def gap_identities() -> None:
+    """Check the continued-fraction product recurrence and the two-point obstruction."""
+    x, a, b, c, d = symbols("x a b c d")
+    # Two solutions of V_{k+1}=x V_k+V_{k-1}, starting at (a,b),(c,d).
+    ac = a*c
+    bd = b*d
+    nx = (x*a+b)*(x*c+d)
+    nn = ((x+4)*(x*a+b)+a)*((x+4)*(x*c+d)+c)
+    assert expand(x*nn-(x+4)*(1+x*(x+4))*nx-x*(1+x*(x+4))*ac+(x+4)*bd)==0
+    # T(X)=X+2/X+30/X^3+164/X^5, X1=1/t, X2=r/t.
+    t, r = symbols("t r")
+    def ray(z):
+        return z+2/z+30/z**3+164/z**5
+    s, z = 1/t, r/t
+    cross = ray(s)*z-ray(z)*s
+    minor = (z*z+4)*ray(s)**2-(s*s+4)*ray(z)**2
+    delta = expand(minor-16*cross**2)
+    assert expand(delta.coeff(t,0)-128*(1-r**-2))==0
+    assert expand(delta.coeff(t,2)).coeff(r,2)==-1472
+    for i in range(4):
+        for j in range(4):
+            x1, x2 = 8*i+6,8*j+6
+            for e in (1,3,5,7):
+                for f in (1,3,5,7):
+                    det = e*e*x2-f*f*x1
+                    m = (x2*x2+4)*e**4-(x1*x1+4)*f**4
+                    assert det%8==0 and (m-16*det**2)%32==0
+
+
 if __name__ == "__main__":
     convergents()
     identities()
+    gap_identities()
     print("300 convergent columns, 100 selected, both signs and all formal identities passed.")

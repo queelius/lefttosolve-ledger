@@ -24,8 +24,10 @@ $$
 $$
 
 In particular, for each fixed $\delta>0$ the same order bound holds for
-$n\le N$ with $n^{2+\delta}\epsilon_n\le1$. No assertion of finiteness
-is made.
+$n\le N$ with $n^{2+\delta}\epsilon_n\le1$. The [all-orders gap](supergap.md) improves this
+to $o(\log\log\log N)$ for every superpolynomial saving in
+$\log n$, including this last case. The argument also covers any
+fixed real center for $n^2 E(n,m)$. No assertion of finiteness is made.
 
 There is a complementary [asymptotic formula](counts.md) for
 $0<A<5/4$. Taking one side only, the number of $n\le N$ with
