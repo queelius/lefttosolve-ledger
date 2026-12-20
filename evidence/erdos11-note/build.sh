@@ -8,7 +8,8 @@ trap 'rm -rf -- "$work"' EXIT
 mkdir -p output/pdf
 study=$here/../erdos11-a377587
 cp squarefree-waits.tex draw.py paperdata.py ../erdos11-a377587/density/densities.csv \
-    ../erdos11-tail/variance/fluctuations.csv "$work"
+    ../erdos11-tail/variance/fluctuations.csv \
+    ../erdos11-a377587/density/probabilities.csv ../erdos11-tail/modes/levels.csv "$work"
 cd "$work"
 export PYTHONPATH="$study/density:$study/lower/high:$study/lower/small"
 python3 -B paperdata.py "$study"
@@ -28,7 +29,7 @@ from pypdf import PdfReader
 from urllib.parse import urlparse
 
 pdf=PdfReader(Path('squarefree-waits.pdf'))
-assert len(pdf.pages)==len(pdf.outline)==39
+assert len(pdf.pages)==len(pdf.outline)==54
 assert pdf.metadata.author=='Alexander Richard Towell'
 sources=set()
 for i,(page,outline) in enumerate(zip(pdf.pages,pdf.outline,strict=True)):
@@ -44,7 +45,7 @@ for i,(page,outline) in enumerate(zip(pdf.pages,pdf.outline,strict=True)):
             assert loc.scheme=='https' and loc.hostname
             sources.add(uri)
 assert 'https://doi.org/10.5281/zenodo.25440462' in sources
-assert len(sources)>=24
+assert len(sources)>=27
 print(len(pdf.pages),'pages and bookmarks,',len(sources),'distinct source links')
 PY
 cp squarefree-waits.pdf "$here/output/pdf/"

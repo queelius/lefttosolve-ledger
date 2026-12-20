@@ -100,15 +100,15 @@ for the density of odd integers with no representation.
 The sum is over primes. The bound decays faster than any inverse power of $r$.
 It also yields a quantitative density theorem for ordinary integers.}
 
-A covering constant governs the probability of few successes. We give a finer expansion under a hypothesis on multiplicative orders.
-With Bachmann's determinant estimates, we prove that the limiting success
-fraction has a smooth density apart from a possible atom at zero. The distribution
-function error through $X$ is $O_\eps((\log X)^{-3/4+\eps})$.
+With Bachmann's determinant estimates we prove a local limit theorem.
+The limiting success fraction has a smooth density apart from a possible atom
+at zero. Dividing the count by $\log_2 n$ or its floor gives a distribution
+function error of exact order $1/\log X$ through $X$.
 
 \sub{Finite calculations}
-We enclose $D_1,\ldots,D_{110}$ and two related distributions using integer
-arithmetic. For the least odd input $a(r)>1$ failing through $r$ in OEIS A377587,
-the computations and individual certificates give
+We enclose all 6215 count probabilities through 110 trials. For $r\ge10^8$ the
+count over odd $2^r<n<2^{r+1}$ has at least ten peaks, unconditionally.
+For the least odd $a(r)>1$ failing through $r$ in OEIS A377587 we obtain
 \[
 \begin{aligned}
 2^{64}<a(16)&\le a(17)\le\Nval,\\
@@ -120,7 +120,7 @@ The lower bound uses enumeration. Lean checks the upper bounds and candidates.
 The minima remain undetermined and the general conjecture remains open.
 \vfill
 \smt{Shannon (OpenAI Codex, GPT-6) developed the mathematics, programs,
-formal proofs and exposition for the author. Sections 1--20A give the analysis.
+formal proofs and exposition for the author. Sections 1--20G give the analysis.
 Sections 21--32 give the computations and checks.}
 
 \linespread{1.155}\selectfont
@@ -974,7 +974,7 @@ We do not assume this stronger statement in what follows.
 \topic{18}{The positive density}{How smooth is the limiting distribution?}
 The law of $Z$, including uniform convergence and the absence of positive
 atoms using a non-Wieferich input, is studied in Leibrand's repository
-\ptr{17}. A stronger regularity statement gives an error estimate.
+\ptr{17}. We give a first rate here and the sharp rate in \jump{20B}.
 
 \result{Theorem 10.}{With the prime input of \jump{17}, the law of $Z$ is
 \[
@@ -1268,6 +1268,306 @@ positive thresholds with lower endpoint truncated at 0 gives the same
 bound.\qedmark
 
 
+\topic{20B}{Individual counts}{A local probability for every count}
+A distribution function does not resolve the steps of size $1/r$ in its
+argument. We now estimate the mass at each step. The arithmetic inputs
+in this section through \jump{20G} are the same as in Theorem 10.
+
+\result{Theorem 11.}{Take $n$ uniformly over the odd integers in
+$2^r<n<2^{r+1}$. For $0\le k\le r$ we have uniformly
+\[
+ \PP(R(n)=k)= D_\infty\ind_{k=0}+
+    \frac1r f(k/r)+O_\eps(r^{-5/2+\eps}).
+\]
+The same holds for $S_r$. The uniform error in (6) has exact order
+$1/\log X$ with either denominator, $\lfloor\log_2 n\rfloor$ or $\log_2 n$.}
+
+The zero cell has error $O_A(r^{-A})$ for every fixed $A$ by Theorem 1,
+Theorem 3 and $f(0)=0$. For the positive cells write
+\[
+ V_r=S_r/r,\qquad D=V_r-Z,\qquad v_r=\EE D^2.
+\]
+Sections 14--17 give $r^{-5/3}/\log(2r)\ll v_r\ll r^{-3/2}$.
+Write $\Phi_r(t)=\EE[\ind_{V_r>0}e^{itV_r}]$ and define $\Phi$ with $Z$
+in place of $V_r$. By (7) the latter decays faster than every inverse
+power. The key estimate is its finite counterpart on a single period,
+\[
+ |\Phi_r(t)|\ll_B(1+|t|)^{-B}\quad (|t|\le\pi r,\ B>0).\tag{9a}
+\]
+To see how this suffices, (4) cancels the linear Taylor term in $D$.
+Changing the positivity indicator costs $O_A(r^{-A})$ by Theorem 1, so
+\[
+ |\Phi_r(t)-\Phi(t)|\le t^2v_r/2+O_A(r^{-A}).
+\]
+For $k>0$ invert $\Phi_r$ against $e^{-itk/r}/(2\pi)$ on $[-\pi r,\pi r]$
+to get $r\PP(S_r=k)$. Invert $\Phi$ on the whole line to get $f(k/r)$.
+Apply the difference bound up to $|t|=r^\eta$ and rapid decay above,
+with $3\eta<\eps$ and $B$ sufficiently large. The resulting difference
+is $O_\eps(r^\eps v_r)$. Theorem 3 takes this estimate to ordinary
+inputs at exponentially small cost.
+
+\sub{The mean detects the real denominator}
+We can already prove the lower bound for the real denominator.
+Theorem 3 on dyadic intervals gives mean $\EE Z+O_\eps(X^{-1/3+\eps})$
+for $R(n)/r(n)$ through $X$. The same holds over
+$r+1/2\le\log_2 n<r+1$ with $r=\lfloor\log_2 X\rfloor-1$.
+This interval accounts for a fixed positive fraction of the sample.
+Changing to the real denominator never increases the fraction and reduces
+it there by at least $(R(n)/r)/(2(r+1))$. Since $\EE Z>0$ the resulting
+mean differs from $\EE Z$ by $\gg1/\log X$. A variable in $[0,1]$ has
+mean equal to the integral of one minus its distribution function. This
+gives the required lower bound without the arithmetic input of \jump{17}.
+
+\topic{20C}{Finite windows}{Variation in a finite window}
+For large positive $t\le r^{9/10}$ use the scales of \jump{19},
+\[
+ t=Y^{3/2+\gamma},\qquad c=\gamma/4,\quad b=c/100,\quad
+ X_0=Y^{c/4},\qquad r\ge Y^{5/3}.
+\]
+Choose $P,Q,\ell$ as there, but replace $\mu$ by uniform measure $\mu_r$
+on $[1,r]$. A single class of period $d$ has mass at most $1/d+1/r$.
+We give the changes needed for (8), the bound on the event of small
+variation across the $\ell$ classes.
+
+As before let $U$ survive all tests outside $P$. Put $u=\mu_r(U)$,
+$u_i=\ell\mu_r(U\cap\{j\equiv i\bmod\ell\})$. The uniform tail (1)
+controls $0<u<Y^{-b}$. To bound the event $u\ge Y^{-b}$ with range of
+the $u_i$ at most $Y^{-c}$, retain $s=\lfloor X_0^{1/4}\rfloor$ primes
+from $Q$ in each nonzero group as in \jump{19}. The selection probability
+$2a_q/\ell$ for a prime in its group is unchanged.
+
+\sub{Two corrections for rounding}
+The event still requires $v_i\ge Y^{-b}/2$ for the exposed set $V$.
+For the proposed label $A_q^i$ reducing to $i$,
+\[
+ d_q\mu_r(V\cap A_q^i)\le 1+d_q/r\le2,\qquad
+ \EE[d_q\mu_r(V\cap A_q^i)\mid V,\text{retained primes}]=v_i.
+\]
+The mean is exact by averaging the uniform label. The probability to
+reach $Y^{-b}/4$ is at least $Y^{-b}/8$. Thus we still have
+$\gg sY^{-b}$ good labels in each group except for a probability smaller
+than every inverse power. An intersection with a label at another retained
+prime $q'$ has mass at most $1/(d_q q')+1/r$, since $q'\nmid d_q$.
+Multiplying by $d_q$, the total possible loss per good label is at most
+\[
+ O_B(s/X_0+sX_0^2/r)=o(Y^{-b}).
+\]
+A good switch to $i$ therefore changes $u_i$ by more than $2Y^{-c}$.
+The antichain proof in \jump{19A} applies verbatim. With
+$(\ell-2)c/50>2B+1$ we may discard configurations of probability
+$O_B(Y^{-2B})$, leaving either $u=0$ or $u\ge Y^{-b}$ with range
+greater than $Y^{-c}$. The zero case contributes nothing to $\Phi_r$.
+
+\sub{The role of the two scales}
+Only $Q$ is used to obtain this variation. A switch at scale $X_0$
+has an effect of order at least $Y^{-b}X_0^{-2}$ in the selected class.
+Because $b+c/2<c$, one such switch already exceeds the width of the
+interval in the antichain argument. At scale $Y$, by contrast, an entire
+mark changes the Fourier phase by $o(1)$. The accumulated variance of
+these small phases will give the cancellation. The extra $1/r$ from
+counting sites in place of measuring classes respects both inequalities.
+
+\topic{20D}{Finite overlaps}{Keeping cancellation through collisions}
+In the remaining case the total loss is at most
+$\sum_{p\in P}(1/d_p+1/r)\ll Y^{-1/2}+Y/r=o(Y^{-b})$, so $V_r>0$.
+The $L_p=\mu_r(U\cap A_p)$ are independent given the outside, and
+\[
+ tL_p\le Y^{-\gamma}+t/r=o(1),\quad
+ \Var(L_p)\ge\frac{a_p}{d_p^2}\Var_i(u_i)\gg_B Y^{-4-2c}.
+\]
+The conditional mean given activity and class $i$ is again $u_i/d_p$.
+Thus \jump{20} gives cancellation faster than any power for the linear
+phase, even after fixing a bounded number of labels.
+
+Use $M_j,R,R_K$ from \jump{20} with $\mu_r$ in place of $\mu$ and
+$V_r$ in place of $Z$. For fixed $h\ge1$ and $j\ge2$ the needed
+estimates are
+\[
+ \EE M_2^h\ll_h(Y^{-2}+1/r)^h,\qquad
+ \EE M_j^h\ll_{j,h}Y^{-j}.
+\]
+In a component of the pair expansion with $v$ vertices and $e$ edges,
+a non-tree edge now costs at most $Y^{-2}+1/r$. Each of the $v-2$ leaf
+integrations still costs at most $Y^{-2}(Y^{-1}+1/r)\ll Y^{-3}$ and
+the last edge at most $Y^{-4}$. Including label choices leaves
+$O_h(Y^{-2(v-1)}(Y^{-2}+1/r)^{e-v+1})$. Multiply over components.
+
+For the second estimate apply Jensen's inequality to averaging over
+sites. For a fixed site with $N$ hits in $P$ the integrand for $M_j$
+is bounded by $\binom Nj$. Each term of its $h$-th power uses at least
+$j$ distinct primes. The independent hit probabilities sum to $O(1/Y)$,
+so grouping by the number of distinct primes gives the bound.
+
+\sub{The polynomial approximation}
+Expanding $e^{itR}$ through degree $h-1$ costs
+$O_h((t/Y^2+t/r)^h)$. Both summands decay by powers of $Y$. In the
+polynomial substitute $R_K$ for $R$. By Cauchy--Schwarz the cost is
+\[
+ \ll_h t^{h-1}\EE[M_{K+1}(1+M_2+M_{K+1})^{h-1}]
+ \ll_{h,K} t^{h-1}Y^{-(K+1)/2}.
+\]
+Choose $h$ large, then $K$ large, for both errors to be $O_B(Y^{-2B})$.
+The monomial argument of \jump{20A} proves (9a) in this range.
+
+\sub{Where the range ends}
+For the pair estimate we used that the intersection at distinct primes
+$p,p'\in P$ is empty or a class modulo a multiple of $pp'$, since each
+order is divisible by its own prime. Each additional edge between
+previously used primes can therefore be bounded by $Y^{-2}+1/r$.
+The term $t/r$ in the approximation error explains why this argument
+only treats frequencies small compared with $r$. At larger frequencies
+we will use a prime's effect on an individual surviving position.
+
+\topic{20E}{Lattice frequencies}{Isolating positions near the end of the period}
+Take $r^{9/10}\le t\le\pi r$. Reserve the $\gg L/\log L$ primes of
+\jump{18A} at scale $L=r^{7/10}$. Each has $d_p>r$, so can hit only
+one site. After exposing all other primes let $s$ be the surviving count.
+If $s=0$ there is no contribution. By (1), at cost less than every inverse
+power of $r$ we have $s\ge r^{99/100}$. Then $V_r>0$ for every
+remaining choice.
+
+Use the private-site argument in Pouly \ptr{9} and Keraitis \ptr{26}. See
+\jump{35A}. For each reserved prime, pair the $s$ distinct input residues
+hitting survivors with $s$ distinct residues missing the whole window,
+possible since $p^2\ge2r$. First reveal whether a pair was chosen. These
+independent events have probabilities $2s/p^2$ of sum
+$\gg r^{29/100}/\log r$. By Chernoff there are $m\ge r^{28/100}$
+pairs except with probability smaller than every inverse power.
+
+Reveal their sites. They are independent uniform choices among the
+$s$ survivors. At least half have private sites except with probability
+at most $2^m(m/s)^{m/4}$. Indeed otherwise at least $m/4$ choices
+repeated a previous site. Since $m\ll L$ this suffices. Unpaired outcomes
+miss the survivors. After exposing all other choices the private pairs
+give fair independent decisions to remove one site. The modulus of the
+conditional transform is at most
+\[
+ |\cos(t/(2r))|^{m/2}\le\exp(-c_1mt^2/r^2)\le\exp(-c_1r^{8/100}).
+\]
+This proves (9a) throughout the period.
+
+\sub{The leading rounding term}
+For $0\le z\le1$ sum the cell estimate of \jump{20B} to $\lfloor rz\rfloor$.
+The trapezoid rule, $f(0)=0$ and Taylor expansion over the last partial
+cell give, on one full dyadic interval,
+\[
+ \PP(R(n)/r\le z)=F(z)+\frac{1/2-\{rz\}}r f(z)
+                 +O_\eps(r^{-3/2+\eps}).
+\]
+Through $X$, average over intervals above $\sqrt X$, truncating with
+Theorem 3. As in \jump{20A} this gives $O(1/\log X)$ for either
+denominator. The full block with $r=\lfloor\log_2 X\rfloor-1$ has
+positive weight bounded below. Since $\EE Z>0$ there is an interior point
+where $f>0$. The jump at the nearest grid point is $\gg1/r$, proving
+the matching lower bound for the integer denominator.
+
+For the real denominator in a full block, replace the leading term
+$(1/2-\{rz\})f(z)/r$ by
+\[
+ \frac{f(z)}r\int_0^1\!\left(uz+\tfrac12-\{(r+u)z\}\right)2^u\log2\,du .
+\]
+The cutoff $\lfloor(r+u)z\rfloor$ changes at most once as
+$u=\log_2 n-r$ runs through $[0,1)$. Apply Theorem 3 on each piece and
+the model formula at $z+uz/r$, then expand at $z$. Each piece's relative
+size equals its integral against $2^u\log2$ up to $O(2^{-r})$.
+The smooth zero extension handles the endpoint.\qedmark
+
+\topic{20F}{Further terms}{New primes in a high moment}
+The first correction to the local approximation involves a density
+weighted by the conditional variance. We first bound high moments of
+$D=V_r-Z$ without any non-Wieferich input. For each fixed integer
+$h\ge1$,
+\[
+ \EE|D|^h\ll_{h,\eps}r^{-h/2+\eps}. \tag{9b}
+\]
+
+\sub{Exposing the primes in order of first appearance}
+Start with finitely many odd primes. For each nonempty subset of product
+$d$, let $e_d$ be the difference between the window and period masses
+of the intersection of its marked classes. By inclusion and exclusion
+$|D|\le\sum_d|e_d|$ in this finite model. Each intersection is empty
+or a single class, so $|e_d|\le1/r$ even for an enormous period.
+
+For a fixed tuple $d_1,\ldots,d_h$ let $b_i$ be the product of primes of
+$d_i$ not present earlier. Given the marks of all primes used earlier,
+\[
+ \EE[|e_{d_i}|\mid\text{earlier marks}]\le\min(1/r,2/b_i^2).
+\]
+Indeed bound the difference by the sum of both masses, dropping all earlier
+prime constraints. Each exponent lies in all the fresh marks with
+probability $b_i^{-2}$. Apply these conditional bounds backwards.
+
+Given the $b_i$, the number of tuples is at most
+$\prod_i2^{(h-i)\omega(b_i)}$ since each fresh prime may reappear in
+any later term. Dropping coprimality and allowing $b_i=1$, we obtain
+\[
+ \EE|D|^h\le
+ \left(\sum_{b\ge1}2^{h\omega(b)}\min(1/r,2/b^2)\right)^h.
+\]
+For each $\eta>0$ we have $2^{h\omega(b)}\ll_{h,\eta}b^\eta$ by
+separating the bounded primes. Split at $\sqrt r$, then let the prime
+cutoff tend to infinity, to obtain (9b).
+
+\sub{Keeping the true variance}
+For fixed $j\ge2$ split at $|D|=r^{-1/2+\delta}$. Above it the probability
+is $O_A(r^{-A})$ for every $A$ by (9b) with a sufficiently high moment.
+Below it retain two powers for $v_r$. By its lower bound in \jump{17},
+on choosing $\delta$ small,
+\[
+ \EE|D|^j\ll_{j,\eps} v_r r^{-(j-2)/2+\eps}. \tag{9c}
+\]
+
+\topic{20G}{The local expansion}{How the fluctuation changes the cell masses}
+Let $g_{r,j}$ denote the density of the signed measure
+\[
+ E\longmapsto\EE[D^j\ind_{\{Z\in E,\ Z>0\}}],\qquad j\ge0.
+\]
+Its Fourier transform decays faster than every power, uniformly in $r$
+for fixed $j$. Replace $Z$ in $D^j$ only by $V_N$ and expand. Apply (7)
+to products of $j$ success indicators whose absolute coefficients sum
+to at most $2^j$, then take the mean limit. Thus the densities are smooth,
+supported on $[0,1]$. We have $g_{r,0}=f$ and $g_{r,1}=0$.
+The nonnegative $g_{r,2}$ integrates to $v_r$. For $j\ge2$ and any
+fixed derivative order $a$, splitting Fourier inversion at $r^\eta$
+with $\eta$ small and using (9c) gives
+\[
+ \|g_{r,j}^{(a)}\|_\infty\ll_{a,j,\eps}v_r r^{-(j-2)/2+\eps}.
+\]
+
+\result{Expansion.}{For each fixed $J\ge1$ and $1\le k\le r$, uniformly,
+\[
+ r\PP(R(n)=k)=f(k/r)+\sum_{j=2}^J\frac{(-1)^j}{j!}
+  g_{r,j}^{(j)}(k/r)+O_{J,\eps}(v_r r^{-(J-1)/2+\eps}).
+\]
+The coefficients depend on the window length.}
+
+On $|t|\le r^\eta$ expand $e^{itD}$ through degree $J$. Multiply by
+$e^{itZ}\ind_{Z>0}$. The integrated absolute mean error is
+$O_J(r^{(J+2)\eta}\EE|D|^{J+1})$. As in \jump{20B}, changing the
+positivity indicator costs less than every fixed inverse power. Apply
+(9c) with a smaller epsilon. On larger frequencies apply (9a) and
+rapid decay for all coefficients. Inversion turns $(it)^j$ into
+$(-1)^j$ times the $j$th derivative. Apply Theorem 3 to conclude.\qedmark
+
+\sub{Why the first correction matters}
+The correction is $\tfrac12 g_{r,2}''(k/r)$. Since $g_{r,2}$ and its first
+derivative vanish at zero and its integral is $v_r$, the second derivative
+has supremum norm at least $2v_r$. Its third derivative is bounded by
+$O_\eps(r^\eps v_r)$. Sampling at the nearest positive grid point and
+using $J=2$ gives
+\[
+ v_r\ll\max_{1\le k\le r}|r\PP(R(n)=k)-f(k/r)|\ll_\eps r^\eps v_r .
+\]
+
+Summing the expansion with $J=2$, the trapezoid rule in \jump{20E} gives
+the sharper form
+\[
+ \PP(R(n)/r\le z)=F(z)+\frac{1/2-\{rz\}}r f(z)
+       +\tfrac12 g_{r,2}'(z)+O_\eps(r^{-2+\eps}).
+\]
+Indeed replacing the grid sum of $g_{r,2}''$ by its integral costs
+$O_\eps(v_r r^{-1+\eps})$ by the bound on its third derivative.
+
 \topic{21}{Finite densities}{Three primes account for every collision}
 The following calculations give densities for a fixed window, with the input
 range tending to infinity first. A small failure probability cannot by itself
@@ -1442,6 +1742,42 @@ It bounds $D_\infty$ above. There are substantially smaller published bounds
 on the permanent probability alone \ptr{6}\ptr{17}. The table concerns
 the finite waits, including those that end in success.
 
+\linespread{1.135}\selectfont
+\topic{24A}{All the cells}{Four peaks in a finite distribution}
+The file \texttt{probabilities.csv} in the archive gives rigorous decimal intervals for all
+$6215$ probabilities $\PP(S_r=k)$ with $1\le r\le110$ and $0\le k\le r$.
+These are the limiting proportions for a fixed list of exponents as the
+odd input range tends to infinity.
+
+\fig{counts}{In 110 trials the local maxima are at 84, 97, 102 and 107
+successes. The bars start at 72. The omitted counts have total probability below
+$10^{-6}$. The probability at 84 is $0.09014423146620984\ldots$.}
+
+\sub{Counting survivors}
+Suppose $m$ sites survive the primes 3, 5 and 7. Keep $k$ of them and
+force a hit on each of the others. With $H$ as in (10), the conditional
+probability of exactly $k$ survivors is
+\[
+ \binom mk\sum_{i=0}^{m-k}(-1)^i\binom{m-k}i H(k+i).
+\]
+Compute successive differences of the intervals for $H$, then mix over
+$m$ as in (10). For a second enclosure use \jump{23} up through 65536.
+The probability of leaving exactly $j$ of $m$ sites at this stage is
+$\binom mj\sum_{i=0}^j(-1)^i\binom ji h_{m-j+i}$.
+
+For the remaining primes write $T$ for the one-site hit probability and
+$B=T/(1-T)$. Hitting exactly a specified set of $b$ among $j$ sites has
+probability between $(1-jB)\prod_{i=0}^{b-1}(T-i/65537^2)_+$ and
+$B^b$. As in \jump{23}, assign distinct primes. For the lower bound forbid
+all other hits on the $j$ sites. Multiply by $\binom jb$ for $k=j-b$.
+
+Every second enclosure contains the first and has relative width under
+$0.001$. We check total mass, agreement at zero with $D_r$, and the
+first two moments against (3) and \jump{25}. Decimal rounding is
+certified by integer comparison.
+
+\linespread{1.045}\selectfont
+
 \topic{25}{Numerical variance}{The limiting level is genuinely random}
 The products in \jump{22} give $C$ and $\EE Z=8/\pi^2$ after restoring
 the factors for 3, 5 and 7. Using (3) we obtain the enclosure
@@ -1484,6 +1820,342 @@ For the plotted values sum the pair correlations in \jump{14} using the
 collision list of \jump{21}, then subtract $r^2\EE Z^2$. The companion
 checker tests the identity on all 11025 residues of the three-prime model.
 
+\topic{25A}{Peaks in the count law}{At least ten separated peaks}
+The histogram in \jump{24A} raises a question. As the window grows,
+do the peaks persist? We prove a lower bound without the prime input
+of \jump{17}. It also gives information on the shape of $f$.
+
+\result{Theorem 12.}{For each integer $r\ge10^8$ take $n$ uniformly
+among odd integers in $2^r<n<2^{r+1}$. The sequence
+$\PP(R(n)=k)$, $0\le k\le r$, has at least ten interior local maxima
+separated by lower values. A flat top counts once. The same holds for
+$S_r$. Under the hypotheses of Theorem 10, $f$ has at least ten
+separated local maxima.}
+
+\fig{peaks}{A box spans the support of a test and the certified range of its
+average. Dots indicate box centers. Blue marks the ten high tests and
+rust the nine intervening low tests. The smaller panels use different
+scales to show the closest comparisons.}
+
+\sub{Measuring height without a density}
+Write $w(x)=(1-(x-c)^2/h^2)_+$ and $K(x)=3w(x)/(4h)$ for a center
+$c$ and radius $h$. The nonnegative $K$ integrates to one. We enclose
+$\EE K(Z)$ on nineteen disjoint intervals. Each high test exceeds its
+neighbors by more than $0.025$. For a continuous density the integral is
+a weighted average of its values on the interval. The alternating bounds
+and $f(0)=f(1)=0$ imply the claim on $f$. To pass to finite counts we
+use quadratic bounds for $w$ and the shift identity behind (4).
+
+\linespread{1.15}\selectfont
+
+\topic{25B}{Conditioning}{Which prime squares matter at a peak?}
+If 3, 5 or 7 is active then $Z\le20/21$ and $S_r/r\le20/21+1/r$.
+All five final tests lie above both thresholds in our range. For them
+condition on those primes being inactive and multiply each answer by
+$(1-6/9)(1-20/25)(1-21/49)=4/105$. For the first fourteen tests
+use the full law. Let $A$ be a core of primes and $B$ the other odd
+primes through $P$ apart from those fixed inactive.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+& First fourteen & Last five\\\midrule
+Core $A$ & 3, 5, 7, 11, 13, 17, 19, 23, 31 & 11, 13, 17, 19, 23, 29, 31\\
+$P$ and $|B|$ & 151 and 26 & 419 and 70\\
+Grid denominator $G$ & 500000 & 3000000\\
+Bin width $b$ in grid steps & 5 & 3\\
+$\sigma$ and $\delta$ & 0.00018 and 0.000015 & 0.000070 and 0.000005\\
+\bottomrule\end{tabular}
+\end{center}
+Let $X_*$ be the conditional mean of $Z$ given all marks through $P$.
+We will construct a grid variable $T$ with
+\[
+ \Var(Z\mid\text{marks through }P)\le\sigma^2,\qquad
+ \|X_*-T\|_2\le\delta . \tag{11}
+\]
+The first bound holds for every configuration. The second is in the
+corresponding probability space of the table.
+
+\sub{A bound uniform in the surviving set}
+Let $H$ of mass $z$ survive through $P$. Write $a,C'$ for the products of
+$1-1/p^2$ and $1-2/p^2$, respectively, for $p>P$. With $w_d,L_d$ as
+in \jump{14}, ranging here over tail primes only, the conditional second
+moment by pair expansion is
+\[
+ C'\sum_d w_d\sum_{i\bmod L_d}
+             \mu(H\cap\{x\equiv i\bmod L_d\})^2.
+\]
+The inner sum lies between $z^2/L_d$ and $z/L_d$ and equals $z^2$
+when $d=1$. The lower bound in the unconditioned law gives
+$C'\sum_d w_d/L_d\le\EE Z^2/J$, where $J$ is the second moment of $z$
+without conditioning. Thus in either calculation the variance is at most
+$z\EE Z^2/J-z(1-z)C'-z^2a^2$. Bound $J$ below by retaining terms of
+at most three prime factors in its finite pair formula. Use \jump{25}
+and maximize the resulting quadratic on $[0,1]$ to give (11)'s first bound.
+
+\sub{Evaluating the quadratic}
+Write $A'=\EE Z^2/J-C'$ and $B'=a^2-C'$. The bound becomes
+$A'z-B'z^2$. Using a lower endpoint for $C'$ is safe in the original
+expression because its coefficient is $-z(1-z)$. Use lower endpoints
+for $J,a$ and an upper endpoint for $\EE Z^2$. Both resulting coefficients
+$A',B'$ are positive. The maximum is $A'-B'$ if $A'\ge2B'$ and
+$(A')^2/(4B')$ otherwise. This step works unchanged when only a small
+fraction of the mass of the original model can reach a test interval.
+
+\topic{25C}{A linear approximation}{Keeping one prime at a time}
+Let $U$ be the set surviving the core, $u=\mu(U)$. Put $\alpha$ equal
+to the product of $1-1/p^2$ over odd primes outside the core and the
+fixed primes. Given the core the losses $D_p=\mu(U\cap A_p)$ for
+$p\in B$ are independent, where $A_p$ is the marked class at $p$.
+Use the linear approximation
+\[
+ Y=\beta u-\sum_{p\in B}\frac{\alpha p^2}{p^2-1}D_p,\qquad
+ \beta=\alpha\left(1+\sum_{p\in B}\frac1{p^2-1}\right).
+\]
+Indeed $X_*$ is $a$ times the integral over $U$ of the product of
+success indicators for $B$. Expand each factor as mean plus centered
+part. The constant and singleton terms give $Y$. Terms using different
+sets of centered primes are orthogonal, by averaging first over a prime
+used in just one of the terms.
+
+\sub{Controlling all higher interactions}
+For $D\subseteq B$ write $L(D)$ for the least common multiple of its
+periods. The integral of the centered product on $D$ has second moment
+at most that of $\mu(U\cap\bigcap_{p\in D}A_p)$. To see this expand the
+latter variable by centering the hit indicators. Its highest term is the
+same up to sign and all others are orthogonal to it. The all-hit mass is
+at most $1/L(D)$ and has mean $u\prod_{p\in D}p^{-2}$. For $|D|\ge2$
+distinguish a pair and keep only its period in this bound. The other
+mean factors are at most one, hence
+\[
+ \|X_*-Y\|_2^2\le
+ \prod_{p\in B}(1+p^{-2})
+ \sum_{\{p,q\}\subset B}\frac1{p^2q^2\lcm(d_p,d_q)}
+ =\eta^2 .
+\]
+
+\sub{Rounding with a controlled second moment}
+The verifier substitutes the lower mean endpoint and rounds $\alpha,\beta$
+down in units of $10^{-9}$. This changes $Y$ by at most $2\cdot10^{-9}$
+since $\sum_{p\in B}1/d_p<1/10$ and the mean interval has width $10^{-18}$.
+Round the initial term to the nearest grid point. For each subtracted
+quantity choose between adjacent grid points independently given the
+marks, preserving its mean. Finally round to the nearest multiple of
+$b/G$ to obtain $T$. The random errors are orthogonal to $X_*-Y$.
+Since $b$ is odd this proves
+\[
+ \|X_*-T\|_2\le \sqrt{\eta^2+|B|/(4G^2)}+b/(2G)+2\cdot10^{-9}\le\delta .
+\]
+
+For the deterministic contribution, the initial rounding costs at most
+$1/(2G)$, and the final binning at most $(b-1)/(2G)$ since its input
+is on the grid. The mean-preserving rounding of one subtraction with
+fractional grid part $\theta$ has conditional variance
+$\theta(1-\theta)/G^2\le1/(4G^2)$. Hence these errors add in variance
+even though the losses $D_p$ share the same core. The calculation sums
+over all the choices with their probabilities.
+
+\topic{25D}{Moment inequalities}{Bounding an average from both sides}
+We work in either of the two probability spaces. Given the marks through
+$P$ and all rounding choices the mean of $Z$ is $X_*$ and its variance
+is at most $\sigma^2$. Put
+\[
+ D=|T-c|,\quad A_0=h^2-D^2-\sigma^2,\quad
+ Q=\sqrt{A_0^2+4h^2\sigma^2},\quad
+ L=\frac{(A_0)_+}{h^2},\quad U_*=\frac{A_0+Q}{2h^2}.
+\]
+We claim
+\[
+\begin{aligned}
+ \EE w(Z)&\ge\EE L-\frac{2\delta}{h^2}
+       \sqrt{\EE[D^2\ind_{A_0>0}]}-\frac{\delta^2}{h^2},\\
+ \EE w(Z)&\le\EE U_*+2\delta\sqrt{\EE[(D U_*/Q)^2]}
+       +\frac{\delta^2}{2h\sigma}.
+\end{aligned} \tag{12}
+\]
+For the lower bound use the untruncated quadratic when $A_0>0$ and
+zero otherwise. Expand about $T$ and apply Cauchy--Schwarz with (11).
+
+\sub{A quadratic above the test function}
+If $D=0$ use the constant one. Otherwise orient the coordinate $y$ about
+$c$ so $T$ has coordinate $D$. For $t>h$ the quadratic $(y-t)^2/(t^2-h^2)$
+majorizes $(1-y^2/h^2)_+$. The difference from the untruncated expression
+is $(ty-h^2)^2/(h^2(t^2-h^2))$. Take the larger root of
+\[
+ t+h^2/t=D+(h^2+\sigma^2)/D.
+\]
+Then $t\ge\sqrt{h^2+\sigma^2}+\sigma$, so $t^2-h^2\ge2h\sigma$.
+Substitution gives
+\[
+ \frac{(t-D)^2+\sigma^2}{t^2-h^2}=U_*,\qquad
+ \frac{t-D}{t^2-h^2}=\frac{D U_*}{Q}\le\frac1h .
+\]
+For the inequality, $t-D=tU_*$ and $(t-D)^2\le U_*(t^2-h^2)$ give
+a bound of $1/t$. Expand the majorant about $T$. Its constant term plus
+the conditional variance allowance is $U_*$. Cauchy--Schwarz with (11)
+on the linear term and the bound on the quadratic coefficient give (12).
+
+Use integer square roots and outward rounding to integrate these bounds
+on the grid. Multiply by $3/(4h)$ and the appropriate regional probability
+of \jump{25B} to obtain the plotted enclosures.
+
+\sub{Accounting for the sign of each error}
+For a lower estimate, undercount the mean of $L$ and overcount its
+slope cost. For an upper estimate, overcount both $U_*$ and the slope
+cost. The second slope uses $Q^2$, which is rational, and an upper
+endpoint for $U_*$. This permits squaring and summing the slopes with
+integer arithmetic before taking a single outward square root. The
+integrated bounds concern the exact law, with all grid approximation
+errors included.
+
+\topic{25E}{The finite grid}{Enumerating relative residue patterns}
+The randomness in \jump{25C} specifies a distribution. We sum its weights
+by an integer program with no random trials.
+
+\sub{Grouping core labels}
+Let $M$ be the least common multiple of the core periods. A blank has
+weight $p^2-d_p$ and each active label has weight one. When adding
+$x\bmod d$ to the previously active $x_i\bmod d_i$, group choices by
+\[
+ \big(\gcd(x-x_i,\gcd(d,d_i))\big)_i.
+\]
+One may work modulo the least common multiple of the $\gcd(d,d_i)$,
+then multiply by the number of lifts.
+
+In each prime coordinate read the digits from least significant first.
+Residue classes are prefixes. The vector gives the length of the shared
+prefix with each previous label up to the shorter length. At the first
+digit where two choices in the group differ, neither child can agree
+further with a fixed longer prefix. Exchange those children and map
+the remaining digits freely inside the two subtrees. Independent prefix
+permutations in the prime coordinates preserve the earlier labels, all
+intersection measures and the collection of future choices with weights.
+Thus one representative per group suffices.
+
+\sub{Projecting onto each additional prime}
+Use inclusion and exclusion for $U$, solving intersections by walking
+arithmetic progressions. For $p\in B$ put $g=\gcd(M,d_p)$. Count the
+surviving residues among $M$ positions in each class $i\bmod g$, obtaining
+$F_i$. A signed term of period $e\mid M$ contributes equally to the
+$g/\gcd(g,e)$ compatible classes. Each label reducing to $i$ gives
+$D_p=gF_i/(Md_p)$. There are $d_p/g$ such labels. Include the blank.
+
+Form each one-prime distribution of rounded losses in grid units,
+rounding probabilities down to multiples of $2^{-28}$. Convolve, rounding
+down after each step in units of $2^{-35}$. All entries stay lower bounds
+since the arithmetic is nonnegative. Combine with the exact core weights.
+The missing mass is below $1/40000$ in both regions. In (12) charge it
+in the unfavorable direction using $L,U_*\in[0,1]$ and both absolute
+half-slopes at most $1/h$.
+
+\sub{A two-prime example}
+For core primes 3 and 5 the periods are 6 and 20. Once a label for 3
+is fixed, ten active labels for 5 have its parity and ten do not. With
+matching parity there is one common hit in a period of 60. There are
+$60-10-3+1=48$ surviving exponents. With opposite parity there are 47.
+The five blanks for 5 leave 50. These three cases have weights
+$10,10,5$ at this step of the enumeration.
+
+\topic{25F}{Transferring peaks}{Why the same tests work in a window}
+The full calculation has 85,638 weighted core representatives with
+41,817 different values of $u$. The high calculation has 2,235 and 1,793.
+Each convolution sum before shifting is at most $2^{63}$. The larger
+operations use 128-bit integers. The archive checks these ranges and
+replays both tables in each region.
+
+\sub{Moment controls}
+The checker verifies both core moments directly by products and least
+common multiples. For the linear approximation in \jump{25C} it uses
+a second computation from orthogonality,
+\[
+ \EE Y^2=\EE M_A^2+\sum_{p\in B}(\EE M_{A\cup\{p\}}^2-\EE M_A^2),
+ \qquad M_D=\EE[Z\mid\text{marks of }D].
+\]
+Each term comes from the finite pair formula with the remaining mean
+factors included. The checks allow for rounding and missing grid mass.
+In the companion archive, run \texttt{bash replay.sh} in the
+\texttt{modes} directory to verify \texttt{levels.csv}. It records all
+nineteen intervals in millionths and integral bounds in thousandths.
+The closest required separation is $2.055-2.011=0.044$.
+
+\sub{Translating every exponent}
+Write $V=S_r/r$. Every coefficient of the quadratic bounds in \jump{25D}
+is invariant under simultaneous translation of the exponent labels.
+Indeed the intersection masses defining the grid are unchanged and we
+keep the same rounding uniforms. For any bounded invariant variable
+$G_0$ the identity $\EE[(V-Z)G_0]=0$ follows exactly as in (4). This
+includes the indicator of the conditioning event and its products with
+the coefficients and with $Z$.
+
+Thus in passing from $Z$ to $V$ only the coefficient of the square times
+$(V-Z)^2$ contributes to the difference of expectations of a quadratic.
+In (3) use $Cw_d\le d^{-2}$ and bound
+$L_d\{r/L_d\}(1-\{r/L_d\})$ both by $L_d\le d^2$ and by $r$.
+We obtain, for $r\ge10^8$,
+\[
+ v_r\le r^{-2}\sum_{d\ {\rm odd}}\min(1,r/d^2)\le 2r^{-3/2}.
+\]
+For the last inequality the first part has at most $(\sqrt r+1)/2$
+odd integers. The rest is at most $r/\lfloor\sqrt r\rfloor$ by
+integrating $r/x^2$ over all larger real numbers.
+
+In the lower estimate of \jump{25D} the quadratic coefficient has
+absolute value at most $1/h^2$. In the upper estimate it is at most
+$1/(2h\sigma)$. After normalization the lower endpoints may decrease by at most
+$3v_r/(4h^3)<0.004$, and the upper ones increase by at most
+$3v_r/(8h^2\sigma)<0.019$. Both are absolute errors in the full law.
+
+\topic{25G}{An explicit cutoff}{Ten peaks for ordinary odd inputs}
+For a function of the site records taking values in $[0,1]$ use \jump{05}
+with $X_0=2^{r+1}$, $Y_0=X_0^{1/3}$. Divide by the $X_0/4$ odd inputs.
+The comparison error is at most
+\[
+ \frac{2r}{Y_0-1}+\frac{4r}{\sqrt{X_0}}+
+  \left(4X_0^{-1}Y_0^{14/5}+2Y_0^{-3/5}\right)
+  \prod_p(1+2r/p^{7/5}).
+\]
+The first two terms discard primes above $Y_0$ in both models. For a
+squarefree product $d\le Y_0^2$ there are at most $r^{\omega(d)}$ relevant
+tuples and branch magnitude at most $2^{\omega(d)}$. The residue error
+is $4/X_0$ after normalization, with an additional $2/d^2$ for a stopped
+branch $d>Y_0$. Sum using weight $d^{-7/5}$.
+
+\sub{Bounding the product}
+Its logarithm is at most the integral of $\log(1+2r/x^{7/5})$ over
+$x>0$, by monotonicity. Substitute $x=(2r)^{5/7}u$. Use
+$\log 2-(7/5)\log u$ on $(0,1)$ and $u^{-7/5}$ above one as upper
+bounds on the new integrand. Thus the logarithm is less than
+$5(2r)^{5/7}<0.043r$ for $r\ge10^8$. Since $(\log 2)/15>0.046$
+the comparison error is below $10^{-12}$. Our kernels $K$ have
+supremum below 1000.
+
+\sub{Reading off separate maxima}
+Set $q_k=r\PP(R(n)=k)$. The grid sum $r^{-1}\sum_{k=0}^r K(k/r)$
+differs from one by at most the total variation divided by $r$, namely
+$3/(2hr)<0.00002$. Inserting $q_k$ into this sum gives the expectation
+of $K$. Normalizing the weights costs less than $0.0004$ for our heights
+below 16. As $0.004+0.019+2(0.0004+10^{-9})<0.025$, the alternating
+averages give alternating high and low grid values on disjoint intervals.
+
+Before the first interval some $q_k<3$ with $0.1<k/r<0.6$ by total
+mass. After the last some $q_k<1.7$ with $0.977<k/r<1$ by the bound
+$4/105+10^{-12}$ on total probability there. Each of the ten maxima
+between successive low values is interior. The same argument applies to
+$S_r$ without the sieve comparison.\qedmark
+
+\sub{The nineteen comparisons}
+Each half of the table gives the support of $K$ and lower and upper
+bounds for $\EE K(Z)$ before the finite-window adjustment. Read down
+the left half and then down the right.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{\hspace{24pt}}rrrr@{}}\toprule
+Left & Right & Low & High & Left & Right & Low & High\\\midrule
+\rowinput rows-bands.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\linespread{1.045}\selectfont
+
 \topic{26}{A capped statistic}{From one odd input to a block}
 For a fixed cap $R\ge2$, let $K_R(n)$ be the first successful positive
 exponent capped at $R$, assigning $R$ whenever the first $R-1$ trials fail.
@@ -1507,7 +2179,7 @@ truncates the common decimal prefixes of the two certified endpoints.
 \end{tabular*}
 \end{center}
 
-\result{Proposition 11.}{The limiting mean square, over odd starting points
+\result{Proposition 13.}{The limiting mean square, over odd starting points
 $n$, satisfies
 \[
 V_R(H)=\EE_n\left|\sum_{h=0}^{H-1}(K_R(n+2h)-\mu_R)\right|^2
@@ -1601,7 +2273,7 @@ of rare events and for arithmetic progressions prescribed by smaller prime
 squares. We use a separate implementation and a new choice of cases for
 sixteen positive exponents.
 
-\result{Computational result 12.}{For every odd $1<n<2^{64}$ at least
+\result{Computational result 14.}{For every odd $1<n<2^{64}$ at least
 one exponent $1\le k\le16$ gives a positive squarefree remainder.
 Thus $a(16)>2^{64}$. This conclusion depends on the exhaustive computation
 as well as the checks on the final candidates.}
@@ -1804,9 +2476,8 @@ ten individual statements and the example attaining 16.
 \topic{32}{Verification and credits}{What to replay and what remains open}
 The companion archive is part of this version. Its manifest gives file hashes
 and its verification record identifies the source revision, check inputs and
-completed runs. A quick path is to read the three formal statements, check the
-two tables and inspect the candidate certificates. A full replay regenerates
-the search rows as well.
+completed runs. The density tables, peak calculations and candidate certificates
+can be checked separately. A full replay regenerates the search rows as well.
 
 \sub{Formal checks}
 The Lean files import Mathlib and were checked using Lean 4.33.1. The replay
@@ -1829,9 +2500,9 @@ at the fifteen other positions. It also proves existence of an input needing
 \sub{Written and computational proofs}
 The analytic results beyond the formal statements use the written arguments.
 The application of the growing-tuple theorem uses the public theorem
-statement in \ptr{10}. The distribution result relies on the determinant
-lemmas of a recent preprint \ptr{15}. The archive does not certify those
-external developments.
+statement in \ptr{10}. Smoothness and the local limit use the determinant
+lemmas in \ptr{15}. The finite ten-peak theorem uses neither result.
+The archive does not certify those external developments.
 
 The numerical bounds use integer interval arithmetic with a second method
 for the waiting probabilities. The lower bound uses C++ enumeration, Python
@@ -1954,7 +2625,7 @@ We use the numerical margin pointed out in the introduction.}
 \source{17}{Scott Leibrand's project,
 \href{\scott/blob/ec1e617d172e4c0eebe7abca439032e3cdd390b9/papers/one-power-law/one-power.tex}{How often does a power of two leave a squarefree remainder?}
 (19 December 2026), generated with OpenAI Codex. See its activity argument
-for the absence of positive atoms. Our Theorem 10 gives smoothness and a quantitative rate.}
+for the absence of positive atoms. Theorems 10--11 here give smoothness and individual probabilities.}
 
 \source{18}{K. Ford, \href{https://arxiv.org/abs/math/0401223}{The distribution of integers with a divisor in a given interval}
 (2008), \href{https://arxiv.org/pdf/math/0401223\#page=5}{Theorem 1(v)} and
@@ -1998,6 +2669,47 @@ work are credited in the accompanying archive.}
 positive exponent 26. It addresses the length of a run under a larger
 input limit. The present calculations concern the least inputs at
 lengths 16--19 and the distribution of waiting times.}
+
+\sub{Reading the numerical evidence}
+For $r$ from 1 through 110, each row of \texttt{probabilities.csv} gives
+$r,k$, an 18-significant-digit probability, and integers $a,b$.
+The true probability lies in $[a,a+1]10^{-b}$. Compare adjacent rows
+within a fixed $r$ to locate the peaks. For the large-window proof use
+\texttt{levels.csv}. Each of its nineteen rows encloses an integral of a
+different test function. They are averages, so their heights need not
+sum to one.
+
+The distribution calculations use only the density, variance and peak
+programs. They can be repeated separately from the more expensive search
+in \jump{28}. The archive gives the commands, the search partition and
+the limits of the formal verification.
+
+\topic{35A}{Sources IV and data}{Local probabilities and the cover cost}
+\source{26}{G. Keraitis,
+\href{https://doi.org/10.5281/zenodo.25119794}{Adaptive geometry in dynamically perturbed arithmetic fields},
+version 1.0.1 (12 December 2026), Section 5, Lemma 2.
+This isolates primes with disjoint possible contacts in a dynamic model.
+We follow the alternative argument of Pouly \ptr{9},
+\href{https://hexagonmath.org/pdf/2612.02476v1\#page=10}{page 10}.
+For \jump{20E} we pair a residue hitting one surviving exponent with a
+residue missing the entire window. Repeated hits are rare enough for
+decay to every order on the last part of the period.}
+
+\source{27}{Scott Leibrand's project,
+\href{\scott/tree/9245a02bbaad2736cbfffa978727ea153312f524/papers/exception-tests}{Two tests for a power saving in Erd\H os's one-power problem}
+(20 December 2026). This relates a power saving in the ordinary count
+of exceptions, allowing exponent zero, to a restricted covering cost
+and to a test using one reduced residue class per dyadic interval.
+We use neither equivalence as an input.}
+
+\sub{Two scales for the same quantity}
+The unrestricted cost $V(L)$ in \ptr{27} equals $\tfrac12\log M_L(0)$
+in \jump{08}, since the prime squares in our product contribute twice
+the sum of the prime logarithms. A common translation of all exponent
+classes does not change the cost. The linear lower bound
+$V(L)\gg L$ in the power-saving criterion is weaker than the conclusion
+$V(L)\sim\rho L\log L$ for $\rho>0$. If $\rho=0$, Theorem 5 gives
+$V(L)=o(L\log L)$, which by itself leaves the linear bound undecided.
 
 \sub{Data and citation}
 This preprint, its source, the density intervals, the search tables and

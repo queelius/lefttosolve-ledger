@@ -155,6 +155,136 @@ def plots() -> None:
     c.save()
 
 
+@dataclass(frozen=True)
+class TestAverage:
+    left: int
+    right: int
+    lower: int
+    upper: int
+
+    @property
+    def center(self) -> float:
+        return (self.left + self.right) / 2e6
+
+    @property
+    def value(self) -> float:
+        return (self.lower + self.upper) / 2000
+
+
+def probabilities() -> None:
+    series: list[Decimal] = []
+    with Path('probabilities.csv').open(newline='') as f:
+        rows = csv.reader(f)
+        next(rows)
+        for r, k, probability, lower, places in rows:
+            if int(r) == 110:
+                if int(k) != len(series):
+                    raise ValueError(k)
+                a = int(lower)
+                p = Decimal(probability)
+                scaled = p.scaleb(int(places))
+                if not scaled-500000 < a < a+1 < scaled+500000:
+                    raise ValueError(probability)
+                series.append(p)
+    if len(series) != 111 or abs(sum(series)-1) > Decimal('1E-16'):
+        raise ValueError(len(series))
+    peaks = [k for k in range(1,110) if series[k-1] < series[k] > series[k+1]]
+    if peaks != [84, 97, 102, 107] or sum(series[:72]) >= Decimal('.000001'):
+        raise ValueError(peaks)
+    c = page('counts', 151)
+    text(c, 0, 140, 'Percentage of odd inputs for each number of successes', INK, 9.5,
+         True, Alignment.LEFT)
+    width = 410/39
+
+    def x(k: int) -> float:
+        return 23 + width * (k-71.5)
+
+    def y(pct: float) -> float:
+        return 18 + 10.4 * pct
+
+    for v in (0, 2, 4, 6, 8, 10):
+        c.setLineWidth(.5)
+        c.setStrokeColor(FAINT)
+        c.line(23, y(v), 433, y(v))
+        text(c, 18, y(v)-2.5, str(v), GRAY, 8.3, align=Alignment.RIGHT)
+    for k in range(72,111):
+        pct = float(series[k]*100)
+        c.setFillColor(RUST if k in peaks else BLUE)
+        c.rect(x(k)-width*.39, 18, width*.78, y(pct)-18, fill=1, stroke=0)
+        if k in peaks:
+            text(c, x(k), y(pct)+5, str(k), RUST, 8.6, True)
+        if k in (72,75,80,85,90,95,100,105,110):
+            text(c, x(k), 5, str(k), GRAY, 8.3)
+    c.save()
+
+
+def levels() -> None:
+    with Path('levels.csv').open(newline='') as f:
+        records = csv.reader(f)
+        next(records)
+        bands = [TestAverage(*map(int, row)) for row in records]
+    if len(bands) != 19:
+        raise ValueError(len(bands))
+    for i, band in enumerate(bands):
+        if not band.left < band.right or not 0 <= band.lower <= band.upper:
+            raise ValueError(band)
+        if i and (band.left <= bands[i-1].right or
+                  (band.lower <= bands[i-1].upper if i%2 == 0 else
+                   bands[i-1].lower <= band.upper)):
+            raise ValueError(band)
+    def bounds(v: TestAverage) -> str:
+        return (f'{v.left/1e6:.6f} & {v.right/1e6:.6f} & '
+                f'{v.lower/1000:.3f} & {v.upper/1000:.3f}')
+
+    with Path('rows-bands.tex').open('w') as stream:
+        for i, row in enumerate(bands[:10]):
+            side = bounds(bands[i+10]) if i+10 < len(bands) else '& & &'
+            print(bounds(row), '&', side, r'\\', file=stream)
+    c = page('peaks', 240)
+
+    def panel(left: float, right: float, base: float, height: float,
+              a: float, b: float, labels: Sequence[float], marks: Sequence[float],
+              start: int, stop: int) -> None:
+        def x(z: float) -> float:
+            return left+(right-left)*(z-a)/(b-a)
+
+        def y(v: float) -> float:
+            return base+height*(v-marks[0])/(marks[-1]-marks[0])
+
+        for v in marks:
+            c.setLineWidth(.45)
+            c.setStrokeColor(FAINT)
+            c.line(left, y(v), right, y(v))
+            text(c, left-4, y(v)-2.6, f'{v:g}', GRAY, 8.1, align=Alignment.RIGHT)
+        for z in labels:
+            text(c, x(z), base-12, f'{z:.3f}' if a>.95 else f'{z:.2f}', GRAY, 8.1)
+        for i in range(start, stop):
+            row = bands[i]
+            tint = BLUE if i%2 == 0 else RUST
+            c.setFillColor(PALE if i%2 == 0 else OCHRE)
+            c.setStrokeColor(tint)
+            c.setLineWidth(.85)
+            y1, y2 = y(row.lower/1000), y(row.upper/1000)
+            c.rect(x(row.left/1e6), y1, x(row.right/1e6)-x(row.left/1e6),
+                   y2-y1, stroke=1, fill=1)
+            c.setFillColor(tint)
+            c.circle(x(row.center), y(row.value), 1.7, fill=1, stroke=0)
+
+    text(c, 0, 229, 'Alternating averages over the full range of the tests',
+         INK, 9.5, True, Alignment.LEFT)
+    panel(21, 429, 128, 90, .70, .985,
+          (.70,.74,.78,.82,.86,.90,.94,.98),(0,4,8,12,16),0,19)
+    text(c, 0, 93, 'First seven tests', INK, 9.3, True, Alignment.LEFT)
+    panel(20, 205, 16, 66, .709, .782,
+          (.71,.73,.75,.77),(0,4,8,12,16),0,7)
+    text(c, 229, 93, 'Last five tests', INK, 9.3, True, Alignment.LEFT)
+    panel(250, 431, 16, 66, .9626, .9764,
+          (.964,.967,.970,.973,.975),(1.6,2,2.4,2.8,3.2),14,19)
+    c.save()
+
+
 if __name__=='__main__':
     strip()
     plots()
+    probabilities()
+    levels()
