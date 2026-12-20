@@ -7,6 +7,12 @@ $E(N)\ll_\epsilon (\log N)^\epsilon$ for every $\epsilon>0$.
 The fixed-order proof below gives an explicit leading constant and
 a short interval on which every label sum has a unique unordered pair.
 
+The [higher-order proof](higher.md) gives a stronger conclusion for
+the labels themselves. Fix the length of a sum and any finite ratio
+between the largest and smallest labels. For sufficiently large
+labels, every such sum has a unique multiset of summands. Its
+coefficient checks run with `python3 -B growth.py`.
+
 The [height calculation](height.md) identifies the linear term
 in the logarithm of Ono’s squarefree kernel. The loss relative to
 the logarithm of $\mathrm{lcm}_{k\le n}(1+k^2)$ is
