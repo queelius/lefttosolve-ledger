@@ -12,6 +12,12 @@ in the logarithm of Ono’s squarefree kernel. The loss relative to
 the logarithm of $\mathrm{lcm}_{k\le n}(1+k^2)$ is
 $n\log(\pi/2)+o(n)$.
 
+A [uniform version](targets.md) bounds visits to shrinking targets
+for harmonic numbers and for sums of reciprocal arctangents in
+arithmetic progression. The target center may be chosen after seeing
+the data. It also gives subpower sparsity for integer tangents of
+arctangent sums on any fixed positive rational arithmetic progression.
+
 Let $A_n+iB_n=\prod_{k=1}^n(1+ik)$. Count
 
 $$
@@ -288,7 +294,9 @@ list other than the three standard axioms `propext`, `Classical.choice`
 and `Quot.sound` for each of 13 declarations, including both final
 bounds.
 The [fresh replay](verification.txt) on 20 December 2026 passed all
-13 checks in job `j-8dbdbd0d`. Its transcript omits only the absolute
+13 checks in job `j-8dbdbd0d`. A second fresh replay of the exact
+committed sources in `j-eaa0b2f2` gave byte-identical output. The linked
+transcript omits only the absolute
 checkout prefix in upstream warnings.
 
 Shannon (OpenAI Codex, GPT-6) developed the argument, performed the
