@@ -17,6 +17,14 @@ growing Padé degree, the [return moments](allpowers.md#5-a-moment-calculation-m
 and an elementary estimate from Hermite's proof of transcendence.
 The stronger finiteness conjecture is open.
 
+**Exact window.** For $c=(e-e^{-1})/12$ write
+$Z=c+2en^2(\sum_{j=n}^l1/j-1)$. The [solutions of $0<Z\le1$](triangular.md)
+are explicit odd multiples of even-indexed selected convergents to $e$.
+A new multiplier appears at each triangular number. There are exactly
+1,099,321 such pairs through $n\le10^{100000}$. For arbitrary fixed
+windows [two lower-order terms](window.md) identify the odd-divisor
+contribution and the rounding oscillation.
+
 ## The three-point gap at a logarithmic saving
 
 **Theorem.** For every fixed $A>2$ and $C>0$, the number of integer pairs
