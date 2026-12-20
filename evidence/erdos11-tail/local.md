@@ -20,7 +20,7 @@ $$
    +O_\epsilon(r^{-3/2+\epsilon}). \tag{2}
 $$
 
-Thus the rounding term is the main error. For odd $2<n\le X$ and denominator $r(n)=\lfloor\log_2 n\rfloor$ the uniform distance from $F$ is **of order $1/\log X$**, both above and below. With denominator $\log_2 n$ the upper estimate remains true. Neither a gap nor absence of finite covers is assumed. No numerical threshold is supplied.
+Thus the rounding term is the main error. For odd $2<n\le X$ and denominator $r(n)=\lfloor\log_2 n\rfloor$ the uniform distance from $F$ is **of order $1/\log X$**, both above and below. The same sharp order holds with denominator $\log_2 n$. Neither a gap nor absence of finite covers is assumed. No numerical threshold is supplied.
 
 There is also an expansion with arbitrarily small power errors. Its coefficients depend on the window length, and its first correction describes how the fluctuation variance is distributed over the limiting fractions. We give this below.
 
@@ -221,6 +221,21 @@ $$
 Here the grid error for the correction term is $O_\epsilon(v_r r^{-1+\epsilon})$ by the derivative estimates.
 
 Through $X$ take the mixture over dyadic intervals above $\sqrt X$ and bound the omitted fraction trivially. The [comparison](transfer.md) allows a truncated interval, with absolute error $O_\epsilon(X^{2/3+\epsilon})$ before normalization, so the upper bound is $O(1/\log X)$. Using $\log_2 n$ changes a ratio by $O(1/\log X)$ in this range and preserves every zero. Bracketing using the bounded density on the positive axis gives the same upper bound. For the original integer denominator take $r=\lfloor\log_2 X\rfloor-1$. This full dyadic interval supplies at least a fixed fraction of the inputs. Since $\mathbb E Z=\prod_{p>2}(1-1/p^2)>0$, some interior point has $f>0$. At the closest grid point the empirical distribution function therefore jumps by $\gg1/r$ by (1). The limiting function is continuous there, proving the lower bound.
+
+### The real denominator has a matching lower bound
+
+In the preceding complete block take its top half in logarithmic coordinates, $r+\tfrac12\le\log_2 n<r+1$. This interval still accounts for a fixed positive fraction of the sample through $X$. The mean of $R(n)/r(n)$ is $\mathbb E Z+O_\epsilon(X^{-1/3+\epsilon})$ both there and on the entire sample. Apply the record comparison to the fraction on each dyadic interval and sum. Replacing $r(n)$ by $\log_2 n$ only decreases this statistic. On the indicated interval the decrease is at least $(R(n)/r)/(2(r+1))$. Hence the difference in means from the limit is $\gg 1/\log X$. This argument is unconditional. For variables in $[0,1]$ the difference of means is bounded by the uniform distance of the distribution functions.
+
+There is also a first-order formula over a single complete block. Uniformly on $0\le z\le 1$, with the arithmetic inputs of (1),
+
+$$
+ \Pr\!\left(\frac{R(n)}{\log_2 n}\le z\right)
+ = F(z)+\frac{f(z)}{r}
+   \int_0^1\left(uz+\tfrac12-\{(r+u)z\}\right)2^u\log 2\,du
+   +O_\epsilon(r^{-3/2+\epsilon}).
+$$
+
+As $u=\log_2 n-r$ runs through $[0,1)$ the cutoff $\lfloor(r+u)z\rfloor$ changes at most once. Apply the comparison on the resulting subintervals, replacing their relative sizes by integrals of $2^u\log 2$ at cost $O(2^{-r})$. Apply (2) in the model at $z+uz/r$ and expand about $z$. The smooth zero extension permits crossing 1. Equivalently, the coefficient of $f(z)/r$ is $1/2-\{rz\}$ plus the weight of the upper subinterval if there is a change.
 
 ## Scope
 
