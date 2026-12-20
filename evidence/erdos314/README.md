@@ -9,12 +9,13 @@ $\epsilon_n=\sum_{\ell=n}^{m(n)}1/\ell-1$.
 **Strongest count.** For every fixed $\delta>0$ the number of $n\le N$
 with $n^{2+\delta}\epsilon_n\le1$ is at most
 $$
-          \left(\frac{1}{\log(3/2)}+o(1)\right)\log\log\log\log N.
+          \frac{\log\log\log\log N}{\log 2}+O_\delta(1).
 $$
-The [four-logarithm proof](fourlogs.md) works on a larger window and
-at any fixed real algebraic center of the normalized error. It uses a
-growing Padé degree, the [return moments](allpowers.md#5-a-moment-calculation-modulo-64)
-and an elementary estimate from Hermite's proof of transcendence.
+The [prime-period proof](periodic.md) works for every fixed real center
+of the normalized error. It uses simultaneous rational approximation
+and the rank of a coefficient map modulo a prime. The
+[earlier four-logarithm proof](fourlogs.md) gives another approach for
+algebraic centers using return moments and Hermite's method.
 The stronger finiteness conjecture is open.
 
 **Exact window.** For $c=(e-e^{-1})/12$ write
