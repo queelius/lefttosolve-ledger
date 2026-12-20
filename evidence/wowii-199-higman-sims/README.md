@@ -18,6 +18,8 @@ For [regular inserted graphs](regular.md) the limiting law is quite different. T
 
 The [half-threshold theorem](half.md) strengthens this conclusion for random regular joins of degree $\lceil m/4\rceil$. Even if equality at one half is allowed, with probability tending to one only singletons work. At least $n^2/10000$ arbitrary edge changes are needed to eliminate all singletons. The argument uses agreement between a pair and every other part, since a single two-element set necessarily passes the weak threshold.
 
+The [one-third theorem](third.md) lowers the requirement further. For inserted density $1/4$ even a third on each adjacent pair typically forces singletons. For any fixed density $p\ge21/65$ below one, the best guaranteed fraction among all partitions with any nonsingleton part converges in probability to $p$. This permits arbitrary part sizes and a quotient of any shape.
+
 ## The family
 
 Write $\kappa$ for vertex connectivity, $\alpha$ for independence number, and $t$ for the largest number of vertices inducing a tree. A labeled graph $Q$ on 100 vertices and a perfect matching $M$ are given below. Call the edges of $Q-M$ solid. Replace label $i$ by an independent class $V_i$ of size $m$ indexed from 0 to $m-1$. Use complete joins for solid edges. For an edge of $M$ join equal indices only. Use no other edges. Call the result $G_m$.

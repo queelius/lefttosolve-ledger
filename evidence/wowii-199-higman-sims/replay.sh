@@ -44,6 +44,10 @@ case "${1:-quick}" in
         python3 margins.py --end 14 | cmp margins.csv -
         g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror regular.cpp -o "$work/regular"
         "$work/regular" | cmp regular.csv -
+        python3 third.py | cmp third.csv -
+        g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror supports.cpp -o "$work/supports"
+        python3 check.py --neighborhoods | "$work/supports" >"$work/supports.csv"
+        python3 third.py --detail | cmp "$work/supports.csv" -
         g++ -std=c++20 -O3 -march=native -Wall -Wextra -Wpedantic -Werror audit.cpp -o "$work/audit"
         python3 check.py --neighborhoods | "$work/audit" >"$work/census.csv"
         cmp census.csv "$work/census.csv"
