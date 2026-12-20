@@ -39,7 +39,7 @@ Two nonconsecutive full classes give 2m independent vertices. In an independent 
 
 Every vertex has degree 2m−2. To prove the matching lower bound on connectivity, delete at most 2m−3 vertices. Call a remaining class large if it has at least three vertices. Two adjacent large classes induce a connected graph, since any two vertices in the same class have a common neighbor across the interface. Every remaining vertex next to a large class has a neighbor there.
 
-If a class becomes empty, all other classes are large and form a path. Otherwise at most two classes are small, because 3(m−2) > 2m−3. If two small classes are consecutive, the three large classes form a connected path and each small class attaches to it. If two small classes are separated, each small vertex touches both adjacent large classes and connects the two runs of large classes. With zero or one small class the large classes alone are connected and dominate. This proves the lower bound.
+If a class becomes empty, all other classes are large and form a path. Otherwise at most two classes are small, because 3(m−2) > 2m−3. If two small classes are consecutive, the three large classes form a connected path and each small class attaches to it. If the two small classes are separated, both attach to the connected pair of adjacent large classes. At least one small class has size two, since two singletons would cost 2m−2 deletions. Every vertex of the remaining large class therefore attaches to that size-two class. With zero or one small class the large classes alone are connected and dominate. This proves the lower bound.
 
 ## Relation to prior work
 
