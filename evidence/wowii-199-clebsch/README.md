@@ -6,7 +6,9 @@
 
 There is a triangle-free graph of order **79** with vertex connectivity **23**, independence number **25**, largest induced tree of order **25** and a Hamiltonian cycle. It is not 3-colorable. It cannot arise from the equal-part sufficient condition in [Torcivia's Hamiltonicity lemma](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_trianglefree.tex#L125-L139). That lemma requires a spanning subgraph of a blow-up with at least three classes, each of the same size at least two. The order here is prime.
 
-The example meets the difficult threshold α ≥ κ+2 in [open question 5](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_open.tex). It **does** have nearly equal classes. Thus the equal-part conclusion fails, the broader question about nearly balanced blow-ups is still open, and the graph satisfies [Written on the Wall II, Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html).
+The example meets the difficult threshold α ≥ κ+2 in [open question 5](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_open.tex). It **does** have nearly equal classes. This rules out the equal-part conclusion alone. The graph satisfies [Written on the Wall II, Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html).
+
+**Later work.** The [Higman–Sims construction](../wowii-199-higman-sims) rules out even the nearly balanced description when strict majorities are required for every adjacent pair and a nonsingleton part is required. The [matching-deletion theorem](../wowii-199-clebsch-joins) shows why the corresponding construction on equal Clebsch classes always preserves the majority condition under the tree bound.
 
 ## A family and its parameters
 
