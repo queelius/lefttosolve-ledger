@@ -29,6 +29,9 @@ and two exact counts, including one above ten billion. It also
 identifies the ten-billionth exceptional Bobo number exactly as
 $(1017Q_{16{,}624{,}956}+1)/2$. [Two calculations](ten.md) agree on the
 checksum of all 122,833,931 decimal digits.
+[Counts in progressions](residues.md) distinguish genuine
+biases, including a limiting fraction $19/49$ in $4\bmod7$,
+from lower-order effects at equal limiting density.
 
 ## 1. The exceptional window
 
