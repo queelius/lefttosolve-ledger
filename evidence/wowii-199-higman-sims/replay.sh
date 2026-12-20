@@ -1,0 +1,31 @@
+#!/bin/bash
+# Full replay, including a matching-group failure control.
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 generate.py | cmp certificate.json -
+python3 check.py
+python3 witness.py | cmp witness.csv -
+python3 - <<'PY'
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from check import Invalid, load
+
+# Keep all pairs and the cycle intact. Move one pair into a group where
+# a second matched edge has no cross edge to it.
+data = json.loads(Path("certificate.json").read_text())
+first, second, *_ = data["matching_groups"]
+second.append(first.pop(0))
+with TemporaryDirectory() as work:
+    path = Path(work) / "broken.json"
+    path.write_text(json.dumps(data))
+    try:
+        load(path)
+    except Invalid:
+        pass
+    else:
+        raise ValueError("accepted an incompatible matching group")
+print("Verified the witnesses and rejected the invalid matching group.")
+PY

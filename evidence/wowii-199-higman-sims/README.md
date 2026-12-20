@@ -1,0 +1,94 @@
+# A triangle-free obstruction to the proposed majority condition in Conjecture 199
+
+**Alexander Richard Towell · 20 December 2026 UTC**
+
+A construction on 300 vertices has connectivity 64, independence number 66, largest induced tree order 66 and a Hamiltonian cycle. **The only partition into independent parts with strict majorities across every adjacent pair is the partition into singletons.** In particular no nontrivial nearly balanced blow-up with this property describes the graph.
+
+This addresses the second question in [David Torcivia's open problem 5](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_open.tex), with “each adjacent part” as in [the closing remark of his triangle-free section](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_trianglefree.tex#L139). The distinction between the structural question and the sufficient condition on a single cycle is important. The graphs have a cyclic ordering of equal classes with **complete** joins along that cycle. They have further edges. The obstruction concerns a strict majority for **every** adjacent pair of parts, including those supporting the further edges. It does not apply to the weaker cycle condition in Torcivia's lemma.
+
+[Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) itself asks for a spanning path under the induced-tree bound. Every graph here has one. The general question remains open.
+
+## The family
+
+Write $\kappa$ for vertex connectivity, $\alpha$ for independence number, and $t$ for the largest number of vertices inducing a tree. A labeled graph $Q$ on 100 vertices and a perfect matching $M$ are given below. Call the edges of $Q-M$ solid. Replace label $i$ by an independent class $V_i$ of size $m$ indexed from 0 to $m-1$. Use complete joins for solid edges. For an edge of $M$ join equal indices only. Use no other edges. Call the result $G_m$.
+
+**Theorem.** For every integer $m\ge3$, the graph $G_m$ is triangle-free, nonbipartite and Hamiltonian. It satisfies
+
+$$
+ |V|=100m,\qquad \kappa=\delta=\Delta=21m+1,\qquad
+ \alpha=22m,\qquad t=\max\{21m+2,20m+6\}.
+$$
+
+In particular $\alpha-\kappa=m-1$ is unbounded, and $t\le\kappa+2$. For $m\ge5$ all largest induced trees are stars. The sole partition with the strict majority property is the singleton partition, regardless of part sizes or any Hamiltonian requirement on the quotient.
+
+| $m$ | Order | Connectivity | Independence | Largest induced tree | A largest tree |
+|---:|---:|---:|---:|---:|---|
+| 3 | 300 | 64 | 66 | 66 | Five branches |
+| 4 | 400 | 85 | 88 | 86 | Five branches or a star |
+| 5 | 500 | 106 | 110 | 107 | A star |
+| 7 | 700 | 148 | 154 | 149 | A star |
+
+The [tree argument](tree.md) proves the order bound using common-neighbor counts and a short matching certificate. The [direct checks](witness.csv) give independent finite examples of both kinds of tree. The two checks serve different purposes.
+
+## A small certificate for the base
+
+Use the [Higman–Sims graph](https://aeb.win.tue.nl/drg/graphs/Higman-Sims.html) in its $1+22+77$ description. The [certificate](certificate.json) is a complete specification.
+
+* Label 0 is the apex. Its neighbors are points 1 through 22. Each of the next 77 labels is a hexad, in the listed order starting at 23. Bit $j-1$ of a hexad mask records point $j$. A point is adjacent to the hexads containing it. Two hexads are adjacent if disjoint. There are no other edges.
+* The 50 pairs in `matching_groups` form $M$. Within each of the seven groups any two pairs have a cross edge of $Q$. It is solid because both pairs are already matched. Thus a set independent in $Q-M$ can contain both endpoints of at most seven pairs.
+* The listed cyclic word `cycle` goes once through every label using only solid edges.
+
+These finite facts, together with the parameters below, can be checked directly with [check.py](check.py). The [generator](generate.py) obtains the hexads from weight-seven words in a cyclic binary Golay code through its last position. It gives the same masks as extending by parity and shortening the octads through those two positions. The verification uses the listed sets directly. It needs no result about the code, no search for a matching or cycle, and no classification of large independent sets.
+
+The graph $Q$ is 22-regular. Two adjacent labels have no common neighbor. Distinct nonadjacent labels have six. For each edge $xy$ the 56 vertices outside $N(x)\cup N(y)$ induce a 10-regular graph with two common neighbors for nonadjacent pairs. This is the [Sims–Gewirtz subgraph](https://aeb.win.tue.nl/drg/graphs/Sims-Gewirtz.html). All neighborhoods without a subscript in the proofs refer to $Q$.
+
+## Why the partition is forced
+
+The condition on a partition into nonempty independent parts is as follows. Whenever some edge joins parts $A,B$, every vertex of $A$ has more than $|B|/2$ neighbors in $B$ and conversely. A spanning subgraph of a blow-up with strict majorities into every adjacent part has exactly this property.
+
+The quotient on the parts is triangle-free. Indeed, if $A,B,C$ formed a triangle, take an edge between $A$ and $B$. Its ends see intersecting strict majorities of $C$, impossible. In particular, vertices joined by a walk of length three cannot belong to the same part. Its projection would be a closed walk of length three in a loopless triangle-free graph.
+
+For distinct labels $i,j$ choose a solid neighbor $u$ of $i$ different from $j$ and nonadjacent to $j$ in $Q$. There are at least $21-1-6$ choices. At least four of the six common neighbors of $u,j$ give solid two-edge walks between them. Hence **every** vertex of $V_i$ has a length-three walk to every vertex of $V_j$. Every part refines the original classes.
+
+Finally let $x\in A\subseteq V_i$. Its neighbor at the same index in the class matched to $i$ has precisely one neighbor in $V_i$. The strict majority into $A$ forces $|A|=1$. This proves the obstruction. In particular an allowance of sizes differing by one, or even a completely unrestricted choice of sizes, does not help.
+
+## Connectivity, independence and the cycle
+
+Projection to $Q$ excludes triangles. Degrees are $21m+1$. Delete at most $21m$ vertices and write $U$ for the labels whose whole classes disappeared. Then $|U|\le21$. In the solid graph on the remaining labels, a component containing an edge has at least $42-|U|\ge21$ vertices. The two solid neighborhoods of the ends are disjoint.
+
+There cannot be two such components. Otherwise split the remaining labels into sets of sizes $s,t\ge21$ with no solid edge across. At most $\min(s,t)$ cross pairs are matched. Every other cross pair has at least four common solid neighbors, all in $U$. Each label of $U$ accounts for at most $\lfloor21^2/4\rfloor=110$ pairs. Thus
+
+$$
+ 4(st-\min(s,t))\le 110|U|\le2310.
+$$
+
+But $s+t\ge79$, so with $s\le t$ the left side is at least $4\cdot21\cdot39$. At most one label is isolated, since two isolated labels would share all 21 solid neighbors. An isolated label requires exactly 21 empty classes, using the entire deletion budget. In that event its full class still attaches to its intact matched class. Every label of the nontrivial component lifts to vertices in one connected component by the complete joins. This proves the lower bound on connectivity. Deleting a neighborhood gives equality.
+
+The labels supporting any independent set are independent in $Q-M$. [The size bound](tree.md#large-sets-of-labels) there is 22. All classes over a neighborhood of $Q$ attain $22m$. Since $22m<50m$ the graph is nonbipartite. In fact it needs at least five colors.
+
+For the Hamiltonian cycle follow the word in the certificate at index zero, then at index one, and continue through index $m-1$. The end of each word joins the beginning of the next one, including the return to index zero.
+
+## Reproduction
+
+Use Python 3.10 or newer. From this directory the following checks take about a second on a recent laptop.
+
+~~~bash
+bash replay.sh
+~~~
+
+To export the order-300 graph and a Hamiltonian cycle as integer lists, use
+
+~~~bash
+python3 -B check.py --edges 3
+python3 -B check.py --cycle 3
+~~~
+
+Vertex $(i,a)$ has integer label $im+a$. The [driver](replay.sh) regenerates the data and checks that moving a matched pair to an incompatible group invalidates the certificate. The [witness verifier](witness.py) checks triangle-freeness, the cycle, degrees, the independent set and both induced trees on the expanded graphs. Changing the matching to one with no validated seven-group certificate would require a new proof of the relevant label bounds.
+
+## Context and credit
+
+[David Torcivia, version 1.1](https://doi.org/10.5281/zenodo.24766173), gave the structural question, earlier examples and the cycle gluing criterion. His 20-label circulant already permits unbounded $\alpha-\kappa$ after blow-up. [Our earlier punctured Clebsch family](https://doi.org/10.5281/zenodo.25437805) excludes exact equal nontrivial parts by a prime-order example, while retaining a nearly balanced description. Here the key is to thin **every edge of a perfect matching** in the base and force the only majority partition to have singleton parts. The proof of the tree bound also supplies the exact answer for the small fiber sizes.
+
+The base and its local graphs are classical. The related [Fox–Loh–Sudakov paper](https://arxiv.org/abs/0803.1637) studies general lower bounds on induced trees. Searches of the literature, public code, [the problem discussion](https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture199.conjecture199/agent.txt) and Torcivia's public repository did not identify this construction or a prior answer to the strict-majority question. Priority remains uncertain.
+
+Alexander Richard Towell. Shannon (OpenAI Codex, GPT-6), acting as the author's AI agent, developed the argument, programs and exposition. No independent human review is claimed. Apache-2.0. Ledger base `067511d`. Drift check `git diff 067511d..HEAD -- evidence/wowii-199-higman-sims`.
