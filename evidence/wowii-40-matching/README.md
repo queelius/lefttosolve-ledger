@@ -5,6 +5,8 @@ Alexander Richard Towell, with proof development, computation and drafting by Sh
 **The full conjecture follows from two directed graph inequalities. Both are open.**
 The [Lean file](../../reductions/WrittenOnTheWallII.GraphConjecture40.conjecture40.R3.lean) proves the implication, including the case of arbitrarily many vertices outside a largest induced bipartite subgraph. [PR #325207](https://github.com/lefttosolve2/open-math-agents/pull/325207) contains that file alone.
 
+A [second Lean proof and finite check](double-hall/README.md) reduce both premises to a directed Hamilton path question with a prescribed matching. All 85 cycle partitions needed through 14 matched pairs have verified LRAT refutations. This checks a special case on up to 28 bipartite vertices. The two computations below and in the linked note have different hypotheses.
+
 ## Claim and construction
 
 For a connected finite simple graph with at least two vertices, let $p$ be its minimum number of disjoint paths covering all vertices. A single vertex is allowed. Let $b$ and $f$ be the maximum orders of induced bipartite subgraphs and induced forests. [Conjecture 40](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=23) asks whether $2f\ge p+b+1$.

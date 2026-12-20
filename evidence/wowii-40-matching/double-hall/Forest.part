@@ -1,0 +1,163 @@
+/-!
+# Applying the repeated-neighbor implication to the matching reduction
+
+This section uses the graph helpers and two hypotheses of the exact archived
+reduction. It adds no axioms. The repeated-neighbor assertion is explicit.
+-/
+
+namespace OMA.R_WrittenOnTheWallII_GraphConjecture40_conjecture40_R3
+open SimpleGraph Repeated
+
+section
+variable {V : Type} [Fintype V] [DecidableEq V]
+
+private abbrev closedRows (adj : V → V → Prop) (x y : V) := x = y ∨ adj x y
+
+private abbrev splitGraph (adj : V → V → Prop) : SimpleGraph (V ⊕ V) :=
+  SimpleGraph.fromRel (fun x y : V ⊕ V =>
+    ∃ u v, x = Sum.inl u ∧ y = Sum.inr v ∧ (u = v ∨ adj u v))
+
+/-- Rows S, one distinguished column y and any columns hit at most once
+induce a forest. Only y can have more than one neighbor in S. -/
+theorem forest_lower (adj : V → V → Prop) (S : Finset V) (y : V)
+    (T : Finset V) (ht : ∀ z ∈ T, z ∉ twice (closedRows adj) S) :
+    S.card + (insert y T).card ≤ (splitGraph adj).largestInducedForestSize := by
+  classical
+  let G := splitGraph adj
+  let X : Finset (V ⊕ V) := S.image Sum.inl
+  let W := fun U : Finset V => (insert y U).image (Sum.inr : V → V ⊕ V)
+  have hx : ∀ a ∈ X, ∀ b ∈ X, ¬ G.Adj a b := by
+    intro a ha b hb e
+    obtain ⟨u,_,rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨v,_,rfl⟩ := Finset.mem_image.mp hb
+    rw [splitBip_adj_iff] at e
+    simp at e
+  have get {U : Finset V} {a : V ⊕ V} {z : V}
+      (ha : a ∈ X ∪ W U) (e : G.Adj (.inr z) a) :
+      ∃ x ∈ S, a = .inl x ∧ closedRows adj x z := by
+    rw [splitBip_adj_iff] at e
+    rcases Finset.mem_union.mp ha with hl|hr
+    · obtain ⟨x,hx',rfl⟩ := Finset.mem_image.mp hl
+      exact ⟨x,hx',rfl, by simpa [closedRows] using e⟩
+    · obtain ⟨v,_,rfl⟩ := Finset.mem_image.mp hr
+      simp at e
+  have ac : (G.induce ((X ∪ W T : Finset (V ⊕ V)) : Set (V ⊕ V))).IsAcyclic := by
+    induction T using Finset.induction_on with
+    | empty =>
+        change (G.induce ((X ∪ (insert y (∅ : Finset V)).image Sum.inr : Finset (V ⊕ V)) : Set (V ⊕ V))).IsAcyclic
+        rw [Finset.image_insert, Finset.image_empty, Finset.union_insert, Finset.union_empty]
+        exact isAcyclic_induce_star_add G X (.inr y) hx
+    | @insert z U hz ih =>
+      have ev : X ∪ W (insert z U) = insert (.inr z) (X ∪ W U) := by
+        unfold W
+        rw [Finset.insert_comm y z U, Finset.image_insert, Finset.union_insert]
+      rw [ev]
+      refine isAcyclic_insert_deg_le_one G _ _ (ih (fun t h => ht t (Finset.mem_insert_of_mem h))) ?_
+      intro a ha b hb ea eb
+      obtain ⟨u,hu,rfl,ru⟩ := get ha ea
+      obtain ⟨v,hv,rfl,rv⟩ := get hb eb
+      by_cases hvu : u = v
+      · exact congrArg Sum.inl hvu
+      · exact (ht z (Finset.mem_insert_self ..)
+          (mem_twice.mpr ⟨u,hu,v,hv,hvu,ru,rv⟩)).elim
+  have sep : Disjoint X (W T) := by
+    rw [Finset.disjoint_left]
+    intro x hx' hy'
+    obtain ⟨u,_,rfl⟩ := Finset.mem_image.mp hx'
+    obtain ⟨v,_,h⟩ := Finset.mem_image.mp hy'
+    cases h
+  have hc := card_le_largestInducedForestSize G _ ac
+  rw [Finset.card_union_of_disjoint sep, Finset.card_image_of_injective S Sum.inl_injective,
+    Finset.card_image_of_injective _ Sum.inr_injective] at hc
+  exact hc
+
+theorem forest_defect (adj : V → V → Prop) :
+    DefectLE (closedRows adj) ((splitGraph adj).largestInducedForestSize - Fintype.card V) := by
+  intro S
+  by_cases h : S.Nonempty
+  · obtain ⟨y,hy⟩ := h
+    let T := Finset.univ \ twice (closedRows adj) S
+    have hf := forest_lower adj S y T (fun z hz => (Finset.mem_sdiff.mp hz).2)
+    have sub : T.card ≤ (insert y T).card := Finset.card_le_card (Finset.subset_insert ..)
+    have ce : T.card = Fintype.card V - (twice (closedRows adj) S).card := by
+      rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
+    omega
+  · rw [Finset.not_nonempty_iff_eq_empty.mp h, Finset.card_empty]
+    exact Nat.zero_le _
+
+theorem tight_double (adj : V → V → Prop)
+    (small : (splitGraph adj).largestInducedForestSize ≤ Fintype.card V + 1) :
+    Double (closedRows adj) := by
+  intro S hs
+  by_cases e : (twice (closedRows adj) S).Nonempty
+  · obtain ⟨y,hy⟩ := e
+    let T := Finset.univ \ twice (closedRows adj) S
+    have hf := forest_lower adj S y T (fun z hz => (Finset.mem_sdiff.mp hz).2)
+    have ny : y ∉ T := fun h => (Finset.mem_sdiff.mp h).2 hy
+    rw [Finset.card_insert_of_notMem ny] at hf
+    have ce : T.card = Fintype.card V - (twice (closedRows adj) S).card := by
+      rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
+    omega
+  · have hf := forest_defect adj S
+    rw [Finset.not_nonempty_iff_eq_empty.mp e, Finset.card_empty] at hf
+    omega
+
+private theorem turn_around (adj : V → V → Prop) :
+    flip (closedRows adj) = closedRows (flip adj) := by
+  funext x y
+  exact propext (or_congr eq_comm Iff.rfl)
+
+theorem tight_double_both (adj : V → V → Prop)
+    (small : (splitGraph adj).largestInducedForestSize ≤ Fintype.card V + 1) :
+    Double (closedRows adj) ∧ Double (flip (closedRows adj)) := by
+  refine ⟨tight_double adj small, ?_⟩
+  rw [turn_around]
+  exact tight_double _ ((splitBip_forest_flip adj).le.trans small)
+
+omit [Fintype V] [DecidableEq V] in
+private theorem open_chain {adj : V → V → Prop} {p : List V} (hd : p.Nodup)
+    (hc : p.IsChain (closedRows adj)) : p.IsChain adj := by
+  induction p with
+  | nil => simp
+  | cons x p ih =>
+    cases p with
+    | nil => simp
+    | cons y p =>
+      obtain ⟨hx,hn⟩ := List.nodup_cons.mp hd
+      obtain ⟨edge,tail⟩ := List.isChain_cons_cons.mp hc
+      exact List.IsChain.cons_cons
+        (edge.resolve_left (by rintro rfl; exact hx (List.mem_cons_self ..))) (ih hn tail)
+
+end
+
+theorem case_two (h : HamiltonAssertion) : H1 := by
+  intro X _ _ adj _ _ _ no _ _ _ _ _ _ _ _
+  by_contra! small
+  have both := tight_double_both adj (Nat.le_of_lt_succ small)
+  obtain ⟨p,hd,hc,ha⟩ := h X _ (fun _ => Or.inl rfl) both.1 both.2
+  obtain ⟨v,hv⟩ := no p hd (open_chain hd hc)
+  exact hv (ha v)
+
+theorem case_more (h : HamiltonAssertion) : H2 := by
+  intro X _ _ adj _ k hk3 _ _ hmin _ _ _ _ _ _
+  let m := Fintype.card X
+  let f := (splitGraph adj).largestInducedForestSize
+  have out : DefectLE (closedRows adj) (f-m) := forest_defect adj
+  have inc : DefectLE (flip (closedRows adj)) (f-m) := by
+    rw [turn_around, show f = (splitGraph (flip adj)).largestInducedForestSize
+        from (splitBip_forest_flip adj).symm]
+    exact forest_defect _
+  obtain ⟨r,hr,P,hpath,hu⟩ := hamilton_implies_cover h X _ (fun _ => Or.inl rfl) _ out inc
+  have hk : k ≤ r := by
+    by_contra! lt
+    exact hmin r lt ⟨P,fun i => ⟨(hpath i).1, open_chain (hpath i).1 (hpath i).2⟩,hu⟩
+  change m + k ≤ f
+  omega
+
+theorem from_double_hall (h : HamiltonAssertion) :
+    type_of% @WrittenOnTheWallII.GraphConjecture40.conjecture40 :=
+  main (case_two h) (case_more h)
+
+#print axioms from_double_hall
+
+end OMA.R_WrittenOnTheWallII_GraphConjecture40_conjecture40_R3

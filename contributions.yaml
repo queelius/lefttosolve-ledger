@@ -2650,12 +2650,27 @@ contributions:
       - evidence/wowii-40-matching/finite.cpp
       - evidence/wowii-40-matching/finite.csv
       - evidence/wowii-40-matching/small.py
+      - evidence/wowii-40-matching/double-hall/Forest.part
+      - evidence/wowii-40-matching/double-hall/README.md
+      - evidence/wowii-40-matching/double-hall/Repeated.lean
+      - evidence/wowii-40-matching/double-hall/audit.py
+      - evidence/wowii-40-matching/double-hall/cases.jsonl
+      - evidence/wowii-40-matching/double-hall/compose.py
+      - evidence/wowii-40-matching/double-hall/factor.py
+      - evidence/wowii-40-matching/double-hall/gaps.py
+      - evidence/wowii-40-matching/double-hall/replay.py
+      - evidence/wowii-40-matching/double-hall/separate.py
+      - evidence/wowii-40-matching/double-hall/test_replay.py
     notes: >
       This extends the directed argument in PR #182903 to arbitrary outside
       vertices and adds a minimality condition on the arc relation. It also
       adapts helpers from PR #16673. The Lean checker accepted the implication.
       The two directed premises remain open. The separate finite check
       (j-dd467392) covers connected labeled graphs of orders 2 through 8.
+      A separate Lean implication (j-297ef4a1) gives both premises under
+      the two-sided double Hall Hamilton path assertion with a prescribed
+      matching. All 85 CNFs for that assertion through 14 matched pairs have
+      checked LRAT refutations. The finite argument is outside Lean.
 
   - id: mo-298479
     kind: known
