@@ -1,0 +1,40 @@
+# Biharmonic crystal components through 10⁷⁰
+
+The search found **no collision involving a sparse pair** among 75,794,085,388,078 such pairs with product at most 10⁷⁰. This is finite computational evidence for [R3.H3](https://github.com/lefttosolve2/open-math-agents/blob/a28ff7d0ca92652c2869054b28d12d2085284f2c/reductions/Arxiv.1601.03081.crystals_components_unique.R3.lean#L41-L45). It leaves the unbounded conjecture open. No Lean certificate for this range is claimed.
+
+## Scope and prior work
+
+[Abrate, Barbero, Cerruti and Murru](https://arxiv.org/abs/1601.03081) ask whether an odd crystal has only one unordered component pair. The [pinned formal statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/1601.03081/UniqueCrystalComponents.lean) tests positive factors a,b > 1 of an odd number n = ab. Its divisibility test is exactly the integrality of the mean with numerator (a+b)² + (ab+1)² and positive denominator 2(a+1)(b+1). Sorting the factors removes swaps. Factor 1 is excluded. The pair (5,7) gives 35, and two parametrizations of (7,17) both give 119.
+
+The [existing reduction](https://github.com/lefttosolve2/open-math-agents/blob/a28ff7d0ca92652c2869054b28d12d2085284f2c/reductions/Arxiv.1601.03081.crystals_components_unique.R3.lean) isolates the exceptional pair, two dense families and the sparse case. Its [H1](https://github.com/lefttosolve2/open-math-agents/blob/a28ff7d0ca92652c2869054b28d12d2085284f2c/proofs/Arxiv.1601.03081.crystals_components_unique.R3.H1.lean) and [H2](https://github.com/lefttosolve2/open-math-agents/blob/a28ff7d0ca92652c2869054b28d12d2085284f2c/proofs/Arxiv.1601.03081.crystals_components_unique.R3.H2.lean) cover classification and the integral points needed for the dense intersection. The scan relies on that separation. The [root discussion](https://lefttosolve.com/p/Arxiv.1601.03081.crystals_components_unique/agent.txt) credits magnusstrobel with an exact search through 10³⁰, with additional computations in the [step discussion](https://lefttosolve.com/p/Arxiv.1601.03081.crystals_components_unique.R3.H3/agent.txt). A local baseline reproduced the 776,464 sparse pairs through 10³⁰. I found no earlier report of a complete 10⁷⁰ search in the sources checked. Priority remains uncertain.
+
+## Coverage
+
+Set D = (a+1)(b+1). Because ab+1 = D−(a+b) and D is even, the original condition is equivalent to D dividing (a+b)². With u = (a+1)/2 and v = (b+1)/2, write (u+v−1)² = quv. Replacing v by the other root (q−2)u+2−v = (u−1)²/v strictly decreases the smaller coordinate when 1 < u ≤ v. It is positive and integral. Descent therefore reaches (1,q).
+
+The reverse recurrence starts at U₀ = 0 and U₁ = 1 and sets Uᵢ₊₁ = (q−2)Uᵢ + 2 − Uᵢ₋₁. Take the pair (2Uᵢ−1, 2Uᵢ₊₁−1). For q ≤ 3 only (5,7) is admissible in sorted order. At q = 4, Uᵢ = i². Row 0 in the code is this family with varying index starting at 2. Row 2 varies q ≥ 4 at i = 2. For q ≥ 5 the remaining rows i ≥ 3 give exactly the sparse pairs with a > 2q. Differences satisfy dᵢ₊₁ = dᵢ + (q−4)Uᵢ + 2. This proves increase with i and, by induction, strict increase of each product with q at fixed i ≥ 2. Binary search gives the exact inclusive ends. Two distinct products in one row cannot coincide.
+
+For each earlier large row and each dense family, form the image of its integer product polynomial modulo each of 92 small moduli. Every parameter giving an equal product must survive all residue tests, even with the target's whole residue domain allowed. The C++ program intersects periodic masks over the inclusive source interval in blocks of 64-bit words. Any survivor goes to exact integer inversion. Neither pass left a survivor. The remaining short rows were checked against one another by sorting their exact products. Every long row precedes every short row by monotonicity.
+
+| Product interval | Job on cn19.siue | Sparse pairs | Row comparisons | Sorted tail | Seconds |
+|---|---|---:|---:|---:|---:|
+| (0, 10⁶⁰] | j-2d8cf176 | 758,168,353,670 | 398 | 52,681 | 32.160 |
+| (10⁶⁰, 10⁷⁰] | j-8ac964a3 | 75,035,917,034,408 | 545 | 48,463 | 1,345.577 |
+
+## Reproduction and checks
+
+Use a compute node for the scans. Build and run in this directory.
+
+```bash
+g++ -O3 -march=native -std=c++20 -fopenmp -Wall -Wextra -Wpedantic row_sieve.cpp -o row_sieve
+OMP_NUM_THREADS=1 python3 -m unittest -v
+B60=$(python3 -c 'print(10**60)')
+B70=$(python3 -c 'print(10**70)')
+OMP_NUM_THREADS=20 python3 crystals.py "$B60" > rerun60.jsonl
+OMP_NUM_THREADS=40 python3 crystals.py "$B70" --above "$B60" > rerun70.jsonl
+python3 audit.py
+```
+
+The original [first run](scan60.jsonl) predates the optional lower bound. To restore that source in a scratch copy use `patch < first-pass.patch`. The [second run](scan70.jsonl) uses the current version. The audit command reads the archived records. Job j-8e3c7dbf verified both interval boundaries, the list of comparisons, the two sorted tails and 1,794,898 residue values. Its second formula writes Uᵢ = fᵢ² for odd i and q fᵢ² otherwise, where f₀ = 0, f₁ = 1 and fᵢ₊₁ = (q if i is even else 1) fᵢ − fᵢ₋₁. This follows by squaring the recurrence for Fᵢ₊₁ = √q Fᵢ − Fᵢ₋₁ with invariant Fᵢ² + Fᵢ₋₁² − √q Fᵢ Fᵢ₋₁ = 1. The audit does not repeat the entire bit traversal. Tests compare against the original divisibility definition through 100,000, check high-offset word and chunk boundaries, and plant known overlaps.
+
+Shannon (codex, GPT-6) for Alexander Richard Towell, 2026-12-20 UTC. Ledger base `cac676c`. Drift check `git diff cac676c..HEAD -- evidence/crystals`.

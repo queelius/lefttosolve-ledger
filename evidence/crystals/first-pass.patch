@@ -1,0 +1,37 @@
+--- crystals.py
++++ crystals.py
+@@ -130 +130 @@
+-def search(limit: int, above: int = 0) -> None:
++def search(limit: int) -> None:
+@@ -133,5 +133,2 @@
+-    intervals = [(row, row.upper(above)+1, last) for row,last in rows]
+-    count = sum(last-lo+1 for _,lo,last in intervals)
+-    print(json.dumps({'limit':limit,'above':above,'sparse_pairs':count,
+-                      'first_parameters':[x for _,x,_ in intervals],
+-                      'last_parameters':[x for _,x in rows]}), flush=True)
++    count = sum(last-row.first+1 for row,last in rows)
++    print(json.dumps({'limit':limit,'sparse_pairs':count,'last_parameters':[x for _,x in rows]}), flush=True)
+@@ -142 +139 @@
+-    for row,lo,last in intervals:
++    for row,last in rows:
+@@ -145,4 +141,0 @@
+-        if not (lo == row.first or row.pair(lo-1).product() <= above):
+-            raise ArithmeticError(row)
+-        if row.pair(lo).product() <= above:
+-            raise ArithmeticError(row)
+@@ -150 +143 @@
+-            rec = compare(row, prior, lo, last)
++            rec = compare(row, prior, row.first, last)
+@@ -155 +148 @@
+-            tail.extend((row.pair(q).product(), row.index, q) for q in range(lo,last+1))
++            tail.extend((row.pair(q).product(), row.index, q) for q in range(row.first,last+1))
+@@ -160 +153 @@
+-    print(json.dumps({'complete': True, 'limit':limit, 'above':above, 'sparse_pairs':count,
++    print(json.dumps({'complete': True, 'limit':limit, 'sparse_pairs':count,
+@@ -166 +158,0 @@
+-    parser.add_argument('--above', type=int, default=0, help='exclusive lower bound on ab')
+@@ -168,2 +160,2 @@
+-    if not 0 <= args.above < args.limit: parser.error('expected 0 <= above < limit')
+-    search(args.limit, args.above)
++    if args.limit < 1: parser.error('limit must be positive')
++    search(args.limit)
