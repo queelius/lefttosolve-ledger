@@ -2,6 +2,10 @@
 
 Alexander Richard Towell · 20 December 2026 UTC
 
+[A stronger subtraction](weighted.md) below the same sieve bound
+gives $0.428$ using the same inputs, or $0.4278$ with Wang's
+preprint. We keep this version for its simpler proof.
+
 **Lemma.** Put $t=4283/10000$ and $\beta=571701/10^6$. Uniformly for
 $x\asymp X$, at least $\gg X^t$ integers $n$ in $(x,x+X^t]$ have a
 prime divisor exceeding $X^\beta$. In particular $t+\beta>1$.
@@ -368,7 +372,7 @@ a fixed compact subinterval of $(0,\infty)$.
 ## Context
 
 The positive-proportion criterion comes from
-[Cinna Davis and OpenAI Codex, $1](https://github.com/1337isnot1337/solved-conjectures/blob/0f68c661018a35056d4789f3af45be8bfa3464df/results/erdos-295-unit-fraction-length/short-intervals.md).
+[Cinna Davis and OpenAI Codex, Section 1](https://github.com/1337isnot1337/solved-conjectures/blob/0f68c661018a35056d4789f3af45be8bfa3464df/results/erdos-295-unit-fraction-length/short-intervals.md).
 Their second derivative argument and Selberg weights give the
 threshold $(4-\sqrt7)/3$. Here the two sum estimates, the prime range
 from the convolution identity, and the subtraction in (7) change

@@ -70,9 +70,9 @@ class Budget(NamedTuple):
     charged: Interval
 
 
-def log_budget(t: Q, beta: Q) -> Budget:
+def log_budget(t: Q, beta: Q, divisor: Q = Q(131, 416)) -> Budget:
     """Limit with an arbitrarily small fixed retreat from the open endpoints."""
-    D = Q(131, 416)
+    D = divisor
     b0 = 4 * t - 1
     c = (t - D) / (1 - D)
     u0, u1 = (8 * t - 2) / 3, (7 * t - 1) / 4

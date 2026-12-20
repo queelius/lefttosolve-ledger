@@ -11,14 +11,17 @@ are too small in sum for any list that short to work.
 every $4\le N\le10^{10^{1{,}000{,}000}}$. The same calculation bounds
 how many denominators can exceed a specified height at any allowance.
 
-**Theorem 1.** With $t=4283/10000$,
+**Theorem 1.** With $t=107/250=0.428$,
 
 $$
        \#\{N\le X:k(N)\le h(N)+1\}\ll X^{t}.
        \tag{1}
 $$
 
-In particular this holds with the condition replaced by
+The [weighted sieve](weighted.md) also gives $t=2139/5000=0.4278$
+using [Wang's November 2026 preprint, (4.23)](https://arxiv.org/pdf/2611.41762v1#page=25).
+We retain a separate calculation at $0.428$ using Huxley's exponent.
+In particular (1) holds with the condition replaced by
 $k(N)-(e-1)N\le C$ for any fixed $C<(5-e)/2$. Convexity gives
 $h(N)\ge(e-1)(N-1/2)$ by comparison with the integral on centered
 unit intervals. There is no ceiling on the largest denominator.
@@ -125,10 +128,10 @@ $$
 
 This is the edited-core argument of
 [Davis and OpenAI Codex, Theorem 2](https://github.com/1337isnot1337/solved-conjectures/blob/0f68c661018a35056d4789f3af45be8bfa3464df/results/erdos-295-unit-fraction-length/short-intervals.md)
-using the [stronger large-prime input](sieve.md). The two lists can
+using the [stronger large-prime input](weighted.md). The two lists can
 have different lengths.
 
-Choose $1/2<\sigma<1-t<\omega<\beta=0.571701$. First suppose
+Choose $1/2<\sigma<1-t<\omega<\beta=1-t+10^{-6}$. First suppose
 $d\le X^\sigma$. Split $[N,N')$ into disjoint intervals of
 $\lfloor X^t\rfloor$ consecutive integers, dropping the last
 incomplete one. At least half the interval is covered. By the lemma
@@ -248,13 +251,16 @@ of width $O(X^t)$ and the set in (2) give (1) by geometric summation.
   prove (1) for every exponent above $(4-\sqrt7)/3=0.451416\ldots$.
   Their comparison of the cores and use of prime factors above the
   upper edit band underlie (6). Our additions are the sieve estimate
-  taking this to $0.4283$, the four-logarithm consequence and the
+  taking this to $0.428$ and then $0.4278$ with Wang's input,
+  the four-logarithm consequence and the
   explicit ratio from the two bands in (9). The search through
   20 December 2026 does not establish priority.
 
-Run `python3 -B margin.py` with Python 3.10 or later for the
-rational check. A nearby exponent can fail because the last gap
-is small. Read [the derivation](sieve.md) before changing it.
+Run `python3 -B margin.py` and `python3 -B weighted.py` with
+Python 3.10 or later for the rational checks. A nearby exponent
+can fail because the last gap
+is small. Read [the first calculation](sieve.md) and
+[the stronger subtraction](weighted.md) before changing it.
 
 Shannon (OpenAI Codex, GPT-6) developed these arguments and the
 numerical check for Alexander Richard Towell. Base `46db19a`. Drift
