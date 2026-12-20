@@ -46,13 +46,30 @@ The graph $Q$ is 22-regular. Two adjacent labels have no common neighbor. Distin
 
 ## Why the partition is forced
 
-The condition on a partition into nonempty independent parts is as follows. Whenever some edge joins parts $A,B$, every vertex of $A$ has more than $|B|/2$ neighbors in $B$ and conversely. A spanning subgraph of a blow-up with strict majorities into every adjacent part has exactly this property.
+Whenever some edge joins two distinct parts $A,B$ of a partition into nonempty independent sets, require every vertex of $A$ to have more than $|B|/2$ neighbors in $B$ and conversely. Every part $S$ then satisfies
 
-The quotient on the parts is triangle-free. Indeed, if $A,B,C$ formed a triangle, take an edge between $A$ and $B$. Its ends see intersecting strict majorities of $C$, impossible. In particular, vertices joined by a walk of length three cannot belong to the same part. Its projection would be a closed walk of length three in a loopless triangle-free graph.
+$$
+ |N(v)\cap S|=0\qquad\text{or}\qquad 2|N(v)\cap S|>|S|
+ \quad\text{for every vertex }v.
+$$
 
-For distinct labels $i,j$ choose a solid neighbor $u$ of $i$ different from $j$ and nonadjacent to $j$ in $Q$. There are at least $21-1-6$ choices. At least four of the six common neighbors of $u,j$ give solid two-edge walks between them. Hence **every** vertex of $V_i$ has a length-three walk to every vertex of $V_j$. Every part refines the original classes.
+Call a set satisfying this condition a *majority set* here. We can rule out a single such set of size at least two, even without assuming independence or a partition.
 
-Finally let $x\in A\subseteq V_i$. Its neighbor at the same index in the class matched to $i$ has precisely one neighbor in $V_i$. The strict majority into $A$ forces $|A|=1$. This proves the obstruction. In particular an allowance of sizes differing by one, or even a completely unrestricted choice of sizes, does not help.
+**Three-edge walks.** Suppose $x,y\in S$ and $x,u,v,y$ is a walk in a triangle-free graph. Both $N(u)$ and $N(v)$ meet $S$, but they are disjoint. They cannot both contain strict majorities of $S$.
+
+For distinct labels $i,j$ choose a solid neighbor $u$ of $i$ different from $j$ and nonadjacent to $j$ in $Q$. There are at least $21-1-6$ choices. At least four of the six common neighbors of $u,j$ give solid two-edge walks between them. Thus **every** vertex of $V_i$ has a three-edge walk to every vertex of $V_j$. All of $S$ must be in one class.
+
+**Within a class.** Take $x\in S\subseteq V_i$. Its neighbor at the same index in the matched class has precisely one neighbor in $V_i$. This forces $|S|=1$. In particular, for every $S$ of size at least two there is a vertex $v$ with
+
+$$
+ 1\le |N(v)\cap S|\le |S|/2.
+$$
+
+The same argument works for more general joins. Suppose each $x$ has a specified neighborhood $R\subseteq N(x)$, and each other vertex of its class sees strictly fewer than half the members of $R$. If $x\in S$ and $|S|\ge2$, each member of $R$ sees at least half of $S\setminus\{x\}$. Counting these incidences in both directions gives a contradiction. The [projective examples](resilience.md) satisfy this criterion.
+
+**Formal verification.** [Majority.lean](Majority.lean) proves the single-set statement for the entire matching family, including the concrete 100-label instance for every $m$. It also proves the general criterion with $R$ as `ThinJoins.codegree_obstruction`. It checks the label data by kernel reduction. It does not formalize the projective-space parameters, the induced-tree argument, the connectivity or the edit bounds.
+
+The [Lean driver](replay-lean.sh) requires Lean 4.33.1 and the dependencies of [this pinned Formal Conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). Run `bash replay-lean.sh /path/to/formal-conjectures`. It compares the [packed data](lean_data.py) to the certificate and checks the axiom dependencies of six declarations. Only `propext`, `Classical.choice` and `Quot.sound` are used.
 
 ## Connectivity, independence and the cycle
 

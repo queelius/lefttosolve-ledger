@@ -5,6 +5,7 @@ cd -- "$(dirname -- "$0")"
 export PYTHONDONTWRITEBYTECODE=1
 python3 generate.py | cmp certificate.json -
 python3 check.py
+python3 lean_data.py
 python3 witness.py | cmp witness.csv -
 python3 - <<'PY'
 import json
