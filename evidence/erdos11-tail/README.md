@@ -70,6 +70,26 @@ $$
 
 Taking the first $j$ odd primes gives the opposite inequality up to $O(j)$ by the prime number theorem. This matches the size of the **bound**. It does not determine the logarithmic size of $D_r-D_\infty$. Products of prime sums of this type also occur for consecutive shifts in [Jiang, sections 2–4](https://arxiv.org/pdf/2609.09221v4#page=5).
 
+## A uniform bound checked in Lean
+
+The additional theorem `temporary_decay` gives an entirely elementary bound $(16/j)^j$ at $j=m+1$. In particular the conclusion that the temporary tail decays faster than every inverse power does not require a prime-counting estimate.
+
+To see this, majorize the product over odd primes by the product over even numbers, indexing $p$ by $(p-1)/2$. The following inequality holds for $x>0$ and $y\ge0$,
+
+$$
+1+\frac{y^2}{4x^2}
+\le \frac{(1+y/x)^4}{(1+2y/x)^2}.
+$$
+
+After clearing denominators the difference is $7x^2y^2+12xy^3\ge0$. Multiply over $x=1,\ldots,n$ with $y=j$. The right side becomes
+
+$$
+\frac{\binom{n+j}j^4}{\binom{n+2j}{2j}^2}
+\le \binom{2j}j^2\le16^j.
+$$
+
+Here $\binom{n+j}j^2\le\binom{n+2j}j\binom{n+j}j=\binom{n+2j}{2j}\binom{2j}j$. Keep the degree-$j$ elementary symmetric term on the left and use $j!\le j^j$. This gives the stated bound after taking the finite-family limit.
+
 ## Few surviving positions
 
 Fix integers $a\ge1$ and $m\ge1$ with $2^m a\le r$. Then
@@ -94,7 +114,7 @@ For $0<t<1/4$, the event $0<S_r/r<t$ is empty when $tr\le1$. Otherwise take $a=\
 
 ## Verification and scope
 
-Run `lake env lean -j1 -s32768 Temporary.lean` in a Mathlib environment. The checked version used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Rackmutt job `j-922033bb` on cn19.siue completed on 20 December 2026. All five printed reports, including `temporary_fraction`, list just `propext`, `Classical.choice` and `Quot.sound`. SHA-256 for the file is `7fec10b9ebbfe9be5e12a48a156b85cd0c28bce473ae9d02a217f7f684979103`. The formal result covers the finite inequality for zero surviving positions. The infinite limit, the weighted-list argument for few survivors and the transfer to integers are written proofs.
+Run `lake env lean -j1 -s32768 Temporary.lean` in a Mathlib environment. The checked version used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Rackmutt job `j-ef64cb27` on cn19.siue completed on 20 December 2026. All six printed reports, including `temporary_fraction` and `temporary_decay`, list just `propext`, `Classical.choice` and `Quot.sound`. SHA-256 for the file is `18700eac48c60299a7f54bda62fb50509f245f4441a2b0386232ad2855c1ad58`. The formal result covers the finite inequality for zero surviving positions. The infinite limit, the weighted-list argument for few survivors and the transfer to integers are written proofs.
 
 [Granville and Soundararajan](https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf#page=5) gave the covering obstruction and the sufficient uniform gap hypothesis. [Sun and Zhao, Theorem 6.2](https://arxiv.org/html/2609.13894v1#S6) already proved the equivalence with almost-all representability. [The November density note in Eliott Cassidy's repository](https://github.com/eliottcassidy2000/math/blob/29a613123f05cec686171c8a4e6fa9c4de1695be/05-knowledge/results/erdos11_exact_density_square_phase_refinement_20261129/README.md) identified the exact density with the finite-cover probability. That repository also develops [conditional sampling estimates](https://github.com/eliottcassidy2000/math/blob/2b75d31898fa04fc692bc596db75cfdae2e3805d/05-knowledge/results/erdos11_conditional_probe_collision_erdos_20261211.md). The present argument successively samples the remaining positions, using a deterministic lower bound at every depth. The Lean proof of the single-class property follows [LordMike's exponent sieve](https://github.com/lefttosolve2/open-math-agents/pull/36143).
 

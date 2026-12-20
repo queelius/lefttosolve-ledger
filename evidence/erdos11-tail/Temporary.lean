@@ -369,3 +369,147 @@ end PowerRemainders.Screen
 #print axioms PowerRemainders.Screen.temporary_bound
 #print axioms PowerRemainders.Screen.weight_eq
 #print axioms PowerRemainders.Screen.temporary_fraction
+
+namespace PowerRemainders.Screen
+open Finset
+
+/-! ## An elementary bound uniform in the finite set of primes
+
+Majorize the prime product by a telescoping ratio of binomial coefficients.
+This avoids asymptotics and estimates for the number of primes.
+-/
+
+private noncomputable def rise (m i : ℕ) : ℝ := (i + 1 + (m:ℝ)) / (i + 1)
+
+private lemma rise_prod (m n : ℕ) :
+    ∏ i ∈ range n, rise m i = ((n+m).choose m : ℝ) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hp : (0:ℝ) < n + 1 := by positivity
+    rw [prod_range_succ,ih,rise,← mul_div_assoc,div_eq_iff hp.ne']
+    have h := Nat.choose_mul_succ_eq (n+m) m
+    rw [show n+m+1-m = n+1 by omega,show n+m+1 = n+1+m by omega] at h
+    exact_mod_cast h
+
+private lemma rise_estimate (x y : ℝ) (hx : 0 < x) (hy : 0 ≤ y) :
+    1 + y^2 / (2*x)^2 ≤ ((x+y)/x)^4 / ((x+2*y)/x)^2 := by
+  have h : 0 < x + 2*y := by positivity
+  field_simp
+  nlinarith only [show 0 ≤ 7*x^2*y^2 + 12*x*y^3 by positivity]
+
+private lemma choose_ratio (m n : ℕ) :
+    ((n+m).choose m : ℝ)^4 / ((n+2*m).choose (2*m) : ℝ)^2 ≤ (16:ℝ)^m := by
+  have pos : (0 : ℝ) < (n+2*m).choose (2*m) := by
+    exact_mod_cast Nat.choose_pos (by omega : 2*m ≤ n+2*m)
+  have id := Nat.choose_mul (n:=n+2*m) (k:=2*m) (s:=m) (by omega)
+  rw [show n+2*m-m = n+m by omega, show 2*m-m = m by omega] at id
+  have bound : (n+m).choose m ^ 2 ≤ (n+2*m).choose (2*m) * 2^(2*m) := by
+    calc
+      _ = (n+m).choose m * (n+m).choose m := sq _
+      _ ≤ (n+2*m).choose m * (n+m).choose m :=
+        Nat.mul_le_mul_right _ (Nat.choose_le_choose _ (by omega))
+      _ = _ := id.symm
+      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.choose_le_two_pow _ _)
+  have bound' : ((n+m).choose m : ℝ)^2 ≤ ((n+2*m).choose (2*m) : ℝ) * 2^(2*m) := by
+    exact_mod_cast bound
+  apply (div_le_iff₀ (by positivity)).mpr
+  calc
+    _ = (((n+m).choose m : ℝ)^2)^2 := by ring
+    _ ≤ (((n+2*m).choose (2*m) : ℝ) * 2^(2*m))^2 :=
+      pow_le_pow_left₀ (by positivity) bound' 2
+    _ = _ := by
+      rw [mul_pow,← pow_mul,show 2*m*2 = 4*m by omega,pow_mul]
+      ring
+
+private noncomputable def term (m i : ℕ) : ℝ := 1 + (m:ℝ)^2 / (2*((i:ℝ)+1))^2
+
+private theorem term_product (m n : ℕ) :
+    ∏ i ∈ range n, term m i ≤ (16:ℝ)^m := by
+  calc
+    _ ≤ ∏ i ∈ range n, rise m i ^ 4 / rise (2*m) i ^ 2 := by
+      apply prod_le_prod (fun i _ => by unfold term; positivity)
+      intro i _
+      unfold term rise
+      push_cast
+      exact rise_estimate _ _ (by positivity) (by positivity)
+    _ = ((n+m).choose m : ℝ)^4 / ((n+2*m).choose (2*m) : ℝ)^2 := by
+      rw [prod_div_distrib, prod_pow,prod_pow,rise_prod,rise_prod]
+    _ ≤ _ := choose_ratio m n
+
+private theorem prime_product (P : Finset ℕ) (good : Valid P) (m : ℕ) :
+    ∏ p ∈ P, (1 + (m:ℝ)^2 / (p:ℝ)^2) ≤ (16:ℝ)^m := by
+  let f := fun p : ℕ => p/2-1
+  let n := P.sup id
+  have odd (p : ℕ) (hp : p ∈ P) : p%2 = 1 :=
+    Nat.odd_iff.mp ((good p hp).1.odd_of_ne_two (good p hp).2.ne')
+  have inj : Set.InjOn f ↑P := by
+    intro p hp q hq h
+    have a := odd p hp
+    have b := odd q hq
+    have ap := (good p hp).2
+    have bq := (good q hq).2
+    dsimp [f] at h
+    omega
+  have sub : P.image f ⊆ range n := by
+    intro i hi
+    obtain ⟨p,hp,rfl⟩ := mem_image.mp hi
+    have ple : p ≤ n := le_sup (f:=id) hp
+    have := (good p hp).2
+    simp only [mem_range,f]
+    omega
+  calc
+    _ ≤ ∏ i ∈ P.image f, term m i := by
+      rw [prod_image inj]
+      apply prod_le_prod (fun p _ => by positivity)
+      intro p hp
+      have hp2 := (good p hp).2
+      have lo : (0:ℝ) < 2*((f p:ℝ)+1) := by positivity
+      have up : 2*((f p:ℝ)+1) ≤ p := by exact_mod_cast (show 2*(f p+1) ≤ p by unfold f; omega)
+      unfold term
+      gcongr
+    _ ≤ ∏ i ∈ range n, term m i := by
+      refine prod_le_prod_of_subset_of_one_le sub (fun i _ => by unfold term; positivity) ?_
+      intros
+      unfold term
+      exact le_add_of_nonneg_right (by positivity)
+    _ ≤ _ := term_product m n
+
+private theorem symmetric_bound (P : Finset ℕ) (good : Valid P) (t : ℕ) :
+    ((t:ℝ)^2)^t * (∑ S ∈ P.powersetCard t, (1:ℝ) / modulus S) ≤ (16:ℝ)^t := by
+  apply le_trans _ (prime_product P good t)
+  rw [prod_one_add,mul_sum]
+  calc
+    _ = ∑ S ∈ P.powersetCard t, ∏ p ∈ S, (t:ℝ)^2 / (p:ℝ)^2 := by
+      refine sum_congr rfl fun S hS => ?_
+      rw [prod_div_distrib, prod_const, (mem_powersetCard.mp hS).2]
+      simp [modulus, Nat.cast_prod, div_eq_mul_inv]
+    _ ≤ _ := by
+      apply sum_le_sum_of_subset_of_nonneg
+      · exact fun S hS => mem_powerset.mpr (mem_powersetCard.mp hS).1
+      · intro S _ _
+        exact prod_nonneg fun i _ => by positivity
+
+/-- An explicit bound independent of the set of odd primes. -/
+theorem temporary_decay (P : Finset ℕ) (good : Valid P) (shift r m : ℕ)
+    (hr : 2^m ≤ r) :
+    ((cells P shift r).card : ℝ) / modulus P ≤ (16 / ((m:ℝ)+1))^(m+1) := by
+  apply (temporary_fraction P good shift r m hr).trans
+  let t := m+1
+  have pos : 0 < (t:ℝ) := by unfold t; positivity
+  have fac : (t.factorial : ℝ) ≤ (t:ℝ)^t := by exact_mod_cast Nat.factorial_le_pow t
+  rw [show (m:ℝ) + 1 = (t:ℝ) by simp [t], div_pow]
+  apply (le_div_iff₀ (by positivity)).mpr
+  calc
+    _ ≤ ((t:ℝ)^t * ∑ S ∈ P.powersetCard t, (1:ℝ) / modulus S) * (t:ℝ)^t := by
+      apply mul_le_mul_of_nonneg_right _ (by positivity)
+      apply mul_le_mul_of_nonneg_right fac
+      exact sum_nonneg fun _ _ => by positivity
+    _ = ((t:ℝ)^2)^t * (∑ S ∈ P.powersetCard t, (1:ℝ) / modulus S) := by
+      rw [← pow_mul,mul_comm 2,pow_mul]
+      ring
+    _ ≤ _ := symmetric_bound P good t
+
+end PowerRemainders.Screen
+
+#print axioms PowerRemainders.Screen.temporary_decay
