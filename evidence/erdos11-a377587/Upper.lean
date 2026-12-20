@@ -73,6 +73,36 @@ theorem zero_to_sixteen : ∀ i ≤ 16, ¬ Squarefree (Z - 2^i) := by
 theorem exponent_lower_bound :
     1 < Z ∧ Odd Z ∧ ∀ s i : ℕ, Squarefree s → Z = s + 2^i → 16 < i :=
   ⟨by decide,Nat.odd_iff.mpr (by decide),fun _ _ => no_sum zero_to_sixteen⟩
+
+/-- The longer run was found by extending the certificate at prime-set
+rank 13902. It rules out all exponents through 19 including zero. -/
+def W : ℕ := 515708506729544668942859993
+
+theorem zero_to_nineteen : ∀ i ≤ 19, ¬ Squarefree (W - 2^i) := by
+  have pos := check_list W 18
+    ![3,23,11,13,31,61,3,7,83,59,29,37,3,19,5,47,127,17,3] (by decide)
+  intro i bi
+  by_cases hi : i = 0
+  · subst i
+    exact fails (d := 2) (by decide) (by decide)
+  exact pos i (by omega) bi
+
+theorem through_nineteen (r : ℕ) (hr : r ≤ 19) :
+    ∃ m ≤ 515708506729544668942859993, Miss r m ∧ ∀ a, Miss r a → m ≤ a :=
+  bound (miss_of_zero (n := W) (by decide) (by decide)
+    (fun i hi => zero_to_nineteen i (hi.trans hr)))
+
+/-- Prime witness from rank 17320. -/
+def P : ℕ := 44112810128733740988756157
+
+theorem prime_run : ∀ i ≤ 17, ¬ Squarefree (P - 2^i) := by
+  have pos := check_list P 16
+    ![23,3,89,31,5,59,53,3,11,7,43,19,29,3,13,47,17] (by decide)
+  intro i bi
+  by_cases hi : i = 0
+  · subst i
+    exact fails (d := 2) (by decide) (by decide)
+  exact pos i (by omega) bi
 private def power (a p : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => 1
   | bits + 1, e =>
@@ -322,6 +352,252 @@ theorem Z_at_seventeen : Squarefree (Z - 2^17) := by
   refine (Nat.squarefree_mul (m := 7) (n := 3321207039344329130909) (by decide +kernel)).2 ⟨square_free_of_prime p7,?_⟩
   exact square_free_of_prime p3321207039344329130909
 
+private theorem p433 : Nat.Prime 433 := by norm_num
+
+private theorem p48497 : Nat.Prime 48497 := by
+  apply certificate 48497 3 16 [2, 2, 2, 2, 7, 433]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p7 (cons_prime p433 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p678959 : Nat.Prime 678959 := by
+  apply certificate 678959 13 20 [2, 7, 48497]
+  · exact (cons_prime p2 (cons_prime p7 (cons_prime p48497 no_primes)))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p8147509 : Nat.Prime 8147509 := by
+  apply certificate 8147509 2 23 [2, 2, 3, 678959]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p678959 no_primes))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p16567 : Nat.Prime 16567 := by
+  apply certificate 16567 3 15 [2, 3, 11, 251]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p11 (cons_prime p251 no_primes))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p4049393448091 : Nat.Prime 4049393448091 := by
+  apply certificate 4049393448091 10 42 [2, 3, 5, 16567, 8147509]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p5 (cons_prime p16567 (cons_prime p8147509 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p409 : Nat.Prime 409 := by norm_num
+
+private theorem p173 : Nat.Prime 173 := by norm_num
+
+private theorem p2547253 : Nat.Prime 2547253 := by
+  apply certificate 2547253 5 22 [2, 2, 3, 3, 173, 409]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p3 (cons_prime p173 (cons_prime p409 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p15283519 : Nat.Prime 15283519 := by
+  apply certificate 15283519 11 24 [2, 3, 2547253]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p2547253 no_primes)))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p2376536897371173589593601 : Nat.Prime 2376536897371173589593601 := by
+  apply certificate 2376536897371173589593601 13 81 [2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 5, 5, 15283519, 4049393448091]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p5 (cons_prime p5 (cons_prime p15283519 (cons_prime p4049393448091 no_primes))))))))))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+theorem W_at_twenty : Squarefree (W - 2^20) := by
+  change Squarefree (515708506729544668941811417 : ℕ)
+  rw [show (515708506729544668941811417 : ℕ) = 7 * 73672643818506381277401631 from rfl]
+  refine (Nat.squarefree_mul (m := 7) (n := 73672643818506381277401631) (by decide +kernel)).2 ⟨square_free_of_prime p7,?_⟩
+  rw [show (73672643818506381277401631 : ℕ) = 31 * 2376536897371173589593601 from rfl]
+  refine (Nat.squarefree_mul (m := 31) (n := 2376536897371173589593601) (by decide +kernel)).2 ⟨square_free_of_prime p31,?_⟩
+  exact square_free_of_prime p2376536897371173589593601
+
+private theorem p1327 : Nat.Prime 1327 := by
+  apply certificate 1327 3 11 [2, 3, 13, 17]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p13 (cons_prime p17 no_primes))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p132701 : Nat.Prime 132701 := by
+  apply certificate 132701 2 18 [2, 2, 5, 5, 1327]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p5 (cons_prime p5 (cons_prime p1327 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p265403 : Nat.Prime 265403 := by
+  apply certificate 265403 2 19 [2, 132701]
+  · exact (cons_prime p2 (cons_prime p132701 no_primes))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p530807 : Nat.Prime 530807 := by
+  apply certificate 530807 5 20 [2, 265403]
+  · exact (cons_prime p2 (cons_prime p265403 no_primes))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p67 : Nat.Prime 67 := by norm_num
+
+private theorem p6701 : Nat.Prime 6701 := by
+  apply certificate 6701 2 13 [2, 2, 5, 5, 67]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p5 (cons_prime p5 (cons_prime p67 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p379 : Nat.Prime 379 := by norm_num
+
+private theorem p5079359 : Nat.Prime 5079359 := by
+  apply certificate 5079359 17 23 [2, 379, 6701]
+  · exact (cons_prime p2 (cons_prime p379 (cons_prime p6701 no_primes)))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p10158719 : Nat.Prime 10158719 := by
+  apply certificate 10158719 7 24 [2, 5079359]
+  · exact (cons_prime p2 (cons_prime p5079359 no_primes))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p313 : Nat.Prime 313 := by norm_num
+
+private theorem p101 : Nat.Prime 101 := by norm_num
+
+private theorem p37 : Nat.Prime 37 := by norm_num
+
+private theorem p9357449 : Nat.Prime 9357449 := by
+  apply certificate 9357449 6 24 [2, 2, 2, 37, 101, 313]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p37 (cons_prime p101 (cons_prime p313 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p2857 : Nat.Prime 2857 := by
+  apply certificate 2857 11 12 [2, 2, 2, 3, 7, 17]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p7 (cons_prime p17 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p2726891642887 : Nat.Prime 2726891642887 := by
+  apply certificate 2726891642887 3 42 [2, 3, 17, 2857, 9357449]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p17 (cons_prime p2857 (cons_prime p9357449 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+theorem P_at_eighteen : Squarefree (P - 2^18) := by
+  change Squarefree (44112810128733740988494013 : ℕ)
+  rw [show (44112810128733740988494013 : ℕ) = 3 * 14704270042911246996164671 from rfl]
+  refine (Nat.squarefree_mul (m := 3) (n := 14704270042911246996164671) (by decide +kernel)).2 ⟨square_free_of_prime p3,?_⟩
+  rw [show (14704270042911246996164671 : ℕ) = 530807 * 27701725943537381753 from rfl]
+  refine (Nat.squarefree_mul (m := 530807) (n := 27701725943537381753) (by decide +kernel)).2 ⟨square_free_of_prime p530807,?_⟩
+  rw [show (27701725943537381753 : ℕ) = 10158719 * 2726891642887 from rfl]
+  refine (Nat.squarefree_mul (m := 10158719) (n := 2726891642887) (by decide +kernel)).2 ⟨square_free_of_prime p10158719,?_⟩
+  exact square_free_of_prime p2726891642887
+
+private theorem p1343479 : Nat.Prime 1343479 := by
+  apply certificate 1343479 6 21 [2, 3, 31, 31, 233]
+  · exact (cons_prime p2 (cons_prime p3 (cons_prime p31 (cons_prime p31 (cons_prime p233 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p3708002041 : Nat.Prime 3708002041 := by
+  apply certificate 3708002041 29 32 [2, 2, 2, 3, 5, 23, 1343479]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p5 (cons_prime p23 (cons_prime p1343479 no_primes)))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p659 : Nat.Prime 659 := by norm_num
+
+private theorem p557 : Nat.Prime 557 := by norm_num
+
+private theorem p47 : Nat.Prime 47 := by norm_num
+
+private theorem p207023533 : Nat.Prime 207023533 := by
+  apply certificate 207023533 2 28 [2, 2, 3, 47, 557, 659]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p47 (cons_prime p557 (cons_prime p659 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p828094133 : Nat.Prime 828094133 := by
+  apply certificate 828094133 2 30 [2, 2, 207023533]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p207023533 no_primes)))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p1656188267 : Nat.Prime 1656188267 := by
+  apply certificate 1656188267 2 31 [2, 828094133]
+  · exact (cons_prime p2 (cons_prime p828094133 no_primes))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p83 : Nat.Prime 83 := by norm_num
+
+private theorem p6116584876418987935213 : Nat.Prime 6116584876418987935213 := by
+  apply certificate 6116584876418987935213 2 73 [2, 2, 3, 83, 1656188267, 3708002041]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p83 (cons_prime p1656188267 (cons_prime p3708002041 no_primes))))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+private theorem p601 : Nat.Prime 601 := by norm_num
+
+private theorem p44112810128733740988756157 : Nat.Prime 44112810128733740988756157 := by
+  apply certificate 44112810128733740988756157 2 86 [2, 2, 3, 601, 6116584876418987935213]
+  · exact (cons_prime p2 (cons_prime p2 (cons_prime p3 (cons_prime p601 (cons_prime p6116584876418987935213 no_primes)))))
+  · decide
+  · decide
+  · decide +kernel
+  · decide +kernel
+
+theorem P_prime : Nat.Prime P := p44112810128733740988756157
+
 /-- The first exponent in an actual representation, with the lower limit
 chosen to distinguish positive from nonnegative exponents. -/
 def First (lo n k : ℕ) : Prop :=
@@ -347,6 +623,15 @@ theorem Z_nonnegative : First 0 69745347826230911880161 17 :=
   ⟨by decide, at_power (by decide) Z_at_seventeen,
     fun _ _ _ => no_sum zero_to_sixteen⟩
 
+theorem W_nonnegative : First 0 515708506729544668942859993 20 :=
+  ⟨by decide, at_power (by decide) W_at_twenty,
+    fun _ _ _ => no_sum zero_to_nineteen⟩
+
+theorem prime_nonnegative :
+    Nat.Prime 44112810128733740988756157 ∧ First 0 44112810128733740988756157 18 :=
+  ⟨P_prime,by decide, at_power (by decide) P_at_eighteen,
+    fun _ _ _ => no_sum prime_run⟩
+
 end PowerRemainders
 #print axioms PowerRemainders.upper_seventeen
 #print axioms PowerRemainders.upper_sixteen
@@ -354,3 +639,6 @@ end PowerRemainders
 #print axioms PowerRemainders.N_positive
 #print axioms PowerRemainders.N_nonnegative
 #print axioms PowerRemainders.Z_nonnegative
+#print axioms PowerRemainders.through_nineteen
+#print axioms PowerRemainders.W_nonnegative
+#print axioms PowerRemainders.prime_nonnegative
