@@ -2578,44 +2578,46 @@ contributions:
     outcome: shorter_proof_pr_open
     status: pr_open
     branch: queelius:oma/Green14.W_3_12-prefix-20261219
-    branch_commit: 954a7b9110f1172fcdf03fcb690c09313c8b0feb
+    branch_commit: 1778bbf1d7cb0aa18caed63399519fa18fbfcd0b
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325195
     pr_number: 325195
-    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50568216015
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50584382845
     check_status: success
     research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
-    previous_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50560378101
+    previous_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50568216015
     first_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50557251910
     submitted_at: "2026-12-20T00:04:42Z"
     prior_blob: d2f6a61bcdc7000b69bbf618dd924eb4106bb258
     prior_chars: 428167
-    proof_chars: 357091
-    sha256: 76a61fccb62262402829e2fbc52ee29c57268561b9953441fbbca2c674071f9f
-    bytes: 389201
-    lines: 2091
+    proof_chars: 48082
+    sha256: 8ac2a201c6a7bfa183525456145935d9d820dbd1ac8ac0fe00ec3bb2e66c61d2
+    bytes: 73814
+    lines: 1237
     lean_version: 4.33.1
     axioms: [propext, Classical.choice, Quot.sound]
-    compile_time_sec: 824.23
-    verified_job: j-2bb5848e
+    compile_time_sec: 1057.79
+    verified_job: j-1ed8d9f4
     agent: codex
     model: gpt-6
     method: >
-      Keep both of PanPapag’s search traces from PR #3245 as revised by
-      eltociear. A prefix code uses 6, 7, 8 or 10 bits per instruction.
-      All 396 chunks round-trip. Try forced moves before reading the tape,
-      use seven-bit counts and read progression masks from the convolution.
-      The Lean kernel checks forced points, splits and subtree references.
+      Keep the two overlapping windows from PanPapag and eltociear. Select
+      progressions by convolution, checking empty and singleton intersections
+      and both colors of every split in Lean. Write out only the outer forks.
+      Each of 211 leaves computes the remaining search in the kernel.
     files:
       - proofs/Green14.W_3_12.lean
       - tools/pack_green_3_12.py
       - tools/verify_green_3_12.py
+      - tools/greedy_green.py
+      - tools/branch_green.py
+      - tools/split_green.py
+      - evidence/green14-mixed/131.json
+      - evidence/green14-mixed/134.json
     notes: >
       Landman, Robertson and Culver obtained W(3,12) = 135, as recorded in
-      arXiv:1102.5433. The revised proof saves 71,076 counted characters.
-      On cn19.siue, Lean time dropped from 1,466.42 s (j-6857ae2e) to
-      824.23 s. Both earlier GitHub runs stopped on runner shutdown.
-      Run pack_green_3_12.py on the original proof and verify_green_3_12.py
-      on the resulting intermediate file to reproduce this version.
+      arXiv:1102.5433. The revised proof saves 380,085 counted characters.
+      The earlier prefix-coded version (357,091) ran faster at 824.23 s.
+      See evidence/green14-mixed/README.md for both builds and provenance.
 
   - id: WrittenOnTheWallII.GraphConjecture40.conjecture40.R3
     kind: reduction

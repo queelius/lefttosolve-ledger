@@ -93,20 +93,40 @@
       "predecessors": "#3245 and revision a673e1c4a00b",
       "prior_blob": "d2f6a61bcdc7000b69bbf618dd924eb4106bb258",
       "prior_chars": 428167,
-      "proof_chars": 357091,
-      "bytes": 389201,
-      "lines": 2091,
-      "sha256": "76a61fccb62262402829e2fbc52ee29c57268561b9953441fbbca2c674071f9f",
+      "proof_chars": 48082,
+      "bytes": 73814,
+      "lines": 1237,
+      "sha256": "8ac2a201c6a7bfa183525456145935d9d820dbd1ac8ac0fe00ec3bb2e66c61d2",
       "pr_number": 325195,
       "submitted_at": "2026-12-20T00:04:42Z",
-      "head": "954a7b9110f1172fcdf03fcb690c09313c8b0feb",
+      "head": "1778bbf1d7cb0aa18caed63399519fa18fbfcd0b",
       "branch": "queelius:oma/Green14.W_3_12-prefix-20261219",
-      "local_job": "j-2bb5848e",
-      "verified_at": "2026-12-20T02:00:44Z",
-      "lean_seconds": 824.23,
-      "check_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/50568216015",
+      "local_job": "j-1ed8d9f4",
+      "verified_at": "2026-12-20T04:46:38Z",
+      "lean_seconds": 1057.79,
+      "check_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/50584382845",
       "check_status": "success",
-      "check_completed": "2026-12-20T02:16:56Z"
+      "check_completed": "2026-12-20T05:25:06Z",
+      "windows": [
+        {
+          "window": 131,
+          "tree_sha256": "c31ccb690746b775290290b859b4f2a04f69ea5d68e88246c797146cc424d70b",
+          "python_calls": 464859,
+          "python_binary_splits": 96137,
+          "python_max_depth": 43,
+          "leaves": 90,
+          "largest_leaf": 9377
+        },
+        {
+          "window": 134,
+          "tree_sha256": "67cc4987c07bcdc356538ea1e78ca95d621a6228b97fe6b4ef171c795ddc43cc",
+          "python_calls": 612205,
+          "python_binary_splits": 127578,
+          "python_max_depth": 43,
+          "leaves": 121,
+          "largest_leaf": 9434
+        }
+      ]
     },
     {
       "target": "Green14.W_3_11.R1.H1",

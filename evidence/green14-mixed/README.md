@@ -9,7 +9,7 @@ For two colors, let W(3,k) be the least interval length that forces a red three-
 | 7 | 46 | 118,397 | 12,598 | [Lean](../../proofs/Green14.W_3_7.lean) | [#326086](https://github.com/lefttosolve2/open-math-agents/pull/326086) |
 | 8 | 58 | 371,326 | 13,420 | [Lean](../../proofs/Green14.W_3_8.lean) | [#326088](https://github.com/lefttosolve2/open-math-agents/pull/326088) |
 | 9 | 77 | 292,095 | 15,121 | [Lean](../../proofs/Green14.W_3_9.lean) | [#326089](https://github.com/lefttosolve2/open-math-agents/pull/326089) |
-| 12 | 135 | 428,167 | 357,091 | [Lean](../../proofs/Green14.W_3_12.lean) | [#325195](https://github.com/lefttosolve2/open-math-agents/pull/325195) |
+| 12 | 135 | 428,167 | 48,082 | [Lean](../../proofs/Green14.W_3_12.lean) | [#325195](https://github.com/lefttosolve2/open-math-agents/pull/325195) |
 
 Lengths use the project's [prooflen.py](https://github.com/lefttosolve2/open-math-agents/blob/fead047e96891e55d9b0ff0a04ace35e1d6a42b3/tools/prooflen.py) metric. [results.json](results.json) records the original Git objects, new SHA-256 digests, local Lean times, GitHub checks and exact toolchain. The upstream checker accepted each listed file. A successful check and a merge are separate events. See the [ledger](../../contributions.yaml) or linked pull requests for merge status.
 
@@ -41,7 +41,18 @@ For a pair {a, a+1} of distances, take the 113-site subinterval starting at a+1â
 
 ## The 12-term certificate
 
-The original proof uses a 134-position window to force two central points to agree, then a second overlapping window to force three equal points. Three red points give the desired progression. A 131-position argument excludes the remaining blue case. This revision keeps both original searches, re-encodes 396 chunks and checks forced points before reading a decision. A six-bit prefix selects a symbol or a group with one, two or four more bits. Each old byte sequence survives encoding and decoding, including the zero tail. The seven-bit score here gives a selected point **one** extra vote. Lean still checks all intersections, both branches and every reused subtree.
+The original proof uses a 134-position window to force two central points to agree, then a second overlapping window to force three equal points. Three red points give the desired progression. A 131-position argument excludes the remaining blue case. The new proof keeps this window argument. It discards the original decision traces. As above, a convolution suggests progressions. The convolution uses seven bits per position. A progression receives at most 72 votes. Point indices in the two windows require eight bits. The code prefers a point in a central band of the surviving options. Its choices only affect the cost of verification.
+
+An unsplit kernel computation uses too much memory. The two small files [131.json](131.json) and [134.json](134.json) determine which outer decisions to write as explicit forks. Each fork proves both cases. Each of the 211 leaves runs the direct search with fuel 56. Lean checks the entire proof without reading these JSON files. A leaf is written as `[number of calls]`. A fork is `[number of calls, point, red subtree, blue subtree]`. The counts come from the Python simulation. If a forced move occurs among the outer decisions, the extra blue branch is a one-step contradiction.
+
+| Sites | Initial red | Initial blue | Python calls | Binary splits | Leaves for Lean |
+|--:|--:|:--|--:|--:|--:|
+| 131 | 61 | 62 through 64 | 464,859 | 96,137 | 90 |
+| 134 | 66 | 67 | 612,205 | 127,578 | 121 |
+
+The earlier prefix-coded version used 357,091 counted characters and ran in 824.23 seconds on the same node. The new version uses 48,082 and ran in 1,057.79 seconds. The rebuild still uses the earlier file as a template for the window lemmas.
+
+`git show fe74fb8:proofs/Green14.W_3_12.lean` recovers the faster intermediate version.
 
 ## Rebuild
 
@@ -52,7 +63,13 @@ set -eu
 out=$(mktemp -d)
 python3 tools/pack_green_3_12.py "$OMA/proofs/Green14.W_3_12.lean" "$out/packed.lean"
 python3 tools/verify_green_3_12.py "$out/packed.lean" "$out/base.lean"
-cmp "$out/base.lean" proofs/Green14.W_3_12.lean
+python3 tools/split_green.py "$out/seeds"
+for n in 131 134; do
+    cmp "$out/seeds/$n.json" "evidence/green14-mixed/$n.json"
+done
+python3 tools/branch_green.py "$out/base.lean" "$out/seeds" "$out/new.lean"
+cmp "$out/new.lean" proofs/Green14.W_3_12.lean
+python3 "$OMA/tools/prooflen.py" "$OMA/proofs/Green14.W_3_12.lean" "$out/new.lean"
 for k in 7 8 9; do
     python3 tools/greedy_green.py "$out/base.lean" "$k" "$out/$k.lean"
     cmp "$out/$k.lean" "proofs/Green14.W_3_$k.lean"

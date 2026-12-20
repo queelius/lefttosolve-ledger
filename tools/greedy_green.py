@@ -7,11 +7,13 @@ Python 3.11 or newer. Pass that Lean file, the target length and a new filename.
 """
 
 from __future__ import annotations
+
 import argparse
+import re
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-import re
+
 from verify_green_3_12 import lookup
 
 
@@ -129,7 +131,7 @@ namespace {name}
         for d in range(1, dmax + 1)
         for end in range((k - 1) * d, n)
     }
-    point = lookup(7, 0, n, 7, {i: i for i in range(n)})
+    point = lookup(7, 0, n, max(7, (n - 1).bit_length()), {i: i for i in range(n)})
     slot = lookup(7, 6, nslots, (nslots - 1).bit_length(), slotmap)
     oracle = f"""-- Each block of the product counts progressions with a single difference.
 private def convolution : Nat := {conv}
