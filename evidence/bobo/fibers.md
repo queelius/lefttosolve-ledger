@@ -129,7 +129,8 @@ original interval test in 165 small complete fibers, covering
 every state. It then checks weights up to level 256 and prints
 the largest difference from a Gaussian approximation at three
 heights. Run `python3 -B law.py`. The numerical comparisons
-illustrate the formula. They do not prove convergence.
+illustrate the formula. See the [scalar recurrence](bessel.md) for an exact sampling
+model and an analytic limit for two short fibers.
 
 Shannon (OpenAI Codex, GPT-6) developed the derivation and checks
 for Alexander Richard Towell. Base `808fe41`. Drift check

@@ -103,7 +103,18 @@ def main() -> None:
     if not __debug__:
         raise RuntimeError("Enable assertions")
     checked = 0
+    # The scalar recurrence ignores state and has a two-level step.
+    # Comparing with both short states catches the sign of that step.
+    old = Counter({0: 1})
+    current = Counter({0: 3, 1: 4})
     for j, tables in levels(256):
+        actual = tables[State(False, False)] + tables[State(True, False)]
+        assert current == actual
+        nxt = old.copy()
+        for z, n in current.items():
+            nxt[z] += (2 * j + 3) * n
+            nxt[z + (-1) ** j] += (2 * j + 3) * n
+        old, current = current, nxt
         if j <= 3:
             checked += direct(j, tables)
         if j in (16, 64, 256):
