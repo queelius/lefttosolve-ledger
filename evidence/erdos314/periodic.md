@@ -85,10 +85,14 @@ $$
 $$
 The determinant is $-1$. The trace is monic of degree $p$, invariant
 under $X\mapsto X+4$ by cyclic permutation. Thus it is $X^p-X$ plus
-a constant, which vanishes by oddness. For parity, each diagonal
-entry has only powers of the parity of $p$, since transitions between
-the two indices occur in pairs. Similarly $P_{21}$ is even and monic
-of degree $p-1$. Write $P_{21}=X^{p-1}D(X^{-2})$.
+a constant. To show this constant is zero put $J=\operatorname{diag}(1,-1)$.
+Then $J M_i(-X) J=-M_{-i}(X)$. Taking the product and using cyclicity
+of the trace, the symmetry of the factors and invariance of trace
+under transpose proves that the trace is odd. The lower left entry
+$P_{21}$ is the top left entry of $M_1\cdots M_{p-1}$. Reflection now
+reverses this shorter product exactly, which makes $P_{21}$ even.
+It is monic of degree $p-1$ by the continuant recurrence.
+Write $P_{21}=X^{p-1}D(X^{-2})$.
 
 The larger Laurent root $\rho$ of the characteristic polynomial
 has leading term $X^p$, and the other root $\rho'$ has negative

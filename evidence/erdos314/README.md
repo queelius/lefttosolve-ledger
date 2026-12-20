@@ -37,6 +37,11 @@ $n^{-\delta}$, $\delta>0$, the centers hit infinitely often have
 dimension zero but are uncountable in every nonempty open interval.
 There is no deduction about membership of zero from this law.
 
+Run `bash replay-checks.sh` from this directory with Python 3.11 and uv
+to repeat all eight numerical checks, including independent constructions
+of the continued fraction and the periodic rank tests. The
+[formal replay](lean.md#reproduction) uses a separate toolchain.
+
 ## The three-point gap at a logarithmic saving
 
 **Theorem.** For every fixed $A>2$ and $C>0$, the number of integer pairs
