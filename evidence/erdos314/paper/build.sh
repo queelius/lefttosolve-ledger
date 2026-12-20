@@ -24,7 +24,7 @@ from pypdf import PdfReader
 from urllib.parse import urlparse
 
 pdf=PdfReader(Path('harmonic.pdf'))
-assert len(pdf.pages)==len(pdf.outline)==42
+assert len(pdf.pages)==len(pdf.outline)==43
 assert pdf.metadata.author=='Alexander Richard Towell'
 sources=set()
 for i,(page,outline) in enumerate(zip(pdf.pages,pdf.outline,strict=True)):

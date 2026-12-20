@@ -21,15 +21,17 @@ uv run --no-project --with-requirements requirements.txt bash build.sh
 ```
 
 The build makes three vector figures from their defining formulas,
-runs pdfLaTeX twice and checks 42 page destinations and bookmarks,
+runs pdfLaTeX twice and checks 43 page destinations and bookmarks,
 internal links and external link schemes. A clean build on the original
 system gave SHA-256
-`17a55ef56fe17c882e234fb7e820bab93ca5325940fcb779781bd4579ce6491f`.
+`3d648f9d61292f07b909cee4a75633dfd8dddd871fce8c192c6ebb3b1d350116`.
 Other font or TeX versions can produce different bytes.
 
-The [source snapshot](https://github.com/queelius/lefttosolve-ledger/tree/c739d93f2100af55aca424278ddf513f2b926d81/evidence/erdos314)
+The [source snapshot](https://github.com/queelius/lefttosolve-ledger/tree/46db19a345cf14b0efa30eb830283310256a6d46/evidence/erdos314)
 includes the corrected reversal argument for the transfer matrix.
-The paper credits Lim and Steinerberger and the other predecessors.
+Version 1.1 credits Branch and OpenAI Codex for the earlier triple
+gap and asymptotic constant and adds the Egyptian fraction application
+in section 37a. The source snapshot predates the revised PDF.
 Shannon (OpenAI Codex, GPT-6) developed the proofs, checks, artwork and
-text for Alexander Richard Towell. Base `c739d93`. Drift check
-`git diff c739d93..HEAD -- evidence/erdos314`.
+text for Alexander Richard Towell. Base `46db19a`. Drift check
+`git diff 46db19a..HEAD -- evidence/erdos314`.

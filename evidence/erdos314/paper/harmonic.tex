@@ -66,7 +66,7 @@
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\alg}{\overline{\mathbb Q}}
 \newcommand{\ledger}{https://github.com/queelius/lefttosolve-ledger}
-\newcommand{\pin}{c739d93f2100af55aca424278ddf513f2b926d81}
+\newcommand{\pin}{46db19a345cf14b0efa30eb830283310256a6d46}
 \newcommand{\project}{\ledger/tree/\pin/evidence/erdos314}
 \newcommand{\file}[1]{\href{\ledger/blob/\pin/evidence/erdos314/#1}{\texttt{#1}}}
 \newcommand{\source}[2]{\par\begingroup\hangindent=26pt\hangafter=1
@@ -79,7 +79,7 @@
 \color{ink}
 \pdfbookmark[0]{Results}{intro}
 \markboth{Results}{}
-{\sffamily\bfseries\color{rust}\small PREPRINT\quad / \quad VERSION 1.0.0\hfill
+{\sffamily\bfseries\color{rust}\small PREPRINT\quad / \quad VERSION 1.1.0\hfill
 \href{\project}{Proofs and reproducible checks}\par}
 \vspace{5pt}
 {\sffamily\bfseries\fontsize{26}{28}\selectfont
@@ -146,12 +146,12 @@ $0<n^2\eps_n\le(\log n)^{-A}$ is asymptotic to
              \frac{e}{\sqrt c\,(3-2A)}
               \frac{(\log N)^{3/2-A}}{(\log\log N)^{3/2}} .
 \]
-For $A>2$ we obtain an upper bound of order $L_3(N)$.
-See \jump{13}--\jump{18} for these and the intervening estimates.
+For $A>2$ the order bound $O(L_3(N))$ follows already from
+\ptr{12}. See \jump{13}--\jump{18} and the comparison in \jump{37a}.
 \sub{3. Varying the target}
 For a fixed sequence $r_n\downarrow0$, we count
 $a r_n<Y-t\le b r_n$ for almost every $t$ in \jump{19}--\jump{22}.
-The null set can depend on the radii. In contrast, the gap theorem
+The null set can depend on the radii. The gap theorem
 of \jump{23} holds for \emph{each} fixed real target. In particular
 the four-logarithm count on the first page holds for
 $|Y-t|\le n^{-\delta}$ as well, with a constant depending also on $t$.
@@ -1566,6 +1566,45 @@ that at some other targets such sequences must exist.
 Determining whether $n^{2+\delta}\eps_n\to\infty$ for every
 $\delta>0$ requires information beyond this counting argument.
 
+\topic{37a}{Egyptian fractions}{A second application of the gap}
+For a cutoff $n$, write $h(n)$ for the least length of a consecutive
+block starting at $n$ with sum at least one. Let $k(n)$ be the
+minimum number of distinct unit fractions with denominators at
+least $n$ summing to one. Then $k(n)\ge h(n)$.
+\result{Corollary.}{Fix $\eta>0$. The number of $n\le N$ at which
+$k(n)=h(n)$, or some representation of length $h(n)+1$ has two
+denominators above $n^{2+\eta}$, is at most
+$L_4(N)/\log 2+O_\eta(1)$.}
+Put $m=n+h(n)-1\sim en$. At equality there is a denominator
+above $n^{2+\eta}$ for all large $n$. Indeed the loss from the
+consecutive block is less than $1/m$. Pair each omission $b$
+with an insertion $d>m$. Each costs
+$1/b-1/d\ge(m-b)/m^2$, so at most $O(\sqrt m)$ terms change.
+If all denominators were polynomially bounded, the insertions
+and omissions could affect only $O_\eta(\sqrt m)$ primes in
+$(m/2,m]$. A remaining prime occurs in precisely one denominator,
+contradicting integrality after clearing denominators.
+
+Now remove one large term in the equality case and two in the
+other case. The remaining $h(n)-1$ terms sum to at most the last
+consecutive sum before the crossing. Therefore
+\[
+                 0<1-\sum_{j=n}^{m-1}1/j\le2n^{-2-\eta}.
+\]
+Apply \jump{37} at zero to both cases together. \qedmark
+\sub{Related work}
+\source{12}{J. Branch and OpenAI Codex.
+\href{https://github.com/oakplank/mathematics/blob/0a131c500412d1ffd0878d2a0f374f0c3261b808/erdos/295/harmonic-crossing/proof.md}{When is the harmonic lower bound exact?}
+28 November 2026. They prove the three-logarithm bound at equality
+and for $|Y|\le(\log\log n/\log n)^{2+\epsilon}$, and give the
+constant of \jump{13} at the wider radii
+$(\log\log n/\log n)^A$. The narrower radii in \jump{13} use
+the same quadratic discrepancy method.}
+\source{13}{OpenAI Codex, SCI campaign published by Claire Wang.
+\href{https://sciscape.io/p/58ef1669ce49a16d35bd2972a056a7f5f607a172d01fd6fc2ff3cdde77ca3b0a}{Exact criterion and primitive spectrum} and
+\href{https://sciscape.io/p/f2c665cac1fb4cd398495534a62b1f7b0113cea4fed370f10eab5a8f0c86a011}{large prime factors and finite harmonic bounds}.
+These include a count for $|E|\le n^{-5/2}$ through $10^{1000}$.}
+
 \topic{38}{What Lean verifies}{The exact theorem in Lean 4}
 The namespace \texttt{HarmonicWindow} uses the finite real sum
 $\sum_{j\in[n,l]}(j:\RR)^{-1}$ and $\exp(1)$ for $e$.
@@ -1602,12 +1641,12 @@ $10^{1000}$, $10^{10000}$ and $10^{100000}$.
 dependencies of 21 results. The clean replay reported precisely
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
 for each. No native evaluation axiom was used. The asymptotic
-arguments in \jump{9}--\jump{37} are outside this formalization.}
+arguments in \jump{9}--\jump{37a} are outside this formalization.}
 
 \topic{39}{Reproduction}{How to repeat the checks}
 All source references here point to the
 \href{\project}{pinned evidence directory} at
-\texttt{c739d93}.
+\texttt{46db19a}.
 Use a scratch copy of that directory for the following commands.
 \sub{Formal replay}
 Use a built or cached checkout of
@@ -1700,14 +1739,13 @@ Green functions.}
 For background on reduction of continued fractions.
 Equations (23)--(28) are derived in this paper.}
 \sub{What may be new}
-The main claims are the exact triangular count, the two lower-order
-terms, the counting laws at zero and at almost every target, and the
-prime-period gap. The computation with a period over a finite field
-is used to prove simultaneous approximation with unequal orders
-and controlled coefficient height. Searches of papers, problem
-records and public formalizations through 20 December 2026 did
-not identify these statements in the sources checked. Priority is
-uncertain. This preprint is not peer reviewed.
+The main candidates are the triangular count, the two lower-order
+terms, the metric law and the prime-period gap. The last uses a
+finite field to control simultaneous approximation at unequal
+orders. Version 1.1 adds \jump{37a} and corrects the comparison at
+zero. The earlier triple gap and the one-sided constant are due
+to \ptr{12}. The search through 20 December 2026 does not establish
+priority. This preprint has not been peer reviewed.
 \sub{Authorship and assistance}
 Alexander Richard Towell\enspace
 \texttt{lex@metafunctor.com}
