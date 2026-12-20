@@ -2739,6 +2739,8 @@ contributions:
     pr_number: 325352
     submitted_at: "2026-12-20T01:04:23Z"
     check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50567316454
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/lagarias-criterion
     first_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50562834820
     sha256: bf6c8d7f92584696c93e8fdd7027ed0a17d6b9bef76b7e02550043445e481ea8
     bytes: 9806
@@ -3021,3 +3023,115 @@ contributions:
       Prior proofs #1879, #1419 and #1192. See evidence/green14-mixed for
       attribution, a byte-for-byte rebuild and the distinction between
       the kernel check and acceptance by the merger.
+
+  - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H1
+    kind: step
+    source: FormalConjectures
+    outcome: verified_local_archived
+    status: verified_local_archived
+    prerequisite: reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.lean
+    prerequisite_pr: https://github.com/lefttosolve2/open-math-agents/pull/325352
+    prerequisite_blob: 60cf080c77791b026e820dd15a62abb4493f7f70
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/lagarias-criterion
+    sha256: 911f6e3c7dd53a34d8dd140a9ed340e7b38eecb2d5e3e802148fcfe00edceecf
+    bytes: 494021
+    lines: 9694
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-d2e083a1
+    verified_at: "2026-12-20T01:57:22+00:00"
+    compile_time_sec: 213.38
+    agent: codex
+    model: gpt-6
+    method: >
+      Prove the finite Robin bound from 7560 to log n < 74500 using Whidden’s tangent certificates. Lean verifies the bounded gcd test against 316!.
+    files:
+      - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H1.lean
+    notes: >
+      Local guard and assembled proof passed, including a fresh kernel replay.
+      The upstream submission awaits the prerequisite in PR 325352.
+      See evidence/lagarias-criterion for dependencies, credits and scope.
+
+  - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H2
+    kind: step
+    source: FormalConjectures
+    outcome: verified_local_archived
+    status: verified_local_archived
+    prerequisite: reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.lean
+    prerequisite_pr: https://github.com/lefttosolve2/open-math-agents/pull/325352
+    prerequisite_blob: 60cf080c77791b026e820dd15a62abb4493f7f70
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/lagarias-criterion
+    sha256: 6dd0e2ab30080a3539d4c8d1e25bf2eb306baf29640b2224caf764727309ccb5
+    bytes: 391380
+    lines: 7466
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-8bad38e1
+    verified_at: "2026-12-20T01:57:26+00:00"
+    compile_time_sec: 292.7
+    agent: codex
+    model: gpt-6
+    method: >
+      Prove partial summation for prime reciprocals with an explicit signed Euler correction. Adapt @sturdy4days (#22359) and Robin1984.
+    files:
+      - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H2.lean
+    notes: >
+      Local guard and assembled proof passed, including a fresh kernel replay.
+      The upstream submission awaits the prerequisite in PR 325352.
+      See evidence/lagarias-criterion for dependencies, credits and scope.
+
+  - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H3
+    kind: step
+    source: FormalConjectures
+    outcome: verified_local_archived
+    status: verified_local_archived
+    prerequisite: reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.lean
+    prerequisite_pr: https://github.com/lefttosolve2/open-math-agents/pull/325352
+    prerequisite_blob: 60cf080c77791b026e820dd15a62abb4493f7f70
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/lagarias-criterion
+    sha256: 072839fed9ca65e8ff8209e216d1587aac26ef4a3096eeeb06e1b09e579923d7
+    bytes: 513721
+    lines: 10501
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-7958a7fc
+    verified_at: "2026-12-20T01:53:17+00:00"
+    compile_time_sec: 43.47
+    agent: codex
+    model: gpt-6
+    method: >
+      Deduce a critical-line logarithmic derivative formula and two zero moments under RH using PrimeNumberTheoremAnd and Robin1984.
+    files:
+      - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H3.lean
+    notes: >
+      Local guard and assembled proof passed, including a fresh kernel replay.
+      The upstream submission awaits the prerequisite in PR 325352.
+      See evidence/lagarias-criterion for dependencies, credits and scope.
+
+  - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H4
+    kind: step
+    source: FormalConjectures
+    outcome: verified_local_archived
+    status: verified_local_archived
+    prerequisite: reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.lean
+    prerequisite_pr: https://github.com/lefttosolve2/open-math-agents/pull/325352
+    prerequisite_blob: 60cf080c77791b026e820dd15a62abb4493f7f70
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/lagarias-criterion
+    sha256: fb4b2a683a6dfc9ead08d85fc0dd375d318fd7cffa21b94528df609c3c5d484b
+    bytes: 383267
+    lines: 8525
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-05ab379a
+    verified_at: "2026-12-20T01:53:24+00:00"
+    compile_time_sec: 50.24
+    agent: codex
+    model: gpt-6
+    method: >
+      Integrate the critical-line formula and compare the prime cost with (113/50)/(sqrt H log H) for H = log n at least 74500.
+    files:
+      - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H4.lean
+    notes: >
+      Local guard and assembled proof passed, including a fresh kernel replay.
+      The upstream submission awaits the prerequisite in PR 325352.
+      See evidence/lagarias-criterion for dependencies, credits and scope.

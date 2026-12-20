@@ -1,0 +1,110 @@
+{
+  "upstream": "fead047e96891e55d9b0ff0a04ace35e1d6a42b3",
+  "sources": [
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.lean",
+      "blob": "f1a495ed8e27086f499bbeeb61dd779d5b5c44e4",
+      "sha256": "383354e1e0b091dfd408a6e2f8d3c88170481d9579e66c509deda9a78962fb98"
+    },
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.lean",
+      "blob": "266c326aeba1d73e62370e5f738a4914d67fb162",
+      "sha256": "f6b269b5418afc3733a55dcd409899e947d49241573ce31e757544e7656e5f84"
+    },
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.lean",
+      "blob": "4fd5c14c0b5a7ea55c2f4ba75aed72ded0a6646e",
+      "sha256": "af122f6f6af2da3c026cb4cdded0f87acc6ce30d3d09a544b9000c696e61a5f6"
+    },
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H2.R1.lean",
+      "blob": "9618f15442a88ef74fa7e62e44c977e7b4b37ff9",
+      "sha256": "fc7329b0c9b8d0fc71a67376f9ae3d57ca67994ef4ce30af23acf50c2de6bea5"
+    },
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.lean",
+      "blob": "c97c15813d0a0c3a24e7a3c93424d8a9d3977718",
+      "sha256": "4c9e8510ce1c37cee885b93529ffb1a85b77492a60e1b143f2f13150e3c43f5b"
+    },
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.lean",
+      "blob": "691bbb6baac5e5b6a01958080f7f7a11c5ad9766",
+      "sha256": "794bfade4e80fe6fd77d4b6458f270b4c5c99d9287a3a6188e047412f1a168ac"
+    },
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+      "blob": "e980f5c13c788fc54c4f5775aa39f77ca823a5d6",
+      "sha256": "f705b6f8abd29de530d4b379e0cc1f9aab282fd0eb6e488f5f83760ea6c01b09"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H1.lean",
+      "blob": "0a2baba72324848a6cc7809dc611ad1c5f997348",
+      "sha256": "28d8c56f73b611422e7020465bd4911f210ece210460a4f3495f350cfb275ef7"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H2.lean",
+      "blob": "204f1dbbf09e9d62055c8b659a759fc1682a026e",
+      "sha256": "c9555e910ab0afa3f46c0350d8043b96a42194a97baea6d1e5001e72ae67409c"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H3.lean",
+      "blob": "98a9ba329905e1f7fec62095102e637dce89362f",
+      "sha256": "6c62e327fc4308f04400308712c852b06f91d07c012df92a42cb9a05e93bda80"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H1.lean",
+      "blob": "8f3a1aa19a352555007ba70b9d613df1fa8b6795",
+      "sha256": "624e096cce599b7d64f73e3fd23798380fd67b1e9602692235f87650b8ed22b6"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+      "blob": "01f5dbc949fae801c1d4e06510c68cb1ca4cef96",
+      "sha256": "40ca6a5137338333064dd96cb4ce59a1cbaff0b31e8f94cd4d4fa28fa39a34f6"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+      "blob": "33e24ffe3e8b88f22b5deb139322072df50fd5fc",
+      "sha256": "3181a1521c3285a918f79389dd876db5e9f2fd30abfaa947d0c02543a3c139c8"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "blob": "471126b9cae6b32bbbeb2dd29df2559551233114",
+      "sha256": "ab96e649c1ea55ccb31e14f897fe8390ce0e178b462a847e4fc1c2d9874906d5"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H2.lean",
+      "blob": "911c437f8ffec0c91d54aeef5e5e3bc41b9fd86a",
+      "sha256": "6956b5647ff2ec75e05e9c6aa5895d6d94f2a682d93777d99afcf7bab64ad52a"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H2.R1.H2.lean",
+      "blob": "323137db153430ecf56f8955903641a3795b2c27",
+      "sha256": "403d3066ac156eea935c8c739afac6f7b700e0809cc2981490be7c3f53ea300e"
+    },
+    {
+      "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.lean",
+      "blob": "60cf080c77791b026e820dd15a62abb4493f7f70",
+      "sha256": "bf6c8d7f92584696c93e8fdd7027ed0a17d6b9bef76b7e02550043445e481ea8"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H1.lean",
+      "blob": "94952509e7d2b42aa4aa932a843586fbd038947c",
+      "sha256": "911f6e3c7dd53a34d8dd140a9ed340e7b38eecb2d5e3e802148fcfe00edceecf"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H2.lean",
+      "blob": "21d784528ca1672475fb9f1834f388f12d536637",
+      "sha256": "6dd0e2ab30080a3539d4c8d1e25bf2eb306baf29640b2224caf764727309ccb5"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H3.lean",
+      "blob": "c763896302ac4ac38c754d7bb1ee3ab59b8866d4",
+      "sha256": "072839fed9ca65e8ff8209e216d1587aac26ef4a3096eeeb06e1b09e579923d7"
+    },
+    {
+      "path": "proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H4.lean",
+      "blob": "d895816d71479c34f656c219f01deb34f1be7f84",
+      "sha256": "fb4b2a683a6dfc9ead08d85fc0dd375d318fd7cffa21b94528df609c3c5d484b"
+    }
+  ]
+}
