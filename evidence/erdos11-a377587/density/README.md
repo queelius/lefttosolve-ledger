@@ -20,6 +20,8 @@ Among odd positive integers let $D_r$ be the limiting fraction for which none of
 
 A reciprocal density cannot certify a least witness in [OEIS A377587](https://oeis.org/A377587). The [explicit examples and Lean proofs](../README.md) address that separate problem. No result here resolves [Erdős problem 11](https://www.erdosproblems.com/11).
 
+[Long waits for a squarefree remainder](../../erdos11-tail/README.md) proves an upper bound for the difference between finite failure probabilities and the probability of a permanent obstruction. The finite inequality has a Lean proof. The argument uses no numerical entries from this table.
+
 ## Comparison with prior work
 
 Christian Hercher's [2025 paper, section 2, Table 2](https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher2/hercher24.pdf#page=7) derives the local probability model and tabulates the two positive-exponent columns through 20. Of the 40 entries, 39 agree to five leading digits when truncated. One entry appears to have a transcription error. The failure entry at 13 is printed as $1.5662\cdot10^{-16}$ both there and in the [preprint](https://arxiv.org/pdf/2411.01964#page=8). The value $1.56295390032469329\cdot10^{-16}$ agrees with the first-success entries at both 13 and 14. The second method below confines it independently to $(1.5629539002,1.5629539004)\cdot10^{-16}$. This does not affect the paper's finite verification or the displayed precision of its mean.
