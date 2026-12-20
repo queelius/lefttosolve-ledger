@@ -1,0 +1,3 @@
+m,order,edges,min_degree,max_degree,independence,connectivity,nonedges,tour,prime
+5,79,936,23,24,25,23,2145,79,1
+6,95,1363,28,29,30,28,3102,95,0
