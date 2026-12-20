@@ -4,6 +4,8 @@
 
 Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6), 20 December 2026. The finite proof uses ordinary mathematical reasoning about the encoder. Lean verifies the conditional implication only.
 
+[An implication from s-quadrangular digraphs](QUADRANGULAR.md) relates the unrestricted question to Conjecture 1.1 of Gutin, Rafiey, Severini and Yeo. Lean proves that even their Hamilton path conclusion would suffice for Conjecture 40.
+
 ## A directed question
 
 Fix a perfect matching in a balanced bipartite graph with m vertices on each side. Index both sides by the matching. Write R(i,j) for the edge from row i to column j. The diagonal is present. A move i → j for distinct indices uses this edge to go from the row of i to the column of j. Each visit goes from a column to its matched row. Thus a directed Hamilton path on the indices is equivalent to a spanning path containing the prescribed matching. A path with m visits uses 2m vertices.
