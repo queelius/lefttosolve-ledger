@@ -8,7 +8,7 @@ This addresses the second question in [David Torcivia's open problem 5](https://
 
 [Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) itself asks for a spanning path under the induced-tree bound. Every graph here has one. The general question remains open.
 
-A [second construction](resilience.md) replaces the matchings between classes with point-hyperplane incidence graphs. At least $n^2/1600$ edge deletions are then necessary to obtain a strict majority partition without singleton parts.
+A [second construction](resilience.md) replaces the matchings between classes with point-hyperplane incidence graphs. Obtaining such a partition with no singleton parts requires at least $n^2/10000$ [arbitrary edge changes](arbitrary.md). If the edited graph remains triangle-free the cost exceeds $n^2/1600$.
 
 ## The family
 

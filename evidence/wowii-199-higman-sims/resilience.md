@@ -11,13 +11,13 @@ $$
  \alpha=22m,\qquad t=\kappa+1.
 $$
 
-Let $G$ be a graph on the same vertices obtained by deleting $R$ edges. Consider any partition of $G$ into nonempty independent parts with strict majorities across every adjacent pair of parts. Write $K$ for the number of vertices belonging to parts of size at least two. Then
+Let $G$ be a graph on the same vertices obtained by changing $R$ edges, with additions and deletions both allowed. Assume $G$ is triangle-free. Consider any partition of $G$ into nonempty independent parts with strict majorities across every adjacent pair of parts. Write $K$ for the number of vertices belonging to parts of size at least two. Then
 
 $$
- K\le\frac{1600R}{n}.
+ K\le\frac{16R}{m+3}<\frac{1600R}{n}\quad (R>0).
 $$
 
-In particular a partition with no singletons requires $R\ge n^2/1600$. If every vertex loses fewer than $(m+3)/8$ edges, **only the singleton partition is possible**. For arbitrary additions and deletions preserving triangle-freeness, with $R$ now the size of the symmetric difference of the edge sets, the corresponding bounds are $K\le3200R/n$ and a local threshold of $(m+3)/16$ incident changes.
+In particular a partition with no singletons requires $R\ge n(m+3)/16>n^2/1600$. If every vertex has fewer than $(m+3)/8$ incident changes, **only the singleton partition is possible**. Both statements also hold for collections of disjoint majority sets as defined [here](README.md#why-the-partition-is-forced), counting only those of size at least two. With no edits, $K=0$. A [separate argument](arbitrary.md) gives a quadratic lower bound even for edits that create triangles.
 
 These are lower bounds on the required changes. The statement imposes the strict-majority condition on every pair of classes that still shares an edge. The original Hamiltonian cycle through the complete joins is available even before any changes. The connectivity and induced-tree claims concern the original graphs.
 
@@ -44,63 +44,72 @@ Here $m\ge21$ and $r\ge5$. If $h\ge21$, all heavy labels lie in $P=N(q)$. The ar
 
 ## Preserving the separation of classes
 
-For deletions only, the bound on $K$ holds trivially when $R\ge n^2/1600$. For the rest of the argument assume $R<n^2/1600=25m^2/4$. This assumption also suffices for the general edit bound, since it is trivial already at $n^2/3200$.
+The bound on $K$ is immediate if $R\ge n(m+3)/16$. For the rest of the global argument assume $R<n(m+3)/16$.
 
 Call a vertex good when it has lost at most $5m/8$ original edges. For distinct base labels $i,j$ take a solid neighbor $u$ of $i$ different from $j$ and nonadjacent in $Q$ to $j$. There are at least 14 choices. For each there are at least four common solid neighbors $v$ of $u,j$. The two pools of intermediate labels are disjoint. Therefore these at least 56 ordered pairs $(u,v)$ correspond to different complete joins.
 
 Take good vertices $x\in V_i$ and $y\in V_j$. At least $3m/8$ original neighbors of $x$ remain in each $V_u$ and at least $3m/8$ original neighbors of $y$ remain in each $V_v$. To destroy all these length-three walks costs at least
 
 $$
- 56(3m/8)^2=63m^2/8>25m^2/4
+ 56(3m/8)^2=63m^2/8>25m(m+3)/4=n(m+3)/16
 $$
 
-deletions of middle edges alone. Thus a walk remains. The quotient of a triangle-free graph under the specified majority condition is triangle-free, as in the [partition proof](README.md#why-the-partition-is-forced). All good vertices in any one part must belong to the same original class.
+deletions of middle edges alone, since $m\ge21$. A surviving walk excludes $x,y$ from a common majority set by [triangle-freeness](README.md#why-the-partition-is-forced). All good vertices of any such set belong to one original class.
 
-## Charging the changes to each part
+## A counting inequality for edits
 
-Fix a part $A$ of size $s\ge2$ containing $g$ good and $b$ other vertices. For each vertex $x$ write $D_x$ and $B_x$ for its numbers of incident deletions and additions respectively. We will charge at least $ms/8$ incident deletions to $A$ in the deletion case and at least $ms/16$ incident changes in the general case.
+Call a set $A$ a majority set in the edited graph if every vertex meeting it sees more than half of it, in the sense of the [single-set condition](README.md#why-the-partition-is-forced). Each part of a partition as above is a majority set. Let $s=|A|\ge2$. Separate $b$ exceptional vertices of $A$ from the rest, and put $L=\lfloor s/2\rfloor-b$. Assume $L>0$.
 
-If $b\ge g/4$, the deletions at the $b$ vertices alone exceed $5mb/8\ge ms/8$. Otherwise $g>4b$ and $g\ge2$. For a good $x\in A$ consider its original neighbors in the matched class that retain their edge to $x$. There are at least $r-D_x$. Any such neighbor lies outside $A$ and must see at least
-
-$$
- L=\lfloor s/2\rfloor-b\ \ge\ (g-1-b)/2>0
-$$
-
-**other good vertices** of $A$. All good vertices here are on the same side of the projective incidence graph. Each other good $x'$ can account for at most $\lambda+B_{x'}$ of these neighbors, by the codegree in the original graph. Hence
+Suppose exactly $a$ of the nonexceptional vertices come from label $i$. Assume none of the remaining nonexceptional vertices had any edge into the class $V_{i^*}$ matched to $i$. Write $t_z$ for the original number of neighbors of $z\in V_{i^*}$ among the $a$ vertices. After the edits, the count for $z$ among **all** nonexceptional vertices of $A$ is zero or at least $L+1$. Each incidence that changes is charged to its endpoint in $A$. For each $z$ this costs at least
 
 $$
- (r-D_x)L\le(g-1)\lambda+\sum_{x'\text{ good in }A,\ x'\ne x} B_{x'}.
- \tag{1}
+ \min\{t_z,\max(0,L+1-t_z)\}
+ \ \ge\ \frac{t_z(L+1-t_z)}{L}.
 $$
 
-With no additions this gives
+Indeed, the right side is nonpositive outside $1\le t_z\le L$. Inside this interval each factor in the numerator is at most $L$. Since
 
 $$
- D_x\ge r-2\lambda-\frac{2\lambda b}{g-1-b}.
+ \sum_z t_z=ar,\qquad \sum_z t_z(t_z-1)=a(a-1)\lambda,
 $$
 
-Since $g/(g-1-b)\le2$, summing and including the other $b$ vertices yields
+the number of incident changes charged to the nonexceptional vertices is at least
 
 $$
- \sum_{x\in A} D_x\ge g\frac{m+3}{8}
-                    +b\left(\frac{5m}{8}-4\lambda\right)\ge\frac{ms}{8}.
+ ar-\frac{a(a-1)\lambda}{L}. \tag{1}
 $$
 
-With additions allowed, sum (1) using the lower bound $(g-1-b)/2$ in place of $L$. This replacement is valid even if $r-D_x<0$, since the right side is nonnegative. Divide by $g-1$. As the coefficient of each $D_x$ on the cost side is at most one, this gives
+This counts ordered incidences with their first endpoint in $A$. If both orientations of an edited edge are counted they charge different endpoints. No edge is charged twice at the same endpoint. The inequality works with arbitrary additions and deletions.
+
+## When one label accounts for the good vertices
+
+Write $I(A)$ for the sum over vertices of $A$ of their numbers of incident changes. Suppose all $g=s-b$ nonexceptional vertices are in one original class and each exceptional vertex has at least $5m/8$ incident changes. Then
 
 $$
- \sum_{x\text{ good in }A}(D_x+B_x)
- \ge g(r/2-\lambda)-\frac{grb}{2(g-1)}
- \ge g\frac{m+3}{16}-rb .
+ I(A)\ge \frac{m+3}{8}s. \tag{2}
 $$
 
-Adding the contribution of the other $b$ vertices gives at least $ms/16$. Summing over all nonsingleton parts charges each changed edge at most twice. Using $n=100m$ proves the two bounds on $K$.
+First dispose of $b\ge s/4$, for which $5m/32\ge (m+3)/8$ as $m\ge21$. Otherwise $g>3b$, $L\ge(g-1-b)/2>0$ and $g/(g-1-b)\le2$. Apply (1) with $a=g$. We obtain
 
-## Local thresholds
+$$
+ \begin{aligned}
+ I(A)&\ge g(r-2\lambda) - \frac{2g\lambda b}{g-1-b}+\frac{5mb}{8}\\
+ &\ge g\frac{m+3}{8} + b\left(\frac{5m}{8}-4\lambda\right)
+ \ge \frac{m+3}{8}s.
+ \end{aligned}
+$$
 
-Under either local hypothesis every pair of vertices in distinct original classes is still joined by a length-three walk. Indeed, in any of the original solid three-step routes, each endpoint retains more than half its neighbors in the next class. Each surviving first intermediate vertex also keeps more than half its neighbors in the next class, so a middle edge survives. This uses no bound on the total number of deletions.
+## Applying the inequality
 
-Thus all parts refine the original classes. Apply (1) with $b=0$. Without additions each member of a nonsingleton part must lose at least $r-2\lambda$ edges. With additions, the sum of incident changes over such a part is at least $s(r/2-\lambda)$. These give the claimed strict thresholds.
+For $R<n(m+3)/16$ the walk argument puts all good vertices of any majority set in one class. Take the other vertices as exceptional. They have each lost more than $5m/8$ edges, so (2) applies. In particular the estimate
+
+$$
+ K\le\frac{16R}{m+3}
+$$
+
+holds in this range, by summing over any disjoint collection of nonsingleton majority sets of total size $K$. Each changed edge contributes at most twice.
+
+For the local statement assume each vertex has fewer than $(m+3)/8$ incident changes. In any original solid three-step route, each endpoint retains more than half of its neighbors in the next class. Each surviving first intermediate vertex also keeps more than half of its neighbors in the next class, so a middle edge survives. All vertices of a majority set must lie in one original class. Now (2) with $b=0$ excludes every nonsingleton majority set without any bound on the total number of changes.
 
 ## Checks and sources
 
