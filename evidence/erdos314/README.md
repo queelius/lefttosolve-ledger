@@ -30,6 +30,13 @@ A [Lean proof and replay](lean.md) verify this exact window, uniqueness,
 the counting formula and the large numerical example. The asymptotic
 bounds are paper arguments.
 
+**Varying the center.** The [metric theorem](metric.md) gives a
+counting law at almost every target for any fixed decreasing radii
+and a zero or full criterion for Hausdorff measures. For radii
+$n^{-\delta}$, $\delta>0$, the centers hit infinitely often have
+dimension zero but are uncountable in every nonempty open interval.
+There is no deduction about membership of zero from this law.
+
 ## The three-point gap at a logarithmic saving
 
 **Theorem.** For every fixed $A>2$ and $C>0$, the number of integer pairs
