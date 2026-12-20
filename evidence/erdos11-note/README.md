@@ -24,4 +24,6 @@ uv run --no-project --with-requirements requirements.txt bash build.sh
 
 The build reads the neighboring evidence directories, generates the numerical tables and figures, runs pdfLaTeX twice and checks all page destinations and internal links. It uses `TMPDIR` or `/dev/shm` for intermediate files. It does not rerun the long search. The checked build used Python 3.13.15 and pdfTeX 1.40.25 (TeX Live 2023/Debian). Fonts or tool versions can change the bytes. The 54-page PDF has SHA-256 `41876845c0579894e5c5b1491d5d82f8e2d0a0bc026c424c285ed4aa0d09982f`.
 
-The DOI printed on the title page is reserved for this version. A reservation alone is not publication. Apache-2.0.
+## Publication
+
+[Version 1.0.0](https://doi.org/10.5281/zenodo.25440462) appeared on 20 December 2026. The [verification ZIP](https://zenodo.org/records/25440462/files/squarefree-waits-v1.0.0.zip) includes the 54-page preprint, source, data, 20 job transcripts, local build checks and SHA-256 manifest. All 120 progression shards and all four large-prime tables matched on replay. The [central record `erdos11-waiting`](https://github.com/queelius/research-records/tree/main/records/erdos11-waiting) includes the [verified public download hashes](https://github.com/queelius/research-records/blob/main/records/erdos11-waiting/publication-receipt.json). Cite this [version DOI](https://doi.org/10.5281/zenodo.25440462) for the release pinned at `ebb68a7e96c59458c9d3e96688241c3fcb6c0ef1`. Reuse [the concept DOI](https://doi.org/10.5281/zenodo.25440461) for future versions. Apache-2.0.
