@@ -1,0 +1,51 @@
+--- trace.py
++++ trace.py
+@@ -11 +11 @@
+-from itertools import combinations, product, permutations
++from itertools import combinations, product
+@@ -174,42 +173,0 @@
+-    def splice(self,t:Matrix) -> None:
+-        """Any Hamilton path of a block using two non-cycle edges arises
+-        by joining three contiguous segments in some order and direction."""
+-        c=self.cover
+-        for block in c.blocks:
+-            if len(block)<4: continue
+-            ring=tuple(z for i in block for z in (i,i+c.n))
+-            def edge(a:int,b:int)->Edge:
+-                return min(a,b),max(a,b)-c.n
+-            cuts=set()
+-            for i,j,k in combinations(range(len(ring)),3):
+-                segs=((ring[i],ring[j-1]),(ring[j],ring[k-1]),(ring[k],ring[i-1]))
+-                for a,b,d in permutations(segs):
+-                    for (x,u),(v,w),(z,y) in product((a,a[::-1]),(b,b[::-1]),(d,d[::-1])):
+-                        if x>=c.n or y<c.n or (x,y-c.n) in c.fixed: continue
+-                        if (u<c.n)==(v<c.n) or (w<c.n)==(z<c.n): continue
+-                        h,r=edge(u,v),edge(w,z)
+-                        if h in c.fixed or r in c.fixed: continue
+-                        p,q=sorted((c.edge(*h),c.edge(*r)))
+-                        cuts.add((-p,-q,t[x][y-c.n]))
+-            self.cnf.extend(list(cl) for cl in sorted(cuts))
+-
+-    def exchange(self,t:Matrix) -> None:
+-        # Subject to a minimum number of cycles, minimize sum(parts^2).
+-        # Give a path segment of t0 pairs from a large cycle to a
+-        # smaller one. One chord closes the unused complementary segment.
+-        c=self.cover
+-        for left,right in combinations(c.blocks,2):
+-            m,p=len(left),len(right)
+-            for length in range(1,p-m):
+-                for i,y in enumerate(right):
+-                    for x,u,v in ((right[(i+length)%p],right[i],right[(i+length)%p]),
+-                                  (right[(i-length+1)%p],right[(i+1)%p],right[(i-length)%p])):
+-                        for a,b in product(left,repeat=2):
+-                            self.cnf.append([-t[a][b],-c.edge(a,y),-c.edge(x,b),-c.edge(u,v)])
+-        # Three blocks can be combined into a cycle by breaking one
+-        # edge per block. Exclude each orientation of this exchange.
+-        for a,b,d in combinations(c.cycle_edges,3):
+-            for (x,y),(j,k),(u,v) in product(a,b,d):
+-                self.cnf.extend(([-c.edge(x,k),-c.edge(j,v),-c.edge(u,y)],
+-                                 [-c.edge(x,v),-c.edge(u,k),-c.edge(j,y)]))
+-
+@@ -226,2 +183,0 @@
+-        self.exchange(t)
+-        self.splice(t)
