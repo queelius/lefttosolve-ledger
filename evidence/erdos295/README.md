@@ -7,6 +7,10 @@ whose reciprocals sum to one. Let $h(N)$ be the shortest length for
 which $1/N+1/(N+1)+\cdots$ reaches one. The first $h(N)-1$ terms
 are too small in sum for any list that short to work.
 
+**Finite result.** The [first length is impossible](crossing.md) for
+every $4\le N\le10^{10^{1{,}000{,}000}}$. The same calculation bounds
+how many denominators can exceed a specified height at any allowance.
+
 **Theorem 1.** With $t=4283/10000$,
 
 $$

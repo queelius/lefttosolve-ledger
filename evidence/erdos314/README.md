@@ -9,6 +9,14 @@ For $n\ge2$ let $m(n)$ be the first index for which
 $\sum_{\ell=n}^{m(n)}1/\ell\ge1$. Write
 $\epsilon_n=\sum_{\ell=n}^{m(n)}1/\ell-1$.
 
+**Finite results.** Through $n\le 10^{10^{1{,}000{,}000}}$, the
+[three signed windows](near.md) with norm $n^2|E|$ bounded by
+$n^{-1/2}$, $(\log n)^{-2}$ and $(\log\log n/\log n)^2$ contain
+8, 9 and 12 pairs, respectively. The [complete lists](cell-run.txt)
+separate the two signs. Two traversals using the same certified
+continued fraction agree on the first two lists. This work postdates
+version 1.1 of the paper.
+
 **Strongest count.** For every fixed $\delta>0$ the number of $n\le N$
 with $n^{2+\delta}\epsilon_n\le1$ is at most
 $$

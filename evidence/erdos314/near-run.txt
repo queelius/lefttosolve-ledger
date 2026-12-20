@@ -1,0 +1,28 @@
+8b238c52e0bf9b6a57c40d649a6edda4d3fbacd49fbd6a9af7412107e3ccd9cf  near.py
+3b4dab534917e361107cdde699300b11c902a678234177048f83e959a33b829b  fraction_chain.py
+376b88cacd30612479e839ffdba887599d3f9c8c0e214852bf80bb2b194e4d76  python_flint-0.9.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Python 3.12.12
+decimal depth 1000000 partial quotients 1938929 largest 1444000 guard index 1938896
+digits SHA-256 fd16bbbe7d453a606a5a0476a3095805db7a32022b745ec739b3f39c7fefed8c
+excluded nonsquare 18175 1 1 31169 bits, mod 3 2
+no large-column candidates
+finite comparisons 185
+log^(-2) 9
+2 2
+2 3
+2 4
+2 5
+2 6
+3 6
+4 9
+36 96
+25466579385587 69225339976849
+n^(-1/2) 8
+2 3
+2 4
+3 6
+4 9
+8 20
+11 28
+36 96
+107 289
