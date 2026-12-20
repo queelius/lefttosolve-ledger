@@ -1,0 +1,280 @@
+{
+  "levels": [
+    {
+      "matched_pairs": 4,
+      "choices": 238,
+      "max_additional": 8
+    },
+    {
+      "matched_pairs": 5,
+      "choices": 33,
+      "max_additional": 7
+    },
+    {
+      "matched_pairs": 6,
+      "choices": 2,
+      "max_additional": 4
+    }
+  ],
+  "sixth": {
+    "holes": 23100,
+    "four_or_more": 105,
+    "tested": 3360,
+    "possible": 0
+  },
+  "lifts": {
+    "free": 12196,
+    "by_pair": [
+      {
+        "first": 0,
+        "second": 1,
+        "coefficient": 85
+      },
+      {
+        "first": 2,
+        "second": 30,
+        "coefficient": 95
+      },
+      {
+        "first": 3,
+        "second": 35,
+        "coefficient": 75
+      },
+      {
+        "first": 4,
+        "second": 48,
+        "coefficient": 93
+      },
+      {
+        "first": 5,
+        "second": 23,
+        "coefficient": 91
+      },
+      {
+        "first": 6,
+        "second": 89,
+        "coefficient": 99
+      },
+      {
+        "first": 7,
+        "second": 50,
+        "coefficient": 92
+      },
+      {
+        "first": 8,
+        "second": 59,
+        "coefficient": 86
+      },
+      {
+        "first": 9,
+        "second": 67,
+        "coefficient": 99
+      },
+      {
+        "first": 10,
+        "second": 43,
+        "coefficient": 86
+      },
+      {
+        "first": 11,
+        "second": 25,
+        "coefficient": 89
+      },
+      {
+        "first": 12,
+        "second": 24,
+        "coefficient": 104
+      },
+      {
+        "first": 13,
+        "second": 95,
+        "coefficient": 95
+      },
+      {
+        "first": 14,
+        "second": 27,
+        "coefficient": 96
+      },
+      {
+        "first": 15,
+        "second": 26,
+        "coefficient": 88
+      },
+      {
+        "first": 16,
+        "second": 34,
+        "coefficient": 106
+      },
+      {
+        "first": 17,
+        "second": 31,
+        "coefficient": 90
+      },
+      {
+        "first": 18,
+        "second": 85,
+        "coefficient": 99
+      },
+      {
+        "first": 19,
+        "second": 90,
+        "coefficient": 89
+      },
+      {
+        "first": 20,
+        "second": 75,
+        "coefficient": 93
+      },
+      {
+        "first": 21,
+        "second": 64,
+        "coefficient": 92
+      },
+      {
+        "first": 22,
+        "second": 94,
+        "coefficient": 95
+      },
+      {
+        "first": 28,
+        "second": 38,
+        "coefficient": 81
+      },
+      {
+        "first": 29,
+        "second": 98,
+        "coefficient": 93
+      },
+      {
+        "first": 32,
+        "second": 42,
+        "coefficient": 99
+      },
+      {
+        "first": 33,
+        "second": 54,
+        "coefficient": 92
+      },
+      {
+        "first": 36,
+        "second": 97,
+        "coefficient": 90
+      },
+      {
+        "first": 37,
+        "second": 56,
+        "coefficient": 89
+      },
+      {
+        "first": 39,
+        "second": 68,
+        "coefficient": 110
+      },
+      {
+        "first": 40,
+        "second": 83,
+        "coefficient": 102
+      },
+      {
+        "first": 41,
+        "second": 63,
+        "coefficient": 88
+      },
+      {
+        "first": 44,
+        "second": 51,
+        "coefficient": 97
+      },
+      {
+        "first": 45,
+        "second": 52,
+        "coefficient": 93
+      },
+      {
+        "first": 46,
+        "second": 99,
+        "coefficient": 93
+      },
+      {
+        "first": 47,
+        "second": 57,
+        "coefficient": 96
+      },
+      {
+        "first": 49,
+        "second": 53,
+        "coefficient": 129
+      },
+      {
+        "first": 55,
+        "second": 87,
+        "coefficient": 76
+      },
+      {
+        "first": 58,
+        "second": 96,
+        "coefficient": 82
+      },
+      {
+        "first": 60,
+        "second": 81,
+        "coefficient": 89
+      },
+      {
+        "first": 61,
+        "second": 70,
+        "coefficient": 83
+      },
+      {
+        "first": 62,
+        "second": 65,
+        "coefficient": 80
+      },
+      {
+        "first": 66,
+        "second": 79,
+        "coefficient": 111
+      },
+      {
+        "first": 69,
+        "second": 93,
+        "coefficient": 109
+      },
+      {
+        "first": 71,
+        "second": 88,
+        "coefficient": 86
+      },
+      {
+        "first": 72,
+        "second": 92,
+        "coefficient": 88
+      },
+      {
+        "first": 73,
+        "second": 84,
+        "coefficient": 88
+      },
+      {
+        "first": 74,
+        "second": 91,
+        "coefficient": 92
+      },
+      {
+        "first": 76,
+        "second": 80,
+        "coefficient": 108
+      },
+      {
+        "first": 77,
+        "second": 86,
+        "coefficient": 107
+      },
+      {
+        "first": 78,
+        "second": 82,
+        "coefficient": 102
+      }
+    ]
+  }
+}

@@ -10,6 +10,8 @@ This addresses the second question in [David Torcivia's open problem 5](https://
 
 A [second construction](resilience.md) replaces the matchings between classes with point-hyperplane incidence graphs. Obtaining such a partition with no singleton parts requires at least $n^2/10000$ [arbitrary edge changes](arbitrary.md). If the edited graph remains triangle-free the cost exceeds $n^2/1600$.
 
+The [general result](joins.md) allows **fifty arbitrary bipartite graphs** on the matched pairs of classes. It gives an exact formula for the largest induced tree and its multiplicity, and a criterion for the tree bound using only the largest and smallest degrees within these joins. The [Clebsch analogue](../wowii-199-clebsch-joins) forces strict majorities instead.
+
 ## The family
 
 Write $\kappa$ for vertex connectivity, $\alpha$ for independence number, and $t$ for the largest number of vertices inducing a tree. A labeled graph $Q$ on 100 vertices and a perfect matching $M$ are given below. Call the edges of $Q-M$ solid. Replace label $i$ by an independent class $V_i$ of size $m$ indexed from 0 to $m-1$. Use complete joins for solid edges. For an edge of $M$ join equal indices only. Use no other edges. Call the result $G_m$.
