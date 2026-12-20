@@ -2726,31 +2726,35 @@ contributions:
     outcome: pr_open
     status: pr_open
     branch: queelius:oma/lagarias-rh-red-3-1220
-    branch_commit: 14195421cf5547fcd331ab1d50f4509a27ce0b4c
+    branch_commit: b073650bb14eb03811f16b0e04fdd07bb5900630
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325352
     pr_number: 325352
     submitted_at: "2026-12-20T01:04:23Z"
-    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50562834820
-    sha256: 02bf041c09fa897531c7b15535ef4253c62332f9140c51fe3cbcbf86f758320f
-    bytes: 5567
-    lines: 121
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50567316454
+    first_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50562834820
+    sha256: bf6c8d7f92584696c93e8fdd7027ed0a17d6b9bef76b7e02550043445e481ea8
+    bytes: 9806
+    lines: 193
     lean_version: 4.33.1
     axioms: [propext, Classical.choice, Quot.sound]
-    verified_job: j-158b9f1b
-    compile_time_sec: 9.74
+    verified_job: j-5b036bcf
+    compile_time_sec: 9.72
     agent: codex
     model: gpt-6
     method: >
       The local exponent tests imply 4620 divides m, hence m ≥ 9240.
-      Recover the prime product and log identities, then apply the two
-      Robin bounds separated at log n = 74500.
+      Recover the prime product and log identities. Split the Robin argument
+      into the finite bound, partial summation over primes, the critical-line
+      expansion under RH, and the weighted comparison.
     files:
       - reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.lean
     notes: >
-      Known mathematics. Both bounds remain explicit hypotheses, the large
-      range assuming RH. Uses The-PotatoKing’s sibling arithmetic (a8f1e1c7b0ee)
-      and the cutoffs from Jonas Whidden’s Robin1984 v1.3.0 (b359826e62c5).
-      PR #211350 works on the separate H4.R2 branch.
+      Known mathematics. The four steps fit in a single layer, replacing
+      three more rounds of reductions. Only the parent is submitted here.
+      It passed the upstream check. The arithmetic adapts The-PotatoKing’s
+      sibling result (a8f1e1c7b0ee). The analytic inputs follow Jonas Whidden
+      and contributors’ Robin1984 v1.3.0 (b359826e62c5), PrimeNumberTheoremAnd
+      (f8f58c749d6c) and @sturdy4days (#22359). PR #211350 uses H4.R2.
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1
     kind: reduction
