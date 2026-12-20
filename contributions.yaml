@@ -95,8 +95,10 @@ contributions:
   - id: Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
     kind: known
     source: FormalConjectures
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-20T00:15:58Z"
+    merge_commit: d8d1599af3dea4b0d9ccf72e364ae1e85f6fc8fa
     branch_commit: a8e6f9900898827740f5bd01a159a2357b7c37e2
     check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50555587617
     check_verdict: accepted
