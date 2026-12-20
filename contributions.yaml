@@ -2582,6 +2582,8 @@ contributions:
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325195
     pr_number: 325195
     check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50568216015
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
     previous_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50560378101
     first_check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50557251910
     submitted_at: "2026-12-20T00:04:42Z"
@@ -2794,3 +2796,117 @@ contributions:
       Common-neighbor counting forces equal classes and dense interfaces. H1 isolates the
       dense spanning path lemma after Torcivia. H2 is the non-colorable residual.
       The general conjecture remains open. Elementary path lemmas adapted from selius-lab.
+
+  - id: Green14.W_3_7
+    kind: known
+    source: Green's 100 Open Problems
+    difficulty: 42
+    outcome: shorter_proof_pr_open
+    status: pr_open
+    branch: queelius:oma/Green14.W_3_7-greedy-20261220
+    branch_commit: fe2e75814691ac3b7567dfa683604a6c689071ad
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/326086
+    pr_number: 326086
+    submitted_at: "2026-12-20T02:25:13Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50570395652
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
+    prior_blob: 32345516f8336680f7a7dcef23e46e0233fbb67c
+    prior_chars: 118397
+    proof_chars: 12598
+    sha256: 6f47e6453ba93794267169146f04591b5d3b7ee4ad7687fae5f585b0795cf545
+    bytes: 20756
+    lines: 457
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 17.18
+    verified_job: j-3bd00dfd
+    agent: codex
+    model: gpt-6
+    method: >
+      Compute the search tree directly in Lean on the full interval.
+      A convolution proposes progressions. The kernel verifies empty and
+      singleton intersections and both colors for all other decisions.
+    files:
+      - proofs/Green14.W_3_7.lean
+      - tools/greedy_green.py
+    notes: >
+      Prior proofs #473, #18804, #139557. See evidence/green14-mixed for
+      attribution, a byte-for-byte rebuild and the distinction between
+      the kernel check and acceptance by the merger.
+
+  - id: Green14.W_3_8
+    kind: known
+    source: Green's 100 Open Problems
+    difficulty: 42
+    outcome: shorter_proof_pr_open
+    status: pr_open
+    branch: queelius:oma/Green14.W_3_8-greedy-20261220
+    branch_commit: 744c845e8d926458cfd6eb5a78fa8c011977e76b
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/326088
+    pr_number: 326088
+    submitted_at: "2026-12-20T02:25:57Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50570314609
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
+    prior_blob: 78bbfb003192aa8bb679417bb8a5602e2d1a8993
+    prior_chars: 371326
+    proof_chars: 13420
+    sha256: 18d9dfeef21ae6b3b9aa119c4b4370207ef9e6c0f57868ce53135388d4c63115
+    bytes: 21559
+    lines: 458
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 26.81
+    verified_job: j-956ea51b
+    agent: codex
+    model: gpt-6
+    method: >
+      Compute the search tree directly in Lean on the full interval.
+      A convolution proposes progressions. The kernel verifies empty and
+      singleton intersections and both colors for all other decisions.
+    files:
+      - proofs/Green14.W_3_8.lean
+      - tools/greedy_green.py
+    notes: >
+      Prior proofs #484, #19158. See evidence/green14-mixed for
+      attribution, a byte-for-byte rebuild and the distinction between
+      the kernel check and acceptance by the merger.
+
+  - id: Green14.W_3_9
+    kind: known
+    source: Green's 100 Open Problems
+    difficulty: 42
+    outcome: shorter_proof_pr_open
+    status: pr_open
+    branch: queelius:oma/Green14.W_3_9-greedy-20261220
+    branch_commit: d076def99b623e53c425d7a97445c0933b65ec72
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/326089
+    pr_number: 326089
+    submitted_at: "2026-12-20T02:26:06Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50570447856
+    check_status: success
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/green14-mixed
+    prior_blob: 928859307986e8cfcf1d9396017b1ceb78705e41
+    prior_chars: 292095
+    proof_chars: 15121
+    sha256: 67db5cc5fbc64d96150fa2cc75266dc741185d656a03d7d6fbcebe32204410ad
+    bytes: 23298
+    lines: 460
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    compile_time_sec: 46.81
+    verified_job: j-07a906dd
+    agent: codex
+    model: gpt-6
+    method: >
+      Compute the search tree directly in Lean on the full interval.
+      A convolution proposes progressions. The kernel verifies empty and
+      singleton intersections and both colors for all other decisions.
+    files:
+      - proofs/Green14.W_3_9.lean
+      - tools/greedy_green.py
+    notes: >
+      Prior proofs #591, #19729. See evidence/green14-mixed for
+      attribution, a byte-for-byte rebuild and the distinction between
+      the kernel check and acceptance by the merger.

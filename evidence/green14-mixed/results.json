@@ -1,0 +1,112 @@
+{
+  "upstream": "fead047e96891e55d9b0ff0a04ace35e1d6a42b3",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proofs": [
+    {
+      "target": "Green14.W_3_7",
+      "file": "proofs/Green14.W_3_7.lean",
+      "predecessors": "#473, #18804, #139557",
+      "prior_blob": "32345516f8336680f7a7dcef23e46e0233fbb67c",
+      "prior_chars": 118397,
+      "proof_chars": 12598,
+      "bytes": 20756,
+      "lines": 457,
+      "sha256": "6f47e6453ba93794267169146f04591b5d3b7ee4ad7687fae5f585b0795cf545",
+      "pr_number": 326086,
+      "submitted_at": "2026-12-20T02:25:13Z",
+      "head": "fe2e75814691ac3b7567dfa683604a6c689071ad",
+      "branch": "queelius:oma/Green14.W_3_7-greedy-20261220",
+      "local_job": "j-3bd00dfd",
+      "verified_at": "2026-12-20T02:23:48Z",
+      "lean_seconds": 17.18,
+      "check_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/50570395652",
+      "check_status": "success",
+      "check_completed": "2026-12-20T02:30:10Z",
+      "simulation": {
+        "calls": 2326,
+        "splits": 562,
+        "depth": 18
+      }
+    },
+    {
+      "target": "Green14.W_3_8",
+      "file": "proofs/Green14.W_3_8.lean",
+      "predecessors": "#484, #19158",
+      "prior_blob": "78bbfb003192aa8bb679417bb8a5602e2d1a8993",
+      "prior_chars": 371326,
+      "proof_chars": 13420,
+      "bytes": 21559,
+      "lines": 458,
+      "sha256": "18d9dfeef21ae6b3b9aa119c4b4370207ef9e6c0f57868ce53135388d4c63115",
+      "pr_number": 326088,
+      "submitted_at": "2026-12-20T02:25:57Z",
+      "head": "744c845e8d926458cfd6eb5a78fa8c011977e76b",
+      "branch": "queelius:oma/Green14.W_3_8-greedy-20261220",
+      "local_job": "j-956ea51b",
+      "verified_at": "2026-12-20T02:25:12Z",
+      "lean_seconds": 26.81,
+      "check_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/50570314609",
+      "check_status": "success",
+      "check_completed": "2026-12-20T02:30:18Z",
+      "simulation": {
+        "calls": 9301,
+        "splits": 2177,
+        "depth": 24
+      }
+    },
+    {
+      "target": "Green14.W_3_9",
+      "file": "proofs/Green14.W_3_9.lean",
+      "predecessors": "#591, #19729",
+      "prior_blob": "928859307986e8cfcf1d9396017b1ceb78705e41",
+      "prior_chars": 292095,
+      "proof_chars": 15121,
+      "bytes": 23298,
+      "lines": 460,
+      "sha256": "67db5cc5fbc64d96150fa2cc75266dc741185d656a03d7d6fbcebe32204410ad",
+      "pr_number": 326089,
+      "submitted_at": "2026-12-20T02:26:06Z",
+      "head": "d076def99b623e53c425d7a97445c0933b65ec72",
+      "branch": "queelius:oma/Green14.W_3_9-greedy-20261220",
+      "local_job": "j-07a906dd",
+      "verified_at": "2026-12-20T02:25:32Z",
+      "lean_seconds": 46.81,
+      "check_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/50570447856",
+      "check_status": "success",
+      "check_completed": "2026-12-20T02:30:09Z",
+      "simulation": {
+        "calls": 29456,
+        "splits": 6937,
+        "depth": 29
+      }
+    },
+    {
+      "target": "Green14.W_3_12",
+      "file": "proofs/Green14.W_3_12.lean",
+      "predecessors": "#3245 and revision a673e1c4a00b",
+      "prior_blob": "d2f6a61bcdc7000b69bbf618dd924eb4106bb258",
+      "prior_chars": 428167,
+      "proof_chars": 357091,
+      "bytes": 389201,
+      "lines": 2091,
+      "sha256": "76a61fccb62262402829e2fbc52ee29c57268561b9953441fbbca2c674071f9f",
+      "pr_number": 325195,
+      "submitted_at": "2026-12-20T00:04:42Z",
+      "head": "954a7b9110f1172fcdf03fcb690c09313c8b0feb",
+      "branch": "queelius:oma/Green14.W_3_12-prefix-20261219",
+      "local_job": "j-2bb5848e",
+      "verified_at": "2026-12-20T02:00:44Z",
+      "lean_seconds": 824.23,
+      "check_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/50568216015",
+      "check_status": "success",
+      "check_completed": "2026-12-20T02:16:56Z"
+    }
+  ]
+}
