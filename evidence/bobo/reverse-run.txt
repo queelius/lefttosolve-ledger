@@ -1,0 +1,12 @@
+23449972a4cd2c7229b39c48e3b4e58238126590228f0348cb2555c44782fba0  large.txt
+376b88cacd30612479e839ffdba887599d3f9c8c0e214852bf80bb2b194e4d76  python_flint-0.9.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+8a7c50fe3678840b3da90de5f708e1dc1e7572152610ad21213513e6c9a216cb  reverse.py
+Python 3.12.12
+3 5 1 rank and term verified
+6 7 2 rank and term verified
+10 9 4 rank and term verified
+100 53 57 rank and term verified
+1000 366 1032 rank and term verified
+10000 2770 21513 rank and term verified
+100000 22157 486543 rank and term verified
+1000000 184069 11650104 rank and term verified

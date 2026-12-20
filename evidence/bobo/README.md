@@ -349,6 +349,11 @@ The term at index $10^{1000000}$ has 1,000,001 digits. Jobs
 `python3 -Bu large.py 1000000`. Each checks the rank of the term
 and its predecessor.
 
+[A reverse computation](fibers.md) verified every rank and term in the
+large transcript. It recovers the digits from the high end and compares
+the same decimal hashes. The same construction gives exact histograms
+for the oscillating part of the ordinary count.
+
 ### Prior work
 
 * [E. Ray Bobo (1995)](https://doi.org/10.2307/2687034) posed the
