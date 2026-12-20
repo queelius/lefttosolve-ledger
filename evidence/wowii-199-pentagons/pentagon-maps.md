@@ -1,12 +1,14 @@
 # A pentagon coloring forces a balanced graph and a Hamiltonian cycle
 
+[Research note with proofs and figures](../wowii-199-note/output/pdf/pentagons.pdf)
+
 **Alexander Richard Towell · 20 December 2026 UTC**
 
 A pentagon coloring assigns to each vertex a residue modulo five, with colors on each edge differing by one in either direction. It is a graph homomorphism to the five-cycle. No condition on the sizes or densities of the color classes is part of the definition. Write t for the largest order of an induced tree.
 
 **Theorem.** Let G be a finite connected nonbipartite simple graph admitting a pentagon coloring. If the minimum degree is at least k and t ≤ k+2, then k = 2r is even. Each vertex has r neighbors in each adjacent class. The five classes all have the same order m. Either G is a pentagon or r ≥ 2 and m ≤ 2r−2. In particular G has a Hamiltonian cycle.
 
-Taking k equal to vertex connectivity proves [Written on the Wall II, Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=118) for this class. The conclusion about the coloring applies to any choice of the homomorphism. It does not require the coloring to be given by a dense blow-up.
+Taking k equal to vertex connectivity proves [Written on the Wall II, Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) for this class. The conclusion about the coloring applies to any choice of the homomorphism. It does not require the coloring to be given by a dense blow-up.
 
 ## Finding an oriented pentagon
 

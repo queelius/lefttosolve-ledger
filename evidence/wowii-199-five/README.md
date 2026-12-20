@@ -1,8 +1,10 @@
 # An eight-vertex induced tree forced by a pentagon
 
+[Research note with proofs and figures](../wowii-199-note/output/pdf/pentagons.pdf)
+
 **Theorem.** Let G be a connected finite simple triangle-free graph with minimum degree at least five. If G contains a pentagon and has an independent set of size at least seven, then G has an induced tree on at least eight vertices.
 
-This settles the triangle-free connectivity-five step in [PR #325327](https://github.com/lefttosolve2/open-math-agents/pull/325327). Under the step's assumptions the largest induced tree has at most seven vertices. The contradiction proves the implication without constructing a Hamiltonian path. [Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=118) itself remains open. The separate [family calculation](covers.md) explains why connectivity eight already needs a different approach.
+This settles the triangle-free connectivity-five step in [PR #325327](https://github.com/lefttosolve2/open-math-agents/pull/325327). Under the step's assumptions the largest induced tree has at most seven vertices. The contradiction proves the implication without constructing a Hamiltonian path. [Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) itself remains open. The separate [family calculation](covers.md) explains why connectivity eight already needs a different approach.
 
 ## Argument
 

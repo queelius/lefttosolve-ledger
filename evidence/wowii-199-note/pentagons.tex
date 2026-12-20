@@ -1,0 +1,796 @@
+% Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6). Apache-2.0.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=438bp,top=26mm,bottom=25mm,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,newtxmath}
+\usepackage[scaled=.93]{sourcesanspro}
+\usepackage[scaled=.93]{inconsolata}
+\usepackage{graphicx,xcolor,booktabs,array,fancyhdr,microtype}
+\usepackage[unicode,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{153043}
+\definecolor{sea}{HTML}{006662}
+\definecolor{rust}{HTML}{A64224}
+\definecolor{muted}{HTML}{45616E}
+\definecolor{faint}{HTML}{B8CFD1}
+\hypersetup{pdftitle={Induced trees and pentagon colorings in Conjecture 199},
+ pdfauthor={Alexander Richard Towell},pdfsubject={Hamiltonian cycles in triangle-free graphs},
+ colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\renewcommand{\headrule}{\color{faint}\hrule height .5pt}
+\renewcommand{\footrule}{\color{faint}\hrule height .5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\footnotesize\bfseries\color{sea}GRAPH THEORY\quad / \quad CONJECTURE 199}
+\rhead{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{muted}Alexander Richard Towell\hspace{8pt}$\cdot$\hspace{8pt}20 December 2026}
+\rfoot{\sffamily\footnotesize\color{sea}\bfseries\thepage}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{7pt}
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[0]{#2}{#1}%
+  {\sffamily\bfseries\color{rust}\small #1\par}\vspace{-1pt}%
+  {\sffamily\bfseries\fontsize{21}{23}\selectfont\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\vspace{-2pt}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\result}[2]{\par\begingroup
+  \leftskip=13pt\rightskip=8pt\parskip=5pt
+  {\sffamily\bfseries\color{rust}#1}\enspace #2\par\endgroup}
+\newcommand{\fig}[2]{\par\vspace{3pt}\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+  \begingroup\sffamily\small\color{muted}#2\par\endgroup\vspace{1pt}}
+\newcommand{\smt}[1]{\begingroup\sffamily\small\color{muted}#1\par\endgroup}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\textcolor{sea}{$\blacksquare$}}
+\newcommand{\ptr}[1]{\hyperlink{sources}{\textsf{[#1]}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\alpha}
+\newcommand{\kcon}{\kappa}
+\newcommand{\cl}[1]{\lvert #1\rvert}
+\newcommand{\omap}{https://github.com/lefttosolve2/open-math-agents}
+\newcommand{\ledger}{https://github.com/queelius/lefttosolve-ledger}
+\newcommand{\tor}{https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper}
+\newcommand{\source}[2]{\par\begingroup\hangindent=23pt\hangafter=1
+  \makebox[23pt][l]{\textsf{\bfseries\color{sea}[#1]}}#2\par\endgroup}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Results}{intro}
+\markboth{Research note}{}
+{\sffamily\bfseries\color{rust}\small WRITTEN ON THE WALL II\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{27}{29}\selectfont
+Induced trees and pentagon colorings\\in Conjecture 199\par}
+\vspace{6pt}
+{\sffamily\large\bfseries Alexander Richard Towell}\hfill
+{\sffamily\small\href{https://orcid.org/0000-0001-6443-9897}{ORCID 0000-0001-6443-9897}}\par
+\vspace{6pt}
+Let $t(G)$ be the maximum number of vertices in an induced tree of a finite simple
+connected graph $G$ of order at least two. Conjecture 199 asks whether $t(G)\le\kappa(G)+2$ forces a spanning
+path, where $\kappa$ denotes vertex connectivity \ptr{1}. We study the
+triangle-free case. In this setting a large degree itself forces a large tree,
+since every vertex and all its neighbors induce a star.
+
+\sub{A five-color criterion}
+A \emph{pentagon coloring} assigns residues modulo five to vertices so the
+ends of each edge differ by $1$ or $-1$. Equivalently $G$ admits a homomorphism
+to $C_5$. Assume throughout the first two theorems that $G$ is connected and
+nonbipartite, that its minimum degree is at least $k$, and that $t(G)\le k+2$.
+
+\result{Theorem A.}{If $G$ admits a pentagon coloring, then $G$ is Hamiltonian.
+In fact $k=2r$, every class has the same size $m$, and each vertex has exactly $r$
+neighbors in each adjacent class. Either $G=C_5$ or $r\ge2$ and $m\le2r-2$.}
+
+\result{Theorem B \,·\, computer-assisted.}{If $G$ is triangle-free and $k\in\{5,6,7\}$,
+every pentagon dominates $G$ and the independence number satisfies $\alpha(G)\le k+1$.
+There is no restriction on the order of $G$.}
+
+At $k=\kappa(G)$ the latter inequality gives a spanning path by
+Chvátal--Erdős \ptr{2}. Theorem A derives the balance and density assumptions
+in Torcivia's Hamiltonicity argument \ptr{3}. Theorem B closes a gap between
+the small-connectivity exclusions and a known example at eight.
+
+\sub{Where the conclusions change}
+\tagline{Theorem C.}Deleting a perfect matching at each join of a pentagon
+with five equal independent classes of size $m\ge5$ gives $t=\alpha=2m$ and
+$\kappa=2m-2$. Exactly $700$ vertex sets attain $t$ for $m=5$. The count is
+$5m(m-1)$ for every $m\ge6$, independently of the five matchings.
+
+\tagline{Theorem D.}A modified Clebsch graph of order $16m-1$, $m\ge5$, has
+$t=\alpha=5m$, $\kappa=5m-2$ and a Hamiltonian cycle. At $m=5$ its prime
+order $79$ rules out a division into equal nontrivial classes. There are
+$123{,}255$ largest induced trees at this order. For $m\ge6$ all $11m$ largest
+trees are stars. The general conjecture remains open.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textsf{Example at $m=5$} & \textsf{Order} & $\kappa$ & $t=\alpha$ &
+\textsf{Number of largest trees} & \textsf{Maps to $C_5$}\\
+\midrule
+Pentagon with matchings deleted & 25 & 8 & 10 & 700 & Yes\\
+Punctured Clebsch family & 79 & 23 & 25 & $123{,}255$ & No\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vfill
+\smt{Sections 1--3 prove A, 4--5 prove B, 6--7 prove C and 8--11 prove D.
+Section 12 distinguishes the Lean checks from the finite enumerations.
+Shannon (OpenAI Codex, GPT-6) developed the arguments, software and text for the author.}
+
+\topic{01}{A directed pentagon}{A shortest odd cycle has length five}
+We first use only triangle-freeness, nonbipartiteness, $\delta(G)\ge k$
+and $t(G)\le k+2$. A pentagon coloring implies triangle-freeness, so this
+step applies to both A and B. The overlap argument follows the earlier
+reduction to odd girth five \ptr{4}.
+
+\sub{Overlapping neighborhoods}
+Let $v_0,\ldots,v_{h-1}$ be the vertices in cyclic order on a shortest
+odd cycle. Suppose $h\ge7$. Indices are taken modulo $h$. Write $d_i$
+for the degree of $v_i$ and $c_i$ for the number of common neighbors of
+$v_i$ and $v_{i+2}$. Start with their three-vertex path via $v_{i+1}$.
+To either end attach all its neighbors that are not neighbors of the
+other end. Extra edges would form triangles or, between opposite sets
+of leaves, a pentagon. Hence
+\[
+                  3+d_i+d_{i+2}-2c_i\le k+2.
+\]
+The two subsets of $N(v_i)$ counted by $c_{i-2}$ and $c_i$ are disjoint.
+Otherwise a two-edge walk from $v_{i-2}$ to $v_{i+2}$ together with the
+complementary arc gives an odd closed walk of length $h-2$. Such a walk
+contains an odd cycle. Summing gives $2\sum_i c_i\le\sum_i d_i$ and then
+$\sum_i d_i\le h(k-1)$, contrary to the minimum degree. Thus $h=5$.
+
+\sub{Orienting the coloring}
+For Theorem A orient each edge from color $i$ to $i+1$. Traversal of a
+pentagon yields five signs whose sum is divisible by five. They agree,
+so the orientation contains a directed pentagon.
+Write $L(u)$ and $R(u)$ for predecessors and successors, and $\ell(u)$
+and $r(u)$ for their respective numbers.
+\fig{orientation}{The colors above the two centers and their leaves
+rule out every extra edge. The two leaf classes have colors 4 and 2 after
+rotating the colors to put $u$ at 0.}
+On any arc $u\to v$ the indicated double star gives
+\[
+              \ell(u)+r(v)\le k\le\ell(u)+r(u).
+\]
+Thus $r$ cannot increase along an arc. On any nontrivial strongly connected
+component $X$ it is constant. Every vertex there has an internal successor,
+so both inequalities are equalities on internal arcs and every vertex
+of $X$ has degree $k$.
+
+
+\topic{02}{Strong connectivity}{The orientation is strongly connected}
+Fix an internal arc $u\to v$ of a nontrivial strongly connected component $X$.
+Let $T$ be any set disjoint from $X$ and closed under successors. In the
+double star, remove $R(v)\cap T$ and add $R(u)\cap T$ as leaves at $u$.
+The new leaves are distinct from $v$. Any extra edge would go from a new
+leaf to a retained successor of $v$, contradicting closure of $T$.
+The original tree already has $k+2$ vertices. Therefore
+\[
+            \cl{R(u)\cap T}\le \cl{R(v)\cap T}.
+\]
+By strong connectivity this count is constant on $X$.
+
+\sub{How a component meets its neighbors}
+If a successor $z$ of $X$ were in a singleton component, let $T$ consist
+of $z$ and all vertices reachable from $z$. Both $T$ and $T\setminus\{z\}$
+are successor-closed and disjoint from $X$. Subtract their constant counts.
+Every vertex of $X$ would point to $z$, producing a triangle on an internal
+arc. Thus every successor belongs to a nontrivial component.
+
+Taking $T$ to be all reachable vertices outside $X$ gives constant internal
+outdegree on $X$, by subtraction from $r$. Negating colors reverses all
+arcs and gives the predecessor versions of both results. Connectedness,
+starting at the pentagon, now puts every vertex in a nontrivial component.
+Counting internal arcs equates the constant internal indegree and outdegree
+of $X$. Call their common value $b(X)$.
+
+\sub{A forbidden crossing}
+Suppose $u\to v$ goes from $X$ to a different component $Y$. Let $T$ be the
+vertices reachable from $Y$, including $Y$, and put $S=V(G)\setminus T$.
+Continue along two internal arcs $v\to w\to x$ of $Y$.
+\fig{components}{The four centers have distinct consecutive colors. The two outer leaf groups have color 4. The upper group has color 2. An edge from $T$ into $S$ would violate successor closure.}
+The leaf groups $L(u)$, $L(x)\cap S$ and $R(x)$ are disjoint and independent.
+The only possible extra edges would point from $T$ into $S$. This path
+with leaves thus has order at most $k+2$. Every predecessor of $x$ in $T$
+belongs to $Y$ by mutual reachability. As $d(x)=k$, we obtain
+\[
+   4+\ell(u)+k-b(Y)\le k+2,\qquad b(Y)\ge b(X)+2.
+\]
+Reversing the orientation gives $b(X)\ge b(Y)+2$, a contradiction.
+
+\topic{03}{Class sizes and a cycle}{From regularity to a Hamiltonian cycle}
+There is now one component. Every vertex has indegree and outdegree
+$r=b(V(G))$, so $k=2r$. Counting arcs across successive interfaces shows that
+all five classes have a common size $m$. It remains to bound this size.
+
+\sub{Intersections within a color}
+Two distinct vertices of the same color with $c>0$ common neighbors give
+an induced tree. Join them through one common neighbor and attach all
+exclusive neighbors at both ends. The two leaf colors are nonadjacent.
+Consequently $3+4r-2c\le2r+2$, so $c\ge r+1$. The bound holds also when
+the two vertices coincide.
+
+Within a class, sharing a neighbor is an equivalence relation. For
+transitivity, two intersections of size at least $r+1$ inside a neighborhood
+of size $2r$ must overlap. Related vertices have a common successor and
+a common predecessor, since each side has just $r$ vertices. Every successor
+of either vertex shares a predecessor with that common successor. Thus all
+these successors are related. Start with the directed pentagon and follow
+any directed path from it. By induction every vertex on the path is related
+to the pentagon vertex of its color. Strong connectivity puts each color
+class in a single equivalence class.
+
+Fix $u$ in a class $B$. Each of its $2r$ neighbors has $r$ neighbors in
+$B$. Counting common neighbors in two ways gives
+\[
+         m(r+1)\ \le\ \sum_{v\in B}\cl{N(u)\cap N(v)}\ =\ 2r^2.
+\]
+For $r=1$ this forces $m=1$. Otherwise $(2r-1)(r+1)>2r^2$, so
+$m\le 2r-2$ and the two degrees across each interface are at least $m/2+1$.
+
+\sub{Linking five-vertex paths}
+We give Torcivia's matching argument \ptr{3}. In each of four successive
+interfaces take a perfect matching. Hall's condition holds since every
+nonempty set of size at most $m/2$ has at least $m/2$ neighbors, while a
+larger set meets the neighborhood of every opposite vertex. This makes $m$
+disjoint paths, each visiting all five classes. Direct an arc from one path
+to another when the end of the first can be joined to the start of the
+second. Omitting loops leaves both indegrees and outdegrees at least $m/2$.
+A directed Hamiltonian cycle now yields the required cycle in $G$.
+
+\tagline{Directed lemma \ptr{5}.}Here is the semidegree argument used in
+our formalization. In a loopless digraph of order $m$ with both degrees at
+least $m/2$, a longest directed path ends with a vertex all of whose
+successors lie on that path. Returning to the earliest one gives a cycle of
+order at least $m/2+1$. Let $C$ be a longest cycle of order $c$. If it
+misses vertices, let $P$ be a longest path off $C$, of order $p\le m-c$.
+
+The predecessors on $C$ of the first vertex of $P$ form a set $A$, and
+the successors there of its last vertex form $B$. Both sizes are at least
+$m/2-p+1$. The first $p$ positive shifts of $A$ along $C$ have union of size
+at least $\min(c,\cl{A}+p-1)$, since adjoining a one-step shift increases
+a nonempty proper subset. This union meets $B$ because
+$\cl{A}+\cl{B}+p-1\ge m-p+1>c$. Insert $P$ while skipping at most $p-1$
+vertices of $C$, a contradiction. This proves Theorem A.\qedmark
+
+
+\topic{04}{Degree five through seven}{A finite obstruction with no order cutoff}
+Assume the hypotheses of Theorem B. Section 1 gives an induced pentagon $C$.
+Stars give $\Delta(G)\le k+1$. Any induced tree of order $k+3$ refutes
+the bound on $t(G)$. These three facts permit a finite search among
+\emph{partial} induced subgraphs. We never prescribe an upper bound on the
+order of the original graph.
+
+\sub{Two lists of initial configurations}
+Label $C$ cyclically from $0$ to $4$. Record the contacts of a vertex with
+$C$ by setting bit $i$ for each neighbor of label $i$. Triangle-freeness
+allows the empty set, five singletons and five nonconsecutive pairs. In decimal
+the possibilities are
+\[
+                0,\ 1,\ 2,\ 4,\ 5,\ 8,\ 9,\ 10,\ 16,\ 18,\ 20 .
+\]
+
+\tagline{A vertex misses $C$.}If some vertex has no contact with $C$,
+connectedness gives such a vertex $x$ adjacent to one touching $C$. For
+example take the vertex at distance two on a shortest path to $C$.
+Choose $k$ neighbors of $x$ including the latter neighbor. They are independent.
+Their contact masks make a multiset of size $k$, excluding only the
+all-zero choice. There are $\binom{k+10}{k}-1$ possibilities. Refuting all
+of them proves that every pentagon dominates.
+
+\tagline{Every vertex touches $C$.}Suppose there is an independent set
+$I$ of size $k+2$. By symmetry $I\cap C$ is empty, $\{0\}$ or $\{0,2\}$.
+The remaining $k+2-\cl{I\cap C}$ members have nonzero masks avoiding the
+marked vertices. There are $10$, $7$ and $5$ allowed masks respectively.
+Again only a multiset is needed, since the new vertices are independent.
+
+\sub{A count that shortens the case $k=5$}
+Consider each of the five three-vertex and five four-vertex subpaths of $C$.
+Any member of $I$ outside the path with just one neighbor on it can be added
+as a leaf, all at once. Hence the numbers of such members are bounded by
+four and three respectively. Give the shorter paths weight two and the
+longer paths weight one. The total is at most $5(2\cdot4+3)=55$.
+
+Each vertex of $I$ outside $C$ with a single contact contributes
+$2\cdot3+4=10$. With two contacts it contributes $2\cdot4+2=10$.
+A vertex of $I$ on $C$ contributes four. If $C$ dominates, the total
+is at least $10\cdot7-6\cdot2=58$, a contradiction.
+
+\sub{The extension rule}
+In a labeled induced subgraph $H$ take any $u$ with $d_H(u)<k$. An exterior
+neighbor of $u$ exists. Its full neighborhood in $H$ is independent,
+contains $u$, has size at most $k+1$ and avoids vertices of current degree
+$k+1$. With domination assumed it also touches $C$. Enumerate every choice
+still possible. If each extension fails, so does $H$. The algorithm may
+choose the deficient vertex with fewest options. Reaching minimum degree
+$k$ without a contradiction would leave that branch unresolved.
+
+\topic{05}{Two finite checks}{How the finite proof was checked}
+Two independent C++20 programs start from the lists in Section 4. Both
+generate $121{,}135$ initial configurations before testing for an induced tree.
+They agree on all $2{,}470$ configurations surviving that test. The table
+gives counts before and after symmetry reduction for the missed case, then
+counts for the three possible intersections in the dominating case.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{\textsf{Missed pentagon}}&
+  \multicolumn{3}{c}{\textsf{Dominating pentagon}}&\textsf{Largest}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$k$ & \textsf{Initial}&\textsf{Survive}&\textsf{Orbits}&
+$\cl{I\cap C}=0$ & $1$ & $2$ & $\cl{V(H)}$\\
+\midrule
+5 & $3{,}002$ & $11$ & $3$ & 0 & 0 & 0 & 12 \\
+6 & $8{,}007$ & $271$ & $39$ & 0 & 0 & 5 & 16 \\
+7 & $19{,}447$ & $2{,}156$ & $253$ & 0 & 6 & 21 & 19 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{First calculation \enspace$\cdot$\enspace ordered neighbor choices}
+Keep all still possible exterior contact masks, extending each by a zero
+and also a one when independence permits. A forbidden restriction to old
+labels stays forbidden. Select a neighbor of $u$ with lexicographically
+greatest mask, reading lower labels first. Every later neighbor of $u$ has
+at most this prefix on the labels then present. A tie allows arbitrary
+future bits. This restriction concerns only neighbors of $u$. Thus any actual
+embedding preserves at least one branch at each request.
+
+A detected tree through the new vertex is checked again by cardinality,
+edge count and connectivity on the adjacency rows. As a positive control
+the program follows actual maximal neighbors of the degree-eight example
+in Theorem C. It reaches all 25 vertices without a false rejection.
+
+\sub{Second calculation \enspace$\cdot$\enspace forests and overlapping pentagons}
+Recompute mask tables at each step. A tree through a new vertex is
+equivalent to an induced forest on $k+2$ old vertices with one contact
+in each component. Test the forest by its edge and component counts.
+There is no prefix bound. With $u$ fixed, other labels having identical
+open neighborhoods are interchangeable, so their contacts may form an
+initial segment.
+
+For every orientation of every still possible missed configuration, store
+all submultisets of its $k$ contacts. At \emph{every} pentagon in $H$, a missed
+vertex having a neighbor touching that pentagon must pass this test on its
+current list if its length is at most $k$. At length $k+1$ test every
+$k$-subset with a positive contact. Fix the table during each round and remove
+only fully refuted configurations before the next. This is sound by
+induction. Once none remain, impose domination by every pentagon and test
+the independent sets.
+
+Both programs close every branch. The largest order in the table records
+what the proofs needed. No size or time limit counts as a contradiction.
+Together with Section 4 this proves Theorem B.\qedmark
+
+
+\topic{06}{Matching deletions}{A family attaining both bounds}
+For $m\ge5$, replace each vertex of a pentagon by an independent class of size
+$m$. Make each of the five consecutive joins complete bipartite and delete an
+arbitrary perfect matching from each join. Call the result $G$. No consistency
+between the deleted matchings is assumed. The graph is triangle-free and
+contains a pentagon, since the final class in a greedy choice forbids at most
+two vertices. The family and special cases have been studied computationally
+\ptr{3}\ptr{6}. We give an argument for all five matchings and all $m\ge5$.
+
+\sub{Restrictions on the five occupancies}
+For any induced tree in $G$, record how many selected vertices lie in each
+class. The occupied positions are connected around the pentagon. If adjacent
+classes have occupancies $1\le a\le b$, then at most $a$ of the $ab$ possible
+edges are missing. Their union induces a forest, so
+\[
+                          a(b-1)\le a+b-1 .
+\]
+For $a=2$ this gives $b\le3$. For $a\ge3$ the inequality is impossible.
+Thus two adjacent counts both at least two sum to at most five.
+
+If a class with occupancy $b$ has two occupied neighbors, select one vertex
+from each of those neighbors together with all $b$ vertices. Their forest
+has at least $2(b-1)$ edges and at most $b+1$, so $b\le3$. When $b=3$,
+both adjacent counts are one. Two vertices on one side and one on the other
+would give at least $4+2$ edges on six vertices.
+
+\sub{The support determines the bound}
+\tagline{One or two positions.}There are at most $2m$ vertices. Equality
+would require two full adjacent classes, which is impossible.
+
+\tagline{Three positions.}If the middle class is a singleton, each end has
+at most $m-1$ vertices since every end vertex must meet the center.
+Otherwise all three counts are at most three. Both bounds are below $2m$.
+
+\tagline{Four positions.}Group each end with its neighbor. A singleton
+interior vertex allows at most $m-1$ vertices at that end by connectedness.
+An interior count of two or three permits at most five vertices in the pair,
+using the two restrictions above. Thus the order is at most $2m$.
+
+\tagline{Five positions.}Every count is at most three. One three forces two
+neighboring ones, giving at most nine vertices if the remaining two counts
+are at most two. Two threes force all other counts to be one. With no three,
+the total is at most ten. Ten would require all counts two, giving at least
+two edges across each interface and a cycle.
+
+\sub{Attainment}
+Use four consecutive positions. Choose an adjacent pair from the two
+interior classes and take all of their respective neighbors in the end
+classes. Only the central edge and the two sets of leaf edges are present.
+This induced tree has $2+2(m-1)=2m$ vertices.
+
+\topic{07}{Equality and connectivity}{Why the count changes at five}
+For $m\ge6$, each end and its interior neighbor must contribute $(m-1,1)$
+to attain $2m$. There are five choices of missing class and $m(m-1)$
+adjacent center pairs. The leaves are forced. For $m=5$ the same count gives
+$100$ vertex sets, but now an end pair may also contribute $(3,2)$. The
+reverse order violates the rule for an interior three. Two exceptional pairs
+would give at least $4+2+4$ edges on ten vertices.
+\fig{extremal}{The two kinds of maximum induced tree at $m=5$, shown on their four occupied classes. The numbers below the columns give the occupancies.}
+
+Write $A,B,C,D$ for the occupied classes in order, with the exceptional pair
+first. Choose the missing class and orientation in ten ways and the single
+vertex $c$ of $C$ in five ways. Its four neighbors in $D$ are forced.
+The triple in $A$ and pair in $B$ span at least four edges on five
+vertices, hence exactly four and a tree. Thus $c$ meets exactly one vertex
+of the pair. Choose its nonneighbor and one of its four neighbors in $B$.
+The triple in $A$ must contain both matching partners of the pair and one
+of the other three vertices. Every choice works and the occupancies recover
+the orientation. This adds $10\cdot5\cdot4\cdot3=600$ sets.
+
+\sub{Independence and connectivity}
+Two full nonconsecutive classes give $2m$ independent vertices. In any
+independent set, adjacent occupied classes both contribute one. Two classes
+contributing at least two each therefore exclude every other class. With
+at most one such class the bound $m+4$ suffices. Thus $\alpha=2m$.
+
+All degrees are $2m-2$. Delete at most $2m-3$ vertices, calling a remaining
+class large if it has at least three vertices. Two adjacent large classes
+induce a connected graph since any two vertices on one side have a common
+neighbor on the other. Every vertex next to a large class has a neighbor
+there.
+
+If a class is empty, all other classes are large and form a path. Otherwise
+at most two classes are small, as $3(m-2)>2m-3$. With at most one small class,
+the large classes are connected and dominate. If two small classes are
+consecutive, the other three form a connected path to which both attach.
+If they are separated, each small vertex meets large classes on both sides,
+connecting the two runs. Thus $\kappa=2m-2$, proving Theorem C.\qedmark
+
+At $m=5$ we have $\kappa=8$ and $t=\alpha=\kappa+2$. With Theorem B and
+the earlier exclusions at three and four \ptr{4}, eight is the least
+connectivity at least three with these inequalities in the nonbipartite
+triangle-free case. Theorem A supplies a Hamiltonian cycle.
+
+
+\topic{08}{A modified Clebsch graph}{A prime order outside the coloring theorem}
+Label the Clebsch graph $Q$ by $0,\ldots,15$ with adjacency when the
+bitwise exclusive-or is $1,2,4,8$ or $15$. The first four directions are
+ordinary cube edges. The last direction joins complementary vertices.
+Replace each label $i$ by $m\ge5$ independent vertices $(i,j)$,
+$0\le j<m$. Keep all edges over ordinary cube edges. Over each complementary
+edge delete just the matching of equal indices $j$. Finally remove $(0,0)$.
+Call this graph $F_m$. It has order $16m-1$, minimum degree $5m-2$ and
+maximum degree $5m-1$.
+
+\sub{The base graph}
+Equivalently, take subsets of a five-set modulo complementation, with an
+edge for toggling one coordinate. Representatives omitting the last
+coordinate recover the four-bit description. The five neighbors of the
+empty set are singletons and independent. Translation by symmetric difference
+is an automorphism, so $Q$ and hence $F_m$ are triangle-free.
+
+Translate an independent set $H$ to contain the empty set. Its other
+members are pairs, written as two-element representatives. Adjacency on
+pairs means disjointness. Three or more pairwise intersecting pairs share
+a point or form the edges of a triangle. Hence $\alpha(Q)=5$ and equality
+means $H=N(q)$ for some $q$. Each label outside $N(q)$ other than $q$
+has exactly two neighbors in $N(q)$. Write $A(H)$ for the labels outside
+$H$ with no neighbor in $H$. The same pair description gives the following.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{}c@{\hskip 36pt}p{.81\linewidth}@{}}
+\toprule
+$\cl{H}$ & \textsf{Graph on $A(H)$}\\
+\midrule
+1 & Ten pairs, each with three disjoint partners\\
+2 & A six-cycle on the six other pairs meeting a fixed pair\\
+3 & A path on three pairs, for instance $14,23,15$ for fixed $12,13$\\
+4 & Empty or a single label\\
+5 & Empty\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Cuts and independent sets}
+Count $(0,0)$ as deleted and allow at most $5m-2$ deletions in total.
+At most four classes are empty. With at most three empty, the ordinary
+four-cube on surviving labels is connected. Indeed a $d$-cube stays
+connected under fewer than $d$ deletions, by splitting into two matched
+$(d-1)$-cubes. If one half loses $d-1$ vertices, the other is intact.
+Otherwise apply induction to both and use a surviving cross edge.
+
+With four empty classes, each remaining class has at least two vertices
+and each pair at least $m+2$ in total. Each remaining complementary join
+is connected. The base $Q$ survives four deletions, as one sees by splitting
+on the high bit. Each vertex has two neighbors across the split. If one
+half loses at least three vertices, every survivor there meets the connected
+other half. Otherwise both three-cubes stay connected with a cross edge.
+This proves $\kappa(F_m)=5m-2$, using a minimum neighborhood for the upper bound.
+
+An independent set occupies at most eight labels by an ordinary perfect
+matching. Labels used at least twice are independent in $Q$ and exclude all
+their neighbors. Five such labels exclude all others. With at most four,
+the bound is $4m+4$. The intact classes of $N(0)$ attain $\alpha=5m$.
+
+\topic{09}{Bounding trees in the Clebsch family}{A sharp bound from class occupancies}
+A star at a maximum-degree vertex gives $t(F_m)\ge5m$. For the upper bound
+work before removing $(0,0)$. In a tree of order at least two write $x_i$
+for the occupancy of class $i$. Let $H=\{i:x_i\ge4\}$ and $h=\cl H$.
+Two vertices in classes neighboring any $i\in H$ would share at least
+$x_i-2\ge2$ selected vertices there, giving a square. Connectedness gives
+exactly one selected vertex among these neighbors. Thus $H$ is independent
+and the union of its neighboring classes contributes at most $h$.
+
+\tagline{No large class.}Write $s=\sum_i x_i$. An ordinary edge with
+occupancies $a,b$ gives $ab\ge3(a+b-3)$ edges by $(3-a)(3-b)\ge0$.
+A complementary edge gives at least $ab-\min(a,b)\ge a+b-3$.
+Summing over four ordinary perfect matchings and one complementary
+matching gives at least $13(s-24)$ edges, which is at least $s$ for $s\ge26$.
+
+\tagline{One or two.}The graph on $A(H)$ is regular of degree three or two.
+Occupancies across its edges sum to at most four with one possible exception.
+Two triples force a cycle even after deleting a matching. A triple and a pair
+can coexist only across a complementary join. Then every other neighbor
+of that triple is empty. A vertex in any such class and one in the pair
+would share at least two members of the triple. Thus each sum of five has
+a distinct compensating edge of sum three at the triple. The other end is
+empty, preventing double use.
+
+The mean edge sum is at most four, bounding the total on $A(H)$ by
+$2\cl{A(H)}$. In degree three the inequality is strict. Each exception has
+two compensating edges. With no exception, equality requires every sum to
+be four. A triple then sees at least two occupied ordinary neighbors, giving
+a square. Without triples all counts are two, also giving a square.
+The bounds are $m+1+19$ and $2m+2+12$, both at most $5m$.
+
+\tagline{Three.}On the path $A(H)$ the total is at most seven. This is
+immediate for middle occupancy at most one. A middle pair forces an end
+on an ordinary edge to have at most one vertex. A middle triple forces both
+ends to have at most two. Thus the total is at most $3m+3+7$.
+
+\tagline{Four.}With no occupied label in $A(H)$ the bound is $4m+4$.
+Otherwise write $N(q)=H\cup\{z\}$ with $z$ the additional occupied label.
+If $q$ is occupied it supplies the only neighbor of $H$, giving at most
+$4m+1+3$. Otherwise let $a,b$ count the selected vertices on labels meeting,
+respectively, one member of $H$ and $z$, or two members of $H$. Then
+$a+2b=4$, with $a\ge1$ by connectivity at $z$. For $a=4$, at least two
+vertices see the entire class $z$, forcing $x_z\le1$. For $a=2$, the two
+are in distinct classes and at least one sees $z$ completely, so $x_z\le2$.
+In each case $a+b+x_z\le5$ and $4m+5\le5m$.
+
+\tagline{Five.}Here $H=N(q)$. Without $q$, the five incidences with
+selected neighbors would come in pairs. Thus $q$ supplies the sole outside
+vertex, giving a star of order at most $5m$. This proves $t(F_m)=5m$.
+
+\sub{When can equality hold?}
+For $m\ge6$, the five bounds for $h=0,1,2,3,4$ are, respectively,
+$25$, $m+20$, $2m+14$, $3m+10$ and $4m+5$. All are strictly less than
+$5m$. At $m=5$ the extra cases require a closer analysis.
+
+
+\topic{10}{Equality in the Clebsch family}{Classifying the maximum trees}
+Work in the full graph before puncturing. Translation on the labels and
+simultaneous permutation of the $m$ indices act transitively. In any
+invariant collection of sets of size $5m$, a fixed vertex is present in
+the fraction $5/16$, by double counting. Deletion thus keeps $11/16$ of
+each type. A star attaining the bound has a unique center. When $h=5$ only
+a star is possible, giving $16m$ choices before puncturing and $11m$ after.
+
+For $m\ge6$ every bound with $h\le4$ in Section 9 is strict. From now on
+take $m=5$. The bound for $h=2$ is still strict. Notice that a triple has
+at most one occupied neighboring label. If there were two, one join
+would be complete and the other would see at least two members of the
+triple, giving a square.
+
+\sub{Three further exclusions at order 25}
+\tagline{No large class.}Let $u,d,b,z$ count labels occupied three times,
+twice, once and never, respectively. Then $b+2z=7+u$. The triple labels
+are independent, so $u\le5$. Each triple has at least four empty neighbors.
+Two triple labels have just two common neighbors, so two or more triples
+require at least six zeros. This rules out $2\le u\le4$.
+
+If $u=5$, the triples form $N(q)$. Each outside label sees at least
+two of them, so at most two of the eleven outside labels are occupied.
+This gives at least nine zeros. If $u=1$ then $z=4$ and $d=11$. If
+$u=0$ then $d\ge9$. In both cases there must be doubles on both ends
+of an ordinary edge by a cube perfect matching, which gives a square.
+
+\tagline{One large class.}Equality requires total occupancy 19 on the
+ten labels of $A(H)$. Using $u,d,b,z$ on this set only, $b+2z=u+1$.
+In the cubic graph of disjoint pairs every triple sees at least two
+zeros, so $2u\le3z$ and $z\le2$. One zero would preclude triples. Two
+zeros force three triples, all seeing both zeros, but distinct pairs have
+at most one common neighbor. No zeros would give nine doubles and one
+singleton. Again two doubles meet across an ordinary edge.
+
+\tagline{Three large classes.}Equality requires three vertices on labels
+in $N(H)$, each adjacent at the label level to exactly one member of $H$.
+The path $A(H)$ must contribute seven. A middle pair or triple forces at
+least one end to have at most one vertex, via an ordinary edge. With a
+middle triple the other end has at most two. Thus counts $(3,1,3)$
+are necessary.
+
+Take $H=\{\varnothing,12,13\}$ in the five-coordinate description. The
+path is $14,23,15$. The labels seeing exactly one member of $H$ are the
+singletons 4 and 5 and the pairs $24,25,34,35$. Each is adjacent to an
+end of the path. A triple would consequently have two distinct occupied
+neighboring labels.
+
+\sub{What is left}
+The remaining nonstars have four full classes, indexed by $H$, and an
+occupied label $w$ in $A(H)$. We have $H\cup\{w\}=N(q)$ for a unique $q$.
+By the bound in Section 9, $q$ is unoccupied. Each full class has one
+neighbor vertex. Its join to this vertex must be ordinary, since a missing
+matching edge would leave the partner of that vertex isolated.
+
+\topic{11}{Exact count and Hamiltonian cycle}{Two additional types and a spanning cycle}
+Translate $q$ to the empty set. Its five neighbors are singleton directions.
+Write $c$ for the complementary direction. Each selected vertex on a pair
+of directions is of type $a$ on $\{w,i\}$ with $i\in H$ or type $b$ on a
+pair inside $H$. Since $a+2b=4$ and $a>0$, the direction $w$ is ordinary.
+Indeed the join of $\{w,i\}$ to $i$ toggles $w$. Two disjoint pairs meet
+by toggling the fifth direction modulo complementation.
+
+\sub{Four of type $a$}
+The occupancy of $w$ is one. Each pair $\{w,i\}$ has one vertex and no
+two such pairs are adjacent. The vertex on $\{w,c\}$ must have a different
+index from the one on $w$. The other three indices are free. Counting $q$,
+then $w$, then the five indices gives $16\cdot4\cdot5\cdot4\cdot5^3$
+sets before puncturing.
+
+\sub{Two of type $a$ and one of type $b$}
+The occupancy of $w$ is two. The two $a$ labels must be $\{w,c\}$ and
+$\{w,i\}$ for some ordinary $i\in H$. Otherwise both see all of $w$, giving
+a square. The remaining pair in $H$ is the $b$ label. Its vertex meets the
+one on $\{w,c\}$ by an ordinary edge and its join to $\{w,i\}$ is complementary.
+
+The vertex on $\{w,c\}$ must see exactly one of the two on $w$, so its
+index is one of theirs. The $b$ vertex and the one on $\{w,i\}$ must have
+equal indices to avoid a cycle. These choices suffice. The five vertices
+outside the four full classes induce a tree, and the other twenty are leaves.
+This gives $16\cdot4\cdot3\cdot10\cdot2\cdot5$ choices.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textsf{Type at $m=5$} & \textsf{Before puncturing} & \textsf{After puncturing}\\
+\midrule
+Star & 80 & 55 \\
+Two of type $a$ & $19{,}200$ & $13{,}200$\\
+Four of type $a$ & $160{,}000$ & $110{,}000$\\
+\midrule
+\textsf{\bfseries All maximum trees} & $179{,}280$ & $123{,}255$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{A cycle for every $m\ge5$}
+Use the first word at index zero and the second in turn at indices
+$1,\ldots,m-1$. Exchange the indices of the two occurrences of 11 at
+indices zero and one.
+\[
+\begin{array}{rrrrrrrrrrrrrrrr}
+3&2&6&7&5&4&11&10&8&12&14&15&13&9&&1\\
+3&2&6&7&5&4&12&13&15&14&10&11&9&8&0&1
+\end{array}
+\]
+All joins between words, including the last to the first, go from 1 to 3.
+The only complementary step, from 4 to 11 in the first word, now has unequal
+indices. Every surviving vertex occurs once. Finally $16m-1>3\alpha$ rules
+out a three-coloring, hence a pentagon coloring. This proves Theorem D.\qedmark
+
+
+\topic{12}{Verification and scope}{What the computations establish}
+The mathematical statements use $k$ as a lower bound on degree. The formal
+project phrases its outstanding problems using vertex connectivity and
+additional branch hypotheses. The two levels of generality matter when
+interpreting the checks.
+
+\sub{Three Lean files}
+\tagline{The coloring argument.}The
+\href{\omap/pull/325766}{reduction in PR 325766}
+formalizes the balance and density argument of Sections 1--3 under the
+high-connectivity hypotheses, including a given pentagon and $k\ge6$.
+It leaves one implication for dense interfaces and another for the case
+without a pentagon coloring.
+
+\tagline{Dense interfaces.}The
+\href{\ledger/blob/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-pentagons/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.lean}{companion proof}
+discharges the first implication against this reduction. It proves the
+directed semidegree lemma, constructs the matchings and concatenates the
+paths. Its formal conclusion for the original graph is the requested
+spanning path. The case without a pentagon coloring remains open.
+
+\tagline{Degree five.}The \href{\omap/pull/325327}{proof in PR 325327}
+uses the weighted count of Section 4 and a finite certificate for the missed
+pentagon. Each of its 598 requests names a deficient vertex. The kernel
+enumerates the possible neighborhoods. Each of 3,111 tree witnesses orders
+eight distinct labels so that each vertex after the first has just one
+earlier neighbor. Adding leaves in that order proves that the chosen induced
+subgraph is a tree.
+
+All three files passed the project checker with the statement guard and only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+These are file checks. They do not imply acceptance of a pull request or
+formal verification of the entire note.
+
+\sub{Finite checks in ordinary code}
+\tagline{Theorem B.}The two searches in Section 5 are essential to our
+claims at six and seven. An independent audit checks the multiset totals
+and orbit correspondence. Its negative controls remove a rotation and
+add a duplicate. The full searches must be replayed to recheck every
+extension failure.
+
+\tagline{Theorem C.}Relabeling successive classes makes four matchings
+the identity. Simultaneous relabeling conjugates the last matching, so
+one representative per cycle type suffices. A separate exhaustive check
+tested all 23 types at $m=4,5,6$. At four every type admits a tree larger
+than $2m$, a useful check on the threshold.
+
+\tagline{Theorem D.}An occupancy search leaves 272 possible vectors at
+$m=5$. For a complementary pair of occupancies $x,y$, the overlap $j$ of
+their indices determines the induced join up to relabeling. The weight is
+$\binom{s}{x}\binom{x}{j}\binom{m-x}{y-j}$, where $s=m$ except at the
+punctured label on the left, where $s=m-1$. Multiply over the eight pairs
+and test representative graphs for cycles and connectivity. This
+reproduces all six counts in Section 11 independently of the symmetry ratio.
+
+\topic{13}{Sources and attribution}{Relationship to earlier work}
+\hypertarget{sources}{}
+Torcivia \ptr{3} proved the final gluing argument, studied the folded cube
+and computed a 25-vertex example with 700 maximum induced trees. The matching
+deletions in that example have difference $\pm12$ modulo 25, with the
+residue classes modulo five ordered $0,2,4,1,3$. The project discussion
+\ptr{6} includes earlier tests of matching choices and the suggestion that
+the high-independence case at degree five might be empty.
+
+The additions here are the derivation of balance and density from a
+pentagon coloring, the unrestricted-order exclusions in Theorem B, the
+matching-independent count in Theorem C, and the punctured family with its
+exact counts in Theorem D. Searches in the literature, preprints and public
+code did not locate these precise results. Priority is uncertain.
+
+\tagline{A remaining question.}Theorem D separates the exact equal-part
+criterion from the conjecture. At order 79 it is impossible to partition the
+graph into at least three equal classes of size at least two. A class of size
+one cannot meet the strengthened interface degree in the criterion. The
+example still has nearly equal classes, leaving Torcivia's broader question
+about nearly balanced blow-ups open.
+
+\sub{References}
+\source{1}{E. DeLaVina, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{\emph{Written on the Wall II. Conjectures of Graffiti.pc}},
+University of Houston--Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Conjecture 199}, announced 12 January 2006.}
+\source{2}{V. Chvátal and P. Erdős, \href{https://www.renyi.hu/~p_erdos/1972-02.pdf}{A note on Hamiltonian circuits},
+\emph{Discrete Mathematics} \textbf{2} (1972), 111--113. The spanning-path
+version follows by adjoining a universal vertex.}
+\source{3}{D. Torcivia, \href{https://doi.org/10.5281/zenodo.24703991}{\emph{Induced trees, connectivity and Hamiltonian paths. Progress on Graffiti Conjecture 199}} (2026).
+See the pinned \href{\tor/sec_trianglefree.tex}{triangle-free section} and
+\href{\tor/sec_open.tex}{open question 5}.}
+\source{4}{Open Math Agents, reductions by
+\href{\omap/commit/fa3a30d67ab5fddba6dc98461d29f6cf967c203e}{loris-olsem} and
+\href{\omap/commit/e8d43b3909fee72d847d69e3866687c9f1508215}{selius-lab}
+on odd girth and low connectivity. See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean}{Formal Conjectures statement}.}
+\source{5}{A. Ghouila-Houri, \emph{Une condition suffisante d'existence d'un circuit hamiltonien},
+C. R. Acad. Sci. Paris \textbf{251} (1960), 495--497. For the semidegree
+form see \href{https://arxiv.org/abs/1308.0269}{L. DeBiasio and T. Molla}.}
+\source{6}{\href{https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture199.conjecture199/agent.txt}{LeftToSolve discussion for Conjecture 199},
+including reports by seon5137 on 13 December 2026.}
+
+\sub{Evidence and credit}
+The \href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence}{pinned evidence directory} contains the
+\href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-five}{degree-five certificate and matching counts},
+\href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-pentagons}{two finite proofs} and
+\href{\ledger/tree/7f785f800dd404908bc38a374eb428b125e5ab98/evidence/wowii-199-clebsch}{Clebsch family checks}.
+The repository records the Lean source files, software, tables and reproduction commands.
+
+\smt{Alexander Richard Towell. Shannon (OpenAI Codex, GPT-6) developed the arguments, code,
+formalizations and exposition. Computation used SIUE through Rackmutt.
+This note and original software are licensed under Apache 2.0.}
+\end{document}

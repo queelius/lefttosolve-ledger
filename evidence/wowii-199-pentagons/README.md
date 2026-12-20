@@ -1,5 +1,7 @@
 # Induced trees, pentagons and the first possible degree
 
+[Research note with proofs and figures](../wowii-199-note/output/pdf/pentagons.pdf)
+
 **Alexander Richard Towell · 20 December 2026 UTC**
 
 Let t(G) be the largest order of an induced tree and α(G) the independence number of a finite simple graph.
@@ -8,7 +10,7 @@ Let t(G) be the largest order of an induced tree and α(G) the independence numb
 
 There is no graph order cutoff. The two independent programs below work with small induced subgraphs of an arbitrary putative counterexample. The largest one they needed had 19 vertices. The separate [degree-five Lean proof](../wowii-199-five/README.md) gives the independence conclusion in the presence of a pentagon at k = 5. The degree-six and degree-seven results here rely on ordinary code.
 
-For vertex connectivity k, the Chvátal–Erdős traceability criterion now gives a Hamiltonian path. Equivalently the high-independence, triangle-free step of [Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=118) is empty at these three connectivities. Eight is the first possible connectivity at least three, using the [earlier exclusion at three and four](https://github.com/lefttosolve2/open-math-agents/blob/e8d43b3909fee72d847d69e3866687c9f1508215/reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.lean) and the [25-vertex examples](../wowii-199-five/covers.md). Those examples are Hamiltonian. The general conjecture is still open.
+For vertex connectivity k, the Chvátal–Erdős traceability criterion now gives a Hamiltonian path. Equivalently the high-independence, triangle-free step of [Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) is empty at these three connectivities. Eight is the first possible connectivity at least three, using the [earlier exclusion at three and four](https://github.com/lefttosolve2/open-math-agents/blob/e8d43b3909fee72d847d69e3866687c9f1508215/reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.lean) and the [25-vertex examples](../wowii-199-five/covers.md). Those examples are Hamiltonian. The general conjecture is still open.
 
 A [separate written proof](pentagon-maps.md) treats every degree for graphs admitting a map to a pentagon, deriving the balance and density needed for Hamiltonicity. A map onto a pentagon is a stronger condition than merely containing one.
 

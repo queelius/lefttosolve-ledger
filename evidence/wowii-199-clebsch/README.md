@@ -1,10 +1,12 @@
 # A prime-order example for the triangle-free branch of Conjecture 199
 
+[Research note with proofs and figures](../wowii-199-note/output/pdf/pentagons.pdf)
+
 **Alexander Richard Towell · 20 December 2026 UTC**
 
 There is a triangle-free graph of order **79** with vertex connectivity **23**, independence number **25**, largest induced tree of order **25** and a Hamiltonian cycle. It is not 3-colorable. It cannot arise from the equal-part sufficient condition in [Torcivia's Hamiltonicity lemma](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_trianglefree.tex#L125-L139). That lemma requires a spanning subgraph of a blow-up with at least three classes, each of the same size at least two. The order here is prime.
 
-The example meets the difficult threshold α ≥ κ+2 in [open question 5](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_open.tex). It **does** have nearly equal classes. Thus the equal-part conclusion fails, the broader question about nearly balanced blow-ups is still open, and the graph satisfies [Written on the Wall II, Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=118).
+The example meets the difficult threshold α ≥ κ+2 in [open question 5](https://github.com/davidtorcivia/conjecture-199/blob/2f9153b34af4b06eaef4bc30156bd727307fbdb2/paper/sec_open.tex). It **does** have nearly equal classes. Thus the equal-part conclusion fails, the broader question about nearly balanced blow-ups is still open, and the graph satisfies [Written on the Wall II, Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html).
 
 ## A family and its parameters
 
