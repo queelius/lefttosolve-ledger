@@ -23,6 +23,11 @@ $n^{2+\delta}\epsilon_n\le 1$ for any fixed $\delta>0$ in
 [Erdős 314](https://erdosproblems.ai/wiki/problems/unit_fractions/E0314).
 Whether there are only finitely many such $n$ remains open.
 
+At $t=0$ and the latter threshold, the
+[earlier estimate of Branch and OpenAI Codex](https://github.com/oakplank/mathematics/blob/0a131c500412d1ffd0878d2a0f374f0c3261b808/erdos/295/harmonic-crossing/proof.md)
+has order $O(L_3(N))$. Their theorem also holds for wider windows
+than (1). This proof gives a stronger count within (1).
+
 Here is the more general **gap theorem**. Fix $0<\lambda<3/10$.
 There are $A_0,c_0>0$, depending on $t,\lambda$, such that if both
 members of a pair of distinct solutions, ordered by $n_1\le n_2$,

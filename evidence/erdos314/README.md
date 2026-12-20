@@ -104,13 +104,26 @@ proved $\liminf n^2\epsilon_n=0$. Their
 many two-sided approximations at logarithmic exponent
 $5/4-\eta$ for any $\eta>0$. Whether
 $n^{2+\delta}\epsilon_n\to\infty$ for every $\delta>0$ remains open.
-We use their reduction to odd convergents of $e$. A second term in
-the convergent error and an identity on three cross products give
-a different conclusion about the frequency of extremely small errors.
+We use their reduction to odd convergents of $e$ and the
+[Fischler–Rivoal irrationality exponent theorem](https://arxiv.org/abs/2312.12043).
 
-Our other input is the [Fischler–Rivoal irrationality exponent theorem](https://arxiv.org/abs/2312.12043).
-It applies twice, including to a square. I did not find the triple
-gap below in the sources checked. Priority remains uncertain.
+**Correction to the first draft.** A search under Egyptian fractions
+turned up [Jacob Branch and OpenAI Codex, 28 November 2026](https://github.com/oakplank/mathematics/blob/0a131c500412d1ffd0878d2a0f374f0c3261b808/erdos/295/harmonic-crossing/proof.md).
+That note already proves the three-logarithm order by separating
+triples, including for the wider radius
+$(\log\log n/\log n)^{2+\eta}$ in normalized units. It also gives
+the one-sided leading constants for the radii
+$(\log\log n/\log n)^A$, $0<A<5/4$. Thus the order bound
+in (1) is a consequence of prior work. Our treatment retains a
+constant for the limsup in (2). The asymptotic in [counts.md](counts.md)
+is at the narrower radius $(\log n)^{-A}$ with the same mechanism.
+We do not claim priority for the method or those constants.
+
+The [prime-period theorem](periodic.md) uses pairs of visits and
+gives four logarithms at much smaller radii for every real target.
+Compare also the SCI studies of the [primitive spectrum](https://sciscape.io/p/58ef1669ce49a16d35bd2972a056a7f5f607a172d01fd6fc2ff3cdde77ca3b0a)
+and [finite near misses](https://sciscape.io/p/f2c665cac1fb4cd398495534a62b1f7b0113cea4fed370f10eab5a8f0c86a011).
+Priority for the further results remains uncertain.
 
 ## 1. The relevant convergents
 

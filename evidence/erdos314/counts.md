@@ -52,9 +52,15 @@ No optimality of that cutoff is claimed.
 infinitely many approximations at exponent $5/4-\eta$ for each
 $\eta>0$. We use their odd-convergent construction in both directions,
 and the [irrationality theorem of Fischler and Rivoal](https://arxiv.org/abs/2312.12043)
-to obtain a counting asymptotic. This answers a frequency question.
-The proposed eventual lower bound remains open. I did not find these
-constants in the sources checked. The search does not establish priority.
+to obtain a counting asymptotic. The eventual lower bound remains open.
+
+[Branch and OpenAI Codex, 28 November 2026](https://github.com/oakplank/mathematics/blob/0a131c500412d1ffd0878d2a0f374f0c3261b808/erdos/295/harmonic-crossing/proof.md)
+already obtained the leading constant on each side at radius
+$(\log\log n/\log n)^A$ for $0<A<5/4$. Their $a$ equals $2c$
+here. Formula (1) keeps the logarithmic factor when passing to the
+narrower radius $(\log n)^{-A}$. The leading constant is the same.
+We make no priority claim for that constant or the method.
+Formula (2) treats an interval of fixed width.
 
 ## 1. Parameters
 
