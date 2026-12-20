@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+lo=$1
+hi=$2
+cores=$3
+output=$PWD
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cd "$work"
+g++ -Wall -Wextra -Wpedantic -Werror -std=c++20 -O3 -march=native "$here/sums.cpp" -o sums
+python3 "$here/targets.py" 13 "$lo" "$hi" > targets.txt
+split -d -n r/"$cores" targets.txt lane
+pids=()
+for f in lane??; do
+  ./sums < "$f" > "out$f" &
+  pids+=("$!")
+done
+status=0
+for job in "${pids[@]}"; do wait "$job" || status=$?; done
+if ((status)); then exit "$status"; fi
+sort -t, -k1,1n outlane?? > records.csv
+test "$(wc -l < records.csv)" -eq "$((hi-lo))"
+cp records.csv targets.txt "$output/"
+echo "completed $lo to $hi (exclusive)"
