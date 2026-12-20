@@ -1,0 +1,2013 @@
+% Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6). Apache-2.0.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=438bp,top=26mm,bottom=25mm,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,newtxmath}
+\usepackage[scaled=.93]{sourcesanspro}
+\usepackage[scaled=.93]{inconsolata}
+\usepackage{graphicx,xcolor,booktabs,array,fancyhdr,microtype}
+\usepackage[unicode,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{172E44}
+\definecolor{blue}{HTML}{2444A4}
+\definecolor{rust}{HTML}{A23F1B}
+\definecolor{muted}{HTML}{516478}
+\definecolor{faint}{HTML}{B5C4DD}
+\hypersetup{pdftitle={Waiting for a squarefree remainder in Erdős problem 11},
+ pdfauthor={Alexander Richard Towell},pdfsubject={Waiting times, representation counts and OEIS A377587},
+ colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\renewcommand{\headrule}{\color{faint}\hrule height .5pt}
+\renewcommand{\footrule}{\color{faint}\hrule height .5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\footnotesize\bfseries\color{blue}NUMBER THEORY\quad / \quad ERD\H OS 11}
+\rhead{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{muted}Alexander Richard Towell\hspace{8pt}$\cdot$\hspace{8pt}20 December 2026}
+\rfoot{\sffamily\footnotesize\color{blue}\bfseries\thepage}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{7pt}
+\raggedbottom
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[0]{#2}{topic#1}%
+  {\sffamily\bfseries\color{rust}\small #1\par}\vspace{-1pt}%
+  {\sffamily\bfseries\fontsize{21}{23}\selectfont\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{blue}#1\par}\vspace{-2pt}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{blue}#1}\enspace}
+\newcommand{\result}[2]{\par\begingroup
+  \leftskip=12pt\rightskip=5pt\parskip=5pt
+  {\sffamily\bfseries\color{rust}#1}\enspace #2\par\endgroup}
+\newcommand{\fig}[2]{\par\vspace{3pt}\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+  \begingroup\sffamily\small\color{muted}#2\par\endgroup\vspace{1pt}}
+\newcommand{\smt}[1]{\par\begingroup\sffamily\small\color{muted}#1\par\endgroup}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\textcolor{blue}{$\blacksquare$}}
+\newcommand{\ptr}[1]{\hyperlink{ref#1}{\textsf{[#1]}}}
+\newcommand{\jump}[1]{\hyperlink{topic#1.0}{\textsf{\S#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ex}[2]{#1\cdot10^{#2}}
+\input{rows-constants.tex}
+\makeatletter
+\let\rowinput\@@input
+\makeatother
+\newcommand{\ledger}{https://github.com/queelius/lefttosolve-ledger}
+\newcommand{\scott}{https://github.com/scottleibrand/squarefree-remainders}
+\newcommand{\cassidy}{https://github.com/eliottcassidy2000/math}
+\newcommand{\source}[2]{\par\begingroup\hangindent=26pt\hangafter=1
+  \makebox[26pt][l]{\hypertarget{ref#1}{\textsf{\bfseries\color{blue}[#1]}}}#2\par\endgroup}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\color{ink}
+\pdfbookmark[0]{Results}{intro}
+\markboth{Results}{}
+{\sffamily\bfseries\color{rust}\small PREPRINT\quad / \quad VERSION 1.0.0\hfill\href{https://doi.org/10.5281/zenodo.25440462}{doi.org/10.5281/zenodo.25440462}\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{28}{30}\selectfont
+Waiting for a squarefree remainder\\in Erd\H os problem 11\par}
+\vspace{6pt}
+{\sffamily\large\bfseries Alexander Richard Towell}\hfill
+{\sffamily\small\href{https://orcid.org/0000-0001-6443-9897}{ORCID 0000-0001-6443-9897}}\par
+\vspace{6pt}
+Subtract $2,4,8,\ldots$ from an odd integer $n>1$. When is the first positive
+remainder squarefree? For $n=\Nval$ it takes eighteen tries.
+
+\fig{witness}{Each prime squared divides the corresponding remainder. The three occurrences
+of 3 are six steps apart. The last remainder is squarefree. If the first trial were
+$2^0$, the same input would succeed immediately.}
+
+\sub{The distribution of long waits}
+Let $D_r$ be the density among odd integers of failure on all $r$ initial positive
+exponents. A finite set of prime squares might block every exponent. Write $D_\infty$
+for the density of odd integers with no representation.
+
+\result{Temporary failure.}{For $j=1+\lfloor\log_2 r\rfloor$ we prove
+\[
+0\le D_r-D_\infty\le
+ j!\sum_{3\le p_1<\cdots<p_j}\frac{1}{(p_1\cdots p_j)^2}
+ \le (16/j)^j.
+\]
+The sum is over primes. The bound decays faster than any inverse power of $r$.
+It also yields a quantitative density theorem for ordinary integers.}
+
+A covering constant governs the probability of few successes. We give a finer expansion under a hypothesis on multiplicative orders.
+With Bachmann's determinant estimates, we prove that the limiting success
+fraction has a smooth density apart from a possible atom at zero. The distribution
+function error through $X$ is $O_\eps((\log X)^{-3/4+\eps})$.
+
+\sub{Finite calculations}
+We enclose $D_1,\ldots,D_{110}$ and two related distributions using integer
+arithmetic. For the least odd input $a(r)>1$ failing through $r$ in OEIS A377587,
+the computations and individual certificates give
+\[
+\begin{aligned}
+2^{64}<a(16)&\le a(17)\le\Nval,\\
+a(18)&\le a(19)\le\Wval.
+\end{aligned}
+\]
+The largest first success below $2^{64}$ is 16 under either starting convention.
+The lower bound uses enumeration. Lean checks the upper bounds and candidates.
+The minima remain undetermined and the general conjecture remains open.
+\vfill
+\smt{Shannon (OpenAI Codex, GPT-6) developed the mathematics, programs,
+formal proofs and exposition for the author. Sections 1--20A give the analysis.
+Sections 21--32 give the computations and checks.}
+
+\linespread{1.155}\selectfont
+\topic{01}{The model}{What a single prime can rule out}
+A positive integer is squarefree if no prime square divides it. Erd\H os problem 11
+asks if every sufficiently large odd integer is a squarefree integer plus a
+power of two \ptr{1}. The all-odd version asks this for every odd $n>1$.
+We use positive exponents for the waiting time and treat exponent zero separately.
+For odd $n>1$ write
+\[
+r(n)=\lfloor\log_2 n\rfloor,\qquad
+R(n)=\#\{1\le k\le r(n):n-2^k\text{ is squarefree}\}.
+\]
+All these remainders are positive and odd. We write $\log$ for the natural
+logarithm. Probabilities for ordinary inputs always refer to odd integers.
+
+\sub{Independent input residues}
+Choose $x_p$ independently and uniformly modulo $p^2$ at every odd prime.
+Say $p$ \emph{hits} position $k$ if $x_p\equiv 2^k\bmod p^2$. The set of
+positions hit is empty or a single residue class modulo
+\[
+d_p=\ord_{p^2}(2).
+\]
+Indeed, two powers agree exactly when the difference of their exponents is
+divisible by $d_p$. A particular position costs probability $1/p^2$. The event
+that the class is nonempty has probability $d_p/p^2$. Given that event the
+class is uniform. Call $p$ active in this case.
+
+Let $I_k$ be the indicator that position $k$ escapes all the primes, and put
+$S_r=\sum_{k=1}^r I_k$. For each fixed $r$ only finitely many primes hit these
+positions almost surely, since $\sum_p r/p^2<\infty$. Then
+\[
+D_r=\PP(S_r=0),\qquad D_0=1,\qquad \EE S_r=\frac{8r}{\pi^2}.
+\]
+For the mean, take the product of $1-p^{-2}$ over odd primes. To identify the
+density, first use the Chinese remainder theorem at primes through $Q$. For
+$2^r<n\le X$, each omitted hit has $p\le\sqrt X$. At each position at most
+$X/(2p^2)+1$ odd integers qualify. The upper density of any omitted hit is thus
+at most $r/Q$. Now let $Q$ increase. This is the fixed-pattern argument of
+Mirsky \ptr{2}, specialized to powers of two as in Hercher \ptr{3}.
+
+\sub{What can last forever?}
+Let $B$ denote the event that finitely many of the chosen classes cover every
+integer exponent. By periodicity one can equivalently require that they cover
+all sufficiently large positive exponents. Each prescribed finite cover has
+positive probability. Its classes force an entire progression of odd inputs
+to fail at every exponent \ptr{4}.
+
+The qualitative almost-all criterion is due to Sun and Zhao \ptr{5}.
+The identification of the exceptional density with $\PP(B)$ and its connection
+to the distribution of success fractions also appear in work in Cassidy's
+repository \ptr{6}. We quantify the difference between a long wait and $B$.
+The passage to inputs with $r=r(n)$ needs an estimate uniform in $r$.
+
+\topic{02}{The first uncovered position}{Every new hit forces a residue}
+\tagline{Interval theorem.}If $j$ congruence classes cover $2^j$ consecutive
+integers, they cover all of $\ZZ$. Blanks are allowed. This is the theorem of
+Crittenden and Vanden Eynden \ptr{7}.
+
+For completeness, translate the interval to start at zero. For a class
+$a\bmod d$ use the factor
+\[
+\exp(2\pi i k/d)-\exp(2\pi i a/d)
+\]
+and for a blank use 1. The product vanishes exactly on the union. It is a
+sum of at most $2^j$ terms of the form $c\alpha^k$. If a sum of $s$ such terms
+vanishes for $0\le k<s$ then it vanishes for every nonnegative $k$. Indeed,
+subtract $\alpha$ times the sum from its shift to remove one term. The
+difference vanishes for $0\le k<s-1$, and induction followed by the recurrence
+proves the claim. Periodicity gives all integers. Frequencies may repeat.
+
+\sub{An ordered list of witnesses}
+Fix a finite family $P$ of odd primes. Let $T(P,r)$ be the number of input
+residues modulo $M(P)=\prod_{p\in P}p^2$ for which the family covers the
+first $r$ positions and leaves a gap somewhere. Take $2^m\le r$.
+
+\result{Theorem 1.}{The fraction of such residues satisfies
+\[
+\frac{T(P,r)}{M(P)}
+ \le (m+1)!\sum_{\substack{U\subseteq P\\\#U=m+1}}\frac1{M(U)} .
+\]}
+
+For any residue counted on the left, start with no primes. After choosing
+$i\le m$ primes, take the first positive position that they miss. They cannot
+cover all the integers, so the interval theorem places this gap at most at
+$2^i\le r$. Some fresh prime must hit it. Choose one and continue, stopping
+when the list contains $m+1$ distinct primes.
+
+For a specified ordered list of primes there is at most one compatible tuple
+of residues on that list. The first prime must hit position 1. Its residue
+determines its entire class, so it determines the next gap. The next prime
+must hit precisely that gap, and so on. For a list with underlying set $U$
+the probability is at most $1/M(U)$. Summing over the lists proves the
+inequality. In particular there is no cost of choosing a position among
+$r$ alternatives at each step.\qedmark
+
+\sub{Removing the cutoff}
+Increase $P$ to all odd primes. For a covered finite window, a finite set of
+hitting primes already suffices. A full finite cover, if present, is also
+eventually seen. Thus the indicator on the left converges pointwise to
+$\ind_{\{S_r=0\}\setminus B}$. With $E_j=j!\,e_j((p^{-2})_{p>2})$, where $e_j$
+is the elementary symmetric function, we have
+$0\le D_r-\PP(B)\le E_{m+1}$.
+
+\topic{03}{The cost of a list}{Why the temporary tail is small}
+For $j\ge1$ the ordered sum $E_j$ is finite by comparison with
+$(\sum_{p>2}p^{-2})^j$. A stronger estimate uses the fact that every
+witness in a list is a different prime.
+
+\sub{An elementary inequality}
+For $x>0$ and $y\ge0$,
+\[
+1+\frac{y^2}{4x^2}
+\le \frac{(1+y/x)^4}{(1+2y/x)^2}.
+\]
+After clearing denominators the difference is $7x^2y^2+12xy^3\ge0$.
+Set $y=j$ and multiply over $x=1,\ldots,n$. The product on the right is
+\[
+\frac{\binom{n+j}{j}^{4}}{\binom{n+2j}{2j}^{2}}
+\le\binom{2j}{j}^{2}\le16^j,
+\]
+since $\binom{n+j}j^2\le\binom{n+2j}j\binom{n+j}j
+=\binom{n+2j}{2j}\binom{2j}j$. Match the odd prime $p$ to $x=(p-1)/2$.
+The left product dominates $\prod_{2<p\le2n+1}(1+j^2/p^2)$. Keep just
+the terms with $j$ prime factors, then let $n\to\infty$. Thus
+\[
+ E_j\le j!\,16^j j^{-2j}\le(16/j)^j.
+\]
+Theorem 1 and the finite version of this calculation are formalized in
+\texttt{Temporary.lean}. In particular, no estimate on the number of primes
+is needed to obtain decay faster than every power of $1/r$ when
+$j=1+\lfloor\log_2 r\rfloor$. We now have $\lim_r D_r=\PP(B)$.
+
+\sub{Using the prime number theorem}
+For $j\ge3$ put $s=j\log j$. Retaining the same degree gives
+\[
+E_j\le j!\,s^{-2j}\prod_p(1+s^2/p^2).
+\]
+Partial summation bounds the logarithm of this product by $O(s/\log s)$.
+Indeed, integrate $2s^2\pi(t)/(t(t^2+s^2))$, using $\pi(t)\le t$ below
+$\sqrt{s}$ and $\pi(t)\ll t/\log t$ thereafter. Here $\pi(t)$ counts primes
+through $t$. This yields the upper bound in
+\[
+\log E_j=-j\log j-2j\log\log j+O(j).
+\]
+The lower bound follows by retaining just the permutations of the first $j$ odd
+primes, each at most $O(j\log j)$, and using Stirling's formula.
+
+This estimates the cost of a list. The actual temporary probability could
+be much smaller. For the total probability, including permanent obstructions,
+the covering constant in \jump{08} governs the leading rate. A sharper
+estimate of the ordered sum, based on Jiang \ptr{8}, will enter there.
+
+\topic{04}{Few successes}{Sampling the positions still available}
+A single surviving position can prevent the first-gap procedure from
+continuing. We replace that position by a uniform sample from all positions
+still free, and work with the total weight of the resulting lists.
+
+\result{Theorem 2.}{For integers $a,m\ge1$ with $2^m a\le r$,
+\[
+\PP(S_r<a,\ B^c)\le4E_m .
+\]
+The same assertion holds for every fixed subfamily of primes, with the
+corresponding count and cover event.}
+
+First restrict to finitely many primes. For an ordered list of distinct primes
+start with weight one. At each step multiply by the fraction of positions
+still free that the next prime hits. Set this factor to zero if there are
+no free positions. For any fixed list, given all previous residues in the
+list, the expected next factor is at most $p^{-2}$. This follows by averaging
+over the free positions. The individual hits within one prime can be highly
+dependent. The expected total weight of all lists of length $m$ is at most $E_m$.
+
+On the event of the theorem every prefix of length $i<m$ leaves at least
+$\lfloor r/2^i\rfloor\ge2^{m-i}a$ free positions. Apply the interval theorem
+to disjoint blocks of length $2^i$. Since fewer than $a$ remain free at the end,
+the unused primes between them cover a fraction at least $1-2^{i-m}$ of the
+current free positions. Summing their individual fractions can only increase
+this quantity. Extending every prefix in turn gives total weight at depth
+$m$ at least
+\[
+\prod_{i=1}^{m}(1-2^{-i})
+\ge\frac12\left(1-\sum_{i=2}^{\infty}2^{-i}\right)=\frac14 .
+\]
+Take expectations. The events for a finite cutoff converge pointwise as in
+\jump{02}, giving the infinite version.\qedmark
+
+\sub{A uniform lower tail}
+For $0<t<1/4$ the event $0<S_r/r<t$ is empty when $tr\le1$. Otherwise take
+$a=\lceil tr\rceil$ and $m=\lfloor\log_2(1/(2t))\rfloor$. We have $a\le2tr$,
+and one success excludes $B$. For every fixed $A>0$ this gives
+\[
+\sup_{r\ge1}\PP(0<S_r/r<t)\ll_A t^A. \tag{1}
+\]
+The constants are uniform over subfamilies since deleting primes decreases
+the ordered sum. For $tr>1$ the same argument bounds
+$\PP(S_r/r<t,B^c)$, including the possibility of an empty window.
+
+The lower tail matters when testing the distribution with inverse powers.
+A small absolute change in the fraction of successes could otherwise cause
+an arbitrarily large change in the average. For comparisons with earlier
+sampling arguments, see the conditional estimates in \ptr{6}.
+
+\topic{05}{Transfer to integers}{Comparing a growing list of shifts}
+Let $I$ be an interval of consecutive odd inputs in $[1,X]$. Fix $r\le C\log X$
+even shifts $h_j$ such that $1\le n-h_j\le X$ for all $n\in I$. The record
+at an odd prime $p$ lists the indices $j$ for which $p^2\mid n-h_j$. An empty
+list is a blank. The model uses independent uniform residues for $n$ at the
+odd prime squares.
+
+\result{Theorem 3.}{For any function $F$ of these records with $|F|\le1$,
+\[
+\sum_{n\in I}F(n)=|I|\,\EE F+O_{C,\eps}(X^{2/3+\eps}).
+\]
+The error is absolute, even on short intervals. Only finitely many records
+are nonblank almost surely.}
+
+We adapt the stopped expansion of Pouly \ptr{9}, keeping the prime labels
+and allowing nonconsecutive shifts of size comparable to the inputs. For a
+stronger exponent with smaller shifts see \ptr{10} and \jump{09}.
+
+Put $Y=X^{1/3}$. Replace all records above $Y$ by blanks. In the model this
+costs $O(Xr/Y)$ in the sum. On integers there are no hits above $\sqrt X$.
+Each shift and prime contributes at most $|I|/p^2+1$ inputs. The cost is
+$O(Xr/Y+r\sqrt X)$. Discrepancy in any residue class of odd modulus is at
+most one on $I$.
+
+\sub{A difference can contribute only at a hit}
+Process primes through $Y$ in increasing order. Expand a function in a
+coordinate into its value at a blank plus the difference from that value.
+Stop a branch as soon as the product $d$ of primes at which a difference was
+taken exceeds $Y$. There is at most one branch per squarefree $d\le Y^2$
+since all intervening blanks are determined. Its absolute value is at most
+$2^{\omega(d)}$ and it vanishes unless every chosen prime hits. At most
+$r^{\omega(d)}$ tuples of chosen residues can contribute. Each is one
+class modulo $d^2$. Here $\omega(d)$ counts distinct prime factors.
+
+If $d\le Y$ the branch depends only on those residues, for a discrepancy at
+most $(2r)^{\omega(d)}$. A stopped branch retains the unprocessed coordinates.
+Bound the two contributions separately in absolute value, at combined cost
+at most $(2r)^{\omega(d)}(2X/d^2+1)$.
+
+For fixed $0<\delta<1$ and $u=2r\ge1$,
+\[
+\sum_{d\ {\rm squarefree}}\frac{u^{\omega(d)}}{d^{1+\delta}}
+=\prod_p(1+u/p^{1+\delta})=X^{o(1)} .
+\]
+Split at $L=u^{1/(1+\delta)}$. The initial logarithm is at most $L\log(1+u)$,
+and the tail is $O_\delta(u L^{-\delta})$. Both are $o(\log X)$. Weighting
+the two types of branches by this series gives total error at most
+$(Y^{2+2\delta}+2XY^{-1+\delta})X^{o(1)}$. Take $\delta$ sufficiently small.
+The case $r=0$ is immediate.\qedmark
+
+\topic{06}{Counting ordinary failures}{Which failures admit a finite obstruction?}
+A finite obstruction for an integer $n$ means that its own residues at finitely
+many odd prime squares hit every exponent. It precludes a representation even
+with $2^0$ allowed. The existence of some abstract covering pattern would
+give an entire odd progression with such an obstruction.
+
+\result{Theorem 4.}{For every fixed $A>0$,
+\[
+\#\{2<n\le X:n\text{ odd},\ R(n)=0\}
+ =\tfrac12 X\,\PP(B)+O_A\big(X(\log X)^{-A}\big).
+\]
+The number of failures without a finite obstruction is
+$O_A(X(\log X)^{-A})$. The same density and error hold when the exponent
+zero is allowed as well.}
+
+Apply Theorem 3 separately to $2^r<n<2^{r+1}$ with shifts $2^1,\ldots,2^r$.
+Truncate the last interval at $X$. These shifts are all even and every tested
+remainder is positive. The absolute sieve errors sum geometrically to
+$O_\eps(X^{2/3+\eps})$ using each interval's upper endpoint for the scale.
+For the failure count use $F=\ind_{\{S_r=0\}}$. By \jump{03},
+$0\le D_r-\PP(B)\ll_A r^{-A}$. Above $\sqrt X$ one has $r\asymp\log X$,
+and the smaller inputs cost at most $\sqrt X$. This proves the first assertion.
+In particular $D_\infty=\PP(B)$.
+
+\sub{The visible primes suffice for an upper bound}
+The full obstruction event can involve primes with no hit in the window.
+Their residues cannot be read off from the record. Instead let $B_r$ be the
+event that the primes hitting the window already form a cover of all
+exponents. Each such prime's residue is specified by any one of its hits.
+Thus $B_r$ is a function of the records.
+
+If $S_r=0$ but $B_r$ fails, the hitting primes cover the window and miss some
+exponent. We can run exactly the first-gap procedure of \jump{02} using
+these primes, with $m=\lfloor\log_2 r\rfloor$. Every list still prescribes
+at most one residue tuple. Sum over all lists without conditioning on which
+primes hit. In the model this gives
+\[
+\PP(S_r=0,\ B_r^c)\le E_{m+1}\ll_A r^{-A}.
+\]
+For ordinary inputs every failure without an obstruction belongs to this event.
+Apply Theorem 3 as before. An input whose verdict changes when $2^0$ is
+allowed must also lie in the same exceptional set.\qedmark
+
+\sub{What this leaves open}
+In the absence of any finite covering pattern we get almost-all
+representability. Conversely, any one such pattern forces $\PP(B)>0$.
+Theorem 4 controls the frequency of failures even if some cover exists.
+It does not decide whether the exceptional set contains an individual odd
+integer without a finite obstruction.
+
+\topic{07}{Representations and moments}{The first success and the fraction that work}
+\tagline{Many representations.}Fix $0<\eta<1$. Among odd $2<n\le X$ we
+have, for every $A>0$,
+\[
+\#\{n:0<R(n)<(\log_2 n)^{1-\eta}\}
+ \ll_{A,\eta} X(\log X)^{-A}.
+\]
+In the absence of a finite covering pattern this holds with $0\le R(n)$.
+Indeed for a dyadic interval use $a=\lceil(r+1)^{1-\eta}\rceil$ and
+$m=\lfloor\log_2(r/a)\rfloor=\eta\log_2 r+O(1)$. Apply Theorems 2 and 3,
+noting that every positive count excludes $B$.
+
+This also shows that absence of a finite covering pattern is equivalent
+to representability for almost all primes $q\equiv7\bmod36$. For sufficiency
+use the prime number theorem in progressions. For necessity, if a cover exists,
+add the prime 3 if absent. Translate all exponent classes together so that
+the row for 3 becomes $4\bmod6$. This preserves covering and sets
+$q\equiv2^4\equiv7\bmod9$. Every other prescribed input residue is a unit.
+Also require $q\equiv3\bmod4$. This gives a reduced progression in
+$7\bmod36$ of positive relative prime density failing at every exponent.
+For finite tests in this prime class see Harman and Paquin \ptr{11}.
+
+\sub{A waiting time with zero assigned to failure}
+Write $K(n)$ for the first successful positive exponent, with value zero if
+none succeeds. For fixed $s>0$,
+\[
+\lim_{X\to\infty}\frac2X\sum_{\substack{2<n\le X\\n\ {\rm odd}}}K(n)^s
+=\sum_{j\ge1}j^s(D_{j-1}-D_j)<\infty.
+\]
+Indeed $D_{j-1}-D_j\le D_{j-1}-\PP(B)$ has a superpolynomial tail. On the
+dyadic interval the model moment is the partial sum through $r$. Theorem 3
+costs an extra factor $r^s$ on the error. Taking weighted averages proves
+the formula. Assigning a fixed cap to failure gives a different statistic
+in \jump{26}.
+
+\sub{A random limiting fraction}
+Let $Z_y$ be the fraction escaping over a period of all selected classes at
+primes through $y$. Set $Z=\lim_y Z_y$ by monotonicity. For fixed $y$ the
+truncated window fraction differs from $Z_y$ by $O_y(1/r)$. In expectation,
+adding the omitted primes to either average costs at most $\sum_{p>y}p^{-2}$.
+Thus $S_r/r\to Z$ in mean and $\EE Z=8/\pi^2$.
+
+We have $\{Z=0\}=B$ up to null sets. One inclusion is immediate. On
+$\{Z=0\}\setminus B$ either $|S_r/r-Z|\ge t$ or $S_r/r<t$ outside $B$.
+Let $r\to\infty$ and then $t\downarrow0$ using \jump{04}. The positive
+part of $Z$ also satisfies (1) by weak convergence on the open interval
+$(0,t)$. These arguments apply to each fixed subfamily of primes.
+
+\topic{08}{A covering constant}{A common rate for three extremal quantities}
+Let $\rho$ be the infimum of the fraction left uncovered in a period by
+finitely many exponent classes, at most one modulo $d_p$ for each odd prime
+$p$. Allowing blanks makes no difference to the infimum. The uniform gap
+conjecture of Granville and Soundararajan \ptr{4} asserts $\rho>0$.
+Absence of any finite cover is the weaker condition that every individual
+finite family leaves a positive fraction.
+
+Fix $0\le\lambda\le1$ and $a=\lfloor\lambda r\rfloor$. Put
+$P_r(\lambda)=\PP(S_r\le a)$. Let $J_r(\lambda)$ be the fewest primes needed
+to leave at most $a$ positions uncovered among $1,\ldots,r$. Independently
+let $M_r(\lambda)$ be the smallest product of their squares among all patterns
+achieving that goal. These minima exist because one can always assign a
+fresh prime to each position.
+
+\result{Theorem 5.}{With $u=(\rho-\lambda)_+$, unconditionally,
+\[
+\lim_{r\to\infty}\frac{\log(1/P_r(\lambda))}{r\log r}
+=\lim_{r\to\infty}\frac{J_r(\lambda)}r
+=\lim_{r\to\infty}\frac{\log M_r(\lambda)}{2r\log r}=u.
+\]}
+
+Taking $\lambda=0$ gives the rate of $D_r$. The order of limits matters.
+We take the density over odd inputs at fixed $r$, then let $r$ grow. Applying
+this rate directly at $r=\lfloor\log_2 X\rfloor$ without a uniform comparison
+would leave the size of the error uncontrolled.
+
+\sub{How many large primes must hit?}
+Suppose $u>0$. Independently selecting a uniform class for each of any
+finite set of primes leaves expected fraction $\prod(1-1/d_p)\ge\rho$.
+Hence $\sum_{p>2}1/d_p<\infty$. Fix $0<2\delta<u$ and choose a finite
+initial set with reciprocal-order tail below $\delta$. By periodicity every
+assignment there leaves at least $\rho r-O_\delta(1)$ positions. Each later
+prime hits at most $1+r/d_p$. The excess over one hit per prime hitting the
+window is thus at most $\delta r$. There are only $o(r)$ primes through $r$.
+
+At least $b=\lfloor(u-2\delta)r\rfloor$ distinct primes above $r$ must
+therefore hit for large $r$. This implies $J_r\ge b$ and $M_r\ge r^{2b}$.
+Each such prime hits the window with probability at most $r/p^2$. These
+events are independent and the probabilities sum to at most one. Counting
+subsets of size $b$ gives $P_r\le1/b!$. Stirling's formula and
+$\delta\downarrow0$ give the three lower estimates.
+
+\sub{Constructing a nearly optimal pattern}
+Fix a finite assignment leaving fraction at most $\rho+\delta$. It needs
+at most $(u+\delta)r+O_\delta(1)$ further positions hit. Assign distinct
+fresh primes through $Cr\log r$ by the prime number theorem. This gives both
+deterministic upper estimates. For $u=0$ the probability estimate follows
+from $P_r\ge1/M_r$. The remaining case gains a factorial by permuting
+the assignments, as detailed on the next page.
+
+\topic{09}{Consequences of a gap}{Permutations and early representations}
+Continue the proof of Theorem 5 with $u>0$. Among primes $p>r$ just $o(r)$
+have $d_p\le r$, since their number divided by $r$ is bounded by
+$\sum_{p>r}1/d_p=o(1)$. Let $h$ be the minimum number of additional positions
+needing a hit for the fixed assignment. Then
+$ur-O_\delta(1)\le h\le(u+\delta)r+O_\delta(1)$. Fix $h$ of these remaining
+positions and $h$ distinct primes in $(r,Cr\log r]$ with $d_p>r$, taking
+$C$ large enough. Each permutation of the primes imposes different residues
+on them. The disjoint events have total probability at least
+\[
+c_\delta h!\,(Cr\log r)^{-2h},
+\]
+including the fixed assignment. Stirling's formula and $\delta\downarrow0$
+give the remaining upper estimate for $\log(1/P_r)$.\qedmark
+
+In particular $D_r\le\exp(-c r\log r)$ eventually for some $c>0$ if and
+only if $\rho>0$. The Chinese remainder theorem gives an odd input in
+$(2^r,2^r+2M_r(0)]$ failing on the entire window. Consequently
+$\limsup\log a(r)/(r\log r)\le2\rho$. A lower bound on a forcing modulus
+does not bound the least input in its class from below.
+
+\sub{Two estimates conditional on $\rho>0$}
+For $0<\eta<\rho$, Theorems 3 and 5 give
+\[
+\#\{2<n\le X:n\text{ odd},\ R(n)<(\rho-\eta)\log_2 n\}
+ \ll_{\eta,\eps} X^{2/3+\eps}.
+\]
+Use $\lambda=\rho-\eta/2$ on each dyadic interval to allow for rounding.
+The model term is $\exp(-\Omega_\eta(r\log r))$, leaving just the sieve error.
+
+A smaller constant permits a sharper exponent. For every $\eps>0$ there
+exists $c_\eps>0$ such that, still under $\rho>0$,
+\[
+\#\{2<n\le X:n\text{ odd},\ R(n)<c_\eps\log_2 n\}
+ \ll_\eps X^{423/709+\eps}.
+\]
+This uses the external growing-tuple theorem \ptr{10}. For an integer
+$k\ge1$ let $M=709\cdot210k$. That result permits $O(\log X)$ shifts with
+$h^M\le X$ and a bounded test of a finite set of prime records, with
+absolute error $O_k(X^{423/709+43/M})$.
+
+Take $s=\lfloor(\log_2 X)/M\rfloor$ and use $2^1,\ldots,2^s$ on
+$[2^s+1,X]$. Test whether fewer than $c\log_2 X$ positions escape the odd
+primes through $\sqrt X$, with $0<c<\rho/M$. Even inputs only increase the
+bound. The omitted initial interval costs $O(X^{1/M})$. In the model, the
+finite family leaves at least as many successes as the full family, and
+$c\log_2 X<(\rho-\delta)s$ eventually for some $\delta>0$. Theorem 5 thus
+makes the probability smaller than any inverse power of $X$. Choose $k$ so
+that $43/M<\eps$. This deduction uses the cited theorem as an external input.
+
+\topic{10}{A finer rate}{The next two terms and the entropy cost}
+For a sharper expansion we need quantitative control of the reciprocal
+orders. In \jump{10}--\jump{13} use the additional hypothesis
+\[
+ T(t)=\sum_{d_p>t}\frac1{d_p}=o((\log t)^{-3}).\tag{T}
+\]
+For $0\le v\le1$ write $H(v)=-v\log v-(1-v)\log(1-v)$, with
+$0\log0=0$.
+
+\result{Theorem 6.}{Assume (T). For fixed $0\le\lambda<\rho$ and
+$m=(\rho-\lambda)r$, as $r\to\infty$,
+\[
+\begin{aligned}
+J_r(\lambda)&=m+o(r/\log r),\\
+\log M_r(\lambda)&=2m(\log m+\log\log m-1)+o(r),\\
+\log(1/P_r(\lambda))
+ &=m\big(\log m+2\log\log m-1-2\log(\pi/2)\big)\\
+ &\qquad-\rho r H(\lambda/\rho)+o(r).
+\end{aligned}
+\]
+If $\lambda\ge\rho$ then $J_r=o(r/\log r)$ and both logarithms are $o(r)$.}
+
+The coefficient $\pi/2$ also occurs for consecutive shifts in the method
+of Jiang \ptr{8}. Here small orders can cover a positive fraction in a
+correlated way. After those hits we must also count the choices of which
+positions will be allowed to escape. This gives the entropy term.
+
+\sub{What the hypothesis asks of the primes}
+Put $t_p=\ord_p(2)$. The kernel of reduction of units from $p^2$ to $p$ has
+order $p$, so $d_p=t_p$ or $p t_p$. The first case is exactly the Wieferich
+condition $2^{p-1}\equiv1\bmod p^2$, since $t_p\mid p-1$ and $p\nmid p-1$.
+
+It suffices for (T) that $\sum(\log d_p)^3/d_p<\infty$. The primes with
+$d_p=p t_p$ automatically satisfy this. On $Y\le p<2Y$ at each exact
+$t_p=t\le\sqrt Y$ their number is $O(t/\log Y)$ since their product
+divides $2^t-1$. For larger orders use $\pi(2Y)\ll Y/\log Y$. The sum
+of $1/(p t_p)$ is $O(1/(\sqrt Y\log Y))$ on the interval. Sum dyadically
+and use $d_p\le p^2$. In particular, finitely many Wieferich primes suffice
+for (T).
+
+Under this last assumption, absence of a finite cover also implies $\rho>0$
+as in \ptr{6}. Start with all primes through a fixed bound above the
+Wieferich primes. The initial minimum residual is positive. Each later
+prime $p$ introduces the factor $p$ in its order for the first time, so its
+class removes at most $1/p$ of the remaining mass. Through $Y$ the fraction
+left is $\gg1/\log Y$ by Mertens' theorem. All later classes together
+remove at most $O(1/(\sqrt Y\log Y))$. Choose $Y$ large.
+
+\topic{11}{An interval estimate}{Unions of many congruence classes}
+A direct estimate by a common period can lose more than the entire window.
+We instead encode the union by Boolean tests on independent bits over a
+period and compare their averages with those on a short interval.
+
+\result{Lemma 7.}{For each $A>0$ there is $c_A>0$ with the following
+property. If $z\ge2$ and $\log z\le c_A(\log r)^{1/3}$, every union $U$ of
+classes of moduli at most $z$ satisfies, for $r$ consecutive integers $I$,
+\[
+\left|\#(I\cap U)/r-\operatorname{dens}(U)\right|\ll_A z^{-A}.
+\]
+Here density is the fraction in a full period. Repeated moduli are allowed.}
+
+For each prime $p\le z$ let $Q_p=p^{e_p}$ be its largest power through $z$.
+An integer $x$ uniform modulo $\prod_{p\le z} Q_p$ gives independent uniform
+residues at these prime powers. Write their base-$p$ digits as $a_{p,j}$,
+least significant first. With independent auxiliary uniforms $V_p$ on
+$[0,1)$, independent of $x$, set
+\[
+u_p=\sum_{j=0}^{e_p-1}a_{p,j}p^{-j-1}+V_p/Q_p.
+\]
+These are independent uniforms on $[0,1)$. Each condition modulo $p^j$
+is membership in a single interval of length $p^{-j}$.
+
+Keep the first $B=\lceil(A+6)\log_2 z\rceil$ bits of each $u_p$. Their
+period law $\nu$ is uniform on $N=B\pi(z)$ bits. Round each interval test
+to the mesh $2^{-B}$ inwards and outwards. The difference has probability
+at most $2^{1-B}$. There are at most $z^2$ distinct classes with at most
+$\log_2 z$ tests each. The resulting Boolean bounds $F_-\le\ind_U\le F_+$
+satisfy $\EE_\nu(F_+-F_-)\ll z^{-A}$. A grid interval is a disjoint union of
+at most $2B+1$ dyadic intervals, using at most two maximal intervals of each
+size. Each fixes a bit prefix. Distributing intersections over unions gives
+at most $(2B+1)^{\omega(d)}$ conjunctions per modulus-$d$ class.
+Since $(\omega(d)+1)!\le d$, this is $z^{O_A(1)}$. Thus both bounds are
+disjunctive normal forms of polynomial size in $z$.
+
+\sub{An exact correction to limited independence}
+Now draw $x$ uniformly on $I$ to obtain bit law $\mu$. Any $k$ bits use at
+most $k$ primes. Counting modulo the product of the corresponding $Q_p$
+gives total absolute discrepancy at most $z^k/r$ on their residues.
+Randomization cannot increase it. For $1\le|S|\le k$ put
+$\chi_S(b)=(-1)^{\sum_{i\in S}b_i}$ and $a_S=\EE_\mu\chi_S$. Then
+$\delta=\sum_S|a_S|\le(N+1)^k z^k/r$. If $f=d\mu/d\nu$,
+\[
+ f'=\big(f+\delta-\sum_S a_S\chi_S\big)/(1+\delta)
+\]
+is a nonnegative probability density at total variation distance at most
+$\delta$ from $\mu$. By orthogonality every nonconstant Walsh coefficient
+through degree $k$ vanishes, giving exactly uniform marginals on $k$ bits.
+
+\topic{12}{From periods to windows}{Small orders and the cost of a modulus}
+To finish Lemma 7, the theorem of Bazzi \ptr{12} bounds the bias of an
+$m$-term disjunctive normal form under exact $k$-wise independence by
+$m^{O(1)}\exp(-\Omega(\sqrt k))$. Take $k=\lceil C_A(\log z)^2\rceil$
+with $C_A$ large enough for bias at most $z^{-A}$. The correction costs
+$\delta\le\exp(O_A((\log z)^3))/r\le z^{-A}$ if $c_A$ is sufficiently
+small. Compare the two Boolean bounds under both laws. Bounded $z$ is
+absorbed in the implicit constant.\qedmark
+
+\sub{A small-order family with negligible cost}
+Return to Theorem 6 and put $z=\exp(c(\log r)^{1/3})$ with $c>0$
+small as in Lemma 7 for $A=1$. Select all primes with $d_p\le z$. Their
+product of squares has logarithm at most
+\[
+\sum_{j\le z}\log(2^j-1)=O(z^2)=r^{o(1)},
+\]
+since the product for each exact order $j$ divides $2^j-1$. This also bounds
+the number selected. If $\rho(z)$ is the minimum residual in a period for
+these primes, then
+\[
+\rho\le\rho(z)\le\rho+T(z),\qquad T(z)=o(1/\log r).
+\]
+Indeed every further finite family removes at most the sum of its widths.
+In the window, uniformly over the selected residues, the number $L$ remaining
+is at least $\rho r-O(r/z)$ by Lemma 7. For a pattern minimizing the period
+residual, and likewise for a pattern minimizing the window residual,
+\[
+L=\rho r+o(r/\log r).
+\]
+
+The total number of hits beyond one per prime hitting the window among the
+remaining primes is at most $rT(z)=o(r/\log r)$. Therefore to leave
+$a=\lfloor\lambda r\rfloor$ positions or fewer, at least $L-a-rT(z)$ further
+primes are needed. Conversely assign any necessary extra hits individually
+after selecting a minimizing pattern. This proves both assertions about $J_r$.
+
+\sub{The cost of a forcing progression}
+For $h\to\infty$ the product of the first $h$ odd prime squares has logarithm
+$2h(\log h+\log\log h-1)+o(h)$. Sum
+$\log p_j=\log j+\log\log j+o(1)$ for the $j$th prime. The lower estimate
+for $M_r$ uses the necessary number of distinct primes. For the upper estimate
+skip the selected primes at extra logarithmic cost $O(z^2\log r)=o(r)$
+and prescribe the pattern on them at cost $O(z^2)$. Changing $h\asymp r$ by
+$o(r/\log r)$ costs $o(r)$. For $\lambda\ge\rho$ all logarithmic costs are
+$o(r)$ and $P_r\ge1/M_r$ suffices. We next treat $\lambda<\rho$.
+
+\topic{13}{The probability expansion}{Counting disjoint choices of hits}
+Put $u=\rho-\lambda>0$ and $m=ur$. For primes $\mathcal P$ write
+$E_h(\mathcal P)=h!\,e_h((p^{-2})_{p\in\mathcal P})$. For $h\sim ur$,
+with either all odd primes or $\mathcal P_r=\{p>r:d_p>r\}$,
+\[
+-\log E_h(\mathcal P)=h(\log h+2\log\log h-1-2\log(\pi/2))+o(r).
+\tag{2}
+\]
+
+\tagline{The moving cutoff.}For $s\asymp r\log r$ the prime number theorem gives
+\[
+\sum_p \frac{s^2}{s^2+p^2}\sim\frac{\pi s}{2\log s},
+\qquad
+\sum_p\log(1+s^2/p^2)\sim\frac{\pi s}{\log s}.
+\]
+Scale $p$ by $s$. The integrals on the positive half-line of $(1+x^2)^{-1}$
+and $\log(1+x^{-2})$ are $\pi/2$ and $\pi$. Below $\sqrt s$ the cost is
+$O(\sqrt s\log s)$. On the rest the prime count on dyadic intervals gives
+summable tail bounds after normalization. Removing $p\le r$ costs $o(r)$ in
+both sums. In the second sum use $O(\log r)$ per prime up to $r/\log^2 r$
+and $O(\log\log r)$ for the rest. Of the other exclusions, $O(\sqrt r)$ have
+$d_p\le\sqrt r$ by summability and at most $rT(\sqrt r)=o(r/\log^3 r)$
+have $\sqrt r<d_p\le r$. Their costs are also $o(r)$.
+
+Choose $s$ so the first sum over the retained primes equals $h$, possible by
+continuity and monotonicity. Comparing at fixed multiples of $r\log r$ gives
+$s\sim(2/\pi)h\log h$. Jiang's coefficient estimate \ptr{8}, Lemma 2.4,
+with parameter $s^2$ yields
+\[
+\log E_h=\log(h!)-2h\log s+\sum_{p\in\mathcal P}\log(1+s^2/p^2)+O(\log h).
+\]
+Equivalently, independent Bernoulli variables with probabilities
+$s^2/(s^2+p^2)$ have mean sum $h$ and probability $\gg1/\sqrt h$ of sum
+exactly $h$. Stirling's formula gives (2). We can replace $h$ by $m$ at
+cost $o(r)$ if $h=m+o(r/\log r)$.
+
+\tagline{Upper probability.}Condition on the selected residues in \jump{12}.
+At least $h=L-a-\lceil rT(z)\rceil$ positions admit distinct hitting primes,
+by keeping one position per assigned prime. Sum over injections for each
+$h$-set to get an upper bound $\binom Lh E_h(\{p:d_p>z\})$. When $L$ increases
+by one, so does $h$. The ratio is
+$(L+1)e_{h+1}/e_h\le\frac{L+1}{h+1}\sum_{d_p>z}p^{-2}=o(1)$ since
+$h\ge ur/2$. Take the least $L$ and then enlarge to all odd primes.
+
+\tagline{Lower probability.}Prescribe a minimizing pattern at cost
+$\exp(-O(z^2))$. Now put $h=L-a$. Inject any $h$ of the $L$ positions into
+$\mathcal P_r$. Make the assigned primes hit and all others of $\mathcal P_r$
+miss all $L$. The latter condition costs a factor at least
+$1-L\sum_{p>r}p^{-2}=1-O(1/\log r)$. These events are disjoint since each
+prime hits at most once. This gives the corresponding lower bound with
+$\binom Lh E_h(\mathcal P_r)$. In both estimates
+$\log\binom Lh=\rho r H(\lambda/\rho)+o(r)$, including $\lambda=0$.
+Substitute (2) to prove Theorem 6.\qedmark
+
+\topic{14}{Fluctuations}{Centering at a random level}
+The random variable $Z$ in \jump{07} has nonzero variance. Centering the
+success count at its overall mean leaves a component of order $r$. We can
+remove that component exactly. All the results on this page and the next
+two pages are independent of (T) and of any covering conjecture.
+
+For an odd squarefree integer $d$ put
+\[
+L_d=\lcm_{p\mid d}d_p,\qquad
+w_d=\prod_{p\mid d}(p^2-2)^{-1},\qquad
+C=\prod_{p>2}(1-2/p^2).
+\]
+Use $L_1=w_1=1$. We have $Cw_d\le d^{-2}$ by cancellation of the factors
+for $p\mid d$. Braces denote fractional part.
+
+\result{Theorem 8.}{The second moment and the mean squared error are
+\[
+\begin{aligned}
+\EE Z^2&=C\sum_d w_d/L_d,\\
+\EE(S_r-rZ)^2&=C\sum_d w_d L_d\{r/L_d\}(1-\{r/L_d\}).
+\end{aligned}
+\tag{3}
+\]
+For every $\eps>0$ the latter sum is $O_\eps(\sqrt r\,(\log(2r))^{-1+\eps})$.}
+
+\sub{A vanishing cross term}
+Multiplying all input residues by 2 preserves probability, shifts the tests
+by one exponent and leaves every finite period fraction unchanged. Thus
+$\EE[I_k g(Z)]$ is independent of $k$ for every bounded measurable $g$.
+Averaging over $k$ and using mean convergence in \jump{07} gives
+\[
+\EE[(S_r/r-Z)g(Z)]=0. \tag{4}
+\]
+In particular $\EE[S_r Z]=r\,\EE Z^2$.
+
+\sub{Pair correlations}
+A pair at distance $h$ forbids one residue at $p$ if $d_p\mid h$ and two
+otherwise. Expanding an absolutely convergent product gives
+\[
+\EE[I_k I_{k+h}]
+=\prod_{p>2}\left(1-\frac{2}{p^2}+\frac{\ind_{d_p\mid h}}{p^2}\right)
+=C\sum_{L_d\mid h} w_d .
+\]
+This includes $h=0$. The number of ordered pairs in $[1,r]$ congruent
+modulo $L$ is $r^2/L+L\{r/L\}(1-\{r/L\})$. Indeed for $r=qL+b$ the
+$L$ classes have sizes $q+1$ with multiplicity $b$ and $q$ with multiplicity
+$L-b$. Sum the correlation identity and divide by $r^2$. The normalized
+pair counts are bounded by one. Dominated convergence and boundedness of
+$S_r/r$ identify the limit as the first expression in (3). Subtract its
+contribution using (4) to obtain the second.
+
+\topic{15}{Bounding the error}{How shared factors save a logarithm}
+The term of the second sum in (3), including $C$, is at most
+$d^{-2}\min(L_d,r)$. Using just $L_d\le d^2$ gives $O(\sqrt r)$ by splitting
+at $\sqrt r$. To save a logarithm we use factors shared by many orders.
+For the different fluctuation problem with consecutive shifts see \ptr{13}.
+
+\sub{Removing common factors}
+Fix a primorial $M$ including 2. Since $d_p\mid p(p-1)$,
+\[
+ L_d\mid M\prod_{p\mid d}\frac{p(p-1)}{\gcd(M,p-1)},
+ \qquad L_d\le Md^2 f(d),\qquad
+ f(d)=\prod_{p\mid d}\gcd(M,p-1)^{-1}.
+\]
+The displayed multiple contains each $p(p-1)$ as a divisor separately.
+For $\beta\in\{1/2,1\}$ let $g(d)=f(d)^\beta$ on odd squarefree integers,
+and zero elsewhere. We claim
+\[
+\sum_{d\le Y}g(d)\ll_M
+Y(\log(2Y))^{\alpha_\beta-1},\qquad
+\alpha_\beta=\prod_{q\mid M}\left(1-\frac{1-q^{-\beta}}{q-1}\right).
+\tag{5}
+\]
+
+To prove this, bound the contribution up to $\sqrt Y$ trivially. On the rest
+use $\log d\ge\tfrac12\log Y$ and the factorization of squarefree $d$ to get
+\[
+\begin{aligned}
+\sum_{d\le Y}g(d)\log d
+ &\le\sum_{a\le Y}g(a)\sum_{p\le Y/a}\log p\\
+ &\ll Y\sum_{a\le Y}g(a)/a
+ \le Y\prod_{p\le Y}(1+g(p)/p).
+\end{aligned}
+\]
+For primes outside $M$, $g(p)$ depends only on the reduced residue of $p$
+modulo $M$. Its average over those residues is $\alpha_\beta$. Indeed at
+each $q\mid M$ the class 1 has probability $1/(q-1)$ and introduces the
+factor $q^{-\beta}$. The Chinese remainder theorem gives independence.
+Mertens' theorem in progressions \ptr{14} bounds the product by
+$O_M((\log(2Y))^{\alpha_\beta})$, proving (5).
+
+\sub{Three ranges}
+Choose $M$ large enough that both means are below $\eps/2$. This is possible
+by divergence of the prime reciprocal sum. For $d\le\sqrt r$ use $Mf(d)$.
+Between $\sqrt r$ and $\sqrt r\log(2r)$ take the geometric mean of the two
+bounds, giving $\sqrt{Mr}\,f(d)^{1/2}/d$. On each dyadic range $[Y,2Y)$
+inside this interval, (5) bounds the sum by
+$O_M(\sqrt r\,(\log(2r))^{-1+\eps/2})$. There are $O(1+\log\log(2r))$
+ranges, a factor absorbed by the remaining $(\log(2r))^{\eps/2}$.
+Beyond them, sum $r/d^2$. This proves Theorem 8.\qedmark
+
+\topic{16}{Test functions}{Smooth averages and all inverse moments}
+For a twice continuously differentiable $f$ on $[0,1]$, Taylor's theorem and
+(4) applied to $f'$ give
+\[
+\left|\EE f(S_r/r)-\EE f(Z)\right|
+\le \frac{\|f''\|_\infty}{2r^2}\EE(S_r-rZ)^2
+\ll_\eps\frac{\|f''\|_\infty}{r^{3/2}(\log(2r))^{1-\eps}} .
+\]
+For a Lipschitz function, Cauchy--Schwarz gives the analogous estimate with
+the Lipschitz constant times $(\EE(S_r-rZ)^2)^{1/2}/r$.
+Both conclusions allow the limiting law to have an atom at zero.
+
+\sub{An unbounded test}
+Fix $s>0$. Set $g_s(0)=0$ and $g_s(x)=x^{-s}$ for $x>0$. The value at
+zero omits the contribution of an empty window. This convention also applies
+at a permanent obstruction.
+
+\result{Corollary 9.}{All the expectations below are finite, and
+\[
+\begin{aligned}
+\EE g_s(S_r/r)&=\EE g_s(Z)+O_{s,\eps}(r^{-3/2+\eps}),\\
+\frac2X\sum_{\substack{2<n\le X\\n\ {\rm odd}}}
+ g_s\big(R(n)/r(n)\big)
+ &=\EE g_s(Z)+O_{s,\eps}((\log X)^{-3/2+\eps}).
+\end{aligned}
+\]}
+
+Fix a smooth function $\psi$ on the real line, between zero and one,
+vanishing up to 1 and equal to 1 from 2 onwards. Replace $g_s(x)$ by
+$g_s(x)\psi(x/t)$. The second derivative is bounded by $O_s(t^{-s-2})$.
+For both $V=S_r/r$ and $V=Z$, (1) and \jump{07} give for any $A>0$
+\[
+\EE[g_s(V)\ind_{\{0<V<2t\}}]
+ \le\sum_{\ell\ge0}(2^{-\ell}t)^{-s}
+  \PP(0<V<2^{1-\ell}t)
+ \ll_{A,s}t^A .
+\]
+Use (1) with exponent $A+s$. These bounds imply finiteness, and the last
+display controls both cutoff errors. Choose $t=r^{-\delta}$ with
+$0<\delta<\eps/(s+2)$ and take $A$ large. The smooth estimate now proves
+the first formula.
+
+On the interval $2^r<n<2^{r+1}$ the largest possible value is $r^s$. Apply
+Theorem 3, paying that factor on its error. It is negligible after averaging
+over dyadic intervals. The inputs below $\sqrt X$ contribute at most
+$O_s(X^{-1/2}(\log X)^s)$ to the normalized sum, and on the remaining
+range $r\asymp\log X$. This proves the second formula.\qedmark
+
+Replacing $r(n)$ by $\log_2 n$ in the denominator preserves the limit but can
+cost $O_s(1/\log X)$, since the ratio of denominators on the interval belongs
+to $[1,1+1/r)$. This rounding error is larger than the preceding bound.
+
+\topic{17}{The prime input}{A supply of primes with lifted order}
+Call an odd prime non-Wieferich when $2^{p-1}\not\equiv1\bmod p^2$, so
+$d_p=p\,\ord_p(2)$. For the lower variance estimate and the distribution
+function bound we use a positive lower proportion of such primes. We give the
+deduction to make the dependence on recent work explicit.
+
+\result{Prime input.}{Using the determinant lemmas of Bachmann \ptr{15},
+for every large $x$ the interval $(9x/40,x]$ contains at least
+$(1/80-o(1))x/\log x$ non-Wieferich primes.}
+
+Martinez's project \ptr{16} reports a stronger cumulative proportion. Its
+introduction points out the numerical margin in the determinant argument.
+The following uses only Lemmas 2--4 and the argument of Section 4 of
+Bachmann's preprint. The positive-proportion observation is prior work.
+
+If every prime $q\equiv1\bmod24$ in $(9x/10,x]$ is non-Wieferich, the
+prime number theorem in progressions gives the bound since $\varphi(24)=8$.
+Otherwise take a Wieferich prime $q=24m+1$ there. Bachmann's integral matrix
+$A_m$ has nonzero determinant with $\log|\det A_m|\le(13+o(1))m^2$. For
+each Wieferich prime $6m<p<24m$ the rank argument there gives
+\[
+ v_p(\det A_m)\ge(24m-p)/12-1.
+\]
+These estimates require only the chosen $q$ and the particular $p$ to be
+Wieferich. Partial summation using the prime number theorem gives
+\[
+\sum_{6m<p<24m}\frac{24m-p}{12}\log p
+=\left(\frac{27}{2}+o(1)\right)m^2.
+\]
+The subtracted ones cost $O(m)$ in logarithmic weight. Thus the
+non-Wieferich primes carry at least $(1/2-o(1))m^2$ of the displayed sum.
+Each contributes at most $(3m/2)\log x$. Their number is therefore at least
+$(1/3-o(1))m/\log x\ge(1/80-o(1))x/\log x$. Every prime counted is
+greater than $q/4$ and at most $x$.\qedmark
+
+\sub{A lower estimate for (3)}
+Write $F_0=40/9$. In $[Y,F_0Y]$ at most $O(c^2Y/\log Y)$ primes have
+order modulo $p$ at most $c\sqrt Y$, since their product divides
+$\prod_{j\le c\sqrt Y}(2^j-1)$. Choose $c>0$ small. There remain
+$\gg Y/\log Y$ non-Wieferich primes with $d_p>cY^{3/2}$. Taking
+$Y=(2r/c)^{2/3}$, each singleton $d=p$ contributes at least $Cr/(2p^2)$
+to (3). Hence $\EE(S_r-rZ)^2\gg r^{1/3}/\log(2r)$.
+
+If a positive lower proportion had $d_p=p(p-1)$, a sufficiently large fixed
+interval ratio and $Y=2\sqrt r$ would give $\gg\sqrt r/\log(2r)$ instead.
+We do not assume this stronger statement in what follows.
+
+\topic{18}{The positive density}{How smooth is the limiting distribution?}
+The law of $Z$, including uniform convergence and the absence of positive
+atoms using a non-Wieferich input, is studied in Leibrand's repository
+\ptr{17}. A stronger regularity statement gives an error estimate.
+
+\result{Theorem 10.}{With the prime input of \jump{17}, the law of $Z$ is
+\[
+D_\infty\delta_0+f(z)\,dz,\qquad
+ f\in C_c^\infty(\mathbb R),\qquad \operatorname{supp}f\subset[0,1].
+\]
+For the empirical distribution function $F_X$ of $R(n)/r(n)$ over odd
+$2<n\le X$ and the distribution function $F$ of $Z$,
+\[
+ \sup_z|F_X(z)-F(z)|\ll_\eps(\log X)^{-3/4+\eps}. \tag{6}
+\]
+The rate also holds with denominator $\log_2 n$.}
+
+The density of the positive part extends smoothly by zero. We allow a
+separate atom at the origin. We know neither its presence nor its absence.
+
+\sub{A uniform estimate with prescribed successes}
+Sample an exponent uniformly modulo each factorial by taking a uniform
+lift at every step. Write $\mu$ for this compatible probability measure.
+At each odd prime $p$ independently mark a uniform class $A_p$ of exponents
+modulo $d_p$ with probability $a_p=d_p/p^2$. Otherwise $A_p$ is empty.
+Each exponent is hit by $p$ with probability $1/p^2$. By continuity from
+above $Z$ is the measure of exponents escaping all marked classes.
+
+Let $W$ be a product of $m$ success indicators $I_j$ at arbitrary positions,
+allowing the empty product. For every $B>0$ we will prove
+\[
+\left|\EE[W\,\ind_{\{Z>0\}}e^{itZ}]\right|
+   \ll_{B,m}(1+|t|)^{-B} \tag{7}
+\]
+uniformly in these positions. Fourier inversion with $m=0$ gives $f$,
+with derivatives of every order by differentiation under the integral.
+With $m=2$ the same estimate lets us control the mean squared error within
+a small interval of limiting fractions. This will give (6).
+
+\sub{Why use two groups of primes?}
+If $d_p=p(p-1)$, activity is almost certain. We need variation even when
+every prime in a large group is active. A smaller group will first create
+unequal surviving fractions across classes of one auxiliary modulus. A
+prime in the large group can then remove different amounts depending on
+which of these classes its mark falls in. We will control the error from
+overlaps when using those removals as independent random variables.
+
+\topic{18A}{A common divisor}{Finding compatible primes at two scales}
+For some fixed $0<\gamma<1/8$ and every large $L$, there are
+$\gg L/\log L$ non-Wieferich primes in $[L,F_0L]$ with
+\[
+d_p=p\,\ord_p(2)\ge L^{3/2+2\gamma},\qquad F_0=40/9 .
+\]
+To see this, first use \jump{17}. Primes of order modulo $p$ at most
+$y=L^{1/2-\gamma}$ divide $\prod_{j\le y}(2^j-1)$ and hence number
+$O(y^2/\log L)$ in our interval. For any further prime of order at most
+$z=L^{1/2+2\gamma}$, the integer $p-1$ has a divisor in $(y,z]$.
+Apply Ford's Theorems 1(v) and 6 \ptr{18} with $x=F_0 L$ and shift $-1$.
+For $w=\log(z/y)/\log y=3\gamma/(1/2-\gamma)$ the count is
+\[
+\ll \frac{L}{\log L}\,w^\delta(\log(2/w))^{-3/2},
+\qquad\delta=1-\frac{1+\log\log 2}{\log 2}>0 .
+\]
+Indeed $y\le\sqrt x$ and $2y\le z\le y^2$ for large $L$. Choose $\gamma$
+sufficiently small and fix it. By subdivision into a fixed number of
+intervals we may also require that all selected primes have ratio less
+than two. Write $\eta>0$ for a lower bound on the selected fraction of
+all primes in $[L,F_0 L]$.
+
+\result{Selection lemma.}{Given $H$, choose a finite set of odd primes
+$\mathcal L$ above $H$. It can be chosen so that for any two sufficiently
+large scales, the same $\ell\in\mathcal L$ divides $d_p$ for
+$\gg_H L/\log L$ selected primes at each scale.}
+
+For fixed $\ell$, if $p\equiv1\bmod\ell$ but $\ell\nmid d_p$, then
+$2^{(p-1)/\ell}\equiv1\bmod p$. Such primes split completely in
+$\mathbb Q(\zeta_\ell,2^{1/\ell})$ up to finitely many exceptions.
+The degree is $\ell(\ell-1)$ since the two subfields have coprime degrees
+by Eisenstein and the cyclotomic degree formula. Complete splitting has
+relative density $1/(\ell(\ell-1))$ by the prime ideal theorem \ptr{18},
+also in fixed-ratio intervals.
+
+Take $\mathcal L$ with $\sum 1/(\ell(\ell-1))<\eta/4$ and
+$\sum 1/(\ell-1)>2\log(4/\eta)$, possible by convergence and divergence.
+For each subset $J$ with at least half the latter sum, the proportion
+avoiding all divisibilities $\ell\mid d_p$ for $\ell\in J$ is at most
+\[
+\prod_{\ell\in J}\left(1-\frac1{\ell-1}\right)
+ +\sum_{\ell\in J}\frac1{\ell(\ell-1)}+o(1)<\eta/2+o(1)
+\]
+by the prime number theorem in progressions and the splitting estimate.
+All moduli are fixed. Thus at either scale the $\ell$ for which fewer
+than a fraction $\eta/(4|\mathcal L|)$ of all primes are both selected
+and have $\ell\mid d_p$ carry less than half the sum. Otherwise the selected fraction would be at most $\eta/2+\eta/4+o(1)$. The two exceptional
+sets together miss some $\ell$.\qedmark
+
+\topic{19}{Variation across classes}{The smaller primes create an imbalance}
+By complex conjugation we can take $t$ large and positive. Write
+\[
+ t=Y^{3/2+\gamma},\qquad c=\gamma/4,\quad b=c/100,\quad X_0=Y^{c/4}.
+\]
+Fix $H$ so large that $(H-2)c/50>2B+1$. Apply the selection lemma with
+scales $Y,X_0$. Call the resulting sets of primes $P,Q$, respectively.
+The common divisor $\ell$ ranges over a fixed finite set depending on $B$.
+
+Let $U$ be the set of exponents escaping all primes outside $P$, including
+the tests in $Q$. Set
+\[
+u=\mu(U),\quad
+u_i=\ell\mu(U\cap\{k\equiv i\bmod\ell\}),\qquad 0\le i<\ell .
+\]
+We claim that
+\[
+\PP\!\left(u\ge Y^{-b},\ \max_{i,j}|u_i-u_j|\le Y^{-c}\right)
+ \ll_B Y^{-2B}. \tag{8}
+\]
+The event requires $u_i\ge u-Y^{-c}\ge Y^{-b}/2$ for every $i$ since
+the average of the $u_i$ is $u$.
+
+\sub{Leaving fair coins unexposed}
+Partition $Q$ as evenly as possible into $\ell-1$ groups indexed by
+$1\le i<\ell$. In group $i$ expose for each $q$ whether it is active
+with label reducing to either 0 or $i$. These independent events have
+probabilities $2a_q/\ell\gg X_0^{-1/2}$. The expected count in each
+group is $\gg X_0^{1/2}/\log X_0$. By a Chernoff bound, except with
+probability smaller than every inverse power of $Y$, every group contains
+at least $s=\lfloor X_0^{1/4}\rfloor$ qualifying primes.
+
+Retain the first $s$ in a fixed order per group. Expose every test outside
+$P$ except those at retained primes. Each retained prime in group $i$
+can now be sampled by independently choosing two uniform labels, one
+reducing to $i$ and the other to 0, then tossing a fair coin between them.
+Choices at different primes are independent.
+
+Let $V$ survive the fully exposed tests and define $v_i$ as for $u_i$.
+The event in (8) requires $v_i\ge Y^{-b}/2$ for every $i$ since
+$U\subset V$. Assume these inequalities. For the proposed class $A_q^i$
+reducing to $i$, conditional on the exposure so far,
+\[
+0\le d_q\mu(V\cap A_q^i)\le1,\qquad
+\EE[d_q\mu(V\cap A_q^i)]=v_i .
+\]
+Indeed there are $d_q/\ell$ possible labels. Call a coin good if this
+quantity is at least $Y^{-b}/4$. Its probability of being good is at least
+$Y^{-b}/4$. Another Chernoff bound gives $\gg sY^{-b}$ good coins in
+every group except with probability $O_B(Y^{-2B})$, since
+$sY^{-b}\asymp Y^{c/16-b}$.
+
+\topic{19A}{Independent choices}{How much does a single class change?}
+Expose the proposed labels and leave only their coins hidden among the
+retained primes. If $q,q'$ are two such primes, then $q'\nmid d_q$.
+Indeed $d_q\mid q(q-1)$ and their ratio is less than two, so $q'\mid q-1$
+would force $q'=q-1$, impossible for two odd primes. Since $q'\mid d_{q'}$,
+the intersection of any two proposed classes at these primes has measure
+at most $1/(d_q q')$.
+
+Thus every proposed class at $q$ loses at most a fraction
+$\ell s/X_0=o(Y^{-b})$ to all other retained primes for any outcome of
+their coins. Switching a good coin in group $i$ from 0 to $i$ decreases
+$u_i$ by at least
+\[
+ \frac{\ell Y^{-b}}{8d_q}\gg Y^{-b}X_0^{-2}>2Y^{-c}
+\]
+for large $Y$. Here $d_q\le F_0^2 X_0^2$ and $b+c/2<c$. This lower
+bound is uniform over the choices at the other primes.
+
+\sub{A chain meets the interval at most once}
+Fix the coins at all the labels in a group except the $k$ good ones.
+Represent a choice as the subset of good coins pointing to $i$.
+Outcomes that put $u_i$ in an interval of length $2Y^{-c}$ form an
+antichain by the preceding bound. For Sperner's bound, add the $k$ elements in uniformly random order. This maximal chain meets the antichain at most once. Each subset of
+size $a$ is visited with probability $1/\binom{k}{a}$. Thus the size
+of the antichain is at most $\binom{k}{\lfloor k/2\rfloor}$. It follows
+that for any such interval the conditional probability is
+\[
+ O(k^{-1/2})\ll(sY^{-b})^{-1/2}\ll Y^{-c/50}.
+\]
+
+For $i\ne0$ each $u_i$ depends only on coins from its own group. Expose
+group 1, then apply the bound independently to groups $2,\ldots,\ell-1$
+with the interval centered on $u_1$. By the choice of $H$ this gives
+$O_B(Y^{-2B})$. Adding the two exceptional probabilities proves (8).
+We never need independence from $u_0$.\qedmark
+
+\sub{Discarding a small background}
+Now condition on all primes outside $P$. If $u=0$ then $Z=0$. The
+uniformity in \jump{04} and \jump{07} gives
+$\PP(0<u\le v)\ll_D v^D$ for every $D>0$ by taking the weak limit on
+$(0,2v)$. Hence at cost $O_B(Y^{-2B})$ in (7) we may assume
+\[
+ u\ge Y^{-b},\qquad \max_{i,j}|u_i-u_j|>Y^{-c}.
+\]
+Indeed use $D>2B/b$ and (8). The remaining primes remove at most
+$\sum_{p\in P}1/d_p\ll Y^{-1/2-2\gamma}$. Thus $Z>0$ for every outcome.
+
+\topic{20}{Cancellation}{The larger primes and their overlaps}
+Keep the outside configuration fixed. Put $L_p=\mu(U\cap A_p)$ for
+$p\in P$. These variables are independent and $0\le tL_p\le Y^{-\gamma}$.
+Conditional on activity and reduction to $i$ the mean deletion is
+$u_i/d_p$, with $i$ uniform given activity. The conditional variance
+formula therefore gives
+\[
+\Var(L_p)\ge\frac{a_p}{d_p^2}\Var_{0\le i<\ell}(u_i)
+ \gg_B Y^{-4-2c},
+\]
+since $a_p/d_p^2=1/(p^2d_p)\ge p^{-4}$. The variance over the classes
+is at least the square of their range divided by $\ell^2$.
+
+\sub{The linear part of the phase}
+Write $W_p$ for the indicator that $p$ misses the $m$ prescribed positions.
+Then $W$ is a fixed factor in $\{0,1\}$ times $\prod_{p\in P}W_p$. For
+an independent copy $L_p'$,
+\[
+1-|\EE e^{-itL_p}|^2
+=\EE[1-\cos(t(L_p-L_p'))]\gg t^2\Var(L_p).
+\]
+Inserting $W_p$ changes the expectation of the exponential by at most
+$m/p^2$. Since $|P|\gg Y/\log Y$, for any $J\subset P$ of bounded size
+and some $c_1>0$, multiplication using $1+x\le e^x$ gives
+\[
+\prod_{p\in P\setminus J}|\EE[W_p e^{-itL_p}]|
+\le\exp\!\left(-c_1Y^{2\gamma-2c}/\log Y+O(m/Y)\right).
+\]
+This beats every power of $Y$ even after fixing any bounded number of
+the labels. We next show why this cancellation survives the nonlinear
+overlap terms.
+
+\sub{The correction to independent deletions}
+For $j\ge2$ let $M_j$ be the sum over $j$-element subsets of $P$ of
+the measure of $U$ intersected with their marked classes. A nonempty
+intersection is contained in a class of period divisible by the $j$ distinct
+primes, so its measure is at most $Y^{-j}$. Thus $M_j\ll_j1$. A fixed
+exponent is hit independently by each prime with probability $1/p^2$, so
+$\EE M_j\ll_j Y^{-j}$. The inclusion-exclusion bounds give
+\[
+\begin{aligned}
+Z&=u-\sum_{p\in P}L_p+R, &0&\le R\le M_2,\\
+R_K&=\sum_{j=2}^K(-1)^j M_j, & |R-R_K|&\le M_{K+1}.
+\end{aligned}
+\]
+A first-moment bound alone would leave an error of order $tY^{-2}$.
+We use arbitrarily high moments and a finite Taylor expansion.
+
+\topic{20A}{High moments}{Controlling the nonlinear terms}
+For every fixed positive integer $k$ we claim
+\[
+\EE M_2^k\ll_k Y^{-2k}. \tag{9}
+\]
+Bound the pair intersections by dropping $U$. An ordered list of $k$
+pairs forms a multigraph without loops. In a connected component with
+$v$ vertices and $e$ edges, keep a spanning tree. Bound each of the other
+$e-v+1$ factors by $Y^{-2}$. Integrate out a leaf prime $p$ of the tree
+with neighbor $q$. The conditional mean of its factor is
+$p^{-2}\mu(A_q)\le Y^{-3}$. Do this $v-2$ times. The last edge has mean
+$p^{-2}q^{-2}\le Y^{-4}$ after averaging both endpoints. Allowing
+$O_k(Y^v)$ ways to label the component gives
+\[
+O_k\!\left(Y^{v-2(e-v+1)-3(v-2)-4}\right)=O_k(Y^{-2e}).
+\]
+Disjoint components use independent labels. There are boundedly many
+graph types, proving (9).
+
+Taylor expand $e^{itR}$ through degree $k-1$. By (9) the expected absolute
+remainder is $O_k(Y^{-k(1/2-\gamma)})$. Choose $k$ large enough for
+this to be $O_B(Y^{-2B})$. Replace $R$ by $R_K$ in the polynomial.
+Both arguments are bounded in terms of $K$, so the cost in expectation
+is $O_{k,K}(t^{k-1}Y^{-K-1})$. Take $K$ sufficiently large after $k$.
+
+Each monomial depends on at most $K(k-1)$ marked classes. There are
+polynomially many terms in $Y$ with polynomially bounded coefficients.
+Condition on the labels of the monomial and apply \jump{20} to the other
+factors of $W e^{it(u-\sum L_p)}$. Their product of means beats every
+power of $Y$. Removing the conditioning proves (7) since $t^B\le Y^{2B}$.
+
+\sub{Localizing the squared error}
+Write $V_r=S_r/r$. The measure
+$\nu_r(E)=\EE[(V_r-Z)^2\ind_{\{Z\in E,\ Z>0\}}]$ has mass
+$O(r^{-3/2})$ by (3). Its transform is $O_B((1+|t|)^{-B})$ uniformly
+in $r$. Replace $Z$ only inside the square by $V_N$, apply (7) to each
+product of two indicators with sum of absolute coefficients at most four,
+then let $N$ tend to infinity in mean. Fourier inversion split at
+$r^\eps$ gives a density $O_\eps(r^{-3/2+\eps})$ by taking $B$ large.
+
+When $Z=0$ we have $V_r=0$ almost surely by \jump{07}. The part with
+$0<Z$ and $|Z-z|\le h$ costs $O(h)$ by boundedness of $f$. Any remaining
+discrepancy requires $|V_r-Z|\ge|Z-z|$. Its probability is at most
+$\int_{|x-z|>h}|x-z|^{-2}d\nu_r(x)\ll_\eps h^{-1}r^{-3/2+\eps}$.
+Take $h=r^{-3/4}$. This gives a uniform error $O_\eps(r^{-3/4+\eps})$.
+Apply Theorem 3 to distribution indicators on the dyadic intervals above
+$\sqrt X$, where $r\asymp\log X$. The unnormalized comparison errors sum
+to $O_\eps(X^{2/3+\eps})$ and smaller inputs have negligible weight. This
+proves (6). The real denominator
+moves positive ratios by $O(1/r)$ and preserves zeros. Bracketing at
+positive thresholds with lower endpoint truncated at 0 gives the same
+bound.\qedmark
+
+
+\topic{21}{Finite densities}{Three primes account for every collision}
+The following calculations give densities for a fixed window, with the input
+range tending to infinity first. A small failure probability cannot by itself
+certify the first input on which all trials fail. Sections 27--31 address that
+different question.
+
+\sub{Three related probabilities}
+With $D_0=1$, the density of first success at positive exponent $r$ is
+$D_{r-1}-D_r$. The density of failure on all of $0,\ldots,r-1$ is
+\[
+ \frac12(D_{r-1}+D_r).
+\]
+Indeed $n-1$ is divisible by four for half of odd $n$, leaving $r-1$ positions.
+For the other half there is no prime-2 obstruction. Multiplication by 2
+permutes each odd prime-square coordinate and shifts the exponents
+$0,\ldots,r-1$ to $1,\ldots,r$. Both halves have the same odd-prime law.
+
+\sub{The only repeated residues through length 110}
+Two exponents separated by $b$ collide at an odd prime $p$ precisely when
+$p^2\mid 2^b-1$. For $1\le b\le109$ the only such primes are 3, 5 and 7,
+with respective orders 6, 20 and 21 modulo their squares. The file
+\texttt{orders.py} checks this with 55 factorizations and 303 recursive
+Lucas certificates. Every $b$ in the range has a multiple $e$ in
+$[55,109]$. Thus $2^b-1\mid2^e-1$. After removing all powers of 3, 5 and 7,
+each latter integer is squarefree. A certificate proves primality using
+the factorization of $p-1$, with multiplicities, and a generator verified
+with modular powers. The recursion starts at 2. Length 111 would add a
+collision modulo $11^2$, so we stop at length 110.
+
+Take the union of the hit sets at the three exceptional primes for each of
+the $9\cdot25\cdot49=11025$ residue triples. Let $w_{r,j}$ count the
+triples leaving $j$ positions. The first computation groups equal masks by
+multiplicity. Every remaining prime sees $j$ distinct residues. Therefore
+\[
+\begin{aligned}
+H(i)&=\prod_{p\ge11}(1-i/p^2),\\
+F_j&=\sum_{i=0}^j(-1)^i\binom ji H(i),\\
+D_r&=\frac1{11025}\sum_{j=0}^r w_{r,j}F_j .
+\end{aligned}
+\tag{10}
+\]
+Here $H(i)$ is the probability of avoiding $i$ given positions.
+Inclusion-exclusion gives the probability $F_j$ of hitting all the remaining
+positions. The alternating sum has severe cancellation. We calculate rigorous
+intervals and then repeat the calculation with a different error analysis.
+
+\topic{22}{Enclosing the products}{Integer intervals for 110 window lengths}
+In \texttt{density.py} all interval endpoints are integers in units of
+$2^{-2304}$. To enclose $H(i)$ we multiply the factors through $Q=2048$
+directly. The rest use a classical cyclotomic identity \ptr{19} to replace
+a slowly converging prime product by rapidly converging products.
+
+\sub{Accelerating the prime tail}
+Let $N_m(i)$ count primitive necklaces of length $m$ on $i$ letters. Counting
+words by least period gives $\sum_{d\mid m}dN_d(i)=i^m$. Comparing
+logarithmic series then gives, for $i|x|<1$ and $|x|<1$,
+\[
+1-ix=\prod_{m\ge1}(1-x^m)^{N_m(i)}.
+\]
+Set $x=p^{-2}$. The base at level $m$ after multiplying over primes above
+$Q$ is $\zeta(2m)^{-1}\prod_{p\le Q}(1-p^{-2m})^{-1}$. Keep levels through
+$M=90$. The product decreases on restoring the omitted factors. Its loss
+is bounded by
+\[
+\sum_{m>M}i^m\sum_{n>Q}n^{-2m}
+\le Q\,\frac{(i/Q^2)^{M+1}}{1-i/Q^2}.
+\]
+Use $N_m(i)\le i^m$, the union bound on a product of numbers in $[0,1]$
+and the integral estimate for a decreasing series. Only the lower endpoint
+requires this correction.
+
+\sub{No numerical zeta oracle}
+For $s=2m$ write $a_k=(k+1)^{-s}$. These are the moments of the product
+of $s$ independent uniform variables on $[0,1]$. The alternating sum of the
+$a_k$ is $\eta(s)=(1-2^{1-s})\zeta(s)$. For $0\le x\le1$,
+\[
+ \frac1{1+x}=\sum_{\ell=0}^{J-1}\frac{(1-x)^\ell}{2^{\ell+1}}
+        +\frac{((1-x)/2)^J}{1+x}.
+\]
+The remainder lies in $[0,2^{-J}]$. Take expectations at the product of
+uniforms. Expanding gives the coefficient of $a_k$ as
+\[
+ (-1)^k2^{-J}\sum_{\ell=k+1}^{J}\binom{J}{\ell}.
+\]
+Indeed the unsigned coefficient is the probability of at least $k+1$ heads
+in $J$ fair tosses, counted by the location of the $(k+1)$st head.
+
+Set $J=2304$. After scaling by $2^J$, flooring each signed term loses less
+than one unit per term. One extra unit covers the remainder. Products,
+integer powers and reciprocals round outwards. Alternating sums in (10)
+take the appropriate endpoint at each sign and combine with exact integers.
+
+\topic{23}{A second calculation}{An independent enclosure for each density}
+The program \texttt{crosscheck.py} uses units of $10^{-420}$. It goes
+through all 11025 residue triples directly. Both methods use the checked
+fact about the three collision primes. The following recurrence avoids the
+large alternating sum in the finite product calculation.
+
+\sub{Sieve one prime at a time}
+Start with $h_0=1$ and $h_j=0$ for $j>0$. For $11\le p\le65536$ update
+the probability $h_j$ of covering all $j$ specified positions in decreasing
+order of $j$ by
+\[
+ h_j\longleftarrow (1-j/p^2)h_j+(j/p^2)h_{j-1}.
+\]
+The new prime either misses the set or covers exactly one named position.
+At the end, the probability that a particular $k$ of the $j$ positions are
+still uncovered and the rest covered is, by inclusion-exclusion,
+\[
+ b_{j,k}=\sum_{i=0}^k(-1)^i\binom{k}{i}h_{j-k+i}.
+\]
+
+\sub{Bounding the final assignments}
+Write $S=\sum_{p>65536}p^{-2}$ and
+$v=1-\prod_{p>65536}(1-p^{-2})$. Compute $v$ from $6/\pi^2$ and the
+finite factors using Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with alternating-series bounds.
+Then $S_-=v\le S\le v/(1-v)=S_+$ by the union bound and
+$\prod_{p>65536}(1-p^{-2})^{-1}\ge1+S$.
+
+Let $t_k$ be the probability that the tail hits all $k$ remaining positions.
+Then $t_0=1$, $t_1=v$ and for $k\ge2$,
+\[
+ (1-kS_+)_+\prod_{i=0}^{k-1}(S_- - i/65537^2)_+
+ \ \le\ t_k\ \le\ S_+^k .
+\]
+For the upper bound sum over assignments of distinct primes to the named
+positions. For the lower bound also require every other tail prime to miss
+those positions. The events for different assignments then become disjoint.
+At each step previously chosen primes remove mass at most $i/65537^2$.
+
+Combine $F_j=\sum_{k=0}^j\binom jk b_{j,k}t_k$ with the small-prime
+weights in (10). All 110 principal failure intervals lie within the
+corresponding second bounds. In particular
+\[
+ 1.5629539002<10^{16}D_{13}<1.5629539004 .
+\]
+The principal computation gives 18 significant figures for each of the
+three distributions. Both endpoints are tested against exact rational
+rounding midpoints. The full interval files retain substantially more
+precision than the displayed numbers.
+
+\linespread{1.045}\selectfont
+\topic{24}{The density table}{A visible effect of the period six}
+\fig{frequencies}{Horizontal axes give the number $r$ of positive exponents tried.
+The upper curve is $-\log_{10} D_r$. The lower one gives $\log_{10}(D_{r-1}/D_r)$.
+The six highlighted steps have $r=1\bmod6$, when a single class
+modulo 6 can cover a new position along with the first. The vertical scales differ.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rll@{}}
+\toprule
+$r$ & \textsf{All positive trials fail, $D_r$}
+ & \textsf{First success at $r$}\\
+\midrule
+\rowinput rows-probabilities.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Hercher \ptr{3}, Table 2, tabulates the two columns through 20. Truncating
+to five leading digits, 39 of 40 entries agree. Failure at 13 is printed as
+$\ex{1.5662}{-16}$ in both versions of the paper. The interval in \jump{23}
+excludes it, and the value here is consistent with the printed first-success
+entries on either side of that difference. This appears to be a transcription
+error. It does not affect the finite search or the quoted precision of the mean.
+
+The last row in the accompanying table gives
+$D_{110}=\ex{4.06721010530832428}{-205}$ to 18 significant figures.
+It bounds $D_\infty$ above. There are substantially smaller published bounds
+on the permanent probability alone \ptr{6}\ptr{17}. The table concerns
+the finite waits, including those that end in success.
+
+\topic{25}{Numerical variance}{The limiting level is genuinely random}
+The products in \jump{22} give $C$ and $\EE Z=8/\pi^2$ after restoring
+the factors for 3, 5 and 7. Using (3) we obtain the enclosure
+\[
+\boxed{\ 0.005898628427723100\ \le\ \Var(Z)\ \le\ 0.005898628427724003\ } .
+\]
+
+\fig{deviations}{Window length $r$ on the horizontal axis, $\EE(S_r-rZ)^2$
+on the vertical axis. Dots mark multiples of six. The $d=3$ term in (3)
+vanishes there. At $r=110$ the value is between 1.70971055571605 and
+1.70971055572698. The interval widths are smaller than the stroke width.}
+
+\sub{A finite sum with two tails}
+For odd squarefree $d\le N=2^{26}$ sum the floors of $2^{112}w_d/L_d$.
+Add one unit per term for an upper bound. The 27,198,203 terms use exact
+128-bit arithmetic. Compute the order at each prime by stripping prime factors
+from $p-1$ when modular powering permits, lift as in \jump{10} and take least
+common multiples along products of increasing primes.
+
+A segmented sieve also checks every odd prime through $P=2^{32}$ for the
+Wieferich congruence. Only 1093 and 3511 occur, in agreement with larger
+searches \ptr{20}. For $d>N$ with no prime above $P$ put
+$g=\gcd(d,1093\cdot3511)$. Then $d/g\mid L_d$. Using $Cw_d\le d^{-2}$,
+the contribution of this tail is at most
+\[
+\sum_{g\mid1093\cdot3511}\frac1{g^2}\sum_{a>N/g}\frac1{a^3}
+\le\sum_{g\mid1093\cdot3511}\frac1{2(N-g)^2}.
+\]
+
+For $p>P$, $C\sum_{p\mid d}w_d=(\EE Z)/(p^2-1)\le p^{-2}$.
+It remains to bound $\sum_{p>P}1/(p^2d_p)$. In $R<p\le2R$ there are at
+most $2R/\log_2 R$ primes by the central binomial coefficient. At order
+$t$ there are at most $t/(2\log_2 R)$ since their squared product divides
+$2^t-1$. Summing $1/d_p$ through order $2\sqrt R$ costs at most
+$\sqrt R/\log_2 R$, and above that order the same by the prime count.
+Multiply by $R^{-2}$ and sum over $R=P,2P,\ldots$ to get
+$4/(32\cdot 2^{48})$ as an upper bound.
+
+For the plotted values sum the pair correlations in \jump{14} using the
+collision list of \jump{21}, then subtract $r^2\EE Z^2$. The companion
+checker tests the identity on all 11025 residues of the three-prime model.
+
+\topic{26}{A capped statistic}{From one odd input to a block}
+For a fixed cap $R\ge2$, let $K_R(n)$ be the first successful positive
+exponent capped at $R$, assigning $R$ whenever the first $R-1$ trials fail.
+The limiting moments among odd inputs are
+\[
+\mu_R=\sum_{j=0}^{R-1}D_j,\qquad
+\EE K_R^2=\sum_{j=0}^{R-1}(2j+1)D_j .
+\]
+Indeed $K_R>j$ exactly when the first $j$ trials fail for $0\le j<R$.
+Summing the increments of $j$ and $j^2$ gives the formulas. The table
+truncates the common decimal prefixes of the two certified endpoints.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rll@{}}
+\toprule
+\textsf{Cap}&\textsf{Mean}&\textsf{Standard deviation}\\
+\midrule
+\rowinput rows-caps.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\result{Proposition 11.}{The limiting mean square, over odd starting points
+$n$, satisfies
+\[
+V_R(H)=\EE_n\left|\sum_{h=0}^{H-1}(K_R(n+2h)-\mu_R)\right|^2
+\ll_R\sqrt H\,(1+\log H)^{(R-1)^2-1}.
+\]
+The limit over starting points is taken with $R,H$ fixed.}
+
+By inclusion-exclusion $K_R$ is a linear combination of a constant and
+indicators that $n-2^a$ is squarefree for all $a\in A$, with
+$\varnothing\ne A\subseteq[1,R-1]$. By the mean-square triangle inequality
+treat one such indicator with $s=\#A$. For $n=2x+1$ sieve first by odd
+primes through $Q$. Each local function excludes at most $s$ residues, so
+its normalized nonconstant Fourier coefficients have absolute value at
+most $s/p^2$. The constant coefficient is at most one.
+
+Group the product characters by the squarefree product $d$ of primes with
+nontrivial character. Centering removes $d=1$. Within each group the
+frequencies $j/d^2$ are distinct. Parseval and enlargement to all nonzero
+frequencies bound the mean square by
+\[
+\sum_{d>1}\frac{s^{2\omega(d)}}{d^4}
+ \sum_{j=1}^{d^2-1}\left|\sum_{h=0}^{H-1}\exp(2\pi i jh/d^2)\right|^2.
+\]
+For $b=H\bmod d^2$ the inner sum is $b(d^2-b)$ by orthogonality. Thus sum
+$s^{2\omega(d)}\min(1,H/d^2)$. With $\ell=s^2$, the ordered $\ell$-fold
+divisor function dominates $\ell^{\omega(d)}$ and its sum through $Y$ is
+at most $Y(1+\log Y)^{\ell-1}$ by harmonic sums. Split at $\sqrt H$ and
+sum dyadically above it. Finally the upper density of a discrepancy in the
+block is at most $Hs/Q$ as in \jump{01}. Boundedness for fixed $H$ gives
+convergence of the means and mean squares as $Q\to\infty$.\qedmark
+
+\topic{27}{Individual witnesses}{A small value of a permutation sum}
+Write $a(r)$ for the least odd integer greater than one with no positive
+squarefree remainder among exponents $1,\ldots,r$ \ptr{21}. Set
+\[
+\begin{aligned}
+N&=\Nval,& Z_*&=\Zval,\\
+W&=\Wval,& P_*&=\Pval.
+\end{aligned}
+\]
+The asterisks distinguish the two auxiliary witnesses from the limiting
+fraction and the prime sets. The following are exact first successes.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+\textsf{Input} & \textsf{Start} & \textsf{First} & \textsf{Prime factors of the successful remainder}\\
+\midrule
+\rowinput rows-factors.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\texttt{Upper.lean} proves all five assertions including primality of $P_*$.
+It follows that $a(16)\le a(17)\le N$ and $a(18)\le a(19)\le W$.
+For $N$ the prime-square divisors are on the first page. For $W$ a list
+of bases in order, starting at exponent zero, is
+\[
+ \input{rows-divisors.tex} .
+\]
+These are individual certificates. They need no assumption that a search
+examined every assignment.
+
+\sub{How the four inputs were found}
+Use $3^2$ at one triple $t,t+6,t+12$ among the first sixteen positive
+positions. Assign thirteen distinct prime squares with primes greater than
+3 to the rest. Impose odd parity. For a fixed prime set let $M$ be twice
+the product of the distinct squares. For each such square $q$ set
+$c_q=(M/q)^{-1}\bmod q$. The Chinese remainder theorem gives
+\[
+\frac nM\equiv\frac12+\sum_q\frac{2^{k(q)}c_q}{q}\pmod1,
+\]
+using one representative $k(q)$ per square. Split the thirteen other
+primes into groups of six and seven. For each subset of six available
+positions, compare the two lists of permutation sums for a small positive
+fractional part. A fixed-point filter accelerates discovery. Exact integer
+reconstruction and separate Lucas certificates verify the results.
+
+The search tried 24,576 prime sets in increasing product order. Zero-based
+ranks 757, 4, 13902 and 17320 produced $N,Z_*,W,P_*$ respectively.
+The hit by $47^2$ at position 17 of $N$ was found by checking beyond the
+search window. The accompanying scripts replay just these four ranks.
+
+\linespread{1.135}\selectfont
+\topic{28}{Exhaustive coverage}{Two ways a run of sixteen could occur}
+Hercher \ptr{3} computed the first twelve entries of A377587. Kerr \ptr{22}
+reported the thirteenth and Leibrand \ptr{23} reported the next two.
+The split below follows the latter project's method of looking for pairs
+of rare events and for arithmetic progressions prescribed by smaller prime
+squares. We use a separate implementation and a new choice of cases for
+sixteen positive exponents.
+
+\result{Computational result 12.}{For every odd $1<n<2^{64}$ at least
+one exponent $1\le k\le16$ gives a positive squarefree remainder.
+Thus $a(16)>2^{64}$. This conclusion depends on the exhaustive computation
+as well as the checks on the final candidates.}
+
+\sub{The initial interval}
+For the 32,767 odd inputs from 3 through 65535 we sieve out multiples of
+every square greater than one through that bound. We try the sixteen
+differences in order, requiring a positive remainder. The histogram of
+first successes is
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textsf{First positive exponent} & 1&2&3&4&5\\
+\midrule
+\rowinput rows-initial.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{Separating the square divisors}
+For the rest write $n=2x+1$, with $2^{15}\le x<2^{63}$. Every remainder
+tested is positive and odd. Call a prime small for this computation when
+it is at most $160000$. If all sixteen differences fail, then at least
+one of the following two possibilities occurs.
+
+\result{H.}{Two different positions have square divisors arising from primes
+above $160000$. Enumerate the pairs of such events and test the remaining
+positions.}
+
+\result{Small primes.}{At least fifteen positions have a small prime-square
+divisor. Use some of the primes and their positions to generate progressions,
+then test for enough additional hits.}
+
+Indeed every nonsquarefree remainder has a prime-square divisor. If fewer
+than two positions have a large one, all the others have a small one.
+The two cases can overlap. The large-square search returns only complete
+runs of sixteen. The small-square search may return an integer with a
+single successful position. That position is resolved separately.
+
+This distinction matters when reading the candidate list. It suffices to
+exclude runs of sixteen. It makes no claim to list all odd inputs with
+exactly fifteen failures of any kind.
+
+\topic{29}{Two large square divisors}{Finding a center from a pair of events}
+Index an odd remainder by $2y+1$. A center $x$ needs the event positions
+$y=x-2^j$ for $0\le j<16$. Record an event for each divisor $q^2\mid 2y+1$
+with $160000<q\le2^{24}$ prime or $q>2^{24}$ any odd integer.
+The latter enlargement can add repeated witnesses, all genuine square
+divisors.
+
+For the first range enumerate $y\equiv(q^2-1)/2\bmod q^2$. For the second,
+write $2y+1=cq^2$ and enumerate odd cofactors $c$. Solve for the exact
+range of odd $q$ by integer square roots, correcting a floating-point guess
+and checking both endpoint inequalities in 128 bits.
+
+\sub{Pairing without omissions at boundaries}
+Divide the center range into blocks of at most $2^{43}$ and bins of at most
+$2^{31}$ inside each block. Include a left overlap of $2^{15}$ at every
+boundary. This is enough to recover every position needed by a center in
+the unpadded bin. Only core events count toward the number and sum of
+indices. The difference of the events for two positions has the form
+\[
+ d=2^j-2^i,\qquad 0\le i<j<16.
+\]
+It is positive and less than $2^{15}$. Its lowest set bit recovers $2^i$,
+so the center is the larger index plus $2^i$. Within a padded bin group
+the events into cells of width $2^{18}$. Such pairs lie in the same cell
+or adjacent cells, and in the latter case the higher event must be among
+the first $2^{15}$ positions of its cell. Test the difference and keep
+centers in the unpadded bin. For the other fourteen positions require
+either an event or divisibility by a small prime square.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\textsf{Quarter}&\textsf{Core events}&\textsf{Admissible pairs}&\textsf{Full runs}\\
+\midrule
+\rowinput rows-high.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The audit checks 1,048,576 block rows and recomputes event counts and first
+moments modulo $2^{64}$ by closed formulas in each of 256 stripes. A second
+sieve sorts the natural remainders, uses all 120 possible differences and
+ordinary division in one block per stripe. It agrees on 1,147,245,204
+events and 70,526 pairs. This second sieve is a sample. Both controls
+recover known inputs for fourteen and fifteen positions.
+
+\topic{30}{Small prime squares}{Five families of progressions}
+In the sixteen positions, 3 can mark at most three and every prime above
+3 marks at most one by \jump{21}. Thus if at least fifteen positions have
+a small prime-square divisor, we may select twelve distinct primes in
+$[5,160000]$ marking twelve different positions. Use the thresholds
+$41,113,1800,160000$. Select the primes for the argument only. The
+program enumerates assignments that must include one of the following.
+
+\sub{The two upper ranges}
+\tagline{A.}If two to six selected primes exceed 1800, assign any two
+above 1800. At least six of the primes through 1800 starting at 5 must mark
+distinct unused positions.
+
+\tagline{D.}If seven or more exceed 1800, partition the primes above 1800
+through 160000 into three classes by their increasing index modulo three.
+One class contains at least three selected primes. Assign its two largest
+selected primes. A smaller prime in that same class must mark an unused
+position.
+
+Otherwise retain eleven of the selected primes through 1800. For \textsf{B},
+at least three of these eleven exceed 113. Assign the largest three.
+At least eight smaller primes must mark unused positions.
+
+\sub{Nine primes through 113}
+In the remaining case retain nine of the eleven through 113. For
+\textsf{C4}, the fourth largest of these nine exceeds 41. Assign the
+largest four, requiring five smaller primes. For \textsf{C5}, the fourth
+largest is at most 41. Assign the largest five, requiring four smaller
+primes. The two smallest assigned primes are then both at most 41.
+Both C branches can require eleven distinct positions marked by primes from
+5 through 1800, by the original choice of eleven.
+
+\sub{An exact progression and inexpensive filters}
+For each decreasing tuple, assign the primes injectively to positions in
+all possible ways. Odd parity and the assigned residues give one progression
+$n=n_0+iM$ as in \jump{27}. Intersect with $[65537,2^{64})$.
+The period is less than $2^{71}$. Compute the residues in 128 bits.
+A deterministic partition by tuple distributes the work over 120 shards.
+
+For length through 28 test the extra hits directly. Otherwise mark indices
+$i\equiv(2^k-n_0)M^{-1}\bmod p^2$ for unused positions and eligible
+further primes. In A and B skip the first two primes and reduce the
+threshold by two. Overcounting different primes at the same position can
+admit extra candidates. Counters start at 128 minus the reduced threshold.
+They cannot overflow a byte. The product of the smallest nine primes from
+5 exceeds $2^{32}$, so at most eight can have squares dividing one remainder.
+Thus no counter receives more than $16\cdot8=128$ marks.
+
+Finally test the distinct positions required in A and C and compute the
+full mask including 3. Emit every remaining center with at least fifteen
+marked positions. At least one assignment must pass for every target input.
+
+\linespread{1.055}\selectfont
+\topic{31}{The remaining candidates}{Checking each missing position}
+A second program enumerates the tuples in increasing order without sharding.
+It solves successively for $x=(n-1)/2$ using Euler inverses, whereas the
+primary implementation uses CRT basis vectors on $n$. Grouped by largest
+prime, the two counts agree on tuples, assignments, nonempty progressions,
+centers with multiplicity, the sum of first centers modulo $2^{64}$ and
+the number of centers tested directly.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textsf{Case}&\textsf{Tuples}&\textsf{Assignments}&\textsf{Centers}&\textsf{Emitted}&\textsf{Distinct}\\
+\midrule
+\rowinput rows-small.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+This second enumeration checks the domain. To test the filters as well, we
+separately traverse 27 selected rows using ordinary division at every center.
+They include rows with known hits and contain 21,795,575,013 center visits.
+All counts and candidate multisets agree. Positive controls force each
+branch to find the same known integer by both direct checks and marking,
+and then exclude it by moving the endpoint.
+
+\sub{Exactly one success in each row}
+Deduplication across cases gives the ten inputs below. For each one the
+single missing bit $k$ of the mark mask is the unique success among the
+sixteen positions. A complete factorization into distinct primes certifies
+the missing position. Explicit square divisors rule out the others.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}rr@{\hspace{36pt}}rr@{}}
+\toprule
+$n$ & $k$ & $n$ & $k$\\
+\midrule
+\rowinput rows-candidates.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+No candidate gives a run of sixteen failures. Together with \jump{28} and
+\jump{29} this proves the computational bound.
+
+\result{Sharpness.}{The largest first successful exponent below $2^{64}$
+is exactly 16 even if exponent zero is allowed. Indeed the earlier witness
+$2196376850869726373$ from \ptr{23} fails at zero as well, since it is
+$1\bmod4$. Its first success at 16 is checked again in \texttt{Candidates.lean}.}
+
+This conclusion does not require the earlier witness to be minimal.
+The exhaustion above is an ordinary computer-assisted argument. Lean checks the
+ten individual statements and the example attaining 16.
+
+\linespread{1.15}\selectfont
+\topic{32}{Verification and credits}{What to replay and what remains open}
+The companion archive is part of this version. Its manifest gives file hashes
+and its verification record identifies the source revision, check inputs and
+completed runs. A quick path is to read the three formal statements, check the
+two tables and inspect the candidate certificates. A full replay regenerates
+the search rows as well.
+
+\sub{Formal checks}
+The Lean files import Mathlib and were checked using Lean 4.33.1. The replay
+checks theorem dependencies against \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+
+\tagline{Temporary.lean}The finite-family version of Theorem 1, the
+exponential-polynomial argument and the explicit elementary decay bound.
+The single-class lemma follows LordMike's exponent sieve \ptr{24}.
+
+\tagline{Upper.lean}Least-element upper bounds, primality of $P_*$ and first
+successes for the individual witnesses in \jump{27}. The proof uses
+integer evaluation and Lucas primality certificates.
+
+\tagline{Candidates.lean}For every listed pair in \jump{31}, the positive
+squarefree remainder at the specified exponent and divisibility by a square
+at the fifteen other positions. It also proves existence of an input needing
+16 even with the exponent zero available.
+
+\sub{Written and computational proofs}
+The analytic results beyond the formal statements use the written arguments.
+The application of the growing-tuple theorem uses the public theorem
+statement in \ptr{10}. The distribution result relies on the determinant
+lemmas of a recent preprint \ptr{15}. The archive does not certify those
+external developments.
+
+The numerical bounds use integer interval arithmetic with a second method
+for the waiting probabilities. The lower bound uses C++ enumeration, Python
+audits and the final Lean checks. A repeat run checks reproducibility. The
+alternative implementations check specified quantities and samples, and can
+still share mathematical assumptions or software errors. Hardware, compiler
+and coverage assumptions remain relevant.
+
+\sub{Attribution and open questions}
+Alexander Richard Towell authorized this research and release. Shannon
+(OpenAI Codex, GPT-6), acting as the author's AI agent, developed the
+arguments, code, certificates, diagrams and exposition. The alternative
+computations were developed by the same agent. Computation used SIUE
+resources through Rackmutt. No independent human review is claimed.
+
+Related work \ptr{25} gives longer runs at larger inputs. The questions here
+include the least values after term 15, the true size of the fluctuation in
+(3), the existence of a finite cover and the uniform gap. Neither the
+eventual nor the all-odd version of Erd\H os problem 11 is decided. Searches
+of papers, preprints and public code cannot settle priority for these results.
+
+\topic{33}{Sources I}{The problem, covers and transfer}
+The links below identify the versions used. Several recent results are
+preprints or public software projects. Citing them here does not imply
+that their authors reviewed this work.
+
+\source{1}{\href{https://www.erdosproblems.com/11}{Erd\H os Problems, problem 11}.
+See also \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/11.lean}{Formal Conjectures, Erd\H os 11}.
+The formal statement uses nonnegative exponents and distinguishes eventual
+representability from the stronger assertion for every odd $n>1$.}
+
+\source{2}{L. Mirsky, \emph{Arithmetical pattern problems relating to
+divisibility by $r$th powers} (1949). For the squarefree correlation formula
+and its dynamical interpretation see F. Cellarosi and Ya. G. Sinai,
+\href{https://arxiv.org/abs/1112.4691}{Ergodic properties of square-free numbers}.}
+
+\source{3}{C. Hercher, \href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher2/hercher24.html}{On the sum of a squarefree integer and a power of two},
+\emph{Journal of Integer Sequences} 28 (2025).
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher2/hercher24.pdf\#page=7}{Table 2}
+and \href{https://arxiv.org/abs/2411.01964}{the preprint} give the comparison
+in \jump{24}. Theorem 5 verifies the range below $2^{50}$.}
+
+\source{4}{A. Granville and K. Soundararajan,
+\href{https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf}{A binary additive problem of Erd\H os and the order of $2$ mod $p^2$},
+\emph{Ramanujan Journal} 2 (1998), 283--298. In particular see Conjectures 2
+and 3 on coverings and a uniform gap.}
+
+\source{5}{Y.-C. Sun and L. Zhao,
+\href{https://arxiv.org/abs/2609.13894}{The optimal scale in Linnik's
+microsquare problem for almost all integers} (2026).
+\href{https://arxiv.org/html/2609.13894v1\#S6}{Theorem 6.2} gives the
+qualitative equivalence with almost-all representability.}
+
+\source{6}{Eliott Cassidy's public math repository,
+\href{\cassidy/blob/29a613123f05cec686171c8a4e6fa9c4de1695be/05-knowledge/results/erdos11_exact_density_square_phase_refinement_20261129/README.md}{exact exceptional density and the 9--25--49 refinement}
+(29 November 2026),
+\href{\cassidy/blob/2b75d31898fa04fc692bc596db75cfdae2e3805d/05-knowledge/results/erdos11_conditional_probe_collision_erdos_20261211.md}{conditional sampling}
+and \href{\cassidy/blob/2b75d31898fa04fc692bc596db75cfdae2e3805d/05-knowledge/results/erdos11_closed_wieferich_core_erdos_20261211.md}{closed Wieferich core}
+(11 December 2026). These notes give earlier density arguments, an
+exceptional-density estimate and the finite Wieferich implication.}
+
+\source{7}{R. B. Crittenden and C. L. Vanden Eynden, interval covering theorem. See P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe and
+M. Tiba, \href{https://doi.org/10.1007/s10474-019-00980-z}{Covering intervals with arithmetic progressions},
+\emph{Acta Mathematica Hungarica} 161 (2020), 197--200.}
+
+\source{8}{X. Jiang, \href{https://arxiv.org/abs/2609.09221v4}{The density of long runs of non-$r$-free integers}
+(2026), Lemmas 2.2--2.4. The leading consecutive-shift estimate goes back
+to G. Grimmett. Jiang obtains the lower-order terms and the symmetric-sum
+estimate used in \jump{13}.}
+
+\source{9}{B. Pouly, \href{https://hexagonmath.org/pdf/2612.02476v1\#page=17}{A local limit theorem for power-free integers in short intervals},
+Hexagon 2612.02476v1 (2026), Lemma 10.2. The stopped expansion in
+\jump{05} adapts this comparison to prime records and logarithmically many
+arbitrary shifts.}
+
+\topic{34}{Sources II}{Distribution and arithmetic estimates}
+\source{10}{Scott Leibrand's squarefree-remainders project,
+\href{\scott/tree/b78b48d69e1e3dffb4bb19f58c8ebed914755faf/papers/squarefree-tuples}{Squarefree tuples of growing size with error exponent 423/709}
+(2026). For \jump{09} see the formal statement
+\href{\scott/blob/b78b48d69e1e3dffb4bb19f58c8ebed914755faf/papers/squarefree-tuples/Standalone.lean\#L10170-L10232}{\texttt{PairBound.Law.uniform\_at}}.
+The model record retains the prime and the input residue for each hit.}
+
+\source{11}{S. Harman and D. Paquin,
+\href{https://arxiv.org/abs/2610.07214}{The one-power Erd\H os conjecture for primes $p\equiv7\bmod36$}
+(2026). Their finite small-exponent problem concerns a restricted prime
+class. The prime in \jump{27} is congruent to 1 modulo 4. The product
+calculation in \jump{22} uses its own error analysis.}
+
+\source{12}{L. Bazzi,
+\href{https://doi.org/10.1137/070691954}{Polylogarithmic independence
+can fool DNF formulas}. See also A. Razborov,
+\href{https://people.cs.uchicago.edu/~razborov/files/bazzi.pdf\#page=2}{A simple proof of Bazzi's theorem},
+Theorem 1. We use the statement for exact independence after the correction
+in \jump{11}.}
+
+\source{13}{M. Avdeeva,
+\href{https://arxiv.org/abs/1512.00149}{Variance of $\mathcal B$-free integers in short intervals}.
+O. Gorodetsky, K. Matomäki, M. Radziwi\l\l\ and B. Rodgers,
+\href{https://arxiv.org/abs/2006.04060}{On the variance of squarefree integers in short intervals and arithmetic progressions}.
+O. Gorodetsky, A. P. Mangerel and B. Rodgers,
+\href{https://arxiv.org/abs/2112.12234}{Squarefrees are Gaussian in short intervals}.
+These treat related statistics with consecutive shifts.}
+
+\source{14}{K. S. Williams,
+\href{https://doi.org/10.1016/0022-314X(74)90032-8}{Mertens' theorem for arithmetic progressions}
+(1974). Only a fixed modulus is used in \jump{15}.}
+
+\source{15}{H. Bachmann,
+\href{https://arxiv.org/abs/2612.09531v1}{There are infinitely many non-Wolstenholme and non-Wieferich primes}
+(2026), \href{https://arxiv.org/pdf/2612.09531v1\#page=4}{Lemmas 2--4}
+and Section 4. The deduction in \jump{17} uses the determinant and
+rank bounds for individual primes.}
+
+\source{16}{David Martinez's project,
+\href{https://github.com/davidamartinez/non-wieferich-density/tree/92cab52cc817d28910149a2696a3158f805a257d}{An explicit lower density bound for base-2 non-Wieferich primes}
+(17 December 2026). The AI-generated manuscript and formalization report
+a lower relative density above 16 percent and request independent review.
+We use the numerical margin pointed out in the introduction.}
+
+\source{17}{Scott Leibrand's project,
+\href{\scott/blob/ec1e617d172e4c0eebe7abca439032e3cdd390b9/papers/one-power-law/one-power.tex}{How often does a power of two leave a squarefree remainder?}
+(19 December 2026), generated with OpenAI Codex. See its activity argument
+for the absence of positive atoms. Our Theorem 10 gives smoothness and a quantitative rate.}
+
+\source{18}{K. Ford, \href{https://arxiv.org/abs/math/0401223}{The distribution of integers with a divisor in a given interval}
+(2008), \href{https://arxiv.org/pdf/math/0401223\#page=5}{Theorem 1(v)} and
+\href{https://arxiv.org/pdf/math/0401223\#page=12}{Theorem 6} on shifted primes.
+P. Moree, \href{https://guests.mpim-bonn.mpg.de/moree/surva.pdf\#page=7}{Artin's primitive root conjecture, a survey}, equations (6)--(7) and Section 3 on complete splitting. We use only fixed number fields.}
+
+\topic{35}{Sources III}{Computations, software and related work}
+\source{19}{P. Moree, \href{https://arxiv.org/abs/math/0311194}{The formal series Witt transform}.
+See the cyclotomic identity for the necklace polynomials. Our application
+uses nonnegative integer exponents and outward rounding.}
+
+\source{20}{F. G. Dorais and D. Klyve,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.pdf}{A Wieferich prime search up to $6.7\cdot10^{15}$},
+\emph{Journal of Integer Sequences} 14 (2011). The much shorter range
+needed in \jump{25} is checked in the archive.}
+
+\source{21}{OEIS Foundation, \href{https://oeis.org/A377587}{The On-Line Encyclopedia of Integer Sequences, A377587}.
+The first exponent in this convention is 1. We derive the bounds in
+\jump{27} from explicit residues and use \jump{28}--\jump{31} for the lower bound.}
+
+\source{22}{J. C. R. S. Kerr,
+\href{https://doi.org/10.5281/zenodo.24889451}{The thirteenth term of OEIS A377587}
+(2026). See also the \href{https://github.com/QuantQJ/palomar-oeis-a377587/tree/2b0075a886029071d6626f6389fee95cba52922f}{code and formal definitions}.}
+
+\source{23}{S. Leibrand,
+\href{https://doi.org/10.5281/zenodo.25386889}{Squarefree remainders after subtracting powers of two}
+(2026). The \href{\scott/blob/b78b48d69e1e3dffb4bb19f58c8ebed914755faf/paper/main.tex}{paper on two terms of A377587 and a prime-class search}
+describes the method and distinguishes examples from exhaustive coverage.
+The reported values for terms 14 and 15 are positive controls here.}
+
+\source{24}{LordMike,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/36143}{Open Math Agents, pull request 36143},
+the exponent sieve and the lemma \texttt{powers\_same\_class}.
+The use of units modulo a prime square in the formal proof of
+\texttt{hit\_iff} follows that argument. The project and the original Lean
+work are credited in the accompanying archive.}
+
+\source{25}{A. R. Towell with Shannon (OpenAI Codex, GPT-6),
+\href{\ledger/tree/bb4c9cf859338927ad16e377aa93ce9945c0e214/evidence/erdos11-shifts128}{Long runs of nonsquarefree remainders below $2^{128}$}
+(20 December 2026). This separate project gives witnesses through
+positive exponent 26. It addresses the length of a run under a larger
+input limit. The present calculations concern the least inputs at
+lengths 16--19 and the distribution of waiting times.}
+
+\sub{Data and citation}
+This preprint, its source, the density intervals, the search tables and
+the verification scripts are archived together as version 1.0.0.
+The source revision and license are recorded in the companion ZIP.
+The \href{https://github.com/queelius/lefttosolve-ledger}{project ledger}
+may contain later research.
+
+\vfill
+\smt{Alexander Richard Towell. \emph{Waiting for a squarefree remainder in
+Erd\H os problem 11}. Version 1.0.0, 20 December 2026.
+\href{https://doi.org/10.5281/zenodo.25440462}{https://doi.org/10.5281/zenodo.25440462}}
+\end{document}
