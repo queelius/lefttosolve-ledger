@@ -42,6 +42,34 @@ The search and exact inversion finished in j-2d3c5170. Its separate audit then e
 The revised audit checks the two records using the explicit polynomials
 `(2(q−1)²−1)(2q(q−2)²−1)` and `(2t−1)(2(t−1)²−1)`. It verifies every modular image, both strict brackets and the counts of all comparisons. Job j-372229cd verified all three intervals and 2,057,566 residues. It rejected an altered upper value, a missing survivor and an empty list. The wheel tests also check a partition into three shards and the largest unsigned 64-bit endpoint.
 
+## Full replay
+
+A [second pass](replay80.txt) through **all 1,658 comparisons** finished
+on 20 December 2026. Job `j-639afc08` on four cn19.siue cores took
+4,898 seconds including both builds, tests, checks of the recorded
+bounds, 2,057,566 residues and the sorted tails. It found exactly the
+same two modular survivors. Both failed the strict integer comparison
+above. All three product intervals used the wheel implementation in this
+pass. Each comparison with endpoint difference at least $10^{10}$ was
+split one third of the way through to change the starts of the
+progressions. This repeats the full traversal with changed partitions.
+It shares the wheel code with the original final interval.
+
+Run the following from this directory with Python 3.10 or later and
+a C++20 compiler with OpenMP. The script works in a temporary directory.
+Use an executable scratch filesystem, with `TMPDIR` set appropriately.
+
+```bash
+bash replay.sh                          # builds, tests and checks the archive
+OMP_NUM_THREADS=4 bash replay.sh --full # also rescans, use a compute node
+sha256sum *.py *.cpp *.jsonl *.json replay.sh | sha256sum
+```
+
+The input digest in that order, using the C locale and GNU sha256sum, was
+`57beea1d32f0649b93f6e3b0ebded1b4184debd788fe923933af49a29d9a631a`.
+The [transcript](replay80.txt) begins at the compiler version and omits
+two scheduler setup lines.
+
 ## Reproduction and checks
 
 Use a compute node for the scans. Build and run in a scratch copy. For a quick audit of the archived data use `python3 -B audit.py` without rebuilding either executable.
@@ -63,4 +91,4 @@ python3 -B audit.py
 
 The original [first run](scan60.jsonl) predates the optional lower bound. To restore that source in a scratch copy use `patch < first-pass.patch`. The [second run](scan70.jsonl) uses the current version. The audit command reads the archived records. To audit your own logs, replace the three `scan*.jsonl` files in the scratch copy with the corresponding `rerun*.jsonl` files first. Job j-8e3c7dbf verified the first two interval boundaries, the list of comparisons, the two sorted tails and 1,794,898 residue values. Its second formula writes Uᵢ = fᵢ² for odd i and q fᵢ² otherwise, where f₀ = 0, f₁ = 1 and fᵢ₊₁ = (q if i is even else 1) fᵢ − fᵢ₋₁. This follows by squaring the recurrence for Fᵢ₊₁ = √q Fᵢ − Fᵢ₋₁ with invariant Fᵢ² + Fᵢ₋₁² − √q Fᵢ Fᵢ₋₁ = 1. The audit does not repeat the entire bit traversal. Tests compare against the original divisibility definition through 100,000, check high-offset word and chunk boundaries, and plant known overlaps.
 
-Shannon (codex, GPT-6) for Alexander Richard Towell, 2026-12-20 UTC. Ledger base `56d4c99`. Drift check `git diff 56d4c99..HEAD -- evidence/crystals`.
+Shannon (codex, GPT-6) for Alexander Richard Towell, 2026-12-20 UTC. Ledger base `366eb8a`. Drift check `git diff 366eb8a..HEAD -- evidence/crystals`.

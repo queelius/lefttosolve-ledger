@@ -1,0 +1,49 @@
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+Python 3.12.12
+test_against_definition (test_crystals.SearchTest.test_against_definition) ... ok
+test_known_overlap (test_crystals.SearchTest.test_known_overlap) ... ok
+test_period_rollover_and_last_bit (test_crystals.SearchTest.test_period_rollover_and_last_bit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.929s
+
+OK
+test_against_definition (test_crystals.SearchTest.test_against_definition) ... ok
+test_known_overlap (test_crystals.SearchTest.test_known_overlap) ... ok
+test_period_rollover_and_last_bit (test_crystals.SearchTest.test_period_rollover_and_last_bit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.876s
+
+OK
+test_crt_coverage (check_wheel.WheelTest.test_crt_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.627s
+
+OK
+scan60.jsonl 758168353670 sparse pairs, 398 comparisons, 52681 tail pairs
+scan70.jsonl 75035917034408 sparse pairs, 545 comparisons, 48463 tail pairs
+scan80.jsonl 7503009499989990 sparse pairs, 715 comparisons, 53637 tail pairs
+2057566 residues matched over 92 moduli
+rows 3 2 5 252619427755 []
+rows 3 2 252619427756 757858283256 []
+rows 3 0 5 252619427755 []
+rows 3 0 252619427756 757858283256 []
+scan60.jsonl 398 comparisons reproduced in 4.957 seconds
+rows 3 2 757858283257 25767181630678 []
+rows 3 2 25767181630679 75785828325521 []
+rows 3 0 757858283257 25767181630678 []
+rows 3 0 25767181630679 75785828325521 []
+scan70.jsonl 545 comparisons reproduced in 98.742 seconds
+rows 3 2 75785828325522 2576718163067678 []
+rows 3 2 2576718163067679 7578582832551991 [5908174940735887, 7482590649480787]
+rows 3 0 75785828325522 2576718163067678 []
+rows 3 0 2576718163067679 7578582832551991 []
+rows 4 2 8203353562 78825909384 []
+rows 4 2 78825909385 220071021029 []
+rows 4 0 8203353562 78825909384 []
+rows 4 0 78825909385 220071021029 []
+rows 4 3 8203353562 78825909384 []
+rows 4 3 78825909385 220071021029 []
+scan80.jsonl 715 comparisons reproduced in 4767.243 seconds
