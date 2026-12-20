@@ -1,10 +1,23 @@
-# Three very small harmonic overshoots force a gap
+# Small harmonic overshoots in Erdős 314
 
 Alexander Richard Towell · 20 December 2026 UTC
 
 For $n\ge2$ let $m(n)$ be the first index for which
 $\sum_{\ell=n}^{m(n)}1/\ell\ge1$. Write
 $\epsilon_n=\sum_{\ell=n}^{m(n)}1/\ell-1$.
+
+**Strongest count.** For every fixed $\delta>0$ the number of $n\le N$
+with $n^{2+\delta}\epsilon_n\le1$ is at most
+$$
+          \left(\frac{1}{\log(3/2)}+o(1)\right)\log\log\log\log N.
+$$
+The [four-logarithm proof](fourlogs.md) works on a larger window and
+at any fixed real algebraic center of the normalized error. It uses a
+growing Padé degree, the [return moments](allpowers.md#5-a-moment-calculation-modulo-64)
+and an elementary estimate from Hermite's proof of transcendence.
+The stronger finiteness conjecture is open.
+
+## The three-point gap at a logarithmic saving
 
 **Theorem.** For every fixed $A>2$ and $C>0$, the number of integer pairs
 $2\le n\le N,\ m\ge n$ satisfying
