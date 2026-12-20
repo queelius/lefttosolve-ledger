@@ -1,0 +1,9 @@
+set -euo pipefail
+lo=$1
+hi=$2
+z=$3
+threads=$4
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O3 -march=native -fopenmp high.cpp -o high
+time ./high "$lo" "$hi" "$z" 16 "$threads" | awk 'NR%16384==1 && NR>1 { print "blocks",NR-1,"at",systime() > "/dev/stderr"; fflush("/dev/stderr") } {print}' > high.csv
+python3 audit_high.py high.csv | tee high.total
+gzip -n -6 high.csv

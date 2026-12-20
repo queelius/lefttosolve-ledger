@@ -1,0 +1,31 @@
+--- high.cpp
++++ quarter0.cpp
+@@ -39 +39 @@
+-    U events=0,sum=0,pairs=0;
++    U events=0,sum=0,pairs=0,good=0;
+@@ -53 +52,0 @@
+-    Links links;
+@@ -56,2 +55,2 @@
+-    explicit Scanner(const Input &d): data(d) {}
+-    void reset(U l, U h) {
++    Scanner(const Input &d, U l, U h) :
++        data(d),lo(l),hi(h),bins((h-l+width-1)/width) {
+@@ -59,4 +58 @@
+-        lo=l; hi=h;
+-        bins.resize((hi-lo+width-1)/width);
+-        for (auto &bin:bins) {bin.clear();bin.reserve(1350);}
+-        result={};
++        for (auto &bin:bins) bin.reserve(1800);
+@@ -116,0 +113 @@
++        Links links;
+@@ -159,4 +156 @@
+-    #pragma omp parallel num_threads(threads)
+-    {
+-    Scanner s(d);
+-    #pragma omp for schedule(dynamic,1) ordered
++    #pragma omp parallel for schedule(dynamic,1) num_threads(threads) ordered
+@@ -165 +159 @@
+-        s.reset(l,h);
++        Scanner s(d,l,h);
+@@ -174 +167,0 @@
+-    }

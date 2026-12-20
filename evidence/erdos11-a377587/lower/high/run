@@ -1,0 +1,6 @@
+set -euo pipefail
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O3 resieve.cpp -o sorted
+python3 recheck_high.py tables controls
+time ./sorted < sample.csv | tee second.csv
+wc -l sample.csv stripes.csv
+sha256sum *.csv
