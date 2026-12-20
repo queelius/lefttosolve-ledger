@@ -3150,3 +3150,37 @@ contributions:
       Local guard and assembled proof passed, including a fresh kernel replay.
       The upstream submission awaits the prerequisite in PR 325352.
       See evidence/lagarias-criterion for dependencies, credits and scope.
+
+  - id: Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.H1
+    kind: step
+    source: FormalConjectures
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.H1
+    branch_commit: c28a87d26fdab5584dcf753b7c98b18ebb934bc5
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/326504
+    pr_number: 326504
+    submitted_at: "2026-12-20T05:11:11Z"
+    prerequisite: reductions/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.lean
+    proof_chars: 317501
+    sha256: 6fcfbf5f7f2eefaa1034089f55cd1e83918cb3d7c26b8750e5a36c699d7089e4
+    bytes: 521141
+    lines: 8147
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-2c273967
+    compile_time_sec: 323.37
+    agent: codex
+    model: gpt-6
+    files:
+      - proofs/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.H1.lean
+    method: >
+      Formalizes the threshold-thirteen step in the small-order branch,
+      combining the sibling proofs f0475ffc by fidel-perez and 673adbae by
+      volcase. The 60-vertex graph of Nagda, Raghavan and Thakurta rules out
+      smaller orders. For orders from 61 onward, use volcase's version of
+      Exten298's pivot and core argument with shawnveltman's parent lemmas.
+      A new verifier packs the binary search tree, offsets and corrections to
+      greedy terminal matchings. The file fits the 512 KiB limit. All 6,087
+      terminal covers and both branches at each split are checked in Lean.
+      No new Ramsey bound or solution to the general conjecture is claimed.
