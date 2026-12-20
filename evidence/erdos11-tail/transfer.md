@@ -80,6 +80,23 @@ $$
 
 Use $\eta/2$ in place of $\eta$ to absorb the rounding of $\log_2 n$. The constant can depend on the chosen margin and the corresponding cutoff. This conditional conclusion uses a stronger assumption than the absence of a finite cover.
 
+## A shorter prefix with a stronger error term
+
+A separate [growing-tuple comparison in Scott Leibrand's repository](https://github.com/scottleibrand/squarefree-remainders/tree/b78b48d69e1e3dffb4bb19f58c8ebed914755faf/papers/squarefree-tuples) already treats arbitrary bounded functions of the prime records. Its exponent is stronger, with a restriction on the size of the shifts. The elementary comparison above allows shifts as large as the input, which is useful for the entire distribution of $R(n)$. For lower bounds one can discard the later powers and use that project's estimate directly.
+
+Continuing under $\rho>0$, for each $\epsilon>0$ there is $c_\epsilon>0$ such that
+
+$$
+\#\{n\le X:n\ {\rm odd},\ R(n)<c_\epsilon\log_2 n\}
+\ll_\epsilon X^{423/709+\epsilon}.
+$$
+
+Here the dependence on the fixed $\rho$ is implicit. More explicitly, fix a positive integer $k$, put $M=709\cdot210k$ and $\alpha=423/709+43/M$. Any fixed $0<c<\rho/M$ works with exponent $\alpha$ and a constant depending on $k,c$.
+
+Use the [statement `PairBound.Law.uniform_at`, lines 10170–10232](https://github.com/scottleibrand/squarefree-remainders/blob/b78b48d69e1e3dffb4bb19f58c8ebed914755faf/papers/squarefree-tuples/Standalone.lean#L10170-L10232). It compares the sum of a bounded test on a finite set of prime records to the independent model with absolute error $O_k(X^\alpha)$ for the parameters just given, whenever $h^M\le X$ for every shift and the set has size $O(\log X)$. The theorem allows a larger power of the logarithm. This step uses that external estimate, whose formal statement and proof source we inspected. The present packet does not replay its Lean development.
+
+Take integer $X$ and $s=\lfloor(\log_2 X)/M\rfloor$. Use the shifts $2^1,\ldots,2^s$ on $[2^s+1,X]$, for the finite set of odd primes through $\sqrt X$. The omitted initial interval costs $O(X^{1/M})$. On odd inputs the record determines exactly how many of the $s$ remainders are squarefree. Use the indicator that fewer than $c\log_2 X$ positions survive the recorded primes. On even inputs its nonnegative value is harmless for the upper bound. In the model the finite family leaves at least as many survivors as the infinite family. For some fixed $\delta>0$ and large $X$, $c\log_2 X<(\rho-\delta)s$. The bound above or the [large-deviation formula](rates.md) gives probability $\exp(-\Omega_{k,c}(s\log s))$, which is smaller than every inverse power of $X$. The comparison error thus dominates. Taking $k$ large enough that $43/M<\epsilon$ proves the stated consequence.
+
 ## Moments
 
 Set $K(n)$ equal to the first successful **positive** exponent and put $K(n)=0$ when none succeeds. For every fixed $s>0$,
