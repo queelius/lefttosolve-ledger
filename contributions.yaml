@@ -99,6 +99,7 @@ contributions:
     status: pr_open
     branch_commit: a8e6f9900898827740f5bd01a159a2357b7c37e2
     check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50555587617
+    check_verdict: accepted
     original_commit: 37d5b993d759070ec322dd83f517f922aed49520
     rescue: Rebased in place on 2026-12-19 with identical proof bytes.
     branch: queelius:oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2
@@ -2291,8 +2292,10 @@ contributions:
     kind: step
     source: mathoverflow
     points: 11
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-19T23:57:23Z"
+    merge_commit: bf9334e133dee3a82b89b64db9d508ba26e34d35
     original_commit: bc732c4d57f1450b72201d68023b61643a7c3a3b
     rescue: Rebased and retitled on 2026-12-19. Only the original H3 proof remains.
     branch: queelius:oma/batch-20261214-085728-cb6f
