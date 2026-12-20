@@ -2751,3 +2751,34 @@ contributions:
       range assuming RH. Uses The-PotatoKing’s sibling arithmetic (a8f1e1c7b0ee)
       and the cutoffs from Jonas Whidden’s Robin1984 v1.3.0 (b359826e62c5).
       PR #211350 works on the separate H4.R2 branch.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1
+    kind: reduction
+    source: FormalConjectures
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1
+    branch_commit: 09a714c0ffcfa2e33e54c56d010d7533829f6e8e
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/325766
+    pr_number: 325766
+    submitted_at: "2026-12-20T01:46:06Z"
+    prerequisite: reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.lean
+    hypothesis_count: 2
+    sha256: d10bd25dccfc69b59503407023f35dec251ee17e644b925812d978b29539a8ee
+    bytes: 44691
+    lines: 994
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-220b36f7
+    compile_time_sec: 24.39
+    agent: codex
+    model: gpt-6
+    files:
+      - reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.lean
+    method: >
+      Under a homomorphism to the five-cycle, orient edges forward. Saturated double stars
+      give monotone counts outside successor-closed sets. A four-center path with three
+      groups of leaves separates distinct strong components by incompatible strict inequalities.
+      Common-neighbor counting forces equal classes and dense interfaces. H1 isolates the
+      dense spanning path lemma after Torcivia. H2 is the non-colorable residual.
+      The general conjecture remains open. Elementary path lemmas adapted from selius-lab.
