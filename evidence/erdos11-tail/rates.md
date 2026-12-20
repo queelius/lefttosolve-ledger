@@ -51,6 +51,10 @@ For $\lambda\ge\rho$, (T) implies $J_r=o(r/\log r)$ and $\log M_r,\log(1/P_r)=o(
 
 The coefficient from the order system replaces the density of squarefree integers in the consecutive-shift results of [Grimmett](https://www.statslab.cam.ac.uk/~grg1000/papers/USsieve.pdf) and [Jiang](https://arxiv.org/abs/2609.09221v4). In particular the symmetric-function estimate and the constant $\pi/2$ come from Jiang's method. Here different primes can give correlated classes in exponent space, and some primes can hit many positions. We separate the optimal finite covering, the cost of repeated hits and the choice of which positions to cover.
 
+## A different scale in the exception count
+
+[Two tests in Scott Leibrand's repository](https://github.com/scottleibrand/squarefree-remainders/tree/9245a02bbaad2736cbfffa978727ea153312f524/papers/exception-tests), posted 20 December 2026 after the initial version of this argument, concern a power saving for exceptions among ordinary inputs when exponent zero is allowed. In the notation of that work $V(L)=\tfrac12\log M_L(0)$. One criterion is the eventual lower bound $V(L)\gg L$. The scale here is $L\log L$. If $\rho=0$ the leading estimate leaves their linear-scale test undecided in general. The external Lean project has not been replayed here.
+
 ## Leading terms
 
 If $\rho>0$, independent uniform choices of a class modulo each $d_p$ in a finite family leave an expected fraction $\prod(1-1/d_p)$. This is at least $\rho$. Thus $\sum1/d_p<\infty$.

@@ -22,6 +22,8 @@ $$
 
 The same rate holds for the denominator $\log_2 n$. No uniform gap, finite-cover hypothesis or primitive root conjecture is used. These are asymptotic results, without a usable numerical threshold.
 
+An [extension to individual counts](local.md) improves (1) to the sharp order $1/\log X$ for the integer denominator and gives the same upper bound for the real denominator. It uses the transform estimates proved here and additional cancellation on a finite window.
+
 The [19 December manuscript in Scott Leibrand's repository](https://github.com/scottleibrand/squarefree-remainders/blob/ec1e617d172e4c0eebe7abca439032e3cdd390b9/papers/one-power-law/one-power.tex) proves absence of positive atoms and uniform convergence using a non-Wieferich input. An [earlier estimate here](concentration.md) gives a power bound for intervals by separating proper subgroups from full orders. The following argument works for both at once. We use variation among residue classes and show rapid Fourier decay even after requiring success at several prescribed positions. The extra uniformity gives (1) by localizing the mean squared error. Publications and public code were checked for related arguments. We have not established priority.
 
 ## The transform to estimate
