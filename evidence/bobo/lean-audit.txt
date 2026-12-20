@@ -22,6 +22,8 @@ checking BCharacter
 checking BRule
 checking BCount
 checking BExamples
+checking BSelect
+checking BTenBillion
 checking BAudit
 checked HarmonicWindow.strong_midpoint with [propext, Classical.choice, Quot.sound]
 checked HarmonicWindow.cantrell_scalar with [propext, Classical.choice, Quot.sound]
@@ -47,3 +49,5 @@ checked HarmonicWindow.count_complete with [propext, Classical.choice, Quot.soun
 checked HarmonicWindow.all_complete with [propext, Classical.choice, Quot.sound]
 checked HarmonicWindow.exceptional_long with [propext, Classical.choice, Quot.sound]
 checked HarmonicWindow.exceptional_decimal with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.position_rank with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.ten_billionth with [propext, Classical.choice, Quot.sound]

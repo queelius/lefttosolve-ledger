@@ -25,7 +25,9 @@ a selection algorithm for both sequences. The
 [Cantrell formula](cantrell.md) for the endpoint holds through
 $n=10^{10^{1{,}000{,}000}}$. Its validity at all indices remains open.
 [The Lean proof](lean.md) verifies the formula through $10^{100000000}$
-and two exact counts, including one above ten billion.
+and two exact counts, including one above ten billion. It also
+identifies the ten-billionth exceptional Bobo number exactly as
+$(1017Q_{16{,}624{,}956}+1)/2$.
 
 ## 1. The exceptional window
 

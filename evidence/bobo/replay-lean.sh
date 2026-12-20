@@ -28,7 +28,7 @@ fi
 work=$2
 lean --version
 ulimit -s 524288
-modules=(EMoment EColumns ELattice EMidpoint EApprox ESmall EWindow EIndex BLower BScalar BCantrell BLast BBands BScale BSeparate BProof BRegular BCharacter BRule BCount BExamples BAudit)
+modules=(EMoment EColumns ELattice EMidpoint EApprox ESmall EWindow EIndex BLower BScalar BCantrell BLast BBands BScale BSeparate BProof BRegular BCharacter BRule BCount BExamples BSelect BTenBillion BAudit)
 export LEAN_PATH="$work:$LEAN_PATH"
 test -z "$(git status --porcelain -- lean-toolchain lake-manifest.json)"
 for mod in "${modules[@]}"; do

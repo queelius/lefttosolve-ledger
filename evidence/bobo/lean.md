@@ -40,6 +40,18 @@ $k=250000$ each recurrence step multiplies the denominator by at
 least $10^6$. It is represented by its index. There is no loop
 over ten billion starts.
 
+[BSelect](BSelect.lean) handles an unfinished column. For $j\ge1$,
+$2j+1\le17{,}000{,}000$ and $(2i+1)^2<c(8j+6)$, the start
+$((2i+1)Q_{2j}+1)/2$ is exceptional. Its one-based index is
+the complete count through column $j-1$ plus $i+1$. In particular
+[BTenBillion](BTenBillion.lean) proves that
+$$
+  \mathrm{A277603}(10^{10})=\frac{1017Q_{16{,}624{,}956}+1}{2}.
+$$
+Both membership and the cardinality of the actual set of exceptional
+starts through this one occur in the conclusion. The decimal
+representation is checked separately.
+
 ## How the finite argument works
 
 [BLower](BLower.lean) strengthens the earlier midpoint lower bound
@@ -80,10 +92,10 @@ bash replay-lean.sh /path/to/formal-conjectures
 
 The script checks Formal Conjectures and Mathlib revisions and creates
 an empty build directory. The first eight source modules come from
-[the harmonic proof](../erdos314/). The remaining fourteen are here.
+[the harmonic proof](../erdos314/). The remaining sixteen are here.
 The [audit](BAudit.lean) rejects any dependency outside
 `propext`, `Classical.choice` and `Quot.sound`. The fresh run on
-cn19.siue (Rackmutt `j-61d3f381`) took 386 seconds. All 24 checks
+cn19.siue (Rackmutt `j-840659a0`) took 397 seconds. All 26 checks
 returned exactly those dependencies with no warnings. See
 [the replay log](lean-audit.txt).
 

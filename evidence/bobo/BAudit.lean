@@ -1,4 +1,4 @@
-import BExamples
+import BTenBillion
 
 /-! Reject any dependency outside the three standard Lean axioms. -/
 open Lean HarmonicWindow in
@@ -9,7 +9,8 @@ run_cmd do
       ``firstColumn_iff, ``separate_square, ``finite_sides, ``cantrell_finite,
       ``cantrell_initial, ``first_crossing, ``ordinary_rule, ``exceptional_offset,
       ``close_window, ``exceptional_window, ``exceptional_rule, ``count_complete,
-      ``all_complete, ``exceptional_long, ``exceptional_decimal] do
+      ``all_complete, ``exceptional_long, ``exceptional_decimal,
+      ``position_rank, ``ten_billionth] do
     let deps ← Lean.collectAxioms name
     unless deps.all (permitted.contains ·) do
       throwError "unexpected dependencies of {name}: {deps}"
