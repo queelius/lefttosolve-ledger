@@ -8,6 +8,8 @@ This addresses the second question in [David Torcivia's open problem 5](https://
 
 [Conjecture 199](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) itself asks for a spanning path under the induced-tree bound. Every graph here has one. The general question remains open.
 
+A [second construction](resilience.md) replaces the matchings between classes with point-hyperplane incidence graphs. At least $n^2/1600$ edge deletions are then necessary to obtain a strict majority partition without singleton parts.
+
 ## The family
 
 Write $\kappa$ for vertex connectivity, $\alpha$ for independence number, and $t$ for the largest number of vertices inducing a tree. A labeled graph $Q$ on 100 vertices and a perfect matching $M$ are given below. Call the edges of $Q-M$ solid. Replace label $i$ by an independent class $V_i$ of size $m$ indexed from 0 to $m-1$. Use complete joins for solid edges. For an edge of $M$ join equal indices only. Use no other edges. Call the result $G_m$.
@@ -85,7 +87,7 @@ python3 -B check.py --edges 3
 python3 -B check.py --cycle 3
 ~~~
 
-Vertex $(i,a)$ has integer label $im+a$. The [driver](replay.sh) regenerates the data and checks that moving a matched pair to an incompatible group invalidates the certificate. The [witness verifier](witness.py) checks triangle-freeness, the cycle, degrees, the independent set and both induced trees on the expanded graphs. Changing the matching to one with no validated seven-group certificate would require a new proof of the relevant label bounds.
+Vertex $(i,a)$ has integer label $im+a$. The [driver](replay.sh) regenerates the data, including three projective examples, and checks that moving a matched pair to an incompatible group invalidates the certificate. The [witness verifier](witness.py) checks triangle-freeness, the cycle, degrees, the independent set and both induced trees on the expanded graphs. Changing the matching to one with no validated seven-group certificate would require a new proof of the relevant label bounds.
 
 ## Context and credit
 

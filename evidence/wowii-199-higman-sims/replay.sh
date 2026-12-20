@@ -30,6 +30,7 @@ with TemporaryDirectory() as work:
 print("Verified the witnesses and rejected the invalid matching group.")
 PY
 python3 maxima.py | cmp maxima.json -
+python3 projective.py | cmp projective.csv -
 case "${1:-quick}" in
     quick) ;;
     full)
