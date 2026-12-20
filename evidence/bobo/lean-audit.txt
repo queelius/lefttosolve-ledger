@@ -1,0 +1,49 @@
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking EMoment
+checking EColumns
+checking ELattice
+checking EMidpoint
+checking EApprox
+checking ESmall
+checking EWindow
+checking EIndex
+checking BLower
+checking BScalar
+checking BCantrell
+checking BLast
+checking BBands
+checking BScale
+checking BSeparate
+checking BProof
+checking BRegular
+checking BCharacter
+checking BRule
+checking BCount
+checking BExamples
+checking BAudit
+checked HarmonicWindow.strong_midpoint with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.cantrell_scalar with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.cantrell_bridge with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.endpoint_bounds with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.endpoint_spec with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.failure_window with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.column_cutoff with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.scale_tight with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.square_bands with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.firstColumn_iff with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.separate_square with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.finite_sides with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.cantrell_finite with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.cantrell_initial with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.first_crossing with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.ordinary_rule with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.exceptional_offset with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.close_window with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.exceptional_window with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.exceptional_rule with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.count_complete with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.all_complete with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.exceptional_long with [propext, Classical.choice, Quot.sound]
+checked HarmonicWindow.exceptional_decimal with [propext, Classical.choice, Quot.sound]

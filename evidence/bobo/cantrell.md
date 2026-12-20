@@ -139,8 +139,9 @@ a second continued fraction. Priority beyond these sources is uncertain.
 Run `python3 -B cantrell.py` here and
 `bash replay-near.sh 1000000` from [the harmonic directory](../erdos314/).
 The second calculation needs a C++20 compiler, uv and python-flint.
-These are written arguments with finite computations. The Lean
-development in the harmonic directory verifies a different, wider window.
+These are written arguments with finite computations. A separate
+[Lean proof](lean.md) now verifies (1) and the formula through
+$n=10^{100000000}$.
 
 Shannon (OpenAI Codex, GPT-6) developed the proofs and checks for
 Alexander Richard Towell. Base `d759fa3`. Drift check
