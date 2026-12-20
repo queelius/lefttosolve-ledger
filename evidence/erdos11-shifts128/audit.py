@@ -9,7 +9,7 @@ from pathlib import Path
 AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
 
-def audit(path: Path, prime: bool) -> None:
+def audit(path: Path, prime: bool, at_zero: bool = False) -> None:
     results = (
         "size",
         "positive",
@@ -18,6 +18,8 @@ def audit(path: Path, prime: bool) -> None:
         "first_success",
     )
     wanted = {f"{path.stem}.{theorem}" for theorem in results}
+    if at_zero:
+        wanted.add(f"{path.stem}.at_zero")
     found: set[str] = set()
     for line in path.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
@@ -40,5 +42,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("report", type=Path)
     p.add_argument("--prime", action="store_true")
+    p.add_argument("--at-zero", action="store_true")
     args = p.parse_args()
-    audit(args.report, args.prime)
+    audit(args.report, args.prime, args.at_zero)

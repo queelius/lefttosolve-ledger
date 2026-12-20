@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 export ROOT="$PWD" LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 mkdir build
 python3 check.py
-for program in permute extend; do
+for program in permute extend three; do
   g++ -std=c++20 -O3 -Wall -Wextra -Werror "$program.cpp" -o "build/$program"
 done
 (
@@ -20,7 +20,13 @@ done
   python3 ../extend.py 20 0 1 prime20.jsonl --fixture ../mod7_20.json
   python3 ../extend.py 23 0 1 prime23.jsonl
   python3 ../confirm.py
-  cp ../{Shifts25,Prime25,Mod7Prime20,Mod7Prime23}.lean .
+  for index in 4853 5014 5464; do
+    rank=2
+    if [ "$index" = 5464 ]; then rank=3; fi
+    python3 ../holes.py 26 "$rank" "$index" "$((index+1))" "trial-$index.jsonl"
+    cmp "trial-$index.jsonl" "../checks/trial-$index.jsonl"
+  done
+  cp ../{Shifts25,Prime25,Mod7Prime20,Mod7Prime23,Positive26,Both26,Third26}.lean .
 )
 cd "$OMA_FC"
 lake env bash -c '
@@ -28,10 +34,12 @@ lake env bash -c '
   cd "$ROOT/build"
   export LEAN_PATH="$PWD:$LEAN_PATH"
   lean --version
-  for mod in Shifts25 Prime25 Mod7Prime20 Mod7Prime23; do
+  for mod in Shifts25 Prime25 Mod7Prime20 Mod7Prime23 Positive26 Both26 Third26; do
     sha256sum "$mod.lean"
     lean -j1 --json -o "$mod.olean" "$mod.lean" > "$mod.jsonl"
-    if [ "$mod" = Shifts25 ]; then
+    if [ "$mod" = Positive26 ]; then
+      python3 ../audit.py "$mod.jsonl" --at-zero
+    elif [ "$mod" = Shifts25 ] || [ "$mod" = Both26 ] || [ "$mod" = Third26 ]; then
       python3 ../audit.py "$mod.jsonl"
     else
       python3 ../audit.py "$mod.jsonl" --prime

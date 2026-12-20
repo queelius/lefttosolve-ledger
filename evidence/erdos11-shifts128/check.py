@@ -1,4 +1,4 @@
-"""Check all recorded runs and four short witnesses with integers only."""
+"""Check the two original runs and the selected witnesses with integers only."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from decode import reconstruct
+from holes import Hit, trials
 from plan import Schedule, Trial, schedules
 
 BASE = Path(__file__).resolve().parent
@@ -67,17 +68,26 @@ def runs(batch: Batch, path: Path) -> list[Trial]:
     return items
 
 
-def certificate(file: str, k: int) -> tuple[int, tuple[int, ...]]:
+def certificate(
+    file: str, k: int, *, include_zero: bool = True
+) -> tuple[int, tuple[int, ...]]:
     record = json.loads((BASE / (file + ".json")).read_bytes())
     n = int(record["n"])
     zero = int(record.get("zero_divisor", "2"))
     ds = tuple(map(int, record["divisors"]))
     if len(ds) != k or not (1 << (k + 1)) < n < (1 << 128) or n % 2 == 0:
         raise ValueError(n)
-    for i, d in enumerate((zero, *ds)):
+    pairs = enumerate((zero, *ds)) if include_zero else enumerate(ds, 1)
+    for i, d in pairs:
         if d < 2 or (n - 2**i) % (d * d):
             raise ValueError((i, d))
-    print(file, "verified divisibilities at exponents 0 through", k)
+    print(
+        file,
+        "verified divisibilities at exponents",
+        0 if include_zero else 1,
+        "through",
+        k,
+    )
     return n, ds
 
 
@@ -91,6 +101,25 @@ def main(batches: Sequence[Batch]) -> None:
             n, ds = certificate(ref, 25)
             if (n, ds) != (int(best.n), best.divisors):
                 raise ValueError("witness mismatch")
+    selected = trials(26)
+    for index, includes_zero in ((4853, False), (5014, True), (5464, True)):
+        row = selected[index]
+        n, ds = certificate(f"w26-{index}", 26, include_zero=includes_zero)
+        path = BASE / "checks" / f"trial-{index}.jsonl"
+        item = json.loads(path.read_text())
+        hit = Hit(
+            item["index"],
+            tuple(item["counts"]),
+            item["least"],
+            item["n"],
+            tuple(item["divisors"]),
+        )
+        if (hit.index, hit.n, hit.divisors) != (row.index, str(n), ds):
+            raise ValueError(index)
+        if len(hit.counts) != 4 or not hit.counts[-1]:
+            raise ValueError(hit)
+        if tuple(ds[i - 1] for i in row.starts) != (3, 5, 7):
+            raise ValueError(row)
     for k in (20, 23):
         n, _ = certificate(f"mod7_{k}", k)
         if n % 36 != 7:

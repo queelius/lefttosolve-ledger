@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+c19c48f29f307b25d614e6e04f97f56f08252c27143eddd4337539c2542c1153  Both26.lean
+'Both26.size' depends on axioms: [propext]
+'Both26.positive' depends on axioms: [propext, Quot.sound]
+'Both26.N_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Both26.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Both26.first_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Both26
+3a6410a1533f65d8e4b8d3a95d4540a7fa68aca3cbfa82c576a9cfd9c1e32a6d  Positive26.lean
+'Positive26.size' depends on axioms: [propext]
+'Positive26.positive' depends on axioms: [propext, Quot.sound]
+'Positive26.N_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive26.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive26.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive26.first_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Positive26
+72e2035945c33d4b291c259780c6d51d8a9fc31c53915bfbb77ea36f9cda3e76  Third26.lean
+'Third26.size' depends on axioms: [propext]
+'Third26.positive' depends on axioms: [propext, Quot.sound]
+'Third26.N_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third26.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third26.first_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Third26
