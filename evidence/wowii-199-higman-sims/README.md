@@ -16,6 +16,8 @@ The [enumeration and limiting law](law.md) count the admissible assignments and 
 
 For [regular inserted graphs](regular.md) the limiting law is quite different. The singleton partition is forced with probability tending uniformly to one for all degrees from three through half the class size. The probability at degree two tends to $\exp(-125/6)$. The [finite counts](regular.csv) distinguish existence of a nonsingleton majority set from existence of a partition using one.
 
+The [half-threshold theorem](half.md) strengthens this conclusion for random regular joins of degree $\lceil m/4\rceil$. Even if equality at one half is allowed, with probability tending to one only singletons work. At least $n^2/10000$ arbitrary edge changes are needed to eliminate all singletons. The argument uses agreement between a pair and every other part, since a single two-element set necessarily passes the weak threshold.
+
 ## The family
 
 Write $\kappa$ for vertex connectivity, $\alpha$ for independence number, and $t$ for the largest number of vertices inducing a tree. A labeled graph $Q$ on 100 vertices and a perfect matching $M$ are given below. Call the edges of $Q-M$ solid. Replace label $i$ by an independent class $V_i$ of size $m$ indexed from 0 to $m-1$. Use complete joins for solid edges. For an edge of $M$ join equal indices only. Use no other edges. Call the result $G_m$.
