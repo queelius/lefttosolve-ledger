@@ -1,0 +1,1721 @@
+% Alexander Richard Towell with Shannon (OpenAI Codex, GPT-6). Apache-2.0.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=438bp,top=26mm,bottom=25mm,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,newtxmath}
+\usepackage[scaled=.93]{sourcesanspro}
+\usepackage[scaled=.93]{inconsolata}
+\usepackage{graphicx,xcolor,booktabs,array,fancyhdr,microtype}
+\usepackage[unicode,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{152B3A}
+\definecolor{blue}{HTML}{166054}
+\definecolor{rust}{HTML}{9A381B}
+\definecolor{muted}{HTML}{465F77}
+\definecolor{faint}{HTML}{C0D0DA}
+\hypersetup{pdftitle={Tiny errors in consecutive harmonic sums},
+ pdfauthor={Alexander Richard Towell},pdfsubject={Exact counts and a prime-period gap for harmonic blocks near one},
+ colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+% Preserve the meaning of extensible delimiters in extracted text.
+\newcommand{\mapdelimiter}[2]{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\mapdelimiter{parenleft}{0028}\mapdelimiter{parenright}{0029}
+\mapdelimiter{bracketleft}{005B}\mapdelimiter{bracketright}{005D}
+\mapdelimiter{floorleft}{230A}\mapdelimiter{floorright}{230B}
+\mapdelimiter{ceilingleft}{2308}\mapdelimiter{ceilingright}{2309}
+\mapdelimiter{braceleft}{007B}\mapdelimiter{braceright}{007D}
+\mapdelimiter{angbracketleft}{27E8}\mapdelimiter{angbracketright}{27E9}
+\renewcommand{\headrule}{\color{faint}\hrule height .5pt}
+\renewcommand{\footrule}{\color{faint}\hrule height .5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\footnotesize\bfseries\color{blue}NUMBER THEORY\quad / \quad HARMONIC SUMS}
+\rhead{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{muted}Alexander Richard Towell\hspace{8pt}$\cdot$\hspace{8pt}20 December 2026}
+\rfoot{\sffamily\footnotesize\color{blue}\bfseries\thepage}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{7pt}
+\raggedbottom
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[0]{#2}{topic#1}%
+  {\sffamily\bfseries\color{rust}\small #1\par}\vspace{-1pt}%
+  {\sffamily\bfseries\fontsize{21}{23}\selectfont\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{blue}#1\par}\vspace{-2pt}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{blue}#1}\enspace}
+\newcommand{\result}[2]{\par\begingroup
+  \leftskip=12pt\rightskip=5pt\parskip=6pt
+  {\sffamily\bfseries\color{rust}#1}\enspace #2\par\endgroup}
+\newcommand{\fig}[2]{\par\vspace{3pt}\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+  \begingroup\sffamily\small\color{muted}#2\par\endgroup\vspace{1pt}}
+\newcommand{\smt}[1]{\par\begingroup\sffamily\small\color{muted}#1\par\endgroup}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\textcolor{blue}{$\blacksquare$}}
+\newcommand{\ptr}[1]{\hyperlink{ref#1}{\textsf{[#1]}}}
+\newcommand{\jump}[1]{\hyperlink{topic#1.0}{\textsf{\S#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\alg}{\overline{\mathbb Q}}
+\newcommand{\ledger}{https://github.com/queelius/lefttosolve-ledger}
+\newcommand{\pin}{c739d93f2100af55aca424278ddf513f2b926d81}
+\newcommand{\project}{\ledger/tree/\pin/evidence/erdos314}
+\newcommand{\file}[1]{\href{\ledger/blob/\pin/evidence/erdos314/#1}{\texttt{#1}}}
+\newcommand{\source}[2]{\par\begingroup\hangindent=26pt\hangafter=1
+  \makebox[26pt][l]{\hypertarget{ref#1}{\textsf{\bfseries\color{blue}[#1]}}}#2\par\endgroup}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\color{ink}
+\pdfbookmark[0]{Results}{intro}
+\markboth{Results}{}
+{\sffamily\bfseries\color{rust}\small PREPRINT\quad / \quad VERSION 1.0.0\hfill
+\href{\project}{Proofs and reproducible checks}\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{26}{28}\selectfont
+Tiny errors in consecutive harmonic sums\par}
+\vspace{6pt}
+{\sffamily\large\bfseries Alexander Richard Towell}\hfill
+{\sffamily\small\href{https://orcid.org/0000-0001-6443-9897}{ORCID 0000-0001-6443-9897}}\par
+\vspace{10pt}
+Start at $1/n$ and add consecutive reciprocals until their sum first
+reaches one. Write $\eps_n$ for the overshoot. For every fixed
+$\delta>0$ we prove
+\[
+ \boxed{\displaystyle
+ \#\{2\le n\le N:\eps_n\le n^{-2-\delta}\}
+      \ \le\ \frac{\log\log\log\log N}{\log 2}+O_\delta(1).}
+\]
+Erd\H{o}s and Graham asked whether this count stays bounded.
+That question remains open. Our estimate follows from a gap between
+two good approximations, proved using periodic continued fractions
+over prime fields.
+\sub{An exact count at a wider scale}
+Keep both signs of the error and allow the upper endpoint $l$ to vary.
+Set $c=(e-e^{-1})/12$. The window
+\[
+                  0<c+2en^2\Big(\sum_{a=n}^l\frac1a-1\Big)\le1
+\]
+contains exactly 1,099,321 pairs through $n\le10^{100000}$.
+Every such pair lies on a selected column of the continued fraction
+of $e$. The number of permitted multiples grows at triangular numbers.
+\fig{columns}{Each dot is one pair. In column $j$, the multiplier $2i+1$ occurs
+precisely when $i(i+1)/2\le j$. Each new multiplier persists in all
+later columns. Lean verifies the rule, the count and the large numerical example.}
+\sub{Frequency}
+We also obtain an asymptotic count for a range of shrinking intervals
+at zero, a law for almost every real target at any prescribed decreasing
+radii, and a Hausdorff measure criterion. These are paper proofs.
+
+\clearpage
+\linespread{1.205}\selectfont
+\setlength{\parskip}{7pt plus .5pt}
+\setlength{\abovedisplayskip}{9pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\topic{1}{Principal results}{Three ways to count a visit}
+All logarithms are natural. Write $L_j$ for the $j$-fold iterated
+logarithm on its eventual domain. For integers $l\ge n\ge2$ define
+\[
+ E(n,l)=\sum_{a=n}^l \frac1a-1,\qquad
+ Y(n,l)=n^2E(n,l),\qquad Z(n,l)=c+2eY(n,l).
+\]
+A visit to a target $t$ means that $Y(n,l)$ falls in a specified
+interval about $t$. The cutoff is on $n$ throughout.
+\sub{1. A fixed interval}
+Any bounded interval of positive length for $Z$ has a count of order
+$(\log N/\log\log N)^{3/2}$. We give a three-term expansion in
+\jump{9}--\jump{12}. Its second term counts factorizations of nonzero
+even integers. Its third term records the rounding and the cutoff.
+For $0<Z\le1$ the formula in \jump{8} is exact.
+\sub{2. A shrinking interval at zero}
+For $0<A<5/4$ the number of $n\le N$ with
+$0<n^2\eps_n\le(\log n)^{-A}$ is asymptotic to
+\[
+             \frac{e}{\sqrt c\,(3-2A)}
+              \frac{(\log N)^{3/2-A}}{(\log\log N)^{3/2}} .
+\]
+For $A>2$ we obtain an upper bound of order $L_3(N)$.
+See \jump{13}--\jump{18} for these and the intervening estimates.
+\sub{3. Varying the target}
+For a fixed sequence $r_n\downarrow0$, we count
+$a r_n<Y-t\le b r_n$ for almost every $t$ in \jump{19}--\jump{22}.
+The null set can depend on the radii. In contrast, the gap theorem
+of \jump{23} holds for \emph{each} fixed real target. In particular
+the four-logarithm count on the first page holds for
+$|Y-t|\le n^{-\delta}$ as well, with a constant depending also on $t$.
+\result{Scope of the formal proof.}{The exact triangular window in
+\jump{7}--\jump{8} is formalized. The asymptotic theorems use the
+separate arguments below. See \jump{38} for the precise boundary.}
+
+\topic{2}{Prior work and method}{How small can the overshoot be?}
+Put $m(n)=\min\{l\ge n:E(n,l)\ge0\}$, so that
+$\eps_n=E(n,m(n))$. The harmonic series diverges and this minimum
+exists. In fact $\eps_n>0$ for $n\ge2$. Among consecutive positive
+integers there is just one of maximal 2-adic valuation, since between
+two distinct integers with the same valuation there is one with
+higher valuation. Multiplication by their least common multiple
+then excludes an integral sum whenever an even denominator occurs.
+A singleton is immediate.
+\sub{Erd\H{o}s problem 314}
+Erd\H{o}s and Graham \ptr{1} asked about the lower limit of
+$n^2\eps_n$ and a stronger possible lower bound.
+Lim and Steinerberger \ptr{2} proved
+\[
+                         \liminf_{n\to\infty} n^2\eps_n=0 .
+\]
+They also obtained infinitely many two-sided approximations at
+logarithmic exponent $5/4-\eta$ for each $\eta>0$.
+Aristotle and Wouter van Doorn \ptr{4} formalized the zero liminf.
+The assertion $n^{2+\delta}\eps_n\to\infty$ for every $\delta>0$
+would imply that each count on the first page is eventually constant.
+
+\sub{From a construction to a count}
+We use the odd convergents of $e$ from \ptr{2}. A midpoint estimate
+locates the possible visits in a lattice of odd pairs. Two adjacent
+columns give an exhaustive description. First this identifies all
+the contributions in a fixed interval. Then reversing the order of
+counting reduces a shrinking interval to a problem on fractional
+parts of squares. A theorem of Fischler and Rivoal \ptr{3} supplies
+the Diophantine input at zero.
+\sub{From a count to a gap}
+When the interval is very small, compare two visits instead.
+Dividing out a common factor removes the target. Two facts become
+important. The formal expansion of the resulting phase diverges.
+Modulo a prime its reciprocal has an explicit square root expression.
+These facts enter at different steps in \jump{25} and \jump{30}.
+The argument never evaluates a divergent power series.
+
+\topic{3}{The midpoint estimate}{From harmonic errors to odd pairs}
+Write
+\[
+          u=2l+1,\quad v=2n-1,\quad W=v(u-ev).
+\]
+We use the estimate
+\[
+ E(n,l)=\log\frac{u}{ev}+\frac{u^{-2}-v^{-2}}6+\Delta,
+                \qquad 0<\Delta<\frac{1}{4v^4}.                 \tag{1}
+\]
+For one term put $t=1/(2a)\le1/4$. The difference between
+$((2a-1)^{-2}-(2a+1)^{-2})/6$ and
+$\log((2a+1)/(2a-1))-1/a$ equals
+\[
+           \sum_{j\ge2}\left(\frac{2j}3-\frac{2}{2j+1}\right)t^{2j+1}.
+\]
+All terms are positive. Bounding the first fraction by summing a
+geometric derivative gives an upper bound
+$\frac23(2-t^2)t^5/(1-t^2)^2<\frac32t^5$.
+Convexity gives $\sum_{a=n}^\infty a^{-5}\le
+\int_{n-1/2}^\infty x^{-5}dx=4/v^4$. Telescoping proves (1).
+\sub{Two useful scales}
+Bounded $Y$ implies $u/v=e+O(v^{-2})$ by (1). Conversely bounded
+$W$ gives this same estimate. In either case
+\[
+                  Z=W/2+O(1/n).                               \tag{2}
+\]
+For the exact theorem we need more. If $v\ge71$ and $0<Z\le1$ then
+$|E|<2/(ev^2)$, whence $|\log(u/(ev))|<1/v^2$ and $|W|<3$.
+For $|W|\le3$, insert $u/v=e+W/v^2$ in (1) to get
+\[
+ \left|Z-c-(1+1/v)^2(W/2-c)\right|<2/v^2,\qquad
+              |Z-W/2|<4/v.                                   \tag{3}
+\]
+Indeed the logarithm remainder, the derivative of $s^{-2}$ and (1)
+bound the first error multiplied by $v^2$ by
+\[
+ (1+1/v)^2\left(\frac9{4e(1-3/(ev^2))}
+   +\frac e{12}\frac6{(e-3/v^2)^3}+\frac e8\right)<2.
+\]
+Use $0<c<1/5$ for the second inequality. The cancellation of $c$ in
+(2) is the reason for using the signed coordinate $Z$.
+
+\topic{4}{Selected convergents}{One sequence of positive integrals}
+Use the columns $C_k=(P_k,Q_k)$ defined by
+\[
+ C_{-1}=(1,1),\quad C_0=(3,1),\quad
+ C_{k+1}=X C_k+C_{k-1},\qquad X=4k+6.
+\]
+The first four selected fractions
+are $3/1$, $19/7$, $193/71$ and $2721/1001$. With the numbering of \ptr{2}
+starting at $2/1$, these are the convergents numbered $3k+2$.
+Indeed the next block of digits in Euler's continued fraction is
+$2k+2,1,1$. Multiplying the three step matrices gives the stated
+recurrence. The arguments below can start directly from the recurrence.
+\sub{The sign of the error}
+For $k\ge0$ let
+\[
+       I_k=\frac1{k!}\int_0^1 (t(1-t))^k e^t\,dt>0.
+\]
+We have $I_0=e-1$ and $I_1=3-e$. Put $f=t(1-t)$ and
+differentiate the function
+\[
+                      \big((k+2)f^{k+1} f'-f^{k+2}\big)e^t.
+\]
+Its values at both endpoints are zero. Since $(f')^2=1-4f$ and
+$f''=-2$, its derivative is
+\[
+       \big((k+2)(k+1)f^k-(k+2)(4k+6)f^{k+1}-f^{k+2}\big)e^t.
+\]
+Integration gives $I_{k+2}=I_k-X I_{k+1}$. Thus by induction,
+\[
+             P_k-eQ_k=\sigma I_{k+1},\qquad \sigma=(-1)^k .       \tag{4}
+\]
+The positivity of the integral excludes a sign ambiguity.
+\sub{A conserved determinant}
+All the coordinates are odd, and
+\[
+          P_kQ_{k-1}-Q_kP_{k-1}=2\sigma.
+\]
+This holds initially and the recurrence reverses the sign. In view of
+(4) it is equivalent to $Q_k I_k+Q_{k-1} I_{k+1}=2$. We use both
+the lattice and the analytic forms of this identity.
+
+\topic{5}{Scales and the odd lattice}{Two adjacent columns suffice}
+Put $r_k=Q_k I_{k+1}$ and $B_k=Q_{k-1}/Q_k$.
+By the two recurrences and the conserved identity,
+\[
+ S_k=\frac2{r_k}=X+B_k+\frac{I_{k+2}}{I_{k+1}}.                 \tag{5}
+\]
+For $k\ge2$ the two ratios are less than $1/(X-4)$ and $1/(X+4)$.
+In particular $X<S_k<X+1/5$ and $Q_k\ge5X$, the last by induction
+from $Q_2=71$. Expanding each ratio once more gives
+\[
+   S_k=X+2/X+O(X^{-3}),\qquad
+   r_k=\frac2X(1-2/X^2+O(X^{-4})).
+                                                                    \tag{6}
+\]
+More explicitly, up to $O(X^{-3})$ the ratios are
+$1/X+4/X^2$ and $1/X-4/X^2$ respectively.
+The two terms of order $X^{-2}$ in $S_k$ cancel.
+Since $Q_{k+1}/Q_k=X+B_k$, summation of the logarithms yields
+$\log Q_k=k\log k+O(k)$.
+\sub{Locate the denominator}
+Take $v\ge71$ odd and choose the unique $k\ge2$ with
+$Q_k\le v<Q_{k+1}$. The adjacent columns lie in the lattice
+$\{(x,y)\in\ZZ^2:x\equiv y\bmod2\}$ of index two.
+Their absolute determinant equals that index, so they form a basis.
+For odd $u$ write
+\[
+       (u,v)=a C_k+b C_{k-1},\quad a,b\in\ZZ,\quad a+b\text{ odd}.
+\]
+Setting $D=v/Q_k=a+bB_k$ gives
+\[
+    1\le D<X+B_k,\qquad
+              W=\sigma D(D r_k-2b).                              \tag{7}
+\]
+Indeed $Q_k(u-ev)=\sigma(D r_k-2b)$ by (4) and the determinant.
+In particular $0<D r_k<2$.
+\result{A first restriction.}{If $|W|\le H$ then
+$2|b|\le H+2$. This estimate is uniform in the position of $v$
+between consecutive denominators. Only one coordinate can be large.}
+
+\topic{6}{Exhausting bounded errors}{Multiples or fixed combinations}
+We classify the pairs with $W$ in any fixed bounded interval.
+If $b=0$ in (7), then $a=d$ is a positive odd integer
+of size $O(\sqrt X)$. Conversely all such multiples have bounded
+offset, and (2) and (6) give
+\[
+       Z=\sigma\frac{d^2}{X}(1-2/X^2+O(X^{-4}))+O(1/n).          \tag{8}
+\]
+\sub{What happens when the second coordinate is nonzero?}
+If $b<0$ or $b\ge2$, (7) immediately bounds $D$, and hence $a$.
+For $b=1$ and $D\le X/2$ the same conclusion holds, since
+$D r_k\le 1$. If $D>X/2$, then $2-D r_k=O(1/X)$. Consequently
+$D=X+O(1)$ and we can write the pair as
+\[
+                  C_{k+1}+(a-X)C_k .
+\]
+After renumbering we have bounded integer coefficients. The first is
+positive eventually since $v>0$, $Q_k/Q_{k-1}\to\infty$ and we
+used the lower cutoff $v\ge Q_k$ before the possible renumbering.
+Zero second coefficients go into the first family.
+\sub{The correction decides inclusion at an endpoint}
+Every fixed combination $a C_k+b C_{k-1}$ with $a\ge1$, $b\ne0$
+and $a+b$ odd has positive odd coordinates and $l\ge n$ eventually.
+For these pairs expand (7) with $B_k=1/X+O(X^{-2})$ to obtain
+\[
+             Z=-\sigma ab+\frac{\sigma(a^2-b^2)}X+O(X^{-2}).       \tag{9}
+\]
+Thus the additional limits of this kind are nonzero even integers.
+The correction never vanishes because $a,b$ have opposite parity.
+
+There is no eventual duplication. In group $k$ all denominators
+lie between $(1-o(1))Q_k$ and $O(\sqrt X)Q_k$. These ranges are
+disjoint for large $k$. Within a group the basis determines the
+coefficients. In either family
+\[
+                  \log n=(X/4)\log X+O(X).
+\]
+
+\topic{7}{An exact window}{Why triangular numbers appear}
+\result{Theorem A.}{For every $l\ge n\ge2$ the condition $0<Z(n,l)\le1$
+is equivalent to a unique representation
+\[
+ (2l+1,2n-1)=(2i+1)C_{2j},\qquad
+     j\ge1,\quad i\ge0,\quad i(i+1)/2\le j.
+\]}
+First assume $n\ge36$. By \jump{3}, $|W|\le3$. We claim $b=0$
+in the original basis. Recall $D=a+bB_k$ and $B_k<1/10$.
+\sub{Exclude the other columns}
+For $b\le-2$ we have $|W|\ge4$. If $b=-1$ then parity and the
+lower cutoff imply $a\ge2$, so $|W|\ge2(2-B_k)>3$.
+For $b\ge2$ and $D\ge2$ we have $|W|>4$. For $1\le D<2$
+use monotonicity of $D(4-D r_k)$ there to get
+$|W|\ge4-r_k>3$.
+
+If $b=1$ then $a$ is even and $2\le a\le X-2$. Write
+$F=X+B_k$. Concavity gives
+\[
+         |W|\ge 2D(1-D/F)\ge 4(1-2/F)>3
+\]
+because $2\le D\le F-2$. This leaves only $b=0$.
+\sub{Use the distance to an integer}
+Now $W/2=\sigma d^2/S_k$. Since $v=dQ_k\ge5X$,
+$4/v<1/S_k$, so (3) forces $\sigma=1$. Write $k=2j$.
+The odd square $d^2$ is $1\bmod8$ and $X=8j+6$. Thus either
+$d^2\le X-1$ or $d^2\ge X+3$. The latter forces $Z>1$.
+In the former case $|W|\le2$ and (3) gives $0<Z<1$ in reverse.
+These multipliers satisfy $dQ_k<Q_{k+1}$, proving uniqueness even
+given $n$ alone. Finally $d^2=8(i(i+1)/2)+1$ for $d=2i+1$.
+\sub{Initial indices}
+For $2\le n\le35$ put $l_0=\lfloor(2718(2n-1)+1000)/2000\rfloor$.
+With denominator $94!$ check
+$n^2 E(n,l_0-1)\le-1/20$ and $n^2 E(n,l_0)\ge1/5$.
+These inequalities straddle the window since $e>2.718$ and
+$0<c<1/5$. Monotonicity in $l$ finishes the proof. \qedmark
+
+\topic{8}{Counting without enumeration}{Only one column can be incomplete}
+Let $J$ be the largest $j\ge0$ with $Q_{2j}\le2N-1$. For $J=0$
+the count is zero. For $J\ge1$ define
+\[
+   s(j)=\left\lfloor\frac{1+\sqrt{8j+1}}2\right\rfloor,\qquad
+   M=s(J-1).
+\]
+Solving the triangular inequality gives $s(j)$ multipliers in
+column $j\ge1$. The number of pairs in Theorem A with $n\le N$ is
+\[
+ \begin{split}
+ &JM-\frac{(M-1)M(M+1)}6-1\\
+ &\hspace{18pt}+\min\left(s(J),
+    \left\lfloor\frac{(2N-1)/Q_{2J}+1}{2}\right\rfloor\right).
+ \end{split}                                                     \tag{10}
+\]
+For the completed columns, count in the other order.
+Each $i=0,\ldots,M-1$ occurs $J-i(i+1)/2$ times among
+$j=0,\ldots,J-1$ before removing the term $i=j=0$. The cubic
+term sums the triangular numbers. The final column is cut off by
+$(2i+1)Q_{2J}\le 2N-1$.
+\sub{Exact values}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $J$ & Complete & Final & Total\\
+\midrule
+$10^3$ &1&0&2&2\\
+$10^6$ &2&2&2&4\\
+$10^{12}$ &4&7&3&10\\
+$10^{100}$ &26&125&1&126\\
+$10^{1000}$ &182&2,317&19&2,336\\
+$10^{10000}$ &1,384&48,547&53&48,600\\
+$10^{100000}$ &11,077&1,099,172&149&1,099,321\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first column uses $C_2=(193,71)$. Its first two pairs are
+$(36,96)$ and $(107,289)$. The next two are $(9045,24585)$
+and $(27134,73756)$. These totals also count distinct starting
+indices by uniqueness. They include errors on both sides of zero.
+
+\topic{9}{Fixed intervals}{A square root and a divisor sum}
+For fixed reals $A<B$ let $F_N(A,B)$ count $A<Z(n,l)\le B$.
+Write
+\[
+   K=\max\{k:Q_k\le 2N-1\},\qquad
+   r=\frac{2N-1}{2Q_K\sqrt K},\qquad
+   \Phi(u)=\operatorname{sgn}(u)\sqrt{|u|}.
+\]
+Here and below $N$ is large. We have $K\sim\log N/\log\log N$.
+To describe the lower orders one must keep the actual index $K$.
+For $j\ne0$ write $d_o(j)$ for the number of positive odd divisors
+of $|j|$. Set
+\[
+ {\cal D}(A,B)=\sum_{\substack{j\in2\ZZ,\ j\ne0\\A\le j\le B}}
+   (2-\ind_{j=A}-\ind_{j=B})d_o(j).
+\]
+\result{Theorem B.}{For every fixed interval,
+\[
+ F_N(A,B)=\frac{\Phi(B)-\Phi(A)}3K^{3/2}
+                  +{\cal D}(A,B)K+O_{A,B}(\sqrt K).
+\]
+The explicit term of order $\sqrt K$ is given in \jump{11}.
+For rational endpoints the remaining error is bounded.}
+\fig{rounding}{For $(0,1]$ the divisor sum is empty. We plot
+$(F_N(0,1)-K^{3/2}/3)/\sqrt K$ from (10). At even $K$ the segment
+joins the first and last possible values. At odd $K$ the count stays
+fixed as $N$ increases in that column. The two horizontal lines mark
+the limiting extremes $1/24$ and $7/6$.}
+The leading law has a square-root singularity at $Z=0$, whereas
+the divisor correction appears at nonzero even integers. These
+different features come from the two families in \jump{6}.
+
+\topic{10}{Divisors and endpoints}{How the second term arises}
+By (9) a fixed combination with $ab\ne0$ tends to
+$j=-\sigma ab$. For fixed nonzero even $j$ and a given sign
+$\sigma$, there are $2d_o(j)$ choices. Indeed $a$ is either an
+odd divisor of $|j|$ or that divisor times the full power of two in
+$|j|$. The value $b=-\sigma j/a$ is determined.
+\sub{An endpoint receives half the weight}
+If $j$ is an endpoint, inclusion depends on the sign of
+$\sigma(a^2-b^2)$. For each $a$ exactly one sign works since
+$b^2$ is unchanged when $\sigma$ flips. In the interior both signs
+work. Each sign has $K/2+O(1)$ available indices per choice,
+since only boundedly many fixed combinations near $K$ are affected by
+the cutoff. Thus the second family contributes
+${\cal D}(A,B)K+O(1)$.
+
+For example, $j=6$ has odd divisors 1 and 3. For either sign the
+choices of $a$ are $1,2,3,6$. Thus crossing 6 adds $4K+O(1)$
+to this contribution, with half that term at an endpoint.
+\sub{Testing a single column}
+For a single column use (8). At a fixed $U>0$ test $\sigma Z\le U$
+by $d^2\le U X$. At equality the negative correction in (8) puts
+$\sigma Z$ strictly below $U$, so the rule works for either a weak
+or a strict threshold. For rational $U$ nonzero differences
+$d^2-UX$ are bounded away from zero. For irrational $U$ a change
+requires
+\[
+                     0<|d^2-UX|\ll_U 1/X .
+\]
+For $\sigma=+1,-1$ write $a_\sigma=6,10$ respectively, so
+$X=8j+a_\sigma$. For each large odd $d$ at most one such $j$
+is possible. By Weyl's theorem \ptr{5} the fractional parts of
+$d^2/(8U)-a_\sigma/8$ are uniformly distributed. The shrinking
+condition therefore changes only $o(\sqrt K)$ decisions.
+When $U$ has irrationality exponent two, the estimate in \jump{14}
+on dyadic blocks gives $O(K^{1/4+o(1)})$ changes.
+
+\topic{11}{The rounding term}{The last column keeps its position}
+Write $\delta_\sigma=\ind_{\sigma=(-1)^K}$,
+$b_\sigma=10-4\delta_\sigma$ and $\rho(x)=\lceil x\rceil-x$.
+For $U>0$ let $\mu_\sigma(U)$ be the mean of
+$\rho(d^2/(8U)-a_\sigma/8)$ over positive odd $d$. For rational
+$U$ this is a period mean. Otherwise it is $1/2$ by \ptr{5}.
+Set $H_\sigma(0)=0$ and
+\[
+ \begin{split}
+ s&=\tfrac12\sqrt{U(4K+b_\sigma)},\\
+ H_\sigma(U)&=\sqrt U\left(\frac{b_\sigma}8+
+             \frac{1-12\|s\|^2}{24U}-\mu_\sigma(U)\right)
+                     +\delta_\sigma\min(r,\sqrt U),
+ \end{split}
+\]
+where $\|s\|$ is distance to the nearest integer. With
+$x_+=\max(x,0)$, replace the error term in Theorem B by
+\[
+ \sqrt K\big(H_+(B_+)-H_+(A_+)+H_-((-A)_+)-H_-((-B)_+)\big)
+       +o(\sqrt K).                                               \tag{11}
+\]
+
+\sub{Proof by summing across columns}
+For $k<K$ of sign $\sigma$ we have $X=8j+a_\sigma$ for
+$0\le j<J$ with $8J+a_\sigma=4K+b_\sigma$. For fixed odd $d$ the
+test in \jump{10} says $j\ge\lceil d^2/(8U)-a_\sigma/8\rceil$.
+Ignoring the lower cutoff at zero costs $O_U(1)$. With
+$M=\lfloor s+1/2\rfloor$, sum over the first $M$ odd integers.
+Any extra terms at the upper cutoff contribute zero. This gives
+\[
+ (J+a_\sigma/8)M-\frac{M(4M^2-1)}{24U}
+  -\sum_{\substack{d<2M\\d\ {\rm odd}}}\rho\Big(\frac{d^2}{8U}-\frac{a_\sigma}8\Big)
+            +O_U(1).
+\]
+The sum is $M\mu_\sigma(U)+o(M)$. Since $J+a_\sigma/8=s^2/(2U)$,
+the first two terms expand to
+$s^3/(3U)+s(1-12\|s\|^2)/(24U)+O_U(1)$. Expand the cube and add
+$\delta_\sigma\sqrt K\min(r,\sqrt U)+O(1)$ at $k=K$.
+Subtracting the threshold counts proves (11). For rational endpoints
+periodicity gives $O(1)$ in place of $o(\sqrt K)$. Irrational
+magnitudes of exponent two give $O(K^{1/4+o(1)})$ by integrating
+the discrepancies of \jump{14}. \qedmark
+
+In particular, if the interval for $Y$ has rational endpoints,
+the corresponding magnitudes $|c+2et|$ for rational $t$ have
+irrationality exponent two. Apply \ptr{3} to the transcendental
+value of $(1/12+2t)e^z-e^{-z}/12$ at one.
+
+\topic{12}{Exceptional centers}{Two kinds of discrete behavior}
+At $U=1$ and sign $+1$ the rounding mean is $5/8$, since every
+odd square is $1\bmod8$. For $(0,1]$ the normalized remainder
+plotted in \jump{9} is, up to $o(1)$,
+\[
+ \begin{cases}
+    1/6-\|s\|^2/2+\min(r,1),&K\text{ even},\\
+    2/3-\|s\|^2/2,&K\text{ odd}.
+ \end{cases}
+\]
+For even $K$ we have $s=\sqrt{K+3/2}$. It tends to infinity with
+increments tending to zero. Its fractional parts therefore approach
+every point of $[0,1]$ along subsequences. Independently, odd
+$2N-1$ in $[Q_K,Q_{K+1})$ give a vanishing mesh for $r$ with
+upper endpoint tending to infinity. Thus the full limit set is
+$[1/24,7/6]$. The odd indices add no points.
+\sub{A finer law at a fixed even integer}
+For $h\in4\ZZ$ put $t_h=(h-2c)/(4e)$. The finite limit points of
+\[
+                \frac{\log n}{\log\log n}\big(Y(n,l)-t_h\big)
+\]
+include all $\sigma(a^2-b^2)/(8e)$ with $-2\sigma ab=h$,
+$a\ge1$ and $a+b$ odd, by (9), allowing $b=0$ via (8).
+If $h=0$ this exhausts the list, giving the signed odd squares
+divided by $8e$. Indeed any finite limit forces bounded $d$ in (8).
+
+If $h\ne0$ a single column must have $\sigma=\operatorname{sgn} h$
+and bounded odd $q=d^2-|h|X/2$. Substitution gives the additional
+limits $\sigma q/(8e)$. Exactly the odd $q$ for which
+\[
+              d^2\equiv q+|h|a_\sigma/2\pmod{4|h|}
+\]
+is soluble occur. Repeat the solution in its residue class and set
+$X=2(d^2-q)/|h|$. This fixes the required parity of $k$.
+The classification in \jump{6} excludes any other limits.
+\result{Consequence.}{Zero is absent from every one of these limit
+sets. This excludes all the exceptional centers $t_h$ from the
+small-error sequences used in \jump{23}.}
+
+\topic{13}{Shrinking intervals at zero}{How often is the error positive and small?}
+Let $L=\log N$ and $S=L/\log L$. For fixed real $a<b$ and $A>0$
+write
+\[
+ C_A(N;a,b)=\#\{2\le n\le N,\ l\ge n:\ a<(\log n)^A Y(n,l)\le b\}.
+\]
+\result{Theorem C.}{For $0<A<5/4$ we have
+\[
+ C_A(N;a,b)\ \sim\
+  \frac{e(b-a)}{\sqrt c\,(3-2A)}
+       \frac{L^{3/2-A}}{(\log L)^{3/2}}.                          \tag{12}
+\]
+For $5/4\le A\le2$ an upper bound is
+$L^{\min(1/4,1-A/2)+o(1)}$.
+For $A>2$ the count is $O_{A,a,b}(L_3(N))$.}
+At $a=0,b=1$ this is the one-sided overshoot count up to a bounded
+initial error. Indeed $l\sim en$ and deleting the last summand
+removes much more than the small positive excess. Theorem C gives
+a frequency and a leading constant in the range where Lim and
+Steinerberger \ptr{2} showed infinitely many two-sided visits.
+\fig{exponents}{The solid line up to $5/4$ gives the power of $\log N$ in
+(12). The dashed line gives an upper bound at zero. The segment
+in rust continues the exponent for almost every fixed real target
+in \jump{19}. The value $5/4$ reflects the discrepancy argument.}
+By \jump{6} only positive odd multiples of even-indexed columns
+occur eventually, since $Z\to c\in(0,1)$. We count by multiplier
+instead of by column. This is important once some columns contain
+no visits.
+
+\topic{14}{Quadratic discrepancy}{A uniform estimate on odd integers}
+The irrationality exponent of an irrational number $\alpha$ is
+the supremum of $\nu$ for which $|\alpha-p/q|<q^{-\nu}$
+infinitely often. If it is two, then for every $\eta>0$,
+\[
+            \|r\alpha\|\gg_{\alpha,\eta} r^{-1-\eta}
+                               \quad(r\ge1).                      \tag{13}
+\]
+The number $c=\sinh(1)/6$ is transcendental since $e$ is.
+Fischler and Rivoal \ptr{3} give exponent two for this value
+of an $E$-function with rational Taylor coefficients. Hence
+$\alpha=1/(8c)$ also has exponent two, by invariance under invertible
+rational linear fractional maps.
+\sub{Averaging the quadratic sums}
+On an interval of positive odd integers $d\le M$ put
+$T_h=\sum_d\exp(2\pi i h\alpha d^2)$. Squaring and grouping by
+the difference $2r$ gives a geometric progression in steps of two,
+and hence
+\[
+     |T_h|^2\ll M+\sum_{1\le r\le M}
+                   \min\big(M,\|8hr\alpha\|^{-1}\big).
+\]
+For $H\le h<2H$ with $H\le M$ each product $8hr$ has at most
+$M^{o(1)}$ representations by the divisor bound. The points
+$j\alpha\bmod1$ for $0\le j\le16HM$ have separation at least
+$(HM)^{-1-o(1)}$ by (13). Ordering the nonzero ones by distance
+to zero bounds the sum of reciprocal distances by
+$(HM)^{1+o(1)}$. Consequently
+\[
+       \sum_{H\le h<2H}|T_h|^2\le HM^{1+o(1)},\qquad
+       \sum_{1\le h\le M}|T_h|/h\le M^{1/2+o(1)} .
+\]
+The second estimate uses Cauchy--Schwarz on dyadic blocks.
+\result{Discrepancy bound.}{By Erd\H{o}s--Tur\'an \ptr{6}, the count
+in any interval modulo one differs from its length times the number
+of odd indices by at most $M^{1/2+o(1)}$. The estimate is uniform
+in the index interval and the target interval. This also proves
+the quantitative versions used in \jump{10} and \jump{11}.}
+
+\topic{15}{Counting by multiplier}{A moving interval on the circle}
+For $0<A<2$ use $k=2j$, $X=8j+6$, $\alpha=1/(8c)$.
+Equation (8) implies
+\[
+          Y=\frac{d^2/X-c}{2e}+O(X^{-2}),\qquad
+          \log n=(X/4)\log X+O(X).
+\]
+Write
+\[
+     x_d=d^2/c,\qquad
+     V(d)=\frac{e}{4c}\,x_d\left(\frac{x_d}{4}\log x_d\right)^{-A}.
+\]
+A visit implies $X\sim x_d$. Since
+$d^2-cX=8c(\alpha d^2-j-3/4)$, the window takes the form
+\[
+       (a+o(1))V(d)<\alpha d^2-j-3/4\le(b+o(1))V(d).             \tag{14}
+\]
+More precisely, widen $(a,b]$ by $\eta$ on each side for a necessary
+test and narrow it for a sufficient test. The inner test already
+forces $X=x_d+O(V(d))\sim x_d$. The scaled remainder tends to zero
+because $A<2$. The upper cutoff on $d$ is
+$M=2\sqrt{cS}$ up to arbitrarily small relative changes.
+\sub{Summation}
+On $D\le d<(1+\rho)D$ with small fixed $\rho>0$, bracket (14)
+by fixed intervals of lengths $(b-a+O_{a,b,A}(\rho+\eta))V(D)$.
+An interval of length $v$ gives $\lfloor v\rfloor$ integer translates
+and one more precisely on an arc of length $\{v\}$. The discrepancy
+bound therefore gives error $D^{1/2+o(1)}$ on this block even if
+$V(D)>1$.
+
+Sum the geometric blocks. For $A<5/4$ the error $M^{1/2+o(1)}$
+is negligible because $M V(M)=M^{3-2A+o(1)}$. By integration,
+\[
+   \sum_{\substack{d\le M\\d\ {\rm odd}}} V(d)
+      \sim\frac{M V(M)}{2(3-2A)},\qquad
+             V(M)\sim\frac ec\frac{L^{1-A}}{\log L}.
+\]
+Omit a bounded initial segment. Let $\eta,\rho$ and the cutoff
+tolerance decrease to zero. This proves (12). \qedmark
+
+\topic{16}{The intermediate range}{An upper bound from differences of squares}
+For $5/4\le A<2$ the summation in \jump{15} gives an upper bound
+$M^{1/2+o(1)}$. Indeed the sum of the expected lengths is at most
+this order, by summing $d^{2-2A}(\log d)^{-A}$. Thus we get
+$L^{1/4+o(1)}$. An additional estimate improves the exponent
+when $A>3/2$.
+\sub{Compare two multipliers}
+On $D\le d<2D$, for $5/4\le A\le2$ a necessary condition is
+\[
+                       \|\alpha d^2-3/4\|\ll D^{2-2A}.
+\]
+This includes $A=2$ because the approximation error after converting
+to the circle variable is $O(D^{-2})$. At most one $j$ works for
+each sufficiently large $d$.
+For two qualifying multipliers $d_1<d_2$ we must have
+\[
+                   \|\alpha(d_2^2-d_1^2)\|\ll D^{2-2A}.
+\]
+Among the integers $1\le v\le 4D^2$, (13) and separation leave
+at most $D^{4-2A+o(1)}$ choices for the difference $v$.
+Each has at most $D^{o(1)}$ representations, since a factorization
+\[
+                        v=(d_2-d_1)(d_2+d_1)
+\]
+determines the pair. If there are $m$ qualifying multipliers
+then $\binom m2\le D^{4-2A+o(1)}$. Hence
+$m\le D^{2-A+o(1)}$, including when the block has at most one hit.
+\sub{Sum the blocks}
+We have $d\ll\sqrt S$. Summing dyadically gives
+$L^{1-A/2+o(1)}$, proving the second assertion of Theorem C after
+taking the better bound. At $A=2$ the result is subpower in
+$\log N$. It supplies no positive lower bound on the count.
+Once $A>2$, the second term of the convergent expansion can instead
+be used to force growth between nearby visits.
+
+\topic{17}{A logarithmic saving}{The slopes are distinct}
+We prove a little more than the last assertion of Theorem C. For
+$A>2$ put $s=\min(A-2,2)$. The number of pairs with
+$|Y(n,l)|\le C(\log n)^{-A}$, $n\le N$, is at most
+\[
+               \left(\frac2{\log(1+s/8)}+o(1)\right)L_3(N).       \tag{15}
+\]
+Here $C>0$ is fixed. We first show that the rational slopes associated
+to distinct late solutions cannot agree.
+\sub{Keep the second term}
+At each late visit write $X=4k+6$ and $p=d^2$ as in (8).
+Solving for $p$, with $\beta=2c$, yields
+\[
+                p=cX+\beta/X+O(X^{-1-s}).                         \tag{16}
+\]
+Indeed the window costs $O(X^{1-A})$ and the omitted terms in the
+reciprocal scale cost $O(X^{-3})$. There is at most one integer $p$
+per large $X$. This determines $d$ and the pair. The pairs occur
+in increasing order of $X$, by \jump{6}.
+
+For both $\xi=c$ and $\xi=\beta^2$ the theorem in \ptr{3} gives
+\[
+                  |q\xi-p|\gg_{\xi,\eta}q^{-1-\eta}
+\]
+for every $\eta>0$, $p\in\ZZ$, $q\ge1$. For the second application
+use the transcendental value of $\sinh^2(z)/9$ at $z=1$.
+\sub{Compare two slopes}
+Suppose $p_1/X_1=p_2/X_2$, with common reduced denominator $q$
+and $X_1<X_2$. Then $q\gg_\eta X_1^{2/(2+\eta)}$ by (16)
+and the estimate for $c$. Subtract the two slope expansions to get
+\[
+           1-(X_1/X_2)^2\ll X_1^{-s},\qquad
+                   X_2-X_1\ll X_1^{1-s}.
+\]
+But $q$ divides the positive difference. Choose $\eta$ so small that
+$2/(2+\eta)>1-s$. The two bounds are incompatible for large $X_1$.
+
+\topic{18}{A three-point identity}{Every other visit is much later}
+Use three increasing parameters $X_1,X_2,X_3$.
+Let $T=X_1$, $u=X_2/X_1$, $v=X_3/X_2$ and $R=uv$.
+By \jump{17} the following integers are nonzero,
+\[
+ D_{ij}=p_i X_j-X_i p_j
+       =\beta(X_j/X_i-X_i/X_j)+O((X_j/X_i)T^{-s}),\quad i<j.
+\]
+The main terms in $(D_{12},D_{23},D_{13})$ are
+$(a,b,d)=\beta(u-u^{-1},v-v^{-1},uv-(uv)^{-1})$. Direct
+multiplication gives
+\[
+       d^2-a^2-b^2=ab(uv+(uv)^{-1}),
+\]
+and hence
+\[
+       a^2 b^2 d^2=\beta^2\big((d^2-a^2-b^2)^2-4a^2b^2\big).
+\]
+\sub{Replace the main terms by integers}
+Put
+\[
+ M=D_{12}^2D_{23}^2D_{13}^2,\qquad
+ H=(D_{13}^2-D_{12}^2-D_{23}^2)^2-4D_{12}^2D_{23}^2 .
+\]
+Then $M\ge1$, $|H|\ll R^4$ and
+\[
+                       |M-\beta^2 H|\ll R^4 T^{-s}.
+\]
+For the degree-six term use $u^2v^2(uv)^2=R^4$. Every term with
+an error factor gains at least $T^{-s}$.
+If $H\ne0$ the left side is $\gg_\eta R^{-4-4\eta}$ by \jump{17}.
+For $H=0$ use $M\ge1$. Therefore for every fixed $\gamma<s/8$,
+\[
+                             X_3\ge X_1^{1+\gamma}
+\]
+once $X_1$ is large enough.
+\sub{Count the steps}
+On both subsequences of alternating visits, $\log X$ grows by
+a factor of at least $1+\gamma$ at each step. As $X\ll\log N$, the
+total is at most $2L_3(N)/\log(1+\gamma)+O_{A,C,\gamma}(1)$.
+Let $\gamma$ increase to $s/8$ after taking a limsup. This proves
+(15) and completes Theorem C. \qedmark
+
+\topic{19}{Almost every target}{A law for decreasing radii}
+Fix a nonincreasing sequence $r_n>0$ tending to zero. This notation
+is local to \jump{19}--\jump{22}. Put
+\[
+ W_n=\frac{\sqrt{\log n}}{n(\log\log n)^{3/2}},\qquad
+ I_r(N)=\sum_{3\le n\le N} W_n r_n .
+\]
+\result{Theorem D.}{For almost every real $t$, simultaneously for all
+fixed $a<b$, if $I_r(N)\to\infty$ then
+\[
+ \#\{2\le n\le N,\ l\ge n:\ a r_n<Y(n,l)-t\le b r_n\}
+   \ \sim\ \frac{e(b-a)}{2\sqrt{|c+2et|}} I_r(N).                    \tag{17}
+\]
+If the series converges, only finitely many such visits occur.}
+The exceptional set may depend on $r$. In particular one cannot
+deduce an estimate for $t=0$ from Theorem D.
+\sub{The logarithmic threshold}
+Take $r_n=(\log n)^{-A}(\log\log n)^B$ with $A>0$ and
+$B\in\RR$, changing an initial segment if needed. The integral
+test gives the divergent cases
+\[
+ I_r(N)\sim
+ \begin{cases}
+ \dfrac{(\log N)^{3/2-A}L_2(N)^{B-3/2}}{3/2-A},& A<3/2,\\[6pt]
+ \dfrac{L_2(N)^{B-1/2}}{B-1/2}, & A=3/2,\ B>1/2,\\[6pt]
+ L_3(N), & A=3/2,\ B=1/2 .
+ \end{cases}
+\]
+All other cases converge. At $A=3/2$ the extra half power of the
+second logarithm is decisive. For instance, in the last case above,
+visits on the positive side alone up to radius $r_n$ occur
+$(e/(2\sqrt{|c+2et|})+o(1))L_3(N)$ times for almost every $t$.
+\sub{Why monotonicity is enough}
+At a fixed multiplier the radius depends on the column. We first
+count translates of a deterministic interval. A comparison of
+neighboring scales then allows abrupt changes of the radii.
+
+\topic{20}{The covariance estimate}{Condition on a common fractional part}
+Let $v_d\ge0$ be nonincreasing and let $J_d$ be any deterministic
+interval of length $\ell_d=d^2 v_d$. For positive odd $d$ set
+\[
+ X_d(\alpha)=\#\{j\in\ZZ:d^2\alpha-j\in J_d\},\qquad
+ S_M=\sum_{\substack{d\le M\\d\ {\rm odd}}}\ell_d.
+\]
+For almost every $\alpha$, the sum of $X_d$ over these indices is
+asymptotic to $S_M$ if it diverges, and finite otherwise.
+\sub{A short proof of the variance bound}
+For uniform $x$ in $[0,1]$, the count
+$P_J(x)=\#\{j\in\ZZ:x-j\in J\}$ for an interval of length $\ell$
+has mean $\ell$ and variance $\{\ell\}(1-\{\ell\})\le\ell$.
+It takes just the adjacent integer values almost surely.
+The first moment gives the assertion when $S_M$ stays bounded.
+
+For $d=gu,k=gv$ with $(u,v)=1$ take $\alpha$ uniform in $[0,1]$
+and write $(guv)^2\alpha=m+x$, with independent uniform integer and
+fractional parts. Given $x$ the residues of $m$ modulo $v^2,u^2$
+are independent by the Chinese remainder theorem. Hence $X_d,X_k$
+are conditionally independent, with respective conditional means
+\[
+             v^{-2}P_{v^2 J_d}(x),\qquad u^{-2}P_{u^2 J_k}(x).
+\]
+For the first mean average $P_{J_d}((m+x)/v^2)$ over the residues
+modulo $v^2$. Cauchy--Schwarz applied to the two conditional means
+now gives $|\operatorname{Cov}(X_d,X_k)|\le\sqrt{\ell_d\ell_k}/(uv)$.
+
+On the last half of $((g-1)u,gu]$ we have $\ell_i\ge\ell_{gu}/4$.
+Also each even term is at most four times the preceding odd term.
+Thus $\sum_{g\le M/u}\ell_{gu}\ll S_M/u$. Cauchy--Schwarz in $g$
+bounds the variance of the whole count by a constant times
+\[
+                 S_M \sum_{u,v\ge1}(uv)^{-3/2}\ll S_M .
+\]
+At the first crossing of $j^2$ by $S_M$ the overshoot is $o(j^2)$
+since $\ell_M\ll S_M/M$ for odd $M$ by the same block estimate.
+Use Chebyshev and Borel--Cantelli there, then interpolate by positivity.
+For the general connection to gcd sums see \ptr{7}.
+
+\topic{21}{Arbitrary rates}{From the count on the circle to visits}
+Extend $r(x)=r_{\lfloor x\rfloor}$ constantly below 3.
+Define $F(k)=r(\exp(k\log k))$ and
+$J(X)=\int_2^X\sqrt k\,F(k)\,dk$. For fixed $b>1$, monotonicity
+gives $J(X)\le J(bX)\le b^{3/2}J(X)+O_b(1)$.
+Recall $S=\log N/\log\log N$. In the divergent case
+\[
+ I_r(N)\sim J(S),\qquad
+ \sum_{\substack{d\le M\\d\ {\rm odd}}} d^2 F(\beta d^2)
+             \sim\frac{J(\beta M^2)}{4\beta^{3/2}}\quad(\beta>0).   \tag{18}
+\]
+The convergence tests also agree. For the first comparison substitute
+$x=\exp(k\log k)$ into the integral for $I_r$. The weight becomes
+$(1+o(1))\sqrt k\,dk$ with upper limit $(1+o(1))S$.
+For the second, bound the sum by integrals on adjacent intervals
+of length two. The square factor varies by a ratio tending to one
+there, and $F$ is monotone. Substitute $k=\beta x^2$.
+Initial segments are immaterial.
+\sub{Compare from the two sides}
+Fix $c+2et\notin2\ZZ$, write $U=|c+2et|$,
+$\sigma=\operatorname{sgn}(c+2et)$ and put
+$\alpha=1/(8U)$, $\beta_0=1/(4U)$. By \jump{6} only single
+columns of sign $\sigma$ occur. With $X=8j+a_\sigma\sim d^2/U$,
+\[
+  Y-t=\frac{4\sigma U}{eX}(\alpha d^2-j-a_\sigma/8)+O(X^{-2}),
+ \qquad \log n\sim k_d\log k_d,\quad k_d=\beta_0d^2 .
+\]
+For $0<Y-t\le b r_n$ take rational
+$0<\beta_-<\beta_0<\beta_+$ and $0<C_-<be/(4U^2)<C_+$.
+In the oriented circle variable $\sigma(\alpha d^2-j-a_\sigma/8)$
+the inner and outer intervals start at zero with lengths
+\[
+              C_-d^2 F(\beta_+d^2),\qquad C_+d^2 F(\beta_-d^2).
+\]
+Endpoint errors are $O_t(d^{-2})$. The comparisons hold in reverse
+because either test already implies $X\sim d^2/U$. For each choice
+the endpoint neighborhoods give only finitely many exceptions almost
+everywhere, by Borel--Cantelli with integer error constants.
+
+\topic{22}{Measure and dimension}{Which centers are visited infinitely often?}
+Bracket the cutoff by $d\le(1\pm\eta)\sqrt{S/\beta_0}$.
+The estimate in \jump{20} applies simultaneously for the countable
+rational choices in \jump{21} and both orientations. The change from
+$t$ to $\alpha$ preserves null sets locally off the singular value.
+Use (18) and let the tolerances shrink. The coefficient is
+\[
+             \frac{be}{4U^2}\frac1{4\beta_0^{3/2}}=\frac{be}{2\sqrt U}.
+\]
+Use the opposite orientation, subtract, and squeeze at rational
+endpoints to prove (17) for every $a<b$. If the series converges the
+outer estimate suffices. This proves Theorem D. \qedmark
+
+\sub{The exceptional set}
+Put $\mathcal E_r=\{t:|Y(n,l)-t|<r_n\text{ infinitely often}\}$.
+For every interval $I$ and every dimension function $f$ with
+$f(s)/s$ monotone near zero we have
+\[
+  \mathcal H^f(I\cap\mathcal E_r)=
+  \begin{cases}
+       0 & \sum W_n f(r_n)<\infty,\\
+       \mathcal H^f(I) & \sum W_n f(r_n)=\infty .
+  \end{cases}                                                     \tag{19}
+\]
+In the divergent case Theorem D gives full measure in every interval
+for the enlarged radii $f(r_n)$. Restrict the centers to $|Y|\le n$
+for a finite list at each $n$. This has no effect on either limsup.
+Apply the mass transference principle of Beresnevich and Velani
+\ptr{8}, Theorem 2.
+
+For convergence, on a bounded interval there are $O(\sqrt k)$
+relevant pairs per column group by \jump{6}, all with
+$\log n\sim k\log k$ uniformly. Cover by their intervals. The cost
+is bounded by the tail of a constant multiple of
+$\sum_k \sqrt k\, f(F(k/2))$, convergent by (18). For diameters,
+$f(2r)\ll f(r)$ unless $f(s)/s\to0$, when intervals already have
+zero measure. Exhaust the line by bounded intervals. \qedmark
+
+For $r_n=n^{-\delta}$ the dimension is zero. Yet with
+$f(s)=(\log(1/s))^{-3/2}\sqrt{\log\log(1/s)}$ the measure is
+infinite on every nonempty open interval. There are uncountably many
+such targets. Whether zero is one of them remains open.
+
+\topic{23}{The main gap theorem}{A gap valid at each fixed real target}
+Fix any $t\in\RR$. For a visit put
+\[
+ H(n,l)=-\log|Y(n,l)-t|,\qquad
+ \Psi(v)=v^2/\log v
+\]
+with $H=+\infty$ at equality.
+\result{Theorem E.}{Given $0<\lambda<3/10$ there are $A_0,c_0>0$
+such that the following holds for any two distinct pairs with
+sufficiently large $n_1\le n_2$. If
+$H_i=H(n_i,l_i)\ge A_0 L_2(n_i)$ for $i=1,2$, then
+\[
+     L_2(n_2)\ \ge\
+       \min\{\lambda H_1,\ c_0\Psi(L_2(n_1))\}.                    \tag{20}
+\]}
+For the count on the first page it suffices to take $t=0$ and
+$H_i\ge\delta\log n_i$. The general result will give the same
+four-logarithm bound on a much wider interval in \jump{37}.
+\sub{Assume there are counterexamples}
+Choose a sequence of pairs violating (20) with $n_1\to\infty$,
+$A_0\to\infty$ and $c_0\to0$. Both inequalities
+\[
+  L_2(n_2)<\lambda H_1,\qquad L_2(n_2)=o(\Psi(L_2(n_1)))           \tag{21}
+\]
+then hold. Put $C=|c+2et|$. The case $c+2et\in2\ZZ$ is excluded
+by \jump{12}. Thus $C>0$ and by \jump{6} the two pairs come from
+single columns of prescribed sign. Write
+\[
+ x=4k_1+6,\qquad y=4k_2+6,\qquad u=d_1^2,\qquad v=d_2^2 .
+\]
+Here $u,v$ are local notation for the two squares. With
+$r_k=Q_k I_{k+1}$ again, we have
+\[
+ u r_{k_1}=2C+O(\exp(-H_1)+1/n_1)
+\]
+and the corresponding estimate for $v$. In particular $u\sim Cx$
+and $v\sim Cy$. Each large column allows at most one such square
+since the error is $o(1/x)$ at the first column and $o(1/y)$
+at the second. Hence $x<y$.
+
+\topic{24}{A series for the error}{Both tails of the continued fraction}
+We first show that counterexamples to (20) must have
+$\log y/\log x\to\infty$. This part uses only fixed truncations.
+In (5) the backward ratio obeys
+\[
+       Q_{k-1}/Q_k=1/(X-4+Q_{k-2}/Q_{k-1}).
+\]
+The forward ratio obeys the same recursion in the other direction
+with $X+4$. For $i\ne0$ form the Laurent series
+\[
+  t_i=\frac1{X-4i+t_{i+\operatorname{sgn}i}},\qquad
+  R(X^{-2})=\frac{X}{X+t_1+t_{-1}},\qquad U=1/R.
+\]
+Here $R,U$ are formal power series in one variable. The tails start
+with $1/X$ and each further substitution improves precision by two
+powers of $1/X$. The sum $t_1+t_{-1}$ is odd in $X^{-1}$ by
+reflection. Thus the even powers above suffice. One obtains
+\[
+   R(z)=1-2z-26z^2+\cdots,\qquad
+   U(z)=1+2z+30z^2+164z^3+\cdots .
+\]
+At each fixed order the same expansion for $Xr_k/2$ follows from
+the exact tails by the same improvement in precision.
+\sub{An integral model for the coefficients}
+With $v_0=X^{-1}$ give a walk on $\ZZ$ weight 1 for an up step,
+$-1$ for a down step and $4i$ for a stationary step at $i$.
+Give each step a factor $v_0$. Decompose returns to zero into
+first returns. The outward return series on each half-line is
+\[
+            H_i=(1-4iv_0+v_0^2 H_{i+\operatorname{sgn}i})^{-1}.
+\]
+Indeed a first return is either stationary or encloses an outward walk
+and carries the factor $-v_0^2$. Hence $t_i=v_0H_i$ and the full
+return series is
+$(1+v_0^2 H_1+v_0^2 H_{-1})^{-1}=R(v_0^2)$.
+All coefficients are integers. The absolute sum of the weights of
+walks of length $b$ is at most $3^b(4b)^b$ for $b\ge1$. We will
+need this estimate when the truncation order grows.
+
+\topic{25}{Divergence}{Why the formal expansion cannot converge}
+Let $G(X)=2R(X^{-2})/X$, the formal series for $r_k$.
+It satisfies a third-order difference equation. To derive it put
+\[
+ \begin{split}
+  A_k&=Q_k(P_k-eQ_k)=(-1)^k r_k,\\
+  B_k&=Q_k(P_{k-1}-eQ_{k-1})+Q_{k-1}(P_k-eQ_k).
+ \end{split}
+\]
+The column recurrence gives
+\[
+       A_{k+1}=X^2 A_k+XB_k+A_{k-1},\qquad
+       B_{k+1}=2XA_k+B_k .
+\]
+Eliminate $B_k$, restore the alternating sign and compare the
+expansions at every fixed order. With $D=1+X(X+4)$,
+\[
+ \begin{split}
+    X G(X+8)+(X+4)D G(X+4)\\
+      {}-XD G(X)-(X+4)G(X-4)=0.
+ \end{split}\tag{22}
+\]
+\sub{Continuation in opposite directions}
+If $G$ converged near infinity, (22) would hold there as an analytic
+identity. Solve for $G(X-4)$. Starting in a right half-plane and
+continuing left in steps of four gives a meromorphic function on
+the whole plane. At the first division a pole is possible only at
+the new argument $-8$. Subsequent translations permit only
+$-8,-12,-16,\ldots$.
+
+Starting instead in a left half-plane and solving for $G(X+8)$
+permits poles only at $8,12,16,\ldots$. Both extensions agree with
+the original analytic germ throughout the exterior of a sufficiently
+large disk by the identity theorem for meromorphic functions.
+Thus they agree everywhere and no pole is possible. The resulting
+entire function tends to zero at infinity. Liouville's theorem forces
+it to vanish, contrary to $G(X)\sim2/X$.
+\result{Conclusion.}{The series $R$ diverges. The reciprocal $U$
+also diverges, since its constant coefficient is one. This argument
+concerns the radius of convergence. All finite-order estimates from
+the recursions remain valid.}
+
+\topic{26}{A quotient of divergent series}{Rational points would force convergence}
+\result{Lemma.}{Let $F\in\QQ[[s]]$ have constant term one. Suppose
+$s\to0^+$ along rational triples $(s,t,z)$ with $0<t\le\rho s$,
+$\rho<1$, and denominators bounded by $s^{-D}$ for a fixed $D$.
+Suppose $z$ is given by $F(s)/F(t)$ to every fixed order. Then $F$
+has positive radius of convergence.}
+Here the truncation before total degree $m$ has error $O_m(s^m)$
+for each fixed $m$. We give the proof through \jump{28}.
+\sub{An exact polynomial relation}
+Suppose that $F$ diverges. Find a nonzero integer polynomial
+$P(s,t,Z)$ of total degree at most $l$ for which
+\[
+                    H(s,t)=P(s,t,F(s)/F(t))
+\]
+vanishes in all degrees below $M=\lceil(3D+1)l\rceil$.
+This is possible for large fixed $l$ because there are
+$\binom{l+3}3$ unknowns but only $\binom{M+1}2$ rational linear
+conditions. Now $P(s,t,z)=O(s^M)$ has denominator at most
+$s^{-3Dl}$. It must vanish exactly along the tail.
+
+The formal series $H$ is nonzero. Otherwise remove the largest
+power of $t$ dividing $P$ and set $t=0$. A nonzero polynomial
+would annihilate $F(s)$. An algebraic series in one variable
+converges, as recalled in \jump{27}.
+\sub{One branch is sufficient}
+Each truncation of $H$ before degree $m$ is $O_m(s^m)$ numerically
+on our sequence. Remove the largest power $s^a$ dividing $H$,
+using longer truncations to retain the estimate. By preparation and
+Newton--Puiseux,
+\[
+            H(s,t)/s^a=V(s,t)\prod_{i=1}^r(t-G_i(s)),\qquad
+                      V(0,0)\ne0.
+\]
+The unit case $r=0$ is impossible. The roots vanish at zero and
+belong to $K[[s^{1/b}]]$ for a single number field $K$ and positive
+integer $b$. The formal facts used here are detailed next.
+
+\topic{27}{Formal branches}{Truncating before taking a limit}
+For preparation, write the reduction at $s=0$ as $t^r V_0(t)$
+with $V_0$ a unit. Lift the product of a unit with a monic polynomial
+in $t$ of degree $r$ one power of $s$ at a time. At each stage
+divide the residual coefficient by $V_0$. The terms below $t^r$
+correct the polynomial. The remaining series divided by $t^r$
+and multiplied by $V_0$ corrects the unit.
+\sub{Splitting after a finite ramification}
+For the Newton--Puiseux argument see also \ptr{9}. First split
+coprime monic factors at the origin, enlarging the coefficient field
+by a finite extension when needed. The lift uses the invertible map
+$(u,v)\mapsto uB+vA$ for coprime monic $A,B$ with
+$\deg u<\deg A$ and $\deg v<\deg B$. Invertibility follows from
+coprimality and the dimensions. In the analytic case the implicit
+function theorem gives a convergent lift.
+
+For a single residual root translate to remove the next-to-leading
+coefficient. The reduction becomes $t^r$. Unless the polynomial is
+now $t^r$, write its coefficients as $a_j$ and choose
+\[
+             \nu=\min_{j<r,\ a_j\ne0}\frac{\ord_s a_j}{r-j}.
+\]
+Substitute $t=s^\nu T$ and divide by $s^{r\nu}$. The new
+reduction is monic, has a non-leading term and has no $T^{r-1}$
+term. Thus it has at least two distinct roots in characteristic zero.
+Split and induct on degree. Only finitely many extensions occur.
+For a relation with non-monic leading coefficient $A(s)$ first
+replace the root by $A(s)$ times the root to obtain a monic relation.
+Dividing back preserves convergence on a punctured disk. This also
+proves the convergence assertion in \jump{26}.
+
+\sub{Select a branch}
+Truncate each factor through order $rm$. The unit stays bounded
+away from zero and the product of the other factors is $O_m(s^{rm})$
+since $t=O(s)$. At least one branch therefore approximates $t$ to
+order $m$. Choose $m_0$ larger than every first order of difference
+between distinct branches. Pass to a subsequence fixing one branch
+at $m_0$. At every higher fixed order that same branch must work,
+by separation.
+
+\topic{28}{The fixed-degree gap}{A contraction contradicts divergence}
+We now have $t$ given by a single series $G(s)$ to every order.
+It is nonzero by $t\ge s^D$. Its order is at least one, and at order
+one the leading coefficient has modulus at most $\rho<1$.
+The series for $z$ on this subsequence is $J=F(s)/F(G(s))$.
+\sub{Both series are algebraic}
+If a bounded Puiseux expansion $V\in K[[s^{1/b}]]$ holds to every
+order for rational values $v$ of denominator $\le s^{-D}$,
+it is algebraic. Indeed find a nonzero $Q\in\ZZ[s,Z]$
+of total degree at most $l$ with $Q(s,V)$ vanishing to order
+$\lceil(2D+1)l\rceil$. This imposes $O_{b,K,D}(l)$ rational
+linear conditions on $\binom{l+2}2$ coefficients. The denominator
+bound forces $Q(s,v)=0$ eventually. A first nonzero formal
+term would contradict the exact equality. Thus $Q(s,V)=0$.
+
+Apply this to $G,J$. Both converge. Choose $\rho<\theta<1$.
+For small $r>0$ the absolute coefficient norm
+$\|V\|_r=\sum_\alpha |[s^\alpha]V|r^\alpha$ satisfies
+$\|G\|_r\le\theta r$ and $\|J\|_r=M<\infty$. Put
+$a_n=|[s^n]F|r^n$. By $F=J F(G)$,
+\[
+                   a_n\le M\sum_{k=0}^n a_k\theta^k .
+\]
+Absorb the last term for large $n$. The weighted partial sums grow
+by factors at most $1+2M\theta^n$ and hence stay bounded.
+Thus $a_n$ stays bounded, contradicting divergence. \qedmark
+
+\sub{Apply the lemma}
+If $y\le x^K$ on a subsequence in \jump{23}, take
+$s=1/x,\ t=1/y,\ z=uy/(vx)$ and $F(s)=U(s^2)$.
+The denominators are polynomially bounded in $x$. The required
+expansion holds to every order since $H_i/L_2(n_i)\to\infty$.
+Moreover $x/y$ stays below some $\rho<1$. Indeed the slopes
+$u/x,v/y$ equal $C(1+2/X^2+O(X^{-4}))$ at $X=x,y$, respectively.
+Their difference is positive for distinct large integers $x<y$.
+If $x/y\to1$ the positive integer $uy-vx$ tends to zero.
+The contradiction with \jump{25} proves $\log y/\log x\to\infty$.
+
+\topic{29}{Strategy for the growing order}{Four equations for one nonzero vector}
+Return to the counterexamples in \jump{23}. Set
+\[
+ M=\left\lfloor\frac{\log y}{\log x}\right\rfloor,\qquad
+ z=x^{-2},\quad w=y^{-2},\qquad T=\frac{xv}{yu}.
+\]
+By \jump{28}, $M\to\infty$. Also $x^M\le y<x^{M+1}$ and
+$M\log M=o(\log x)$ by (21), since
+$L_2(n_1)\sim\log x$ and $L_2(n_2)\sim\log y$.
+We use $z$ for both a formal variable and its eventual value.
+
+\sub{What should an auxiliary equation do?}
+The formal expansion for $T$ is $R(z)U(w)$ with
+$U(w)=1+2w+\cdots$. For integer polynomials $a,b,g,d$ of degrees
+below $s$ consider
+\[
+                  I=a(z)+b(z)T+g(z)T^2+d(z)w .
+\]
+Its denominator divides $x^{2(s-1)}y^2u^2$.
+The constant and linear terms after substituting the expansion, in
+powers of $w$, are
+\[
+                a+bR+gR^2,\qquad d+2bR+4gR^2 .
+\]
+Take $s<L<M$ and $J=M+L$. If these terms vanish to orders
+$J,L$ in $z$, the expected size of $I$ is about $x^{-2J}$.
+This is small enough to force exact vanishing when $L-s$ is a
+positive proportion of $M$ and the coefficients are small.
+
+\sub{Why the rank matters}
+A single equation can hold at a rational point. We produce four
+independent equations for the vector $(1,T,T^2,w)$. Merely
+counting unknowns gives independent vectors over $\QQ$, which
+need not remain independent over $\QQ(z)$.
+
+The next four sections compute a rank over a prime field. This
+controls how many new solutions appear when the degree allowance
+increases by one. We use that information in \jump{34} to obtain
+independence with small coefficients. Then \jump{35}--\jump{36}
+justify the precision and prove the contradiction.
+
+\topic{30}{Prime periods}{A square root in a finite field}
+Let $p$ be an odd prime and work over $\mathbb F_p$. Put
+$h=(p-1)/2$ and
+\[
+         A=1-z^h,\qquad F=A^2+4z^p .
+\]
+\result{Transfer formula.}{The series from \jump{24} satisfies
+\[
+ R(z)=D(z)/\sqrt{F(z)},\qquad D(0)=1,\quad\deg D\le h,             \tag{23}
+\]
+where the square root has constant term one.}
+Form the transfer product
+\[
+ M_i=\begin{pmatrix}X-4i&1\\1&0\end{pmatrix},\qquad
+ P=M_0M_1\cdots M_{p-1}.
+\]
+Its determinant is $-1$. Its trace is monic of degree $p$ and invariant
+under $X\mapsto X+4$ by cyclic permutation. Thus it differs from
+$X^p-X$ by a constant. This constant is zero by reflection. Indeed
+conjugating each $M_i(-X)$ by $\operatorname{diag}(1,-1)$ gives
+$-M_{-i}(X)$. Reversing the word and using transpose and cyclicity
+proves oddness of the trace.
+
+Also $P_{21}$ is the top left entry of $M_1\cdots M_{p-1}$.
+The same reflection, now using reversal without a cyclic shift,
+makes this an even monic polynomial of degree $p-1$. Write it as
+$X^{p-1}D(X^{-2})$.
+\sub{Two eigenvectors}
+The eigenvalue $\rho$ with leading term $X^p$ has right eigenvector
+$(1,t_0)^t$ where $t_0=1/(X+t_1)$. Indeed
+$M_i(1,t_{i+1})^t=t_i^{-1}(1,t_i)^t$ and $t_p=t_0$
+by periodicity. The left eigenvector is $(1,t_{-1})$ by the reversed
+product. With the other eigenvalue denoted $\rho'$, projection gives
+\[
+ P_{21}=(\rho-\rho')\frac{t_0}{1+t_0t_{-1}}
+       =\frac{\sqrt{(X^p-X)^2+4}}{X+t_1+t_{-1}} .
+\]
+Division by $X^{p-1}$ gives (23). This argument is formal at infinity.
+For classical context on periodic transfer matrices and reductions of
+continued fractions see \ptr{10} and \ptr{11}.
+
+\topic{31}{Common factors}{How often can an eigenline return?}
+We need the bound
+\[
+            \deg\gcd(D,A)+\deg\gcd(D^2,F)=O(p^{2/3}).            \tag{24}
+\]
+There is no assumption of coprimality. In fact common factors with
+$A$ do occur.
+\sub{Translate around one orbit}
+A root of $A$ or $F$ lifts under $z=X^{-2}$ to a nonzero $X$ in
+the algebraic closure with $X^p-X=b$, where
+$b=0,\pm2\sqrt{-1}$. For each $b$ this is one orbit of length $p$
+under translation by four. The three polynomials $X^p-X-b$ have
+disjoint simple roots, and the substitution is unramified away from
+zero and infinity. Thus $A,F$ are squarefree. It suffices to bound
+the number of zeros of $P_{21}$ in each orbit.
+
+Fix an orbit representative. The cyclic products
+$P_i=M_i\cdots M_{i+p-1}$ are the original matrix at the translates,
+and $P_{i+1}=M_i^{-1}P_iM_i$. Each product has at most two eigenlines.
+Indeed a scalar value $P_i=\rho I$ would force
+\[
+      0=(\det P_i)'=\rho(\operatorname{tr}P_i)'=-\rho ,
+\]
+which contradicts the determinant. The derivatives are taken as
+polynomials in $X$ and then evaluated at the proposed scalar value.
+\sub{Count short and long gaps separately}
+Transport each eigenline by $M_i^{-1}$ at step $i$. It returns to
+itself after a period. A zero of the lower left entry means one
+transported line is the first coordinate line. If the same line is
+there at $i$ and $i+d$, then
+\[
+                   (M_i\cdots M_{i+d-1})_{21}=0.
+\]
+This entry is a monic polynomial of degree $d-1$ in $X-4i$. Thus
+there are at most $d-1$ possible starting positions for that distance.
+For one line, consecutive cyclic gaps greater than $s$ number at
+most $p/s$. The others number at most $\sum_{d\le s}(d-1)$.
+Choose $s=\lceil p^{1/3}\rceil$ and sum over the lines and the
+three orbits to get (24). \qedmark
+
+\topic{32}{Two orders of approximation}{A full row rank statement}
+Recall $0<\lambda<3/10$. Choose $2/3<\sigma<1$ with
+$2(1+\sigma)\lambda<1$. For each large $M$ choose integers
+$s_0<s<L<M$ and a prime $p<s_0$ close to $\sigma M$.
+Specifically take $p/M,s_0/M,s/M,L/M$ in four increasing disjoint
+closed intervals of positive length in a small neighborhood of
+$\sigma$. The prime number theorem ensures the prime is available.
+For a fixed $\eta>0$ we can arrange
+\[
+ \begin{gathered}
+ M<2p<M+L,\qquad M+L-s_0-p<p/2-\eta M,\\
+           4s_0>M+2L,\qquad 2(M+L)\lambda<(1-\eta)M.               \tag{25}
+ \end{gathered}
+\]
+Indeed $1-\sigma<\sigma/2$. All consecutive differences among
+$p,s_0,s,L,M$ are bounded below by positive multiples of $M$.
+
+\result{Rank lemma.}{Put $J=M+L$. For $q=s_0,s$ take four
+polynomials $a,b,g,d$ of degrees $<q$. The map
+\[
+   (a,b,g,d)\longmapsto\left(
+     \begin{array}{c}
+       (a+bR+gR^2)\bmod z^J\\
+       (d+2bR+4gR^2)\bmod z^L
+     \end{array}\right)                                           \tag{26}
+\]
+has $J+L$ independent rows over $\QQ$.}
+\sub{Write a possible dependence in reverse order}
+It suffices to prove independence modulo $p$. Express a row
+dependence by multiplying the two components of (26) by polynomials
+$P,Q$ of degrees $<J,<L$, respectively, then adding their
+coefficients of $z^{J-1}$ and $z^{L-1}$ in that order.
+Testing $a,d$ gives $\deg P<J-q,\deg Q<L-q$.
+Testing $b,g$ gives $P_1,P_2$ of degree $<J-q$ with
+\[
+ \begin{split}
+ P_1&\equiv(P+2z^M Q)R\pmod{z^J},\\
+ P_2&\equiv(P+4z^M Q)R^2\pmod{z^J}.
+ \end{split}                                                     \tag{27}
+\]
+We will show $P=Q=0$. Both orders of approximation will be needed.
+
+\topic{33}{The rank proof}{A term that cannot disappear}
+Write $G=\gcd(F,D^2)$ of degree $u=o(M)$ by (24), using the
+polynomials in \jump{30}. Multiply the second congruence in (27)
+by $F$. It becomes an equality because both degrees are less than
+$J-q+p<J$. Thus
+\[
+          P+4z^M Q=(F/G)V,\qquad \deg V<J-q+u-p .
+\]
+Substitution in the first congruence yields
+\[
+           GP_1\equiv D(FV-2z^M GQ)/\sqrt F\pmod{z^J}.           \tag{28}
+\]
+\sub{First use only the first $2p$ terms}
+Since $M>p$ and $\sqrt F=A+2z^p/A+O(z^{2p})$ as a formal series,
+\[
+ GP_1-DAV\equiv 2z^p DB/A\pmod{z^{2p}},\qquad B=V-z^{M-p}GQ .
+\]
+Consequently $W=(GP_1-DAV)/z^p$ is a polynomial. Both $W$ and
+$B$ have degree below $J-q+u-p<p/2-\eta M/2$ for large $M$.
+The congruence $AW\equiv2DB\bmod z^p$ is therefore exact.
+It follows that $A/\gcd(A,D)$ divides $B$. This divisor has degree
+$p/2-o(M)$ by (24). Hence $B=W=0$.
+\sub{Return to the full precision}
+Now $GP_1=DAV$ and $V=z^{M-p}GQ$. Equation (28) implies
+\[
+             DV\big((F-2z^p)-A\sqrt F\big)\equiv0\pmod{z^J}.
+\]
+The expression in parentheses has order exactly $2p$. Indeed
+\[
+                  (F-2z^p)^2-A^2F=4z^{2p},
+\]
+and the other factor has constant term two. Since $D(0)=1$,
+a nonzero $V$ would have order at least $J-2p$. Its degree is
+strictly smaller by $p+u<q$. Thus $V=0$, forcing $Q=P=0$.
+This proves the rank lemma. \qedmark
+
+\topic{34}{Coefficient height}{A small basis for the four equations}
+Let $K_q$ be the rational kernel in (26) and
+$k_q=4q-J-L$ its dimension. All matrix entries are integers of
+absolute value at most $H=\exp(O(M\log M))$ by \jump{24}.
+Squaring the series preserves this bound.
+\sub{Many small points in one fiber}
+Map the integer box $\{0,\ldots,B\}^{4s}$ by (26).
+Some fiber has at least
+\[
+                        \frac{(B+1)^{4s}}{(8sHB+1)^{J+L}}
+\]
+points. Take $B=\lceil\exp(C_1 M\log M)\rceil$ with $C_1$ a
+sufficiently large fixed constant. The displayed lower bound exceeds
+$(B+1)^{k_s-(s-s_0)}$ because $s-s_0\gg M$.
+
+An affine space of dimension $r$ contains at most $(B+1)^r$ such
+points, by projection onto $r$ suitable coordinates.
+Taking differences from one point of the fiber therefore gives
+integer vectors of height at most $B$ in $K_s$ with rational span
+of dimension greater than $k_s-(s-s_0)$.
+\sub{Independence over the function field}
+Suppose their rank over $\QQ(z)$ were at most three.
+Filter their rational span by the maximum polynomial degree in the
+four components. Each degree layer contributes at most three
+dimensions. Otherwise four independent leading coefficient vectors
+at the same degree give a nonzero leading determinant. The lower
+degrees below $s_0$ lie in $K_{s_0}$, so the dimension would be at most
+\[
+                   k_{s_0}+3(s-s_0)=k_s-(s-s_0),
+\]
+a contradiction. Choose four of the small vectors independent over
+$\QQ(z)$.
+\result{Specialization.}{Their determinant is a nonzero integer
+polynomial with coefficients of size $\exp(O(M\log M))=x^{o(1)}$.
+The rational root theorem excludes $1/x^2$ as a root. Thus the four
+vectors stay independent at the actual parameter.}
+The use of two degree bounds in (26) is what makes this last step
+possible without taking four large determinants of the original
+coefficient matrix.
+
+\topic{35}{Uniform precision}{Justifying the growing truncation}
+We now apply the four vectors to the data of \jump{23}.
+Recall $J=M+L$. The strict margin in (25) gives
+\[
+      \exp(-H_1)+\exp(-H_2)+1/n_1+1/n_2\le x^{-2J}              \tag{29}
+\]
+eventually. Indeed $H_1>L_2(n_2)/\lambda=(1+o(1))\log y/\lambda$,
+$H_2/L_2(n_2)\to\infty$ and $\log n_1\sim (x/4)\log x$.
+\sub{The formal expansion with a numerical error}
+At $X=x,y$ and the corresponding column $k$ we have
+\[
+      Xr_k/2=R_{<J}(X^{-2})+O(X^{-2J}x^{o(1)}),                 \tag{30}
+\]
+where the polynomial keeps terms of degrees $0,\ldots,J-1$.
+For the proof, normalize the two tails in (5) by multiplying by
+$X$ and put $v_0=1/X$. As in \jump{24} the recursion is
+\[
+ H_i=(1-4iv_0+v_0^2H_{i+\operatorname{sgn}i})^{-1},
+ \qquad Xr_k/2=(1+v_0^2 H_1+v_0^2 H_{-1})^{-1}.
+\]
+At depths through $J+2$ the exact tails are positive and at most
+two because $J=o(x)$. The backward tail is long enough since
+$k=(X-6)/4$. Replace the tails beyond this depth by zero.
+Subtracting at each step multiplies an error by at most $4v_0^2$.
+Thus cutting costs $O((4v_0^2)^{J+1})$.
+
+In the finite interval the sum of absolute weights of walks of
+length $b$ is at most $(12J+30)^b$. All returning walks of
+length less than $2J$ fit, and odd lengths cancel by reflection.
+A geometric sum bounds the remaining contribution by
+$X^{-2J}\exp(O(J\log J))$. This proves (30).
+\sub{Only two terms at the larger parameter}
+By (29), (30) and $u r_{k_1},v r_{k_2}=2C+O(x^{-2J})$,
+\[
+             T=\frac{xv}{yu}
+               =R_{<J}(z)(1+2w)+O\big(x^{o(1)}(z^J+w^2)\big).
+\]
+We used $U(w)=1+2w+O(w^2)$ only in the sense of this finite estimate.
+
+\topic{36}{Closing the argument}{The integer is smaller than one}
+For any of the four selected vectors put
+\[
+             I=a(z)+b(z)T+g(z)T^2+d(z)w .
+\]
+The constant and linear coefficients in $w$ from \jump{35} use
+the two components of (26). They vanish in all degrees of $z$
+below $J$ and $L$, respectively. Each coefficient of the remaining
+finite products has size $x^{o(1)}$, as does their number.
+Therefore
+\[
+ \begin{split}
+           |I|&\le x^{o(1)}(z^J+wz^L+w^2)\\
+               &\le x^{-2J+o(1)} ,
+ \end{split}
+\]
+since $w\le z^M$ and $J=M+L<2M$.
+\sub{A common denominator}
+Recall $T=xv/(yu)$, $z=x^{-2}$ and $w=y^{-2}$. The polynomials
+have integer coefficients and degrees at most $s-1$. Thus
+\[
+                 x^{2(s-1)}y^2u^2 I\in\ZZ.
+\]
+As $u\sim Cx$ and $y<x^{M+1}$, the multiplier is
+$O(x^{2(s+M+1)})$. Now $L-s\gg M$, so the absolute value of this
+integer tends to zero. We conclude $I=0$ for each vector.
+\sub{The contradiction}
+At $z=1/x^2$ the four specialized rows are independent by \jump{34}.
+Yet they all annihilate the same column,
+\[
+                      (1,\ T,\ T^2,\ w)^t .
+\]
+Its first entry is one. This contradiction proves Theorem E. \qedmark
+\result{Where the power two enters.}{The specialization argument needs
+$M\log M=o(\log x)$ along a contradiction sequence. Via
+$M=\lfloor\log y/\log x\rfloor$ this is exactly the use of the second
+inequality in (21). The calculation gives no absolute upper bound
+on the last visit.}
+
+\topic{37}{Counting very small errors}{Four logarithms and a bounded remainder}
+\result{Theorem F.}{Fix $t\in\RR$ and $a>0$. The number of
+$2\le n\le N$, $l\ge n$ satisfying
+\[
+          |Y(n,l)-t|\le\exp\big(-a\Psi(L_2(n))\big)
+\]
+in the eventual domain of $\Psi$ is at most
+\[
+                       \frac{L_4(N)}{\log 2}+O_{t,a}(1).           \tag{31}
+\]}
+For such visits $H_i/L_2(n_i)\to\infty$. Fix any admissible
+$\lambda$ in Theorem E. Its gap gives
+$L_2(n_2)\gg_{t,a}\Psi(L_2(n_1))$. Thus with $B_i=L_3(n_i)$
+there is a fixed $C>0$ such that
+\[
+                        B_2\ge 2B_1-\log B_1-C.
+\]
+For large $b$ put $h(b)=b-\log b-C-\log 2$. It is positive and
+increasing there, and
+\[
+                      h(2b-\log b-C)\ge2h(b).
+\]
+Consequently each successive visit at least doubles $h(B_i)$.
+As $h(B_i)\le L_3(N)$, taking one more logarithm yields (31).
+There are only finitely many earlier visits, since for fixed $n$
+the block sum increases without bound with $l$. \qedmark
+\sub{Other scales}
+For $1<\gamma<2$, replace $\Psi(v)$ by $v^\gamma$ in Theorem F.
+Then $B_2\ge\gamma B_1-C$. Subtracting $C/(\gamma-1)$ and
+iterating gives $L_4(N)/\log\gamma+O_{t,a,\gamma}(1)$.
+
+The first-page claim follows at $t=0$ since
+$n^{-\delta}<\exp(-\Psi(L_2(n)))$ eventually. The result
+allows very sparse infinite sequences. In fact \jump{22} shows
+that at some other targets such sequences must exist.
+Determining whether $n^{2+\delta}\eps_n\to\infty$ for every
+$\delta>0$ requires information beyond this counting argument.
+
+\topic{38}{What Lean verifies}{The exact theorem in Lean 4}
+The namespace \texttt{HarmonicWindow} uses the finite real sum
+$\sum_{j\in[n,l]}(j:\RR)^{-1}$ and $\exp(1)$ for $e$.
+The record \texttt{col k} stores the two adjacent columns defined
+by the recurrence in \jump{4}. Identifying these columns with the
+ordinary continued fraction is unnecessary in the formal proof.
+
+\sub{Proof dependencies}
+\file{EMoment.lean} proves positivity and the recurrence by integrating
+the displayed derivative. \file{EColumns.lean} establishes the signs,
+lattice basis and scale bounds. \file{ELattice.lean} excludes all
+other combinations for $|W|\le3$ and odd $u,v$ with $v\ge71$.
+
+\file{EMidpoint.lean} proves a telescoping enclosure by differentiating
+the error as a function of $1/(2a-1)$. This replaces the series
+calculation in \jump{3}. \file{EApprox.lean} proves both directions
+of the transfer needed for (3). \file{ESmall.lean} checks the 34
+initial cases with integer arithmetic using $94!$. The finite
+inequalities are proved by \texttt{decide +kernel}.
+
+\sub{Theorems to inspect}
+\file{EWindow.lean} proves \texttt{triangular\_window} for every
+$l\ge n\ge2$. \file{EIndex.lean} gives uniqueness of both parameters
+and of the upper endpoint. \file{EWidths.lean} sums the completed
+columns. \file{ECount.lean} identifies the hit set with a finite
+image and proves \texttt{hits\_count} and \texttt{starts\_count}
+for every $N\ge1$.
+
+In \file{EExamples.lean}, \texttt{certified\_count} needs just the
+two adjacent bounds for the proposed final column. The kernel checks
+the first two jumps and the numerical counts through $10^{100}$,
+$10^{1000}$, $10^{10000}$ and $10^{100000}$.
+\result{Audit.}{\file{EAudit.lean} checks the transitive axiom
+dependencies of 21 results. The clean replay reported precisely
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+for each. No native evaluation axiom was used. The asymptotic
+arguments in \jump{9}--\jump{37} are outside this formalization.}
+
+\topic{39}{Reproduction}{How to repeat the checks}
+All source references here point to the
+\href{\project}{pinned evidence directory} at
+\texttt{c739d93}.
+Use a scratch copy of that directory for the following commands.
+\sub{Formal replay}
+Use a built or cached checkout of
+\href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{Formal Conjectures at 9097e2f},
+which pins Lean 4.33.1 and
+\href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib at 0df444a}.
+Only Mathlib and the local modules enter the formal development.
+\begin{quote}
+\ttfamily\small bash replay-lean.sh /path/to/formal-conjectures
+\end{quote}
+The \file{replay-lean.sh} script starts with an empty build directory
+and compiles all 12 files in order. The large count involves over
+22,000 recurrence steps and uses a 512 MiB stack allowance. The
+\file{lean-audit.txt} log records the checked theorems and versions.
+\sub{Numerical and symbolic checks}
+With Python 3.11 and \texttt{uv}, run
+\begin{quote}
+\ttfamily\small bash replay-checks.sh
+\end{quote}
+\file{triangular.py} checks 1,921 early pairs by rational bounds
+and compares (10) on both sides of 688 jumps with the ordinary
+continued fraction. \file{window.py} checks the rounding conventions
+and signed multiplicities. \file{check.py} compares 300 ordinary
+columns with 100 selected ones and verifies algebraic identities.
+
+\file{periodic.py} compares the transfer formula to the walk series
+through degree $3p$ at all 49 odd primes through 229. It checks
+74 ranks directly. The largest observed common-factor degrees with
+$F,A$ were zero and four, respectively. The proof of (24) allows
+common factors in both places.
+
+The other four checks in \file{replay-checks.sh} concern companion
+estimates for fixed powers and an alternative four-logarithm argument.
+The asymptotic theorems do not depend on these checks.
+
+\topic{40}{Sources}{Sources and prior work}
+\source{1}{P. Erd\H{o}s and R. L. Graham.
+\emph{Old and New Problems and Results in Combinatorial Number Theory}.
+Monographies de L'Enseignement Math\'ematique 28, 1980.
+See \href{https://www.erdosproblems.com/314}{problem 314},
+the \href{https://erdosproblems.ai/wiki/problems/unit_fractions/E0314}{problem record}
+and the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/314.lean}{formal statement}.}
+\source{2}{J. Lim and S. Steinerberger.
+\href{https://doi.org/10.1112/mtk.70009}{On differences of two harmonic numbers}.
+\emph{Mathematika} 71, 2025.
+\href{https://arxiv.org/abs/2405.11354}{arXiv:2405.11354}.
+Their selected convergents and midpoint approach are the starting
+point of this work.}
+\source{3}{S. Fischler and T. Rivoal.
+\href{https://arxiv.org/abs/2312.12043}{Rational approximations to values of $E$-functions}.
+The irrationality exponent result is used in \jump{14} and \jump{17}.
+It is not required for the prime-period proof.}
+\source{4}{Aristotle and Wouter van Doorn.
+\href{https://github.com/plby/lean-proofs/blob/1d7b3f00780b85ed0462e79a1cd5650ee9055655/src/v4.29.1/ErdosProblems/Erdos314.lean}{Lean proof of the zero liminf}
+following Lim and Steinerberger. See also the
+\href{https://www.erdosproblems.com/forum/thread/314}{discussion}.
+The exact window is a different theorem, with a separate development
+of the estimates.}
+\source{5}{H. Weyl.
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod.\ Eins}.
+\emph{Math. Ann.} 77 (1916), 313--352.
+We use equidistribution for a quadratic polynomial with irrational
+leading coefficient.}
+\source{6}{P. Erd\H{o}s and P. Tur\'an.
+On a problem in the theory of uniform distribution,
+\href{https://combinatorica.hu/~p_erdos/1948-02.pdf}{I} and
+\href{https://www.renyi.hu/~p_erdos/1948-03.pdf}{II}, 1948.
+The finite discrepancy inequality is used in \jump{14}.}
+\source{7}{C. Aistleitner, I. Berkes and K. Seip.
+\href{https://doi.org/10.4171/JEMS/537}{GCD sums from Poisson integrals and systems of dilated functions}.
+\emph{J. Eur. Math. Soc.} 17 (2015), 1517--1546.
+For background on gcd sums. The covariance bound in \jump{20}
+is proved directly.}
+
+\topic{41}{Sources and credits}{Further sources and credits}
+\source{8}{V. Beresnevich and S. Velani.
+\href{https://arxiv.org/pdf/math/0412141\#page=7}{A Mass Transference Principle and the Duffin--Schaeffer conjecture for Hausdorff measures}.
+Theorem 2 gives the divergent part of (19).}
+\source{9}{B. Teissier.
+\href{https://indico.ictp.it/event/a04204/session/71/contribution/43/material/0/0.pdf}{Curves}.
+ICTP lecture notes, 2005, \S4. Background for the
+Newton--Puiseux argument in \jump{27}.}
+\source{10}{G. Teschl.
+\href{https://www.mat.univie.ac.at/~gerald/ftp/articles/TraceJac.pdf}{Trace formulas and inverse spectral theory for Jacobi operators}.
+For the classical setting of transfer matrices and diagonal
+Green functions.}
+\source{11}{A. J. van der Poorten.
+\href{https://arxiv.org/abs/math/0405367}{Specialisation and reduction of continued fractions of formal power series}.
+For background on reduction of continued fractions.
+Equations (23)--(28) are derived in this paper.}
+\sub{What may be new}
+The main claims are the exact triangular count, the two lower-order
+terms, the counting laws at zero and at almost every target, and the
+prime-period gap. The computation with a period over a finite field
+is used to prove simultaneous approximation with unequal orders
+and controlled coefficient height. Searches of papers, problem
+records and public formalizations through 20 December 2026 did
+not identify these statements in the sources checked. Priority is
+uncertain. This preprint is not peer reviewed.
+\sub{Authorship and assistance}
+Alexander Richard Towell\enspace
+\texttt{lex@metafunctor.com}
+
+Shannon (OpenAI Codex, GPT-6) developed the mathematical arguments,
+Lean files, computational checks, figures and manuscript for Alexander
+Richard Towell. Lean and Mathlib checked the results listed in
+\jump{38}. Computations used Rackmutt on cn19.siue.
+Absence of a counterexample and finite numerical checks do not settle
+the proposed lower bound in problem 314.
+\end{document}

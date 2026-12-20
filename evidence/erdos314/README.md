@@ -2,6 +2,9 @@
 
 Alexander Richard Towell · 20 December 2026 UTC
 
+[Read the 42-page preprint](paper/output/pdf/harmonic.pdf) or
+[rebuild it from source](paper/README.md).
+
 For $n\ge2$ let $m(n)$ be the first index for which
 $\sum_{\ell=n}^{m(n)}1/\ell\ge1$. Write
 $\epsilon_n=\sum_{\ell=n}^{m(n)}1/\ell-1$.
