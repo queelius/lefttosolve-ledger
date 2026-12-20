@@ -2604,3 +2604,43 @@ contributions:
       recorded in arXiv:1102.5433. This change saves 63,204 counted characters.
       The pinned checker accepted the single proof file on Rackmutt cn19.siue
       (j-6857ae2e). The encoder is only for reproducing the archived file.
+
+  - id: WrittenOnTheWallII.GraphConjecture40.conjecture40.R3
+    kind: reduction
+    source: Written on the Wall II
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/wowii-40-R3-blocks-20261220
+    branch_commit: 9a937df0c3b64996e1bdaf20b237f295c3f6b268
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/325207
+    pr_number: 325207
+    submitted_at: "2026-12-20T00:11:03Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/50558007916
+    research_record_url: https://github.com/queelius/research-records/tree/main/records/wowii-40-matching
+    sha256: fa0b42a2f8826ea8db11940644c1a25ad5a59faf23acfe5a01b4a7ba57dcec02
+    bytes: 121822
+    lines: 2511
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-11f052d4
+    compile_time_sec: 13.10
+    agent: codex
+    model: gpt-6
+    method: >
+      Orient a matching between disjoint independent sets. Treat every
+      other vertex as a singleton block. Expand directed paths and project
+      split forests to obtain p(G) + r ≤ f(G) for a matching of size r,
+      conditional on two directed inequalities. Apply König’s theorem
+      inside a maximum induced bipartite subgraph to recover Conjecture 40.
+    files:
+      - reductions/WrittenOnTheWallII.GraphConjecture40.conjecture40.R3.lean
+      - evidence/wowii-40-matching/README.md
+      - evidence/wowii-40-matching/finite.cpp
+      - evidence/wowii-40-matching/finite.csv
+      - evidence/wowii-40-matching/small.py
+    notes: >
+      This extends the directed argument in PR #182903 to arbitrary outside
+      vertices and adds a minimality condition on the arc relation. It also
+      adapts helpers from PR #16673. The Lean checker accepted the implication.
+      The two directed premises remain open. The separate finite check
+      (j-dd467392) covers connected labeled graphs of orders 2 through 8.
