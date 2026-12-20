@@ -2646,3 +2646,35 @@ contributions:
       adapts helpers from PR #16673. The Lean checker accepted the implication.
       The two directed premises remain open. The separate finite check
       (j-dd467392) covers connected labeled graphs of orders 2 through 8.
+
+  - id: mo-298479
+    kind: known
+    source: MathOverflow
+    outcome: shorter_proof_pr_open
+    status: pr_open
+    branch: queelius:oma/mo-298479
+    branch_commit: d76d1066265d8c51cc24fe65b2d87826ca5ce2ec
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/325245
+    pr_number: 325245
+    submitted_at: "2026-12-20T00:22:20Z"
+    prior_blob: dce6b58dd58abe73b45017fdbd0fdfd7efc6b529
+    prior_chars: 676
+    proof_chars: 487
+    sha256: 6093fa59fffd5fa1088eb291f668d7dc612234e329d358fef9088d730ea886d7
+    bytes: 879
+    lines: 18
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-a319e16d
+    compile_time_sec: 19.93
+    agent: codex
+    model: gpt-6
+    files:
+      - proofs/mo-298479.lean
+    method: >
+      Shorter disproof of the identity quoted from Paninski, Lemma 2. For two
+      fair draws into two bins the two sides are 2 and 1/2. Uses a double sum
+      and the equivalence for maps out of a singleton. Adapts the existing
+      counterexample by @void-mian (#181995), following @jacklarmer. The
+      oversight was already discussed in Canonne’s survey. The original question
+      is https://mathoverflow.net/questions/298479.
