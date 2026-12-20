@@ -25,6 +25,16 @@ All densities below are relative to odd integers. Write $D_r$ for the density wi
 
 None of these conclusions proves that $D_\infty=0$ or that every sufficiently large odd integer has a representation. The quantitative estimate in 1 and the sampling lemma in 2 are the main points. See the prior results and qualifications below.
 
+## Long waits including permanent obstructions
+
+For an empty window the [rate calculation](rates.md) gives another unconditional statement,
+
+$$
+\lim_{r\to\infty}\frac{\log(1/D_r)}{r\log r}=\rho,
+$$
+
+where $\rho$ is the infimum of the uncovered fraction in a period over all finite choices of classes, one per odd prime. This coefficient can be zero. Positivity is precisely the uniform gap conjecture. The argument also gives the rate for at most $\lambda r$ survivors and the cost in primes and in modulus to force such an event. An extra tail hypothesis on multiplicative orders yields the terms through order $r$. That refinement uses a [comparison of interval and period densities](intervals.md) for unions of congruences.
+
 ## The model and its permanent obstructions
 
 Independently at each odd prime $p$ choose a uniform $x_p\bmod p^2$. Say that $p$ hits $k$ when $x_p=2^k\bmod p^2$. This is either an empty set of exponents or one residue class modulo $d_p=\operatorname{ord}_{p^2}(2)$. For a fixed exponent its hit probability at $p$ is $1/p^2$. For a finite list of exponents, the [Chinese remainder theorem and a tail estimate](../erdos11-a377587/density/README.md#why-the-density-exists) identify their limiting distribution on odd inputs with this model. The prime 2 cannot hit a positive exponent.
