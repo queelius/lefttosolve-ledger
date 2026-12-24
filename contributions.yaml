@@ -2572,8 +2572,10 @@ contributions:
     kind: known
     source: Green's 100 Open Problems
     difficulty: 42
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T06:42:23Z"
+    merge_commit: 76a829983da8c38a1da9790357a6279a925b7125
     branch: queelius:oma/Green14.W_3_12-prefix-20261219
     branch_commit: 1778bbf1d7cb0aa18caed63399519fa18fbfcd0b
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325195
@@ -2619,8 +2621,10 @@ contributions:
   - id: WrittenOnTheWallII.GraphConjecture40.conjecture40.R3
     kind: reduction
     source: Written on the Wall II
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T06:42:23Z"
+    merge_commit: 22f0edcfcd3b22f33a4e3d8df8c6152c44c12bdd
     branch: queelius:oma/wowii-40-R3-blocks-20261220
     branch_commit: 9a937df0c3b64996e1bdaf20b237f295c3f6b268
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325207
@@ -2674,8 +2678,10 @@ contributions:
   - id: mo-298479
     kind: known
     source: MathOverflow
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T06:45:54Z"
+    merge_commit: 72f78782e8341b50b5eca762e27ced9ae07f1e33
     branch: queelius:oma/mo-298479
     branch_commit: 4fd5e89e7ba406bd578af51a297346f707d1235d
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325245
@@ -2709,8 +2715,10 @@ contributions:
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H1
     kind: step
     source: Written on the Wall II
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T07:08:10Z"
+    merge_commit: 31aaef619015eee3a6bd21a39e8714d3f1a5fde2
     branch: queelius:oma/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H1
     branch_commit: 82b66f2992a2525262d05718eb80d2acd7a285db
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325327
@@ -2745,8 +2753,10 @@ contributions:
   - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1
     kind: reduction
     source: FormalConjectures
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T07:12:48Z"
+    merge_commit: f6025b2d41c6ebb2346f23ec35939cde960224ae
     branch: queelius:oma/lagarias-rh-red-3-1220
     branch_commit: b073650bb14eb03811f16b0e04fdd07bb5900630
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325352
@@ -2783,8 +2793,10 @@ contributions:
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1
     kind: reduction
     source: FormalConjectures
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T08:33:29Z"
+    merge_commit: 4f8f756d114f7f5f73f72247416dd2f2958e4be8
     branch: queelius:oma/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1
     branch_commit: 09a714c0ffcfa2e33e54c56d010d7533829f6e8e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/325766
@@ -2812,13 +2824,20 @@ contributions:
       Common-neighbor counting forces equal classes and dense interfaces. H1 isolates the
       dense spanning path lemma after Torcivia. H2 is the non-colorable residual.
       The general conjecture remains open. Elementary path lemmas adapted from selius-lab.
+    notes: >
+      Merged on 2026-12-22T08:33:29Z (commit 4f8f756d114f, exact SHA-256 match).
+      2026-12-24 audit confirmed child leaf H1 was subsequently solved on upstream main
+      (blob aa9826bd, 15,552 chars vs our archived 16,424 chars in evidence/wowii-199-pentagons),
+      so no duplicate PR was submitted; child leaf H2 remains open with 0 competing PRs.
 
   - id: Green14.W_3_7
     kind: known
     source: Green's 100 Open Problems
     difficulty: 42
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T09:40:29Z"
+    merge_commit: 055bef298a5607b1b89289726dfcf7bfdc3c2758
     branch: queelius:oma/Green14.W_3_7-greedy-20261220
     branch_commit: fe2e75814691ac3b7567dfa683604a6c689071ad
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326086
@@ -2855,8 +2874,10 @@ contributions:
     kind: known
     source: Green's 100 Open Problems
     difficulty: 42
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T09:40:29Z"
+    merge_commit: 72446476d960cc3de6b8de4e897eb44cd947a3d8
     branch: queelius:oma/Green14.W_3_8-greedy-20261220
     branch_commit: 744c845e8d926458cfd6eb5a78fa8c011977e76b
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326088
@@ -2893,8 +2914,10 @@ contributions:
     kind: known
     source: Green's 100 Open Problems
     difficulty: 42
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T09:40:29Z"
+    merge_commit: a1a773a19f8a57895fff3d7e80c52315e183cb4e
     branch: queelius:oma/Green14.W_3_9-greedy-20261220
     branch_commit: d076def99b623e53c425d7a97445c0933b65ec72
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326089
@@ -2930,8 +2953,10 @@ contributions:
   - id: Green14.W_3_11.R1.H1
     kind: step
     source: Green's 100 Open Problems
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T09:51:19Z"
+    merge_commit: 2d28a1ce9b4db1c64801a236ccd3132e5930ba9f
     branch: queelius:oma/Green14.W_3_11.R1.H1-greedy-20261220
     branch_commit: 9fdc960a5c36e9e2caec135f13415dd5724ee641
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326103
@@ -2967,8 +2992,10 @@ contributions:
   - id: Green14.W_3_11.R1.H2
     kind: step
     source: Green's 100 Open Problems
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T09:40:29Z"
+    merge_commit: 8d1c0d7e234e3f2310db7134e789d07ddc922644
     branch: queelius:oma/Green14.W_3_11.R1.H2-greedy-20261220
     branch_commit: ad2c644ef9d6a9d752c91a78a7e005d101a3504e
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326105
@@ -3004,8 +3031,10 @@ contributions:
   - id: Green14.W_3_11.R1.H3
     kind: step
     source: Green's 100 Open Problems
-    outcome: shorter_proof_pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T09:40:29Z"
+    merge_commit: c38682ed51de7fb9aab525aa0c301ed7fc841584
     branch: queelius:oma/Green14.W_3_11.R1.H3-greedy-20261220
     branch_commit: fe395323ef6875ba49fc30e66147879e251cc825
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326095
@@ -3063,7 +3092,9 @@ contributions:
       - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H1.lean
     notes: >
       Local guard and assembled proof passed, including a fresh kernel replay.
-      The upstream submission awaits the prerequisite in PR 325352.
+      PR 325352 merged on 2026-12-22T07:12:48Z; 2026-12-24 audit confirmed this
+      leaf was subsequently solved on upstream main (blob 0fc89a5b, 80,261 chars
+      vs our archived 422,019 chars), so no duplicate PR was submitted.
       See evidence/lagarias-criterion for dependencies, credits and scope.
 
   - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H2
@@ -3091,7 +3122,10 @@ contributions:
       - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H2.lean
     notes: >
       Local guard and assembled proof passed, including a fresh kernel replay.
-      The upstream submission awaits the prerequisite in PR 325352.
+      PR 325352 merged on 2026-12-22T07:12:48Z; 2026-12-24 audit confirmed this
+      leaf was subsequently solved on upstream main (blob 458023e3, 270,503 chars
+      vs our archived 266,081 chars, only 1.6% shorter and below the 5% threshold),
+      so no duplicate PR was submitted.
       See evidence/lagarias-criterion for dependencies, credits and scope.
 
   - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H3
@@ -3119,7 +3153,9 @@ contributions:
       - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H3.lean
     notes: >
       Local guard and assembled proof passed, including a fresh kernel replay.
-      The upstream submission awaits the prerequisite in PR 325352.
+      PR 325352 merged on 2026-12-22T07:12:48Z; 2026-12-24 audit confirmed this
+      leaf was subsequently solved on upstream main (blob b0245d74, 314,450 chars
+      vs our archived 344,984 chars), so no duplicate PR was submitted.
       See evidence/lagarias-criterion for dependencies, credits and scope.
 
   - id: RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H4
@@ -3147,14 +3183,18 @@ contributions:
       - proofs/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.H2.R1.H4.lean
     notes: >
       Local guard and assembled proof passed, including a fresh kernel replay.
-      The upstream submission awaits the prerequisite in PR 325352.
+      PR 325352 merged on 2026-12-22T07:12:48Z; 2026-12-24 audit confirmed this
+      leaf was subsequently solved on upstream main (blob 56a87e97, 238,489 chars
+      vs our archived 278,601 chars), so no duplicate PR was submitted.
       See evidence/lagarias-criterion for dependencies, credits and scope.
 
   - id: Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.H1
     kind: step
     source: FormalConjectures
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-22T10:58:10Z"
+    merge_commit: 144e2531adf6e45a2c3091ad31ee4f485995ffe7
     branch: queelius:oma/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R2.H1
     branch_commit: 5c4cfe17cd7f5b6faecb5cb92cef003ee284dcd7
     pr: https://github.com/lefttosolve2/open-math-agents/pull/326504
