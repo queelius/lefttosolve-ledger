@@ -22,11 +22,11 @@ lemma cbound : 0 < c ∧ c < 1/5 := by
 
 private lemma smalllog {p t x z c b d : ℝ}
     (ht : 0 < t) (ht' : t ≤ 1/71) (hp : 2718/1000 < p) (hp' : p < 2719/1000)
-    (hc : 0 < c) (hc' : c < 1/5) (hx : 1 ≤ x)
+    (hx : 1 ≤ x)
     (hd : 0 ≤ d) (hd' : d ≤ t^4/4)
     (hz : z = c+p/2*(1+t)^2*b)
     (hb : b*t^2 = log (x/p) + (t^2/x^2-t^2)/6 + d)
-    (win : 0 < z ∧ z ≤ 1) : |x-p| < 3*t^2 := by
+    (win : -1 ≤ z-c ∧ z-c ≤ 1) : |x-p| < 3*t^2 := by
   have hp0 : 0 < p := by linarith
   have hx0 : 0 < x := by linarith
   have hd2 : d ≤ t^2/100 := by
@@ -153,11 +153,11 @@ private lemma approx_scalar {p t x w z c b d : ℝ}
   rw [abs_mul, abs_of_pos (by norm_num : (0:ℝ)<2)] at bound
   linarith
 
-theorem harmonic_bridge (n l : ℕ) (hn : 36 ≤ n) (hl : n ≤ l) :
+theorem harmonic_bridge_centered (n l : ℕ) (hn : 36 ≤ n) (hl : n ≤ l) :
     let v := 2*(n:ℝ)-1
     let u := 2*(l:ℝ)+1
     let w := v*(u-exp 1*v)
-    (0 < Z n l ∧ Z n l ≤ 1 → |w| ≤ 3) ∧
+    (-1 ≤ Z n l - c ∧ Z n l - c ≤ 1 → |w| ≤ 3) ∧
     (|w| ≤ 3 → |Z n l-w/2| < 4/v) := by
   let v := 2*(n:ℝ)-1
   let u := 2*(l:ℝ)+1
@@ -196,12 +196,22 @@ theorem harmonic_bridge (n l : ℕ) (hn : 36 ≤ n) (hl : n ≤ l) :
   have hd' : d ≤ t^4/4 := by simpa only [d,t,v,u,one_div, inv_pow] using mid.2
   constructor
   · intro win
-    have hs := smalllog ht ht' elow ehigh cbound.1 cbound.2 hx mid.1 hd' hz hb win
+    have hs := smalllog ht ht' elow ehigh hx mid.1 hd' hz hb win
     rw [he, abs_mul, abs_of_nonneg (sq_nonneg t)] at hs
     exact (lt_of_mul_lt_mul_right hs (sq_nonneg t)).le
   · intro hw
     have h := approx_scalar ht ht' elow ehigh cbound.1 cbound.2 rfl he mid.1 hd' hz hb hw
     rwa [show 4*t=4/v by unfold t; ring] at h
+
+theorem harmonic_bridge (n l : ℕ) (hn : 36 ≤ n) (hl : n ≤ l) :
+    let v := 2*(n:ℝ)-1
+    let u := 2*(l:ℝ)+1
+    let w := v*(u-exp 1*v)
+    (0 < Z n l ∧ Z n l ≤ 1 → |w| ≤ 3) ∧
+    (|w| ≤ 3 → |Z n l-w/2| < 4/v) := by
+  have h := harmonic_bridge_centered n l hn hl
+  refine ⟨fun hz => h.1 ?_, h.2⟩
+  constructor <;> linarith [cbound.1, cbound.2]
 
 end
 end HarmonicWindow
