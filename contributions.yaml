@@ -3276,13 +3276,15 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
     branch: queelius:oma/GraphConjecture199.R2.H2.R1.H2.R1-k6-20261226
     branch_commit: 584de3ab199f157766deb0404f25162f2629ba10
     pr: https://github.com/lefttosolve2/open-math-agents/pull/374566
     pr_number: 374566
     submitted_at: "2026-12-26T09:41:09Z"
+    merged_at: "2026-12-26T11:23:01Z"
+    merge_commit: 47508928fcce4b2c1f089f9d6b47b907a071895e
     sha256: af59102281c9561e7106615afd8a7d70af3573d7da1c1491cfbe6f49efbf8f41
     bytes: 323584
     lines: 3956
@@ -3311,5 +3313,42 @@ contributions:
       Zero-competition open reduction directly behind merged #325766. Verified
       via live upstream tools/lint.py and tools/check.sh (job j-39318664,
       verdict accepted, OMA guard ok, lean=283.71s, total=293.89s, peak RSS
-      11,674.8 MB, axioms propext, Classical.choice, Quot.sound). Open
-      conjecture remains open for k >= 7 (with k = 7 next).
+      11,674.8 MB, axioms propext, Classical.choice, Quot.sound). Merged
+      upstream into lefttosolve2/open-math-agents main at 2026-12-26T11:23:01Z
+      (47508928fcce).
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/GraphConjecture199.k7-R1-20261226
+    branch_commit: 007aef0b0356c49a69fa3ce7d12e8a744d9345c5
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/375455
+    pr_number: 375455
+    submitted_at: "2026-12-26T11:32:18Z"
+    sha256: 5bea9e5c17f3402b6633ce006973161174fe328c8d9d1e5eff72cf078a764efe
+    bytes: 26586
+    lines: 548
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-d4187d03
+    compile_time_sec: 18
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Top-level reduction for connectivity k = 7 (unrestricted graph order) on
+      Conjecture 199: proves the weighted induced-path double count at delta >= 7,
+      t <= 9 (10*9 - 6*|I ∩ C| <= 85, ruling out |I ∩ C| = 0) and dihedral
+      reflection symmetry between [2,2,8,8,10,10,10] and [2,2,16,16,18,18,18],
+      splitting k = 7 into H1 (all pentagons dominate), H2 (dom |I ∩ C| = 1),
+      H3 (dom |I ∩ C| = 2 non-extremal), and H4 (dom extremal [2,2,8,8,10,10,10]).
+    files:
+      - reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.lean
+    notes: >
+      Zero-competition open reduction directly behind merged #374566. Verified
+      via live upstream tools/lint.py and tools/check.sh (job j-d4187d03,
+      verdict accepted, OMA guard ok, wall=18s, axioms propext, Classical.choice,
+      Quot.sound). Child reductions (H4.R1, H1.R1) and all 8 leaf proofs under
+      full verification.
