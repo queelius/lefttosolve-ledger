@@ -3350,5 +3350,248 @@ contributions:
       Zero-competition open reduction directly behind merged #374566. Verified
       via live upstream tools/lint.py and tools/check.sh (job j-d4187d03,
       verdict accepted, OMA guard ok, wall=18s, axioms propext, Classical.choice,
-      Quot.sound). Child reductions (H4.R1, H1.R1) and all 8 leaf proofs under
-      full verification.
+      Quot.sound). Upstream CI check passed (SUCCESS); awaiting merge queue.
+      All 10 downstream k=7 files (2 child reductions + 8 leaves) verified
+      verdict=accepted and archived below.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: 33fd296b10f89aca590d0487b1590b64c238ea6264db19e51dedb6eb4fedf784
+    bytes: 13450
+    lines: 228
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-31639cc2
+    compile_time_sec: 14
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Child reduction for k=7 dominating-pentagon extremal seed [2,2,8,8,10,10,10]:
+      uses the exact 4-way twin-class automorphism (v 2 <-> w 6, alongside {w 0, w 1},
+      {w 2, w 3}, {w 4, w 5, w 6}) to split into H1 (mask 1765 child) and H2 (other 23 masks).
+    files:
+      - reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.lean
+      - tools/build_c199_k7_reductions.py
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-31639cc2, verdict accepted,
+      OMA guard ok, 14s). Ready for Wave 2 PR as soon as PR #375455 merges.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: 8d722e2351daef2b617bcad7fe48826b78149463348106e7b24fbeb14143b89b
+    bytes: 8708
+    lines: 143
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-31639cc2
+    compile_time_sec: 13
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Child reduction for k=7 missed-pentagon elimination: bridges connected missed-pentagon
+      witness to a pure-Mathlib Equiv.Perm (Fin 7) round chain H1 (init+R0..13 -> live14),
+      H2 (R14..16 -> live17), H3 (R17 -> live18), H4 (R18 -> False).
+    files:
+      - reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean
+      - tools/build_c199_k7_reductions.py
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-31639cc2, verdict accepted,
+      OMA guard ok, 13s). Ready for Wave 2 PR as soon as PR #375455 merges.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H2
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: 858f0d7a95f9cdff95c0aa8d5e20b4a98bf9342b05163c29a46313a63888bed6
+    bytes: 177616
+    lines: 2651
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-75f95c24
+    compile_time_sec: 140
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 dominating pentagons with |I ∩ C| = 1 (90 asks; 6 surviving
+      8-seeds after 10-tree InitCert pruning, verified by kernel-checked forest-table certificates).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H2.lean
+      - tools/gen_c199_k7_data.cpp
+      - tools/build_c199_k7_proofs.py
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-75f95c24, verdict accepted,
+      OMA guard ok, lean=133.36s, total=139.69s). Ready for Wave 2 PR on #375455 merge.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H3
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: 9a83e49fdb922a628f3c1c645ae2e98be1ada156f580486c3e14d089df2193fc
+    bytes: 265488
+    lines: 2852
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-353a2004
+    compile_time_sec: 369
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 dominating pentagons with |I ∩ C| = 2 non-extremal seeds
+      (422 asks; dihedral reflection halves 19 non-extremal seeds to 10 canonical trees).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H3.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-353a2004, verdict accepted,
+      OMA guard ok, lean=362.71s, total=369.46s). Ready for Wave 2 PR on #375455 merge.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.H1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: 694aa791ff16c90819ec006d0488bdd844b9b175a2c9059aea80f7fb3007e877
+    bytes: 331067
+    lines: 2630
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-75f95c24
+    compile_time_sec: 522
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 dominating-pentagon extremal seed [2,2,8,8,10,10,10] child mask 1765 (830 asks).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.H1.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-75f95c24, verdict accepted,
+      OMA guard ok, lean=515.30s, total=522.03s). Ready for Wave 3a PR on H4.R1 merge.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.H2
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: 50e9114129c2e788960d27ce1b3aa78a32919a697a19904fe1aa4824a32733a6
+    bytes: 301778
+    lines: 2933
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-353a2004
+    compile_time_sec: 406
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 dominating-pentagon extremal seed [2,2,8,8,10,10,10] other 23 masks
+      (673 asks; invariant-preserving make_twin_canon_inv tracks twin class {v 2, w 4, w 5, w 6}).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.H2.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-353a2004, verdict accepted,
+      OMA guard ok, lean=399.25s, total=406.28s). Ready for Wave 3a PR on H4.R1 merge.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: d307419ff8616be423054cd88113970c8c9c1a0addb8e8dba1b79818fb18c8d1
+    bytes: 505789
+    lines: 3723
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-4292652b
+    compile_time_sec: 876
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 missed-pentagon InitCert + Rounds 0..13 (1,012 asks; reduces
+      all missed-pentagon seeds down to 12 live seeds live14).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-4292652b, verdict accepted,
+      OMA guard ok, lean=869.34s, total=876.14s). Ready for Wave 3b PR on H1.R1 merge.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: 203fc90833a7431886556c4f06c88d0b790c327acec8bfbfdecf59750ba7c9f1
+    bytes: 338262
+    lines: 2995
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-4292652b
+    compile_time_sec: 853
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 missed-pentagon Rounds 14..16 (624 asks; live14 -> 4 seeds live17).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-4292652b, verdict accepted,
+      OMA guard ok, lean=846.97s, total=853.57s). Ready for Wave 3b PR on H1.R1 merge.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: c190e39e982fa1018a2e1f86e2bcda4c11a80188d260da13db52fd1e6a0ecc95
+    bytes: 490165
+    lines: 3040
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-187fdd2b
+    compile_time_sec: 1662
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 missed-pentagon Round 17 (1,138 asks; live17 -> 1 seed live18).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-187fdd2b, verdict accepted,
+      OMA guard ok, lean=1655.63s, total=1662.35s). Ready for Wave 3b PR on H1.R1 merge.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified
+    status: verified_awaiting_parent_merge
+    sha256: e732e160b265bca2c48062f9e5300ffead22b5c5ecd1d8a942c1a47d2b60273a
+    bytes: 416033
+    lines: 3070
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-187fdd2b
+    compile_time_sec: 1391
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for k=7 missed-pentagon Round 18 (932 asks; eliminates final seed [1,1,4,4,5,5,5] -> False).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-187fdd2b, verdict accepted,
+      OMA guard ok, lean=1385.17s, total=1391.73s). Ready for Wave 3b PR on H1.R1 merge.
