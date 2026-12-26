@@ -3667,13 +3667,14 @@ contributions:
     kind: open
     mathematical_status: known_theorem_formalized
     source: MathOverflow 291868
-    outcome: submitted
-    status: submitted
+    outcome: superseded
+    status: closed_superseded
     branch: queelius:oma/mo-291868-20261226
     branch_commit: 495d6bb55eb1b2db7774464e38c50c698c1489b0
     pr: https://github.com/lefttosolve2/open-math-agents/pull/377820
     pr_number: 377820
     submitted_at: "2026-12-26T16:07:02Z"
+    closed_at: "2026-12-26T18:24:00Z"
     sha256: 0ea9cb052450a9163e38f908d86679c66bcdb00bdfd04928fdb6d9171ea309ca
     bytes: 3047
     lines: 68
@@ -3688,13 +3689,14 @@ contributions:
       on finite products of spheres (Construct G k) and finite disjoint-translate open
       covers (Patches G k) via T2 separation, finite intersection, and compactness of
       products of unit spheres, plus pullback along injective homomorphisms from
-      Elementary p (k + 1).
+      cyclic and dihedral subgroups.
     files:
       - proofs/mo-291868.lean
     notes: >
-      Freshly merged statement (2026-12-26T15:37:35Z, 0 competing PRs). Passed live
-      tools/lint.py + tools/check.sh (j-aa3fea9d, verdict accepted, wall=11s). Filed
-      immediately as PR #377820.
+      Freshly merged statement (2026-12-26T15:37:35Z, 0 competing PRs at check time).
+      Passed live tools/lint.py + tools/check.sh (j-aa3fea9d, verdict accepted, wall=11s)
+      and GitHub check-proof CI (SUCCESS). Superseded in merge queue by an earlier PR;
+      closed cleanly on 2026-12-26T18:24Z per lefttosolve-merger.
 
   - id: mo-309353
     kind: open
