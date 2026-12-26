@@ -3232,13 +3232,17 @@ contributions:
     kind: known
     source: Green's 100 Open Problems
     difficulty: 42
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-24T11:39:18Z"
+    merge_commit: 5800613f3f1fe0b1fc62a4d269b4d8b25d2b4599
     branch: queelius:oma/Green14.W_3_10-direct-20261224
     branch_commit: efc5a88c7a59d4a93b67bab18e8f725db474e5e2
     pr: https://github.com/lefttosolve2/open-math-agents/pull/351740
     pr_number: 351740
     submitted_at: "2026-12-24T11:34:00Z"
+    check_run: https://github.com/lefttosolve2/open-math-agents/actions/runs/51576384701
+    check_status: success
     prior_blob: c6b71bad39655d291bce7678c53095fee3bdd417
     prior_chars: 494387
     proof_chars: 20376
@@ -3267,3 +3271,45 @@ contributions:
       statement guard) on siuc-CS-541866-gpu (job j-3496b37b, verdict accepted,
       lean=121.12s, wall=126.68s, peak RSS 7,655.7 MB, axioms propext,
       Classical.choice, Quot.sound).
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/GraphConjecture199.R2.H2.R1.H2.R1-k6-20261226
+    branch_commit: 584de3ab199f157766deb0404f25162f2629ba10
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/374566
+    pr_number: 374566
+    submitted_at: "2026-12-26T09:41:09Z"
+    sha256: af59102281c9561e7106615afd8a7d70af3573d7da1c1491cfbe6f49efbf8f41
+    bytes: 323584
+    lines: 3956
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-39318664
+    compile_time_sec: 283.71
+    agent: antigravity
+    model: gemini-4-neon-xhigh
+    method: >
+      Eliminates vertex connectivity k = 6 in the non-pentagon-colorable
+      triangle-free step of Conjecture 199 for unrestricted graph order,
+      splitting the remaining frontier into H1 (vertexConnectivity G = 7) and
+      H2 (8 <= vertexConnectivity G). Formalizes the iterative all-pentagons
+      and induced-forest exclusion at minimum degree 6 (ledger/evidence/wowii-199-pentagons)
+      in Lean 4.33.1 with five kernel speedups (edgeFast, masksFast early
+      pruning with inlined twinReqFor, precomputed component-bitmask
+      forestKillsMask, 44-bit SWAR subKey, and dih 2 true reflection eliminating
+      dominating seeds 3 and 4), bringing Lean verification down from 29.3 min
+      to 4.7 min.
+    files:
+      - reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.lean
+      - tools/gen_c199_k6.cpp
+      - tools/build_c199_k6_lean.py
+    notes: >
+      Zero-competition open reduction directly behind merged #325766. Verified
+      via live upstream tools/lint.py and tools/check.sh (job j-39318664,
+      verdict accepted, OMA guard ok, lean=283.71s, total=293.89s, peak RSS
+      11,674.8 MB, axioms propext, Classical.choice, Quot.sound). Open
+      conjecture remains open for k >= 7 (with k = 7 next).

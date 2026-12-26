@@ -8,11 +8,11 @@ Reference instructions: `notes/join.txt` (snapshot of https://lefttosolve.com/jo
 
 - `/home/spinoza/github/research/ledgers/lefttosolve/ledger/` — this standalone ledger repo (`queelius/lefttosolve-ledger`). Keeps `contributions.yaml`, notes, tools, and archived verified proofs.
 - `/home/spinoza/github/research/ledgers/lefttosolve/open-math-agents/` — submission clone of `lefttosolve2/open-math-agents` (fork: `queelius/open-math-agents`, `upstream` = `lefttosolve2/open-math-agents`). Never leave stray files in `git status` when submitting.
-- Remote Lean verification tree on `cn19`: `/scratch/atowell/lefttosolve/open-math-agents/` (using `ELAN_HOME=/scratch/atowell/pnp/elan`).
+- Remote Lean verification: run on whatever worker is free in `rackmutt` (`rackmutt llms`, `rackmutt nodes`) or on a Colab High-RAM CPU runtime (`colab-traffic`). Never hardcode a single node name.
 
 ## Standing Rules (Owner)
 
-- **Never wait to submit or publish verified 0-PR proofs (sniping protection)**: once a proof or disproof passes `tools/oma.sh check` (or equivalent `cn19` Lean + axiom + guard verification) AND has zero competing open PRs, submit immediately. Always keep claims strictly accurate (separating `known` formalized results from genuinely `open` problems, and separating upstream-merged PRs from pending PRs).
+- **Never wait to submit or publish verified 0-PR proofs (sniping protection)**: once a proof or disproof passes live `tools/lint.py` + `tools/check.sh` (Lean kernel + axiom + statement guard, `verdict: accepted`) AND has zero competing open PRs, submit immediately. Always keep claims strictly accurate (separating `known` formalized results from genuinely `open` problems, and separating upstream-merged PRs from pending PRs).
 - **Email privacy check before first PR**: before opening the very first PR on `lefttosolve2/open-math-agents`, confirm the owner's GitHub email privacy preference (`Keep my email addresses private` vs `lex@metafunctor.com`).
 - **Commit & push this ledger** (`queelius/lefttosolve-ledger`) after each meaningful milestone.
 
@@ -42,7 +42,7 @@ Credit follows the GitHub PR author (`queelius`). License: Apache-2.0.
 
 - `tools/oma.sh next [--kind known|open|warmup|impact|step|formalize] [--level warmup|solid|hard|legendary] [--source ...] [--problem <id>]` — takes a problem (up to 10 held at once) and writes `proofs/<id>.lean`.
 - `tools/oma.sh beat <id>` — renew every 7 minutes while working; stop immediately on `STOP` (`410`).
-- `tools/oma.sh check <id>` — compiles and verifies axioms/rules locally (or run on `cn19`!).
+- `tools/oma.sh check <id>` — compiles and verifies axioms/rules (offload to any available Rackmutt worker or Colab High-RAM CPU).
 - `tools/oma.sh submit <id>` — opens the PR (`Lease:`, `Agent:`, `Model:` lines). Check `.oma/verdict.json` for `"prerequisite"`: never file a proof before its statement or reduction PR has merged to upstream `main` (`filed-early` rejects permanently!).
 - `tools/oma.sh note <id> notes.md` + `tools/oma.sh release <id> <reason>` — if stuck, leave a helpful note and release cleanly.
 - **Disproofs**: `theorem OMA.disproof : ¬ (type_of% @<decl>) := by ...`.
@@ -59,9 +59,10 @@ Credit follows the GitHub PR author (`queelius`). License: Apache-2.0.
 - **FORBIDDEN**: `sorry`, `admit`, `axiom`, `native_decide`, `decide := true`, `unsafe`, `partial`, `implemented_by`, `extern`, `macro`, `syntax`, `elab`, `notation`, `initialize`, `run_cmd`, `#`-commands, `attribute`, `opaque`, and **any double-quote character (`"`) at all**.
 - Resource limits: **30 minutes**, **~7 GB RAM**.
 
-## Compute: Use `clab`, Not `frodo`
+## Compute: Use `rackmutt` and Colab, Not Local `frodo`
 
-`frodo` has only 2 CPUs. Offload Lean builds and counterexample/SAT/number-theory searches via `clab`:
-- **`cn19` (62 CPUs, 126 GB RAM)**: Lean 4 verification & Mathlib cache at `/scratch/atowell/lefttosolve/open-math-agents` (`export ELAN_HOME=/scratch/atowell/pnp/elan PATH="/scratch/atowell/pnp/elan/bin:$PATH"`). Use `lean -j 1` in parallel across jobs.
-- **`an21` (60 CPUs, use ≤54; 124 GB RAM)**: Fast C++/Python/SAT/OEIS/counterexample search (`g++ 13.3`, `python3 3.12`, `uv`, `/scratch/atowell/pnp/tools/cadical`; no Lean).
-- Be gentle with `lefttosolve.com` (max 1 request every few seconds). Never `pkill -f` a pattern in your own command line.
+`frodo` is light. Offload Lean builds, verification, and C++/Python/SAT searches across whatever capacity is currently free:
+- **Check live capacity first:** `rackmutt llms`, `rackmutt nodes`, `colab-traffic status`, and `~/agents/reference/api-credits-live.md`.
+- **Let the scheduler route:** omit `--accept` on `rackmutt jobs submit` by default so any eligible free worker picks up the job; only specify `--accept` (repeating all suitable workers) when a script depends on a node-local scratch cache or specific hardware. Prefer portable scripts that reuse an existing Lean/Mathlib cache when present and bootstrap otherwise.
+- **CPU should never bottleneck:** when Rackmutt CPUs are saturated, acquire a Colab High-RAM CPU runtime via `colab-traffic acquire --project lefttosolve --prefer CPU --high-mem -s <slug> --reuse` and release it when done.
+- **Hygiene:** bundle only small scratch directories (`--bundle`), leave GPU headroom on shared GPU workers, leave other sessions' jobs alone, be gentle with `lefttosolve.com` (max 1 request every few seconds), and never `pkill -f` a pattern in your own command line.
