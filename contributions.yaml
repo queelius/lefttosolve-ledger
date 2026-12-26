@@ -3789,8 +3789,10 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T21:46:02Z"
+    merge_commit: 25fabbe0c6a753f62f2481f2af25f77675b1afac
     branch: queelius:oma/c199-k7-h1-r1-h1-r1-h1
     branch_commit: 397a3adeaeb92be8506a6fac86014194d8b876fe
     pr: https://github.com/lefttosolve2/open-math-agents/pull/379413
@@ -3813,14 +3815,17 @@ contributions:
     notes: >
       Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=294s,
       8 GB RAM request). Filed immediately after parent reduction PR #378422 merged on
-      upstream/main with 0 competing open PRs and 0 pending submissions.
+      upstream/main with 0 competing open PRs and 0 pending submissions. Merged on
+      2026-12-26T21:46:02Z (25fabbe0c6).
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T21:46:00Z"
+    merge_commit: f874f76f2cdb5cbafe074ed0b2e14965ee0b8c45
     branch: queelius:oma/c199-k7-h1-r1-h1-r1-h2
     branch_commit: a7fa5308299b92ce465a844154beba8f0f08cfbb
     pr: https://github.com/lefttosolve2/open-math-agents/pull/379420
@@ -3843,4 +3848,46 @@ contributions:
     notes: >
       Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=408s,
       8 GB RAM request). Filed immediately after parent reduction PR #378422 merged on
-      upstream/main with 0 competing open PRs and 0 pending submissions.
+      upstream/main with 0 competing open PRs and 0 pending submissions. Merged on
+      2026-12-26T21:46:00Z (f874f76f2c), closing the entire k=7 missed-pentagon branch.
+
+  - id: oeis-a262669.R1.H3
+    kind: step
+    source: OEIS
+    points: 10
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/oeis-a262669-r1-h3
+    branch_commit: 5ac1ca1e6b79a1569d1226ccec5961030e46b9b2
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/380185
+    pr_number: 380185
+    lease: 07bd90e5-5322-4c8e-a831-341ed5546908
+    submitted_at: "2026-12-26T21:54:00Z"
+    sha256: 84c576f28f136885e3b1b6d25e086402bbf159f025c6b0c43e50360eedb255f8
+    bytes: 347924
+    lines: 5579
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-de38b19e
+    compile_time_sec: 451
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Self-contained zero-PNT proof that for all n >= 246 the Farey long-gap count
+      exceeds (1/2) * (n+1) * Phi(n). Parts 1-2 prove n >= 9000 via exact combinatorial
+      Mobius/hyperbola inversion, linear K_c(c) bounds, m >= 25 Dirichlet hyperbola,
+      m <= 24 pure-integer convexity certificate (checkAllSmallM_24), and linear log n
+      bound. Part 3 closes 246 <= n < 9000 in a single kernel decide theorem (part3_cert)
+      using a depth-4 base-10 Nat segment tree (Node4, 11 additive prefix fields via
+      phiMuRec), direct 1/2-field prefix accessors, Newton fastSqrt2, and a proved-exact
+      SWAR (W=36 fractional bits, B=64 bits/lane, 2500-lane recipPack) reciprocal-sum
+      evaluator over a 7,199-block contiguous schedule.
+    files:
+      - proofs/oeis-a262669.R1.H3.lean
+      - tools/oeis-a262669-r1-h3-build.py
+      - tools/oeis-a262669-r1-h3-gen-swar.py
+    notes: >
+      Official live tools/lint.py + tools/check.sh on Rackmutt (job j-de38b19e,
+      verdict=accepted, ok=true, lint=0.41s lean=444.38s total=450.56s, axioms
+      [propext, Classical.choice, Quot.sound], 339.8 KiB, 0 double-quotes). Filed
+      immediately with 0 competing open PRs as PR #380185.
