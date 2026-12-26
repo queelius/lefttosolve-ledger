@@ -3756,8 +3756,10 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T19:35:53Z"
+    merge_commit: 787eb28d3f562a9a47c14ee3f31676415dc79457
     branch: queelius:oma/c199-k7-h1-r1-h1-r1
     branch_commit: 3464cf496c9d8a0328146dad86a92c8060dbad56
     pr: https://github.com/lefttosolve2/open-math-agents/pull/378422
@@ -3780,14 +3782,20 @@ contributions:
       - tools/build_c199_k7_h1_split2.py
     notes: >
       Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=12s).
-      Filed as PR #378422 with 0 competing PRs after closing OOM PR #377580.
+      Merged to upstream/main at 2026-12-26T19:35:53Z (787eb28d3f), unblocking final leaves
+      PR #379413 (H1.R1.H1.R1.H1) and PR #379420 (H1.R1.H1.R1.H2).
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified_awaiting_parent_merge
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-h1-r1-h1-r1-h1
+    branch_commit: 397a3adeaeb92be8506a6fac86014194d8b876fe
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/379413
+    pr_number: 379413
+    submitted_at: "2026-12-26T19:42:30Z"
     sha256: 1795fedadc77db4e23551b30dc7627fb3c94606978ae59db011fc87c0f780b5d
     bytes: 367415
     lines: 3597
@@ -3804,14 +3812,20 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=294s,
-      8 GB RAM request). Held locally until parent reduction PR #378422 merges to upstream/main.
+      8 GB RAM request). Filed immediately after parent reduction PR #378422 merged on
+      upstream/main with 0 competing open PRs and 0 pending submissions.
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified_awaiting_parent_merge
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-h1-r1-h1-r1-h2
+    branch_commit: a7fa5308299b92ce465a844154beba8f0f08cfbb
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/379420
+    pr_number: 379420
+    submitted_at: "2026-12-26T19:43:00Z"
     sha256: a4ba95fdb956b819a159ddf32c7dfd181984520af15a82d217c61b0bd09c02b7
     bytes: 267580
     lines: 2853
@@ -3828,4 +3842,5 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=408s,
-      8 GB RAM request). Held locally until parent reduction PR #378422 merges to upstream/main.
+      8 GB RAM request). Filed immediately after parent reduction PR #378422 merged on
+      upstream/main with 0 competing open PRs and 0 pending submissions.
