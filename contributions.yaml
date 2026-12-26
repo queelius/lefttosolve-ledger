@@ -3655,3 +3655,63 @@ contributions:
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-187fdd2b, verdict accepted,
       OMA guard ok, lean=1385.17s, total=1391.73s). Filed in Wave 3b (PR #377591) after #376404 merge.
+
+  - id: mo-291868
+    kind: open
+    mathematical_status: known_theorem_formalized
+    source: MathOverflow 291868
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/mo-291868-20261226
+    branch_commit: 495d6bb55eb1b2db7774464e38c50c698c1489b0
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/377820
+    pr_number: 377820
+    submitted_at: "2026-12-26T16:07:02Z"
+    sha256: 0ea9cb052450a9163e38f908d86679c66bcdb00bdfd04928fdb6d9171ea309ca
+    bytes: 3047
+    lines: 68
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-aa3fea9d
+    compile_time_sec: 11
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Direct proof of OMA.S_mo_291868.main: equivalence of free finite-group actions
+      on finite products of spheres (Construct G k) and finite disjoint-translate open
+      covers (Patches G k) via T2 separation, finite intersection, and compactness of
+      products of unit spheres, plus pullback along injective homomorphisms from
+      Elementary p (k + 1).
+    files:
+      - proofs/mo-291868.lean
+    notes: >
+      Freshly merged statement (2026-12-26T15:37:35Z, 0 competing PRs). Passed live
+      tools/lint.py + tools/check.sh (j-aa3fea9d, verdict accepted, wall=11s). Filed
+      immediately as PR #377820.
+
+  - id: mo-309353
+    kind: open
+    mathematical_status: known_theorem_formalized
+    source: MathOverflow 309353
+    outcome: verified_local_archived
+    status: verified_local_archived
+    sha256: 3ea36340ac1a352584018b5e3ed9cc848b98c68be790732563203d0232678663
+    bytes: 4868
+    lines: 109
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-aa3fea9d
+    compile_time_sec: 12
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Complete zero-warning proof of OMA.S_mo_309353.main: Roelcke G <-> DiscretePairs G
+      for NonarchimedeanGroup G via open subgroups and left coset actions, Tests <->
+      double-coset Covers, and injectivity + finrank <= F.card for the unitary-representation
+      sampling map via dense span closure.
+    files:
+      - proofs/mo-309353.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-aa3fea9d, verdict accepted, 0 warnings,
+      wall=12s). Not filed because competing PR #377791 opened ~60s earlier with check: SUCCESS.
+      Archived locally for potential shortest-proof replacement after #377791 merges.
