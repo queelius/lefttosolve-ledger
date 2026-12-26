@@ -3547,8 +3547,8 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: closed_oom_superseded
+    status: pr_closed
     branch: queelius:oma/c199-k7-H1-R1-H1-20261226
     branch_commit: 3168ec0f6d4deae1e769af050591531b5b584a2b
     pr: https://github.com/lefttosolve2/open-math-agents/pull/377580
@@ -3570,7 +3570,9 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-4292652b, verdict accepted,
-      OMA guard ok, lean=869.34s, total=876.14s). Filed in Wave 3b (PR #377580) after #376404 merge.
+      OMA guard ok, lean=869.34s, total=876.14s). Filed in Wave 3b (PR #377580) after #376404 merge,
+      but hit 3 consecutive CI OOM faults on GitHub Actions (~7 GB RAM cap). Closed cleanly on
+      2026-12-26 and superseded by verified 2-way live7 split H1.R1.H1.R1 (PR #378422).
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2
     kind: open
@@ -3742,3 +3744,81 @@ contributions:
       Passed live tools/lint.py + tools/check.sh (j-a032b484, verdict accepted, wall=17s).
       Not filed because competing PR #377874 opened ~2m before verification finished with
       check: SUCCESS. Archived locally for potential shortest-proof replacement after #377874 merges.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-h1-r1-h1-r1
+    branch_commit: 3464cf496c9d8a0328146dad86a92c8060dbad56
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/378422
+    pr_number: 378422
+    submitted_at: "2026-12-26T17:10:00Z"
+    sha256: c5d05ed7670fbec0f920d1e712d4b868c67f8213e1100525a384a747534f5cd9
+    bytes: 5096
+    lines: 33
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-535e08c8
+    compile_time_sec: 12
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      2-way live7 split reduction of k=7 missed-pentagon H1.R1.H1 (superseding OOM PR #377580):
+      H1 proves InitCert + Rounds 0..6 -> 43 live seeds (live7), H2 proves Rounds 7..13 (live7 -> live14).
+    files:
+      - reductions/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+      - tools/build_c199_k7_h1_split2.py
+    notes: >
+      Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=12s).
+      Filed as PR #378422 with 0 competing PRs after closing OOM PR #377580.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified_awaiting_parent_merge
+    status: verified_awaiting_parent_merge
+    sha256: 1795fedadc77db4e23551b30dc7627fb3c94606978ae59db011fc87c0f780b5d
+    bytes: 367415
+    lines: 3597
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-535e08c8
+    compile_time_sec: 294
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for H1.R1.H1.R1.H1: k=7 missed-pentagon InitCert + Rounds 0..6 -> live7
+      with pruned/remapped 1,799-forest table (45.7 KB).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=294s,
+      8 GB RAM request). Held locally until parent reduction PR #378422 merges to upstream/main.
+
+  - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2
+    kind: open
+    source: Written on the Wall II
+    points: 17
+    outcome: verified_awaiting_parent_merge
+    status: verified_awaiting_parent_merge
+    sha256: a4ba95fdb956b819a159ddf32c7dfd181984520af15a82d217c61b0bd09c02b7
+    bytes: 267580
+    lines: 2853
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-535e08c8
+    compile_time_sec: 408
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Leaf proof for H1.R1.H1.R1.H2: k=7 missed-pentagon Rounds 7..13 (live7 -> live14)
+      with pruned/remapped 2,697-forest table (69.4 KB).
+    files:
+      - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh in j-535e08c8 (verdict accepted, wall=408s,
+      8 GB RAM request). Held locally until parent reduction PR #378422 merges to upstream/main.
