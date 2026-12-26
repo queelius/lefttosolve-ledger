@@ -3715,3 +3715,30 @@ contributions:
       Passed live tools/lint.py + tools/check.sh (j-aa3fea9d, verdict accepted, 0 warnings,
       wall=12s). Not filed because competing PR #377791 opened ~60s earlier with check: SUCCESS.
       Archived locally for potential shortest-proof replacement after #377791 merges.
+
+  - id: mo-421025
+    kind: open
+    mathematical_status: known_theorem_formalized
+    source: MathOverflow 421025
+    outcome: verified_local_archived
+    status: verified_local_archived
+    sha256: 9da67e8f9f5e1465c20afb0e20ead5619c690bc61e2c85d019850eb515a96024
+    bytes: 2850
+    lines: 66
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-a032b484
+    compile_time_sec: 17
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Direct proof of OMA.S_mo_421025.main (Frobenius p^r dice-outcome congruence
+      outcomes a (p^r) t ≡ constantOutcomes a (p^r) t (mod p)) via polynomial
+      expansion of (∑ j, X^(a j))^(p^r) over (ZMod p)[X] using add_pow_char
+      induction and Fin.consEquiv.
+    files:
+      - proofs/mo-421025.lean
+    notes: >
+      Passed live tools/lint.py + tools/check.sh (j-a032b484, verdict accepted, wall=17s).
+      Not filed because competing PR #377874 opened ~2m before verification finished with
+      check: SUCCESS. Archived locally for potential shortest-proof replacement after #377874 merges.
