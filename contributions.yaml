@@ -3490,8 +3490,9 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T17:40:57Z"
     branch: queelius:oma/c199-k7-H4-R1-H1-20261226
     branch_commit: 30df211ab0efc9d8ad20fbaecb6a9c0eeb5264fe
     pr: https://github.com/lefttosolve2/open-math-agents/pull/377575
@@ -3518,8 +3519,9 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T17:40:57Z"
     branch: queelius:oma/c199-k7-H4-R1-H2-20261226
     branch_commit: 13d6f1e3c9930b90ee7037800137cd052372c0e5
     pr: https://github.com/lefttosolve2/open-math-agents/pull/377576
@@ -3578,8 +3580,9 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T17:45:05Z"
     branch: queelius:oma/c199-k7-H1-R1-H2-20261226
     branch_commit: be56a1ed6f20726445d7fdeb96790e3d4168cddc
     pr: https://github.com/lefttosolve2/open-math-agents/pull/377582
@@ -3606,8 +3609,9 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T17:45:05Z"
     branch: queelius:oma/c199-k7-H1-R1-H3-20261226
     branch_commit: 0d1699e38c450dd81017a3e9e7cf1e0c5ddcb3f4
     pr: https://github.com/lefttosolve2/open-math-agents/pull/377584
@@ -3634,8 +3638,9 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-26T17:45:05Z"
     branch: queelius:oma/c199-k7-H1-R1-H4-20261226
     branch_commit: b2b8231c92b370605192b2a23f2bff6ba8a0d405
     pr: https://github.com/lefttosolve2/open-math-agents/pull/377591
