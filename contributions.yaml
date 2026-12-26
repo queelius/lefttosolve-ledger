@@ -3360,8 +3360,10 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: reduction
+    status: merged
+    merged_at: "2026-12-26T15:28:18Z"
+    merge_commit: 8845393bb3d6d9b0af6134c3e05857e891b107ea
     branch: queelius:oma/c199-k7-H4-R1-20261226
     branch_commit: 8bd7bb6ed58f13e3f476fea8df9470bb906e17d2
     pr: https://github.com/lefttosolve2/open-math-agents/pull/376402
@@ -3391,8 +3393,10 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: reduction
+    status: merged
+    merged_at: "2026-12-26T15:28:17Z"
+    merge_commit: 8a5e68e3754777f116e602cca131330b90cac5f4
     branch: queelius:oma/c199-k7-H1-R1-20261226
     branch_commit: 3caf70736a00548d9cd8cc0d2ed4632a58874707
     pr: https://github.com/lefttosolve2/open-math-agents/pull/376404
@@ -3422,8 +3426,10 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: proof
+    status: merged
+    merged_at: "2026-12-26T15:28:17Z"
+    merge_commit: a8df712bfef7ed07839697fc8e2b4c642d64d684
     branch: queelius:oma/c199-k7-H2-20261226
     branch_commit: 0586367e7fada87b1953f5a37f46825dd7ed3369
     pr: https://github.com/lefttosolve2/open-math-agents/pull/376406
@@ -3453,8 +3459,10 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: submitted
-    status: submitted
+    outcome: proof
+    status: merged
+    merged_at: "2026-12-26T15:28:17Z"
+    merge_commit: 58311e235ef31131bda4fd2852c591ef3094b154
     branch: queelius:oma/c199-k7-H3-20261226
     branch_commit: b96322637e24836e97f2068d97dcb2960c60ce7a
     pr: https://github.com/lefttosolve2/open-math-agents/pull/376409
@@ -3482,8 +3490,13 @@ contributions:
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-H4-R1-H1-20261226
+    branch_commit: 30df211ab0efc9d8ad20fbaecb6a9c0eeb5264fe
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/377575
+    pr_number: 377575
+    submitted_at: "2026-12-26T15:43:20Z"
     sha256: 694aa791ff16c90819ec006d0488bdd844b9b175a2c9059aea80f7fb3007e877
     bytes: 331067
     lines: 2630
@@ -3499,14 +3512,19 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.H1.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-75f95c24, verdict accepted,
-      OMA guard ok, lean=515.30s, total=522.03s). Ready for Wave 3a PR on H4.R1 merge.
+      OMA guard ok, lean=515.30s, total=522.03s). Filed in Wave 3a (PR #377575) after #376402 merge.
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.H2
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-H4-R1-H2-20261226
+    branch_commit: 13d6f1e3c9930b90ee7037800137cd052372c0e5
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/377576
+    pr_number: 377576
+    submitted_at: "2026-12-26T15:43:35Z"
     sha256: 50e9114129c2e788960d27ce1b3aa78a32919a697a19904fe1aa4824a32733a6
     bytes: 301778
     lines: 2933
@@ -3523,14 +3541,19 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H4.R1.H2.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-353a2004, verdict accepted,
-      OMA guard ok, lean=399.25s, total=406.28s). Ready for Wave 3a PR on H4.R1 merge.
+      OMA guard ok, lean=399.25s, total=406.28s). Filed in Wave 3a (PR #377576) after #376402 merge.
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-H1-R1-H1-20261226
+    branch_commit: 3168ec0f6d4deae1e769af050591531b5b584a2b
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/377580
+    pr_number: 377580
+    submitted_at: "2026-12-26T15:43:50Z"
     sha256: d307419ff8616be423054cd88113970c8c9c1a0addb8e8dba1b79818fb18c8d1
     bytes: 505789
     lines: 3723
@@ -3547,14 +3570,19 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-4292652b, verdict accepted,
-      OMA guard ok, lean=869.34s, total=876.14s). Ready for Wave 3b PR on H1.R1 merge.
+      OMA guard ok, lean=869.34s, total=876.14s). Filed in Wave 3b (PR #377580) after #376404 merge.
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-H1-R1-H2-20261226
+    branch_commit: be56a1ed6f20726445d7fdeb96790e3d4168cddc
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/377582
+    pr_number: 377582
+    submitted_at: "2026-12-26T15:44:05Z"
     sha256: 203fc90833a7431886556c4f06c88d0b790c327acec8bfbfdecf59750ba7c9f1
     bytes: 338262
     lines: 2995
@@ -3570,14 +3598,19 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-4292652b, verdict accepted,
-      OMA guard ok, lean=846.97s, total=853.57s). Ready for Wave 3b PR on H1.R1 merge.
+      OMA guard ok, lean=846.97s, total=853.57s). Filed in Wave 3b (PR #377582) after #376404 merge.
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-H1-R1-H3-20261226
+    branch_commit: 0d1699e38c450dd81017a3e9e7cf1e0c5ddcb3f4
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/377584
+    pr_number: 377584
+    submitted_at: "2026-12-26T15:44:20Z"
     sha256: c190e39e982fa1018a2e1f86e2bcda4c11a80188d260da13db52fd1e6a0ecc95
     bytes: 490165
     lines: 3040
@@ -3593,14 +3626,19 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-187fdd2b, verdict accepted,
-      OMA guard ok, lean=1655.63s, total=1662.35s). Ready for Wave 3b PR on H1.R1 merge.
+      OMA guard ok, lean=1655.63s, total=1662.35s). Filed in Wave 3b (PR #377584) after #376404 merge.
 
   - id: WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4
     kind: open
     source: Written on the Wall II
     points: 17
-    outcome: verified
-    status: verified_awaiting_parent_merge
+    outcome: submitted
+    status: submitted
+    branch: queelius:oma/c199-k7-H1-R1-H4-20261226
+    branch_commit: b2b8231c92b370605192b2a23f2bff6ba8a0d405
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/377591
+    pr_number: 377591
+    submitted_at: "2026-12-26T15:44:31Z"
     sha256: e732e160b265bca2c48062f9e5300ffead22b5c5ecd1d8a942c1a47d2b60273a
     bytes: 416033
     lines: 3070
@@ -3616,4 +3654,4 @@ contributions:
       - proofs/WrittenOnTheWallII.GraphConjecture199.conjecture199.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.lean
     notes: >
       Passed live tools/lint.py + tools/check.sh (j-187fdd2b, verdict accepted,
-      OMA guard ok, lean=1385.17s, total=1391.73s). Ready for Wave 3b PR on H1.R1 merge.
+      OMA guard ok, lean=1385.17s, total=1391.73s). Filed in Wave 3b (PR #377591) after #376404 merge.
