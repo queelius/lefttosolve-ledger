@@ -3858,18 +3858,19 @@ contributions:
     outcome: submitted
     status: submitted
     branch: queelius:oma/oeis-a262669-r1-h3
-    branch_commit: 5ac1ca1e6b79a1569d1226ccec5961030e46b9b2
+    branch_commit: 99110be5fd4f260dbb1eff7bf437d2778f54a3cf
     pr: https://github.com/lefttosolve2/open-math-agents/pull/380185
     pr_number: 380185
     lease: 07bd90e5-5322-4c8e-a831-341ed5546908
     submitted_at: "2026-12-26T21:54:00Z"
-    sha256: 84c576f28f136885e3b1b6d25e086402bbf159f025c6b0c43e50360eedb255f8
-    bytes: 347924
-    lines: 5579
+    updated_at: "2026-12-27T01:09:30Z"
+    sha256: 09fa3bb19285c715ba81aa949d9956410de0b25d75b6fc4357bac05fa4398680
+    bytes: 370584
+    lines: 6035
     lean_version: 4.33.1
     axioms: [propext, Classical.choice, Quot.sound]
-    verified_job: j-de38b19e
-    compile_time_sec: 451
+    verified_job: j-09d8312b
+    compile_time_sec: 662
     agent: antigravity
     model: gemini-4-neon
     method: >
@@ -3877,17 +3878,22 @@ contributions:
       exceeds (1/2) * (n+1) * Phi(n). Parts 1-2 prove n >= 9000 via exact combinatorial
       Mobius/hyperbola inversion, linear K_c(c) bounds, m >= 25 Dirichlet hyperbola,
       m <= 24 pure-integer convexity certificate (checkAllSmallM_24), and linear log n
-      bound. Part 3 closes 246 <= n < 9000 in a single kernel decide theorem (part3_cert)
-      using a depth-4 base-10 Nat segment tree (Node4, 11 additive prefix fields via
-      phiMuRec), direct 1/2-field prefix accessors, Newton fastSqrt2, and a proved-exact
-      SWAR (W=36 fractional bits, B=64 bits/lane, 2500-lane recipPack) reciprocal-sum
-      evaluator over a 7,199-block contiguous schedule.
+      bound. Part 3 closes 246 <= n < 9000 using a depth-4 base-10 polymorphic Nat
+      segment tree (Node/mkNode/mkNode9/mkPrefix10V, 11 SWAR-packed 44-bit lanes per
+      NRow via phiMuRec), Newton fastSqrt2, a proved-exact SWAR reciprocal-sum
+      evaluator (W=36, B=64, 2500-lane recipPack), and 48 equal-weight sequential
+      `def ... : PLift (...) := ⟨by decide +kernel⟩` certificates over a 7,199-block
+      contiguous schedule.
     files:
       - proofs/oeis-a262669.R1.H3.lean
       - tools/oeis-a262669-r1-h3-build.py
       - tools/oeis-a262669-r1-h3-gen-swar.py
     notes: >
-      Official live tools/lint.py + tools/check.sh on Rackmutt (job j-de38b19e,
-      verdict=accepted, ok=true, lint=0.41s lean=444.38s total=450.56s, axioms
-      [propext, Classical.choice, Quot.sound], 339.8 KiB, 0 double-quotes). Filed
-      immediately with 0 competing open PRs as PR #380185.
+      Initial PR #380185 hit CI OOM (>7 GB) from kernel whnf unfolding of makeNode1..4
+      and single-call kernel WHNF cache growth. Re-architected with polymorphic
+      mkNode/mkNode9/mkPrefix10V plus 48 equal-weight sequential PLift def certificates,
+      dropping peak Lean anonymous RSS from 16.56 GiB (4-chunk) to 6.27 GiB. Official
+      live tools/lint.py + tools/check.sh on Rackmutt (job j-09d8312b, verdict=accepted,
+      ok=true, lint=0.41s lean=656.84s total=662.10s, axioms [propext, Classical.choice,
+      Quot.sound], 361.9 KiB, 0 double-quotes). Force-updated PR #380185 branch to
+      99110be5fd4f off live upstream/main (e45144f07d).

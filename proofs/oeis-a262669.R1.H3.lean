@@ -2504,11 +2504,14 @@ def Vec10.get {α : Type} (v : Vec10 α) (i : ℕ) : α :=
 
 def SCALE : ℕ := 1000000000
 
+def P_ALL : ℕ := 2305567963945518424753102147331756070
+
 def findSpf (k : ℕ) : ℕ :=
   if k % 2 == 0 then 2
   else if k % 3 == 0 then 3
   else if k % 5 == 0 then 5
   else if k % 7 == 0 then 7
+  else if Nat.gcd k P_ALL == 1 then k
   else if k % 11 == 0 then 11
   else if k % 13 == 0 then 13
   else if k % 17 == 0 then 17
@@ -2531,6 +2534,10 @@ def findSpf (k : ℕ) : ℕ :=
   else if k % 89 == 0 then 89
   else if k % 97 == 0 then 97
   else k
+
+lemma prime_le_97_dvd_P_ALL (q : ℕ) (hq : q ≤ 97) (hp : Nat.Prime q) : q ∣ P_ALL := by
+  have hchk : ∀ n : Fin 98, Nat.Prime n.1 → n.1 ∣ P_ALL := by decide
+  exact hchk ⟨q, by omega⟩ hp
 
 lemma prime_le_97_cases (q : ℕ) (hq : q ≤ 97) (hp : Nat.Prime q) :
     q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 11 ∨ q = 13 ∨ q = 17 ∨ q = 19 ∨ q = 23 ∨
@@ -2562,38 +2569,51 @@ lemma findSpf_spec (k : ℕ) (hk2 : 2 ≤ k) (hk9000 : k ≤ 9000) :
   refine if_mod_spec (by norm_num) (by omega) fun h3 => ?_
   refine if_mod_spec (by norm_num) (by omega) fun h5 => ?_
   refine if_mod_spec (by norm_num) (by omega) fun h7 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h11 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h13 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h17 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h19 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h23 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h29 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h31 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h37 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h41 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h43 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h47 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h53 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h59 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h61 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h67 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h71 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h73 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h79 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h83 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h89 => ?_
-  refine if_mod_spec (by norm_num) (by omega) fun h97 => ?_
-  refine ⟨?_, dvd_rfl, le_rfl⟩
-  by_contra hnp
-  have hmf := Nat.minFac_prime (by omega : k ≠ 1)
-  have hdvd : k.minFac ∣ k := Nat.minFac_dvd k
-  have hsq : k.minFac ^ 2 ≤ k := Nat.minFac_sq_le_self (by omega) hnp
-  have hle97 : k.minFac ≤ 97 := by nlinarith only [hsq, hk9000]
-  have hmem := prime_le_97_cases k.minFac hle97 hmf
-  have hmod : k % k.minFac = 0 := Nat.mod_eq_zero_of_dvd hdvd
-  generalize k.minFac = q at hmem hmod
-  rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> contradiction
+  by_cases hg : Nat.gcd k P_ALL = 1
+  · rw [if_pos (beq_iff_eq.mpr hg)]
+    refine ⟨?_, dvd_rfl, le_rfl⟩
+    by_contra hnp
+    have hmf := Nat.minFac_prime (by omega : k ≠ 1)
+    have hdvd : k.minFac ∣ k := Nat.minFac_dvd k
+    have hsq : k.minFac ^ 2 ≤ k := Nat.minFac_sq_le_self (by omega) hnp
+    have hle97 : k.minFac ≤ 97 := by nlinarith only [hsq, hk9000]
+    have hdP : k.minFac ∣ P_ALL := prime_le_97_dvd_P_ALL k.minFac hle97 hmf
+    have hdg : k.minFac ∣ Nat.gcd k P_ALL := Nat.dvd_gcd hdvd hdP
+    rw [hg] at hdg
+    exact hmf.not_dvd_one hdg
+  · rw [if_neg (by rw [beq_iff_eq]; exact hg)]
+    refine if_mod_spec (by norm_num) (by omega) fun h11 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h13 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h17 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h19 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h23 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h29 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h31 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h37 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h41 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h43 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h47 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h53 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h59 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h61 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h67 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h71 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h73 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h79 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h83 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h89 => ?_
+    refine if_mod_spec (by norm_num) (by omega) fun h97 => ?_
+    refine ⟨?_, dvd_rfl, le_rfl⟩
+    by_contra hnp
+    have hmf := Nat.minFac_prime (by omega : k ≠ 1)
+    have hdvd : k.minFac ∣ k := Nat.minFac_dvd k
+    have hsq : k.minFac ^ 2 ≤ k := Nat.minFac_sq_le_self (by omega) hnp
+    have hle97 : k.minFac ≤ 97 := by nlinarith only [hsq, hk9000]
+    have hmem := prime_le_97_cases k.minFac hle97 hmf
+    have hmod : k % k.minFac = 0 := Nat.mod_eq_zero_of_dvd hdvd
+    generalize k.minFac = q at hmem hmod
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> contradiction
 
 def phiMuRec : ℕ → ℕ → ℕ
   | _, 0 => 0
@@ -2715,148 +2735,182 @@ lemma muOf_eq (k : ℕ) (hk1 : 1 ≤ k) (hk9000 : k ≤ 9000) :
   · simp [hm1, muTag]
   · simp [h0, muTag]
 
-structure NRow where
-  tot : ℕ
-  pcp : ℕ
-  pcm : ℕ
-  p2pLo : ℕ
-  p2pHi : ℕ
-  p2mLo : ℕ
-  p2mHi : ℕ
-  pspLo : ℕ
-  pspHi : ℕ
-  psmLo : ℕ
-  psmHi : ℕ
+abbrev NRow := ℕ
 
-def NRow.zero : NRow := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩
+def B44 : ℕ := 17592186044416
+def MASK44 : ℕ := 17592186044415
+def L1 : ℕ := 17592186044416
+def L2 : ℕ := 309485009821345068724781056
+def L3 : ℕ := 5444517870735015415413993718908291383296
+def L4 : ℕ := 95780971304118053647396689196894323976171195136475136
+def L5 : ℕ := 1684996666696914987166688442938726917102321526408785780068975640576
+def L6 : ℕ := 29642774844752946028434172162224104410437116074403984394101141506025761187823616
+def L7 : ℕ := 521481209941628438084722096232800809229175908778479680162851955034721612739414196782949728256
+def L8 : ℕ := 9173994463960286046443283581208347763186259956673124494950355357547691504353939232280074212440502746218496
+def L9 : ℕ := 161390617380431786853494948250188242145606612051826469551916209783790476376052574664352834580008614464743948248296718336
+def L10 : ℕ := 2839213766779714416208296124562517712318911565184836172974571090549372219192960637992933791850638927971728600024477257552869537611776
 
-def NRow.add (a b : NRow) : NRow :=
-  ⟨a.tot + b.tot, a.pcp + b.pcp, a.pcm + b.pcm,
-   a.p2pLo + b.p2pLo, a.p2pHi + b.p2pHi,
-   a.p2mLo + b.p2mLo, a.p2mHi + b.p2mHi,
-   a.pspLo + b.pspLo, a.pspHi + b.pspHi,
-   a.psmLo + b.psmLo, a.psmHi + b.psmHi⟩
+def NRow.zero : NRow := 0
+def NRow.add (a b : NRow) : NRow := a + b
+def NRow.tot (r : NRow) : ℕ := r &&& MASK44
+def NRow.pcp (r : NRow) : ℕ := (r >>> 44) &&& MASK44
+def NRow.pcm (r : NRow) : ℕ := (r >>> 88) &&& MASK44
+def NRow.p2pLo (r : NRow) : ℕ := (r >>> 132) &&& MASK44
+def NRow.p2pHi (r : NRow) : ℕ := (r >>> 176) &&& MASK44
+def NRow.p2mLo (r : NRow) : ℕ := (r >>> 220) &&& MASK44
+def NRow.p2mHi (r : NRow) : ℕ := (r >>> 264) &&& MASK44
+def NRow.pspLo (r : NRow) : ℕ := (r >>> 308) &&& MASK44
+def NRow.pspHi (r : NRow) : ℕ := (r >>> 352) &&& MASK44
+def NRow.psmLo (r : NRow) : ℕ := (r >>> 396) &&& MASK44
+def NRow.psmHi (r : NRow) : ℕ := (r >>> 440) &&& MASK44
+
+def pack11 (f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 : ℕ) : ℕ :=
+  f0 + B44 * (f1 + B44 * (f2 + B44 * (f3 + B44 * (f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))))))))
+
+lemma pack11_add (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 : ℕ) :
+    pack11 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 + pack11 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 =
+    pack11 (a0 + b0) (a1 + b1) (a2 + b2) (a3 + b3) (a4 + b4) (a5 + b5) (a6 + b6) (a7 + b7) (a8 + b8) (a9 + b9) (a10 + b10) := by
+  unfold pack11; ring
+
+lemma and_MASK44_eq_mod (x : ℕ) : x &&& MASK44 = x % B44 := by
+  have h1 : MASK44 = 2 ^ 44 - 1 := by decide
+  have h2 : B44 = 2 ^ 44 := by decide
+  rw [h1, h2, Nat.and_two_pow_sub_one_eq_mod]
+
+lemma shr_44_eq_div (x j : ℕ) : x >>> (44 * j) = x / B44 ^ j := by
+  rw [Nat.shiftRight_eq_div_pow, show B44 = 2 ^ 44 by decide, ← pow_mul]
+
+lemma div_B44_step {a b : ℕ} (ha : a < B44) :
+    (a + B44 * b) % B44 = a ∧ (a + B44 * b) / B44 = b := by
+  have hpos : 0 < B44 := by decide
+  exact ⟨by rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt ha],
+    by rw [Nat.add_mul_div_left _ _ hpos, Nat.div_eq_of_lt ha, zero_add]⟩
+
+lemma pack11_lanes {f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 : ℕ}
+    (h0 : f0 < B44) (h1 : f1 < B44) (h2 : f2 < B44) (h3 : f3 < B44) (h4 : f4 < B44)
+    (h5 : f5 < B44) (h6 : f6 < B44) (h7 : f7 < B44) (h8 : f8 < B44) (h9 : f9 < B44) (h10 : f10 < B44) :
+    let r : NRow := pack11 f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10
+    NRow.tot r = f0 ∧ NRow.pcp r = f1 ∧ NRow.pcm r = f2 ∧ NRow.p2pLo r = f3 ∧ NRow.p2pHi r = f4 ∧
+    NRow.p2mLo r = f5 ∧ NRow.p2mHi r = f6 ∧ NRow.pspLo r = f7 ∧ NRow.pspHi r = f8 ∧ NRow.psmLo r = f9 ∧ NRow.psmHi r = f10 := by
+  intro r
+  have s0 := div_B44_step h0 (b := f1 + B44 * (f2 + B44 * (f3 + B44 * (f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))))))))
+  have s1 := div_B44_step h1 (b := f2 + B44 * (f3 + B44 * (f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10))))))))
+  have s2 := div_B44_step h2 (b := f3 + B44 * (f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))))))
+  have s3 := div_B44_step h3 (b := f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10))))))
+  have s4 := div_B44_step h4 (b := f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))))
+  have s5 := div_B44_step h5 (b := f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10))))
+  have s6 := div_B44_step h6 (b := f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))
+  have s7 := div_B44_step h7 (b := f8 + B44 * (f9 + B44 * f10))
+  have s8 := div_B44_step h8 (b := f9 + B44 * f10)
+  have s9 := div_B44_step h9 (b := f10)
+  have hdiv : ∀ (x : ℕ) (k : ℕ), x / B44 ^ (k + 1) = (x / B44 ^ k) / B44 := fun x k => by
+    rw [pow_succ, Nat.div_div_eq_div_mul]
+  have d1 : r / B44 ^ 1 = f1 + B44 * (f2 + B44 * (f3 + B44 * (f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))))))) := by rw [pow_one]; exact s0.2
+  have d2 : r / B44 ^ 2 = f2 + B44 * (f3 + B44 * (f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10))))))) := by rw [hdiv r 1, d1]; exact s1.2
+  have d3 : r / B44 ^ 3 = f3 + B44 * (f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))))) := by rw [hdiv r 2, d2]; exact s2.2
+  have d4 : r / B44 ^ 4 = f4 + B44 * (f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10))))) := by rw [hdiv r 3, d3]; exact s3.2
+  have d5 : r / B44 ^ 5 = f5 + B44 * (f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10)))) := by rw [hdiv r 4, d4]; exact s4.2
+  have d6 : r / B44 ^ 6 = f6 + B44 * (f7 + B44 * (f8 + B44 * (f9 + B44 * f10))) := by rw [hdiv r 5, d5]; exact s5.2
+  have d7 : r / B44 ^ 7 = f7 + B44 * (f8 + B44 * (f9 + B44 * f10)) := by rw [hdiv r 6, d6]; exact s6.2
+  have d8 : r / B44 ^ 8 = f8 + B44 * (f9 + B44 * f10) := by rw [hdiv r 7, d7]; exact s7.2
+  have d9 : r / B44 ^ 9 = f9 + B44 * f10 := by rw [hdiv r 8, d8]; exact s8.2
+  have d10 : r / B44 ^ 10 = f10 := by rw [hdiv r 9, d9]; exact s9.2
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold NRow.tot; rw [and_MASK44_eq_mod]; exact s0.1
+  · unfold NRow.pcp; rw [and_MASK44_eq_mod, show (44 : ℕ) = 44 * 1 by rfl, shr_44_eq_div, d1]; exact s1.1
+  · unfold NRow.pcm; rw [and_MASK44_eq_mod, show (88 : ℕ) = 44 * 2 by rfl, shr_44_eq_div, d2]; exact s2.1
+  · unfold NRow.p2pLo; rw [and_MASK44_eq_mod, show (132 : ℕ) = 44 * 3 by rfl, shr_44_eq_div, d3]; exact s3.1
+  · unfold NRow.p2pHi; rw [and_MASK44_eq_mod, show (176 : ℕ) = 44 * 4 by rfl, shr_44_eq_div, d4]; exact s4.1
+  · unfold NRow.p2mLo; rw [and_MASK44_eq_mod, show (220 : ℕ) = 44 * 5 by rfl, shr_44_eq_div, d5]; exact s5.1
+  · unfold NRow.p2mHi; rw [and_MASK44_eq_mod, show (264 : ℕ) = 44 * 6 by rfl, shr_44_eq_div, d6]; exact s6.1
+  · unfold NRow.pspLo; rw [and_MASK44_eq_mod, show (308 : ℕ) = 44 * 7 by rfl, shr_44_eq_div, d7]; exact s7.1
+  · unfold NRow.pspHi; rw [and_MASK44_eq_mod, show (352 : ℕ) = 44 * 8 by rfl, shr_44_eq_div, d8]; exact s8.1
+  · unfold NRow.psmLo; rw [and_MASK44_eq_mod, show (396 : ℕ) = 44 * 9 by rfl, shr_44_eq_div, d9]; exact s9.1
+  · unfold NRow.psmHi; rw [and_MASK44_eq_mod, show (440 : ℕ) = 44 * 10 by rfl, shr_44_eq_div, d10, Nat.mod_eq_of_lt h10]
 
 def leafRow (k : ℕ) : NRow :=
-  if k == 0 then NRow.zero
+  if k == 0 then 0
   else
     let c := phiMuRec 14 k
     let ph := c / 4
     let tag := c % 4
     if tag == 1 then
       let q2 := SCALE / (k * k)
-      let r2 := SCALE % (k * k)
+      let h2 := q2 + (if SCALE % (k * k) == 0 then 0 else 1)
       let q1 := SCALE / k
-      let r1 := SCALE % k
-      ⟨ph, 1, 0, q2, q2 + (if r2 == 0 then 0 else 1), 0, 0,
-       q1, q1 + (if r1 == 0 then 0 else 1), 0, 0⟩
+      let h1 := q1 + (if SCALE % k == 0 then 0 else 1)
+      ph + L1 + q2 * L3 + h2 * L4 + q1 * L7 + h1 * L8
     else if tag == 2 then
       let q2 := SCALE / (k * k)
-      let r2 := SCALE % (k * k)
+      let h2 := q2 + (if SCALE % (k * k) == 0 then 0 else 1)
       let q1 := SCALE / k
-      let r1 := SCALE % k
-      ⟨ph, 0, 1, 0, 0, q2, q2 + (if r2 == 0 then 0 else 1),
-       0, 0, q1, q1 + (if r1 == 0 then 0 else 1)⟩
-    else
-      ⟨ph, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩
+      let h1 := q1 + (if SCALE % k == 0 then 0 else 1)
+      ph + L2 + q2 * L5 + h2 * L6 + q1 * L9 + h1 * L10
+    else ph
+
+def mkPrefix10V (v : Vec10 NRow) : Vec10 NRow :=
+  let a0 := v.v0
+  let a1 := a0.add v.v1
+  let a2 := a1.add v.v2
+  let a3 := a2.add v.v3
+  let a4 := a3.add v.v4
+  let a5 := a4.add v.v5
+  let a6 := a5.add v.v6
+  let a7 := a6.add v.v7
+  let a8 := a7.add v.v8
+  let a9 := a8.add v.v9
+  ⟨a0, a1, a2, a3, a4, a5, a6, a7, a8, a9⟩
 
 structure Node1 where
   p : Vec10 NRow
 
-def makeNode1 (base : ℕ) : Node1 :=
-  let a0 := leafRow base
-  let a1 := a0.add (leafRow (base + 1))
-  let a2 := a1.add (leafRow (base + 2))
-  let a3 := a2.add (leafRow (base + 3))
-  let a4 := a3.add (leafRow (base + 4))
-  let a5 := a4.add (leafRow (base + 5))
-  let a6 := a5.add (leafRow (base + 6))
-  let a7 := a6.add (leafRow (base + 7))
-  let a8 := a7.add (leafRow (base + 8))
-  let a9 := a8.add (leafRow (base + 9))
-  ⟨⟨a0, a1, a2, a3, a4, a5, a6, a7, a8, a9⟩⟩
+def mkLeaf10 (f : ℕ → NRow) (base : ℕ) : Node1 :=
+  ⟨mkPrefix10V ⟨f base, f (base + 1), f (base + 2), f (base + 3), f (base + 4),
+    f (base + 5), f (base + 6), f (base + 7), f (base + 8), f (base + 9)⟩⟩
 
-structure Node2 where
-  ch : Vec10 Node1
+def makeNode1 (base : ℕ) : Node1 := mkLeaf10 leafRow base
+
+structure Node (Ch : Type) where
+  ch : Vec10 Ch
   p  : Vec10 NRow
 
-def makeNode2 (base : ℕ) : Node2 :=
-  let c0 := makeNode1 base
-  let c1 := makeNode1 (base + 10)
-  let c2 := makeNode1 (base + 20)
-  let c3 := makeNode1 (base + 30)
-  let c4 := makeNode1 (base + 40)
-  let c5 := makeNode1 (base + 50)
-  let c6 := makeNode1 (base + 60)
-  let c7 := makeNode1 (base + 70)
-  let c8 := makeNode1 (base + 80)
-  let c9 := makeNode1 (base + 90)
-  let a0 := c0.p.v9
-  let a1 := a0.add c1.p.v9
-  let a2 := a1.add c2.p.v9
-  let a3 := a2.add c3.p.v9
-  let a4 := a3.add c4.p.v9
-  let a5 := a4.add c5.p.v9
-  let a6 := a5.add c6.p.v9
-  let a7 := a6.add c7.p.v9
-  let a8 := a7.add c8.p.v9
-  let a9 := a8.add c9.p.v9
+def mkNode {Ch : Type} (mk : ℕ → Ch) (getTot : Ch → NRow) (step base : ℕ) : Node Ch :=
+  let c0 := mk base
+  let c1 := mk (base + step)
+  let c2 := mk (base + 2 * step)
+  let c3 := mk (base + 3 * step)
+  let c4 := mk (base + 4 * step)
+  let c5 := mk (base + 5 * step)
+  let c6 := mk (base + 6 * step)
+  let c7 := mk (base + 7 * step)
+  let c8 := mk (base + 8 * step)
+  let c9 := mk (base + 9 * step)
   ⟨⟨c0, c1, c2, c3, c4, c5, c6, c7, c8, c9⟩,
-   ⟨a0, a1, a2, a3, a4, a5, a6, a7, a8, a9⟩⟩
+   mkPrefix10V ⟨getTot c0, getTot c1, getTot c2, getTot c3, getTot c4,
+                getTot c5, getTot c6, getTot c7, getTot c8, getTot c9⟩⟩
 
-structure Node3 where
-  ch : Vec10 Node2
-  p  : Vec10 NRow
-
-def makeNode3 (base : ℕ) : Node3 :=
-  let c0 := makeNode2 base
-  let c1 := makeNode2 (base + 100)
-  let c2 := makeNode2 (base + 200)
-  let c3 := makeNode2 (base + 300)
-  let c4 := makeNode2 (base + 400)
-  let c5 := makeNode2 (base + 500)
-  let c6 := makeNode2 (base + 600)
-  let c7 := makeNode2 (base + 700)
-  let c8 := makeNode2 (base + 800)
-  let c9 := makeNode2 (base + 900)
-  let a0 := c0.p.v9
-  let a1 := a0.add c1.p.v9
-  let a2 := a1.add c2.p.v9
-  let a3 := a2.add c3.p.v9
-  let a4 := a3.add c4.p.v9
-  let a5 := a4.add c5.p.v9
-  let a6 := a5.add c6.p.v9
-  let a7 := a6.add c7.p.v9
-  let a8 := a7.add c8.p.v9
-  let a9 := a8.add c9.p.v9
-  ⟨⟨c0, c1, c2, c3, c4, c5, c6, c7, c8, c9⟩,
-   ⟨a0, a1, a2, a3, a4, a5, a6, a7, a8, a9⟩⟩
-
-structure Node4 where
-  ch : Vec10 Node3
-  p  : Vec10 NRow
-
-def makeNode4 : Node4 :=
-  let c0 := makeNode3 0
-  let c1 := makeNode3 1000
-  let c2 := makeNode3 2000
-  let c3 := makeNode3 3000
-  let c4 := makeNode3 4000
-  let c5 := makeNode3 5000
-  let c6 := makeNode3 6000
-  let c7 := makeNode3 7000
-  let c8 := makeNode3 8000
-  let a0 := c0.p.v9
-  let a1 := a0.add c1.p.v9
-  let a2 := a1.add c2.p.v9
-  let a3 := a2.add c3.p.v9
-  let a4 := a3.add c4.p.v9
-  let a5 := a4.add c5.p.v9
-  let a6 := a5.add c6.p.v9
-  let a7 := a6.add c7.p.v9
-  let a8 := a7.add c8.p.v9
+def mkNode9 {Ch : Type} (mk : ℕ → Ch) (getTot : Ch → NRow) (step base : ℕ) : Node Ch :=
+  let c0 := mk base
+  let c1 := mk (base + step)
+  let c2 := mk (base + 2 * step)
+  let c3 := mk (base + 3 * step)
+  let c4 := mk (base + 4 * step)
+  let c5 := mk (base + 5 * step)
+  let c6 := mk (base + 6 * step)
+  let c7 := mk (base + 7 * step)
+  let c8 := mk (base + 8 * step)
   ⟨⟨c0, c1, c2, c3, c4, c5, c6, c7, c8, c0⟩,
-   ⟨a0, a1, a2, a3, a4, a5, a6, a7, a8, a8⟩⟩
+   mkPrefix10V ⟨getTot c0, getTot c1, getTot c2, getTot c3, getTot c4,
+                getTot c5, getTot c6, getTot c7, getTot c8, getTot c0⟩⟩
+
+abbrev Node2 := Node Node1
+def makeNode2 (base : ℕ) : Node2 := mkNode makeNode1 (fun c => c.p.v9) 10 base
+
+abbrev Node3 := Node Node2
+def makeNode3 (base : ℕ) : Node3 := mkNode makeNode2 (fun c => c.p.v9) 100 base
+
+abbrev Node4 := Node Node3
+def makeNode4 (base : ℕ) : Node4 := mkNode9 makeNode3 (fun c => c.p.v9) 1000 base
 
 def Node4.prefixRow (t : Node4) (k : ℕ) : NRow :=
   let d3 := k / 1000
@@ -2871,7 +2925,7 @@ def Node4.prefixRow (t : Node4) (k : ℕ) : NRow :=
   let r2 := if d2 == 0 then r1 else (Vec10.get n3.p (d2 - 1)).add r1
   if d3 == 0 then r2 else (Vec10.get t.p (d3 - 1)).add r2
 
-def segTable : Node4 := makeNode4
+def segTable : Node4 := makeNode4 0
 
 structure Row where
   tot : ℕ
@@ -2906,7 +2960,14 @@ def NRowSpec (lo hi : ℕ) (r : NRow) : Prop :=
   (r.pspLo : ℝ) / (SCALE : ℝ) ≤ ∑ g ∈ Ico lo hi, (if 1 ≤ g ∧ ArithmeticFunction.moebius g = 1 then (1 : ℝ) / (g : ℝ) else 0) ∧
   ∑ g ∈ Ico lo hi, (if 1 ≤ g ∧ ArithmeticFunction.moebius g = 1 then (1 : ℝ) / (g : ℝ) else 0) ≤ (r.pspHi : ℝ) / (SCALE : ℝ) ∧
   (r.psmLo : ℝ) / (SCALE : ℝ) ≤ ∑ g ∈ Ico lo hi, (if 1 ≤ g ∧ ArithmeticFunction.moebius g = -1 then (1 : ℝ) / (g : ℝ) else 0) ∧
-  ∑ g ∈ Ico lo hi, (if 1 ≤ g ∧ ArithmeticFunction.moebius g = -1 then (1 : ℝ) / (g : ℝ) else 0) ≤ (r.psmHi : ℝ) / (SCALE : ℝ)
+  ∑ g ∈ Ico lo hi, (if 1 ≤ g ∧ ArithmeticFunction.moebius g = -1 then (1 : ℝ) / (g : ℝ) else 0) ≤ (r.psmHi : ℝ) / (SCALE : ℝ) ∧
+  r = pack11 r.tot r.pcp r.pcm r.p2pLo r.p2pHi r.p2mLo r.p2mHi r.pspLo r.pspHi r.psmLo r.psmHi ∧
+  hi ≤ 9001 ∧
+  r.tot ≤ (hi - lo) * (SCALE + 1) ∧ r.pcp ≤ (hi - lo) * (SCALE + 1) ∧ r.pcm ≤ (hi - lo) * (SCALE + 1) ∧
+  r.p2pLo ≤ (hi - lo) * (SCALE + 1) ∧ r.p2pHi ≤ (hi - lo) * (SCALE + 1) ∧
+  r.p2mLo ≤ (hi - lo) * (SCALE + 1) ∧ r.p2mHi ≤ (hi - lo) * (SCALE + 1) ∧
+  r.pspLo ≤ (hi - lo) * (SCALE + 1) ∧ r.pspHi ≤ (hi - lo) * (SCALE + 1) ∧
+  r.psmLo ≤ (hi - lo) * (SCALE + 1) ∧ r.psmHi ≤ (hi - lo) * (SCALE + 1)
 
 lemma scale_div_bounds_nat (d : ℕ) (hd : 1 ≤ d) :
     ((SCALE / d : ℕ) : ℝ) / (SCALE : ℝ) ≤ (1 : ℝ) / (d : ℝ) ∧
@@ -2942,230 +3003,366 @@ lemma Ico_sum_split {α : Type} [AddCommMonoid α] (f : ℕ → α) {a b c : ℕ
 lemma NRowSpec_add {a b c : ℕ} {r1 r2 : NRow}
     (h1 : NRowSpec a b r1) (h2 : NRowSpec b c r2) (hab : a ≤ b) (hbc : b ≤ c) :
     NRowSpec a c (r1.add r2) := by
-  rcases h1 with ⟨ht1, hcp1, hcm1, h2pl1, h2ph1, h2ml1, h2mh1, hspl1, hsph1, hsml1, hsmh1⟩
-  rcases h2 with ⟨ht2, hcp2, hcm2, h2pl2, h2ph2, h2ml2, h2mh2, hspl2, hsph2, hsml2, hsmh2⟩
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, ht1, ht2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, hcp1, hcp2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, hcm1, hcm2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2pl1, h2pl2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2ph1, h2ph2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2ml1, h2ml2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2mh1, h2mh2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hspl1, hspl2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hsph1, hsph2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hsml1, hsml2]
-  · simp only [NRow.add, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hsmh1, hsmh2]
+  rcases h1 with ⟨ht1, hcp1, hcm1, h2pl1, h2ph1, h2ml1, h2mh1, hspl1, hsph1, hsml1, hsmh1, hp1, _,
+    bt1, bcp1, bcm1, b2pl1, b2ph1, b2ml1, b2mh1, bspl1, bsph1, bsml1, bsmh1⟩
+  rcases h2 with ⟨ht2, hcp2, hcm2, h2pl2, h2ph2, h2ml2, h2mh2, hspl2, hsph2, hsml2, hsmh2, hp2, hc9,
+    bt2, bcp2, bcm2, b2pl2, b2ph2, b2ml2, b2mh2, bspl2, bsph2, bsml2, bsmh2⟩
+  have hsum_eq : r1.add r2 = pack11 (r1.tot + r2.tot) (r1.pcp + r2.pcp) (r1.pcm + r2.pcm)
+      (r1.p2pLo + r2.p2pLo) (r1.p2pHi + r2.p2pHi) (r1.p2mLo + r2.p2mLo) (r1.p2mHi + r2.p2mHi)
+      (r1.pspLo + r2.pspLo) (r1.pspHi + r2.pspHi) (r1.psmLo + r2.psmLo) (r1.psmHi + r2.psmHi) := by
+    unfold NRow.add; conv_lhs => rw [hp1, hp2]; exact pack11_add ..
+  have hbd : (c - a) * (SCALE + 1) < B44 := by unfold SCALE B44; omega
+  have hlen : (b - a) * (SCALE + 1) + (c - b) * (SCALE + 1) = (c - a) * (SCALE + 1) := by
+    rw [← Nat.add_mul, show b - a + (c - b) = c - a by omega]
+  have hl := pack11_lanes
+    (by omega : r1.tot + r2.tot < B44) (by omega : r1.pcp + r2.pcp < B44)
+    (by omega : r1.pcm + r2.pcm < B44) (by omega : r1.p2pLo + r2.p2pLo < B44)
+    (by omega : r1.p2pHi + r2.p2pHi < B44) (by omega : r1.p2mLo + r2.p2mLo < B44)
+    (by omega : r1.p2mHi + r2.p2mHi < B44) (by omega : r1.pspLo + r2.pspLo < B44)
+    (by omega : r1.pspHi + r2.pspHi < B44) (by omega : r1.psmLo + r2.psmLo < B44)
+    (by omega : r1.psmHi + r2.psmHi < B44)
+  rw [← hsum_eq] at hl
+  rcases hl with ⟨et, ecp, ecm, e2pl, e2ph, e2ml, e2mh, espl, esph, esml, esmh⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hc9, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [et, Ico_sum_split _ hab hbc, ht1, ht2]
+  · rw [ecp, Ico_sum_split _ hab hbc, hcp1, hcp2]
+  · rw [ecm, Ico_sum_split _ hab hbc, hcm1, hcm2]
+  · rw [e2pl, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2pl1, h2pl2]
+  · rw [e2ph, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2ph1, h2ph2]
+  · rw [e2ml, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2ml1, h2ml2]
+  · rw [e2mh, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [h2mh1, h2mh2]
+  · rw [espl, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hspl1, hspl2]
+  · rw [esph, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hsph1, hsph2]
+  · rw [esml, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hsml1, hsml2]
+  · rw [esmh, Ico_sum_split _ hab hbc, Nat.cast_add, add_div]; linarith only [hsmh1, hsmh2]
+  · rw [et, ecp, ecm, e2pl, e2ph, e2ml, e2mh, espl, esph, esml, esmh]; exact hsum_eq
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
 
 lemma NRowSpec_eq {a b a' b' : ℕ} {r : NRow}
     (h : NRowSpec a b r) (ha : a = a') (hb : b = b') : NRowSpec a' b' r := by
   subst ha; subst hb; exact h
 
+lemma hL_steps :
+    L1 = B44 ∧ L2 = B44 * L1 ∧ L3 = B44 * L2 ∧ L4 = B44 * L3 ∧ L5 = B44 * L4 ∧
+    L6 = B44 * L5 ∧ L7 = B44 * L6 ∧ L8 = B44 * L7 ∧ L9 = B44 * L8 ∧ L10 = B44 * L9 := by
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+
+lemma leafPack_pos_eq (ph q2 h2 q1 h1 : ℕ) :
+    ph + L1 + q2 * L3 + h2 * L4 + q1 * L7 + h1 * L8 = pack11 ph 1 0 q2 h2 0 0 q1 h1 0 0 := by
+  rcases hL_steps with ⟨e1, e2, e3, e4, e5, e6, e7, e8, _, _⟩
+  rw [e8, e7, e6, e5, e4, e3, e2, e1]; unfold pack11; ring
+
+lemma leafPack_neg_eq (ph q2 h2 q1 h1 : ℕ) :
+    ph + L2 + q2 * L5 + h2 * L6 + q1 * L9 + h1 * L10 = pack11 ph 0 1 0 0 q2 h2 0 0 q1 h1 := by
+  rcases hL_steps with ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩
+  rw [e10, e9, e8, e7, e6, e5, e4, e3, e2, e1]; unfold pack11; ring
+
+lemma leafPack_zero_eq (ph : ℕ) :
+    ph = pack11 ph 0 0 0 0 0 0 0 0 0 0 := by
+  unfold pack11; ring
+
 lemma leafRow_spec (k : ℕ) (hk : k ≤ 9000) : NRowSpec k (k + 1) (leafRow k) := by
   have hsing : Ico k (k + 1) = {k} := by ext x; simp only [mem_Ico, mem_singleton]; omega
+  have hB44 : SCALE + 1 < B44 := by decide
   by_cases hk0 : k = 0
   · subst hk0
+    have hl0 : leafRow 0 = pack11 0 0 0 0 0 0 0 0 0 0 0 := by unfold leafRow pack11; rfl
+    have hln := pack11_lanes (f0:=0) (f1:=0) (f2:=0) (f3:=0) (f4:=0) (f5:=0) (f6:=0) (f7:=0) (f8:=0) (f9:=0) (f10:=0)
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    rw [← hl0] at hln
+    rcases hln with ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩
     unfold NRowSpec
-    rw [hsing]
-    have h10 : ¬ (1 ≤ 0) := by omega
-    simp only [leafRow, beq_self_eq_true, ↓reduceIte, NRow.zero, Finset.sum_singleton,
-      h10, false_and, Nat.cast_zero, zero_div, le_refl, and_self]
+    rw [hsing, e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10]
+    simp [hl0, Finset.filter_singleton]
   · have hk1 : 1 ≤ k := by omega
     have hspec := phiMuRec_spec 14 k hk1 hk (by omega)
     have hlt4 := muTag_lt_four (ArithmeticFunction.moebius k : ℤ)
     have hph : phiMuRec 14 k / 4 = Nat.totient k := by rw [hspec]; omega
     have htag : phiMuRec 14 k % 4 = muTag (ArithmeticFunction.moebius k : ℤ) := by rw [hspec]; omega
+    have hph_le : Nat.totient k ≤ SCALE + 1 := by
+      have : Nat.totient k ≤ k := Nat.totient_le k
+      unfold SCALE; omega
     have hd1 := scale_div_bounds_nat k hk1
     have hd2 := scale_div_bounds_nat (k * k) (by nlinarith only [hk1])
     have hk2_cast : ((k * k : ℕ) : ℝ) = (k : ℝ) ^ 2 := by push_cast; ring
     rw [hk2_cast] at hd2
+    have hq1_le : SCALE / k ≤ SCALE := Nat.div_le_self SCALE k
+    have hq2_le : SCALE / (k * k) ≤ SCALE := Nat.div_le_self SCALE (k * k)
+    have hh1_le : SCALE / k + (if SCALE % k == 0 then 0 else 1) ≤ SCALE + 1 := by split_ifs <;> omega
+    have hh2_le : SCALE / (k * k) + (if SCALE % (k * k) == 0 then 0 else 1) ≤ SCALE + 1 := by split_ifs <;> omega
     have habs := moebius_abs_le_one k
     rw [abs_le] at habs
     have hcases : (ArithmeticFunction.moebius k : ℤ) = 1 ∨
         (ArithmeticFunction.moebius k : ℤ) = -1 ∨
         (ArithmeticFunction.moebius k : ℤ) = 0 := by omega
     simp only [beq_iff_eq, one_div, Nat.cast_add, Nat.cast_ite, Nat.cast_zero, Nat.cast_one] at hd1 hd2
-    unfold NRowSpec leafRow
-    rw [hsing]
-    simp only [beq_iff_eq, hk0, ↓reduceIte, hph, htag, Finset.sum_singleton, hk1, true_and]
     rcases hcases with h1 | hm1 | h0
-    · simp [h1, muTag, hd1.1, hd1.2, hd2.1, hd2.2]
-    · simp [hm1, muTag, hd1.1, hd1.2, hd2.1, hd2.2]
-    · simp [h0, muTag]
+    · have hl : leafRow k = pack11 (Nat.totient k) 1 0 (SCALE / (k * k))
+          (SCALE / (k * k) + (if SCALE % (k * k) == 0 then 0 else 1)) 0 0
+          (SCALE / k) (SCALE / k + (if SCALE % k == 0 then 0 else 1)) 0 0 := by
+        unfold leafRow
+        simp only [beq_iff_eq, hk0, ↓reduceIte, hph, htag, h1, muTag, OfNat.one_ne_ofNat]
+        exact leafPack_pos_eq ..
+      have hln := pack11_lanes
+        (f0 := Nat.totient k) (f1 := 1) (f2 := 0) (f3 := SCALE / (k * k))
+        (f4 := SCALE / (k * k) + (if SCALE % (k * k) == 0 then 0 else 1))
+        (f5 := 0) (f6 := 0) (f7 := SCALE / k)
+        (f8 := SCALE / k + (if SCALE % k == 0 then 0 else 1)) (f9 := 0) (f10 := 0)
+        (by omega) (by decide) (by decide) (by omega) (by omega) (by decide) (by decide)
+        (by omega) (by omega) (by decide) (by decide)
+      rw [← hl] at hln
+      rcases hln with ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩
+      unfold NRowSpec
+      rw [hsing, e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10]
+      refine ⟨by simp [hk1], by simp [Finset.filter_singleton, hk1, h1], by simp [Finset.filter_singleton, hk1, h1],
+        by simpa [hk1, h1, one_div] using hd2.1, by simpa [hk1, h1, one_div] using hd2.2,
+        by simp [hk1, h1], by simp [hk1, h1],
+        by simpa [hk1, h1, one_div] using hd1.1, by simpa [hk1, h1, one_div] using hd1.2,
+        by simp [hk1, h1], by simp [hk1, h1], hl, by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; exact hph_le,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; unfold SCALE; omega,
+        by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; exact hh2_le,
+        by omega, by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; exact hh1_le,
+        by omega, by omega⟩
+    · have hl : leafRow k = pack11 (Nat.totient k) 0 1 0 0 (SCALE / (k * k))
+          (SCALE / (k * k) + (if SCALE % (k * k) == 0 then 0 else 1)) 0 0
+          (SCALE / k) (SCALE / k + (if SCALE % k == 0 then 0 else 1)) := by
+        unfold leafRow
+        simp only [beq_iff_eq, hk0, ↓reduceIte, hph, htag, hm1, muTag, show (-1 : ℤ) ≠ 1 by decide,
+          show (2 : ℕ) ≠ 1 by decide]
+        exact leafPack_neg_eq ..
+      have hln := pack11_lanes
+        (f0 := Nat.totient k) (f1 := 0) (f2 := 1) (f3 := 0) (f4 := 0) (f5 := SCALE / (k * k))
+        (f6 := SCALE / (k * k) + (if SCALE % (k * k) == 0 then 0 else 1))
+        (f7 := 0) (f8 := 0) (f9 := SCALE / k)
+        (f10 := SCALE / k + (if SCALE % k == 0 then 0 else 1))
+        (by omega) (by decide) (by decide) (by decide) (by decide) (by omega) (by omega)
+        (by decide) (by decide) (by omega) (by omega)
+      rw [← hl] at hln
+      rcases hln with ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩
+      unfold NRowSpec
+      rw [hsing, e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10]
+      refine ⟨by simp [hk1], by simp [Finset.filter_singleton, hk1, hm1], by simp [Finset.filter_singleton, hk1, hm1],
+        by simp [hk1, hm1], by simp [hk1, hm1],
+        by simpa [hk1, hm1, one_div] using hd2.1, by simpa [hk1, hm1, one_div] using hd2.2,
+        by simp [hk1, hm1], by simp [hk1, hm1],
+        by simpa [hk1, hm1, one_div] using hd1.1, by simpa [hk1, hm1, one_div] using hd1.2,
+        hl, by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; exact hph_le,
+        by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; unfold SCALE; omega,
+        by omega, by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; exact hh2_le,
+        by omega, by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; exact hh1_le⟩
+    · have hl : leafRow k = pack11 (Nat.totient k) 0 0 0 0 0 0 0 0 0 0 := by
+        unfold leafRow
+        simp only [beq_iff_eq, hk0, ↓reduceIte, hph, htag, h0, muTag, show (0 : ℤ) ≠ 1 by decide,
+          show (0 : ℤ) ≠ -1 by decide, show (0 : ℕ) ≠ 1 by decide, show (0 : ℕ) ≠ 2 by decide]
+        exact leafPack_zero_eq ..
+      have hln := pack11_lanes
+        (f0 := Nat.totient k) (f1 := 0) (f2 := 0) (f3 := 0) (f4 := 0) (f5 := 0) (f6 := 0)
+        (f7 := 0) (f8 := 0) (f9 := 0) (f10 := 0)
+        (by omega) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+        (by decide) (by decide) (by decide) (by decide)
+      rw [← hl] at hln
+      rcases hln with ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩
+      unfold NRowSpec
+      rw [hsing, e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10]
+      refine ⟨by simp [hk1], by simp [Finset.filter_singleton, hk1, h0], by simp [Finset.filter_singleton, hk1, h0],
+        by simp [hk1, h0], by simp [hk1, h0], by simp [hk1, h0], by simp [hk1, h0],
+        by simp [hk1, h0], by simp [hk1, h0], by simp [hk1, h0], by simp [hk1, h0],
+        hl, by omega,
+        by rw [show k + 1 - k = 1 by omega, one_mul]; exact hph_le,
+        by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
+
+lemma mkPrefix10V_spec (v : Vec10 NRow) (base step : ℕ)
+    (hv : ∀ j < 10, NRowSpec (base + step * j) (base + step * (j + 1)) (Vec10.get v j))
+    (i : ℕ) (hi : i < 10) :
+    NRowSpec base (base + step * (i + 1)) (Vec10.get (mkPrefix10V v) i) := by
+  have c0 : NRowSpec base (base + step) v.v0 := NRowSpec_eq (hv 0 (by omega)) (by omega) (by omega)
+  have c1 : NRowSpec (base + step) (base + 2 * step) v.v1 := NRowSpec_eq (hv 1 (by omega)) (by omega) (by omega)
+  have c2 : NRowSpec (base + 2 * step) (base + 3 * step) v.v2 := NRowSpec_eq (hv 2 (by omega)) (by omega) (by omega)
+  have c3 : NRowSpec (base + 3 * step) (base + 4 * step) v.v3 := NRowSpec_eq (hv 3 (by omega)) (by omega) (by omega)
+  have c4 : NRowSpec (base + 4 * step) (base + 5 * step) v.v4 := NRowSpec_eq (hv 4 (by omega)) (by omega) (by omega)
+  have c5 : NRowSpec (base + 5 * step) (base + 6 * step) v.v5 := NRowSpec_eq (hv 5 (by omega)) (by omega) (by omega)
+  have c6 : NRowSpec (base + 6 * step) (base + 7 * step) v.v6 := NRowSpec_eq (hv 6 (by omega)) (by omega) (by omega)
+  have c7 : NRowSpec (base + 7 * step) (base + 8 * step) v.v7 := NRowSpec_eq (hv 7 (by omega)) (by omega) (by omega)
+  have c8 : NRowSpec (base + 8 * step) (base + 9 * step) v.v8 := NRowSpec_eq (hv 8 (by omega)) (by omega) (by omega)
+  have c9 : NRowSpec (base + 9 * step) (base + 10 * step) v.v9 := NRowSpec_eq (hv 9 (by omega)) (by omega) (by omega)
+  have s0 := c0
+  have s1 := NRowSpec_add s0 c1 (by omega) (by omega)
+  have s2 := NRowSpec_add s1 c2 (by omega) (by omega)
+  have s3 := NRowSpec_add s2 c3 (by omega) (by omega)
+  have s4 := NRowSpec_add s3 c4 (by omega) (by omega)
+  have s5 := NRowSpec_add s4 c5 (by omega) (by omega)
+  have s6 := NRowSpec_add s5 c6 (by omega) (by omega)
+  have s7 := NRowSpec_add s6 c7 (by omega) (by omega)
+  have s8 := NRowSpec_add s7 c8 (by omega) (by omega)
+  have s9 := NRowSpec_add s8 c9 (by omega) (by omega)
+  interval_cases i
+  · exact NRowSpec_eq s0 rfl (by omega)
+  · exact NRowSpec_eq s1 rfl (by omega)
+  · exact NRowSpec_eq s2 rfl (by omega)
+  · exact NRowSpec_eq s3 rfl (by omega)
+  · exact NRowSpec_eq s4 rfl (by omega)
+  · exact NRowSpec_eq s5 rfl (by omega)
+  · exact NRowSpec_eq s6 rfl (by omega)
+  · exact NRowSpec_eq s7 rfl (by omega)
+  · exact NRowSpec_eq s8 rfl (by omega)
+  · exact NRowSpec_eq s9 rfl (by omega)
+
+lemma mkPrefix10V_spec9 (v : Vec10 NRow) (base step : ℕ)
+    (hv : ∀ j < 9, NRowSpec (base + step * j) (base + step * (j + 1)) (Vec10.get v j))
+    (i : ℕ) (hi : i < 9) :
+    NRowSpec base (base + step * (i + 1)) (Vec10.get (mkPrefix10V v) i) := by
+  have c0 : NRowSpec base (base + step) v.v0 := NRowSpec_eq (hv 0 (by omega)) (by omega) (by omega)
+  have c1 : NRowSpec (base + step) (base + 2 * step) v.v1 := NRowSpec_eq (hv 1 (by omega)) (by omega) (by omega)
+  have c2 : NRowSpec (base + 2 * step) (base + 3 * step) v.v2 := NRowSpec_eq (hv 2 (by omega)) (by omega) (by omega)
+  have c3 : NRowSpec (base + 3 * step) (base + 4 * step) v.v3 := NRowSpec_eq (hv 3 (by omega)) (by omega) (by omega)
+  have c4 : NRowSpec (base + 4 * step) (base + 5 * step) v.v4 := NRowSpec_eq (hv 4 (by omega)) (by omega) (by omega)
+  have c5 : NRowSpec (base + 5 * step) (base + 6 * step) v.v5 := NRowSpec_eq (hv 5 (by omega)) (by omega) (by omega)
+  have c6 : NRowSpec (base + 6 * step) (base + 7 * step) v.v6 := NRowSpec_eq (hv 6 (by omega)) (by omega) (by omega)
+  have c7 : NRowSpec (base + 7 * step) (base + 8 * step) v.v7 := NRowSpec_eq (hv 7 (by omega)) (by omega) (by omega)
+  have c8 : NRowSpec (base + 8 * step) (base + 9 * step) v.v8 := NRowSpec_eq (hv 8 (by omega)) (by omega) (by omega)
+  have s0 := c0
+  have s1 := NRowSpec_add s0 c1 (by omega) (by omega)
+  have s2 := NRowSpec_add s1 c2 (by omega) (by omega)
+  have s3 := NRowSpec_add s2 c3 (by omega) (by omega)
+  have s4 := NRowSpec_add s3 c4 (by omega) (by omega)
+  have s5 := NRowSpec_add s4 c5 (by omega) (by omega)
+  have s6 := NRowSpec_add s5 c6 (by omega) (by omega)
+  have s7 := NRowSpec_add s6 c7 (by omega) (by omega)
+  have s8 := NRowSpec_add s7 c8 (by omega) (by omega)
+  interval_cases i
+  · exact NRowSpec_eq s0 rfl (by omega)
+  · exact NRowSpec_eq s1 rfl (by omega)
+  · exact NRowSpec_eq s2 rfl (by omega)
+  · exact NRowSpec_eq s3 rfl (by omega)
+  · exact NRowSpec_eq s4 rfl (by omega)
+  · exact NRowSpec_eq s5 rfl (by omega)
+  · exact NRowSpec_eq s6 rfl (by omega)
+  · exact NRowSpec_eq s7 rfl (by omega)
+  · exact NRowSpec_eq s8 rfl (by omega)
+
+lemma vec10_get_9 {α : Type} (v : Vec10 α) : Vec10.get v 9 = v.v9 := rfl
+
+lemma mkLeaf10_spec (f : ℕ → NRow) (base : ℕ)
+    (hf : ∀ j < 10, NRowSpec (base + j) (base + j + 1) (f (base + j)))
+    (i : ℕ) (hi : i < 10) :
+    NRowSpec base (base + i + 1) (Vec10.get (mkLeaf10 f base).p i) := by
+  unfold mkLeaf10
+  refine NRowSpec_eq (mkPrefix10V_spec _ base 1 (fun j hj => ?_) i hi) rfl (by omega)
+  interval_cases j <;> dsimp only [Vec10.get]
+  · exact NRowSpec_eq (hf 0 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 1 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 2 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 3 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 4 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 5 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 6 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 7 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 8 (by omega)) (by omega) (by omega)
+  · exact NRowSpec_eq (hf 9 (by omega)) (by omega) (by omega)
+
+lemma mkNode_ch {Ch : Type} (mk : ℕ → Ch) (getTot : Ch → NRow) (step base i : ℕ) (hi : i < 10) :
+    Vec10.get (mkNode mk getTot step base).ch i = mk (base + step * i) := by
+  interval_cases i <;> exact congrArg mk (by ring)
+
+lemma mkNode_p {Ch : Type} (mk : ℕ → Ch) (getTot : Ch → NRow) (step base : ℕ)
+    (h : ∀ j < 10, NRowSpec (base + step * j) (base + step * (j + 1)) (getTot (mk (base + j * step))))
+    (i : ℕ) (hi : i < 10) :
+    NRowSpec base (base + step * (i + 1)) (Vec10.get (mkNode mk getTot step base).p i) := by
+  unfold mkNode
+  refine mkPrefix10V_spec _ base step (fun j hj => ?_) i hi
+  interval_cases j <;> dsimp only [Vec10.get]
+  · simpa [zero_mul] using h 0 (by omega)
+  · simpa [one_mul] using h 1 (by omega)
+  · exact h 2 (by omega)
+  · exact h 3 (by omega)
+  · exact h 4 (by omega)
+  · exact h 5 (by omega)
+  · exact h 6 (by omega)
+  · exact h 7 (by omega)
+  · exact h 8 (by omega)
+  · exact h 9 (by omega)
+
+lemma mkNode9_ch {Ch : Type} (mk : ℕ → Ch) (getTot : Ch → NRow) (step base i : ℕ) (hi : i < 9) :
+    Vec10.get (mkNode9 mk getTot step base).ch i = mk (base + step * i) := by
+  interval_cases i <;> exact congrArg mk (by ring)
+
+lemma mkNode9_p {Ch : Type} (mk : ℕ → Ch) (getTot : Ch → NRow) (step base : ℕ)
+    (h : ∀ j < 9, NRowSpec (base + step * j) (base + step * (j + 1)) (getTot (mk (base + j * step))))
+    (i : ℕ) (hi : i < 9) :
+    NRowSpec base (base + step * (i + 1)) (Vec10.get (mkNode9 mk getTot step base).p i) := by
+  unfold mkNode9
+  refine mkPrefix10V_spec9 _ base step (fun j hj => ?_) i hi
+  interval_cases j <;> dsimp only [Vec10.get]
+  · simpa [zero_mul] using h 0 (by omega)
+  · simpa [one_mul] using h 1 (by omega)
+  · exact h 2 (by omega)
+  · exact h 3 (by omega)
+  · exact h 4 (by omega)
+  · exact h 5 (by omega)
+  · exact h 6 (by omega)
+  · exact h 7 (by omega)
+  · exact h 8 (by omega)
 
 lemma makeNode1_spec (base : ℕ) (hb : base + 9 ≤ 9000) (i : ℕ) (hi : i < 10) :
-    NRowSpec base (base + i + 1) (Vec10.get (makeNode1 base).p i) := by
-  have l0 := leafRow_spec base (by omega)
-  have l1 := leafRow_spec (base + 1) (by omega)
-  have l2 := leafRow_spec (base + 2) (by omega)
-  have l3 := leafRow_spec (base + 3) (by omega)
-  have l4 := leafRow_spec (base + 4) (by omega)
-  have l5 := leafRow_spec (base + 5) (by omega)
-  have l6 := leafRow_spec (base + 6) (by omega)
-  have l7 := leafRow_spec (base + 7) (by omega)
-  have l8 := leafRow_spec (base + 8) (by omega)
-  have l9 := leafRow_spec (base + 9) (by omega)
-  have s0 := l0
-  have s1 := NRowSpec_add s0 l1 (by omega) (by omega)
-  have s2 := NRowSpec_add s1 (NRowSpec_eq l2 (by omega) rfl) (by omega) (by omega)
-  have s3 := NRowSpec_add s2 (NRowSpec_eq l3 (by omega) rfl) (by omega) (by omega)
-  have s4 := NRowSpec_add s3 (NRowSpec_eq l4 (by omega) rfl) (by omega) (by omega)
-  have s5 := NRowSpec_add s4 (NRowSpec_eq l5 (by omega) rfl) (by omega) (by omega)
-  have s6 := NRowSpec_add s5 (NRowSpec_eq l6 (by omega) rfl) (by omega) (by omega)
-  have s7 := NRowSpec_add s6 (NRowSpec_eq l7 (by omega) rfl) (by omega) (by omega)
-  have s8 := NRowSpec_add s7 (NRowSpec_eq l8 (by omega) rfl) (by omega) (by omega)
-  have s9 := NRowSpec_add s8 (NRowSpec_eq l9 (by omega) rfl) (by omega) (by omega)
-  interval_cases i
-  · exact NRowSpec_eq s0 rfl (by omega)
-  · exact NRowSpec_eq s1 rfl (by omega)
-  · exact NRowSpec_eq s2 rfl (by omega)
-  · exact NRowSpec_eq s3 rfl (by omega)
-  · exact NRowSpec_eq s4 rfl (by omega)
-  · exact NRowSpec_eq s5 rfl (by omega)
-  · exact NRowSpec_eq s6 rfl (by omega)
-  · exact NRowSpec_eq s7 rfl (by omega)
-  · exact NRowSpec_eq s8 rfl (by omega)
-  · exact NRowSpec_eq s9 rfl (by omega)
+    NRowSpec base (base + i + 1) (Vec10.get (makeNode1 base).p i) :=
+  mkLeaf10_spec leafRow base (fun j hj => leafRow_spec (base + j) (by omega)) i hi
 
 lemma makeNode2_ch (base i : ℕ) (hi : i < 10) :
-    Vec10.get (makeNode2 base).ch i = makeNode1 (base + 10 * i) := by
-  unfold makeNode2; interval_cases i <;> rfl
+    Vec10.get (makeNode2 base).ch i = makeNode1 (base + 10 * i) :=
+  mkNode_ch makeNode1 (fun c => c.p.v9) 10 base i hi
 
 lemma makeNode2_p (base : ℕ) (hb : base + 99 ≤ 9000) (i : ℕ) (hi : i < 10) :
-    NRowSpec base (base + 10 * (i + 1)) (Vec10.get (makeNode2 base).p i) := by
-  have c0 : NRowSpec base (base + 10) (makeNode1 base).p.v9 :=
-    NRowSpec_eq (makeNode1_spec base (by omega) 9 (by omega)) rfl (by omega)
-  have c1 : NRowSpec (base + 10) (base + 20) (makeNode1 (base + 10)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 10) (by omega) 9 (by omega)) rfl (by omega)
-  have c2 : NRowSpec (base + 20) (base + 30) (makeNode1 (base + 20)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 20) (by omega) 9 (by omega)) rfl (by omega)
-  have c3 : NRowSpec (base + 30) (base + 40) (makeNode1 (base + 30)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 30) (by omega) 9 (by omega)) rfl (by omega)
-  have c4 : NRowSpec (base + 40) (base + 50) (makeNode1 (base + 40)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 40) (by omega) 9 (by omega)) rfl (by omega)
-  have c5 : NRowSpec (base + 50) (base + 60) (makeNode1 (base + 50)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 50) (by omega) 9 (by omega)) rfl (by omega)
-  have c6 : NRowSpec (base + 60) (base + 70) (makeNode1 (base + 60)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 60) (by omega) 9 (by omega)) rfl (by omega)
-  have c7 : NRowSpec (base + 70) (base + 80) (makeNode1 (base + 70)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 70) (by omega) 9 (by omega)) rfl (by omega)
-  have c8 : NRowSpec (base + 80) (base + 90) (makeNode1 (base + 80)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 80) (by omega) 9 (by omega)) rfl (by omega)
-  have c9 : NRowSpec (base + 90) (base + 100) (makeNode1 (base + 90)).p.v9 :=
-    NRowSpec_eq (makeNode1_spec (base + 90) (by omega) 9 (by omega)) rfl (by omega)
-  have s0 := c0
-  have s1 := NRowSpec_add s0 c1 (by omega) (by omega)
-  have s2 := NRowSpec_add s1 c2 (by omega) (by omega)
-  have s3 := NRowSpec_add s2 c3 (by omega) (by omega)
-  have s4 := NRowSpec_add s3 c4 (by omega) (by omega)
-  have s5 := NRowSpec_add s4 c5 (by omega) (by omega)
-  have s6 := NRowSpec_add s5 c6 (by omega) (by omega)
-  have s7 := NRowSpec_add s6 c7 (by omega) (by omega)
-  have s8 := NRowSpec_add s7 c8 (by omega) (by omega)
-  have s9 := NRowSpec_add s8 c9 (by omega) (by omega)
-  interval_cases i
-  · exact NRowSpec_eq s0 rfl (by omega)
-  · exact NRowSpec_eq s1 rfl (by omega)
-  · exact NRowSpec_eq s2 rfl (by omega)
-  · exact NRowSpec_eq s3 rfl (by omega)
-  · exact NRowSpec_eq s4 rfl (by omega)
-  · exact NRowSpec_eq s5 rfl (by omega)
-  · exact NRowSpec_eq s6 rfl (by omega)
-  · exact NRowSpec_eq s7 rfl (by omega)
-  · exact NRowSpec_eq s8 rfl (by omega)
-  · exact NRowSpec_eq s9 rfl (by omega)
+    NRowSpec base (base + 10 * (i + 1)) (Vec10.get (makeNode2 base).p i) :=
+  mkNode_p makeNode1 (fun c => c.p.v9) 10 base
+    (fun j hj => by
+      change NRowSpec _ _ (makeNode1 (base + j * 10)).p.v9
+      rw [← vec10_get_9]
+      exact NRowSpec_eq (makeNode1_spec (base + j * 10) (by omega) 9 (by omega)) (by omega) (by omega)) i hi
 
 lemma makeNode3_ch (base i : ℕ) (hi : i < 10) :
-    Vec10.get (makeNode3 base).ch i = makeNode2 (base + 100 * i) := by
-  unfold makeNode3; interval_cases i <;> rfl
+    Vec10.get (makeNode3 base).ch i = makeNode2 (base + 100 * i) :=
+  mkNode_ch makeNode2 (fun c => c.p.v9) 100 base i hi
 
 lemma makeNode3_p (base : ℕ) (hb : base + 999 ≤ 9000) (i : ℕ) (hi : i < 10) :
-    NRowSpec base (base + 100 * (i + 1)) (Vec10.get (makeNode3 base).p i) := by
-  have c0 : NRowSpec base (base + 100) (makeNode2 base).p.v9 :=
-    NRowSpec_eq (makeNode2_p base (by omega) 9 (by omega)) rfl (by omega)
-  have c1 : NRowSpec (base + 100) (base + 200) (makeNode2 (base + 100)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 100) (by omega) 9 (by omega)) rfl (by omega)
-  have c2 : NRowSpec (base + 200) (base + 300) (makeNode2 (base + 200)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 200) (by omega) 9 (by omega)) rfl (by omega)
-  have c3 : NRowSpec (base + 300) (base + 400) (makeNode2 (base + 300)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 300) (by omega) 9 (by omega)) rfl (by omega)
-  have c4 : NRowSpec (base + 400) (base + 500) (makeNode2 (base + 400)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 400) (by omega) 9 (by omega)) rfl (by omega)
-  have c5 : NRowSpec (base + 500) (base + 600) (makeNode2 (base + 500)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 500) (by omega) 9 (by omega)) rfl (by omega)
-  have c6 : NRowSpec (base + 600) (base + 700) (makeNode2 (base + 600)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 600) (by omega) 9 (by omega)) rfl (by omega)
-  have c7 : NRowSpec (base + 700) (base + 800) (makeNode2 (base + 700)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 700) (by omega) 9 (by omega)) rfl (by omega)
-  have c8 : NRowSpec (base + 800) (base + 900) (makeNode2 (base + 800)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 800) (by omega) 9 (by omega)) rfl (by omega)
-  have c9 : NRowSpec (base + 900) (base + 1000) (makeNode2 (base + 900)).p.v9 :=
-    NRowSpec_eq (makeNode2_p (base + 900) (by omega) 9 (by omega)) rfl (by omega)
-  have s0 := c0
-  have s1 := NRowSpec_add s0 c1 (by omega) (by omega)
-  have s2 := NRowSpec_add s1 c2 (by omega) (by omega)
-  have s3 := NRowSpec_add s2 c3 (by omega) (by omega)
-  have s4 := NRowSpec_add s3 c4 (by omega) (by omega)
-  have s5 := NRowSpec_add s4 c5 (by omega) (by omega)
-  have s6 := NRowSpec_add s5 c6 (by omega) (by omega)
-  have s7 := NRowSpec_add s6 c7 (by omega) (by omega)
-  have s8 := NRowSpec_add s7 c8 (by omega) (by omega)
-  have s9 := NRowSpec_add s8 c9 (by omega) (by omega)
-  interval_cases i
-  · exact NRowSpec_eq s0 rfl (by omega)
-  · exact NRowSpec_eq s1 rfl (by omega)
-  · exact NRowSpec_eq s2 rfl (by omega)
-  · exact NRowSpec_eq s3 rfl (by omega)
-  · exact NRowSpec_eq s4 rfl (by omega)
-  · exact NRowSpec_eq s5 rfl (by omega)
-  · exact NRowSpec_eq s6 rfl (by omega)
-  · exact NRowSpec_eq s7 rfl (by omega)
-  · exact NRowSpec_eq s8 rfl (by omega)
-  · exact NRowSpec_eq s9 rfl (by omega)
+    NRowSpec base (base + 100 * (i + 1)) (Vec10.get (makeNode3 base).p i) :=
+  mkNode_p makeNode2 (fun c => c.p.v9) 100 base
+    (fun j hj => by
+      change NRowSpec _ _ (makeNode2 (base + j * 100)).p.v9
+      rw [← vec10_get_9]
+      exact NRowSpec_eq (makeNode2_p (base + j * 100) (by omega) 9 (by omega)) (by omega) (by omega)) i hi
 
-lemma makeNode4_ch (i : ℕ) (hi : i < 9) :
-    Vec10.get makeNode4.ch i = makeNode3 (1000 * i) := by
-  unfold makeNode4; interval_cases i <;> rfl
+lemma makeNode4_ch (base i : ℕ) (hi : i < 9) :
+    Vec10.get (makeNode4 base).ch i = makeNode3 (base + 1000 * i) :=
+  mkNode9_ch makeNode3 (fun c => c.p.v9) 1000 base i hi
 
-lemma makeNode4_p (i : ℕ) (hi : i < 9) :
-    NRowSpec 0 (1000 * (i + 1)) (Vec10.get makeNode4.p i) := by
-  have c0 : NRowSpec 0 1000 (makeNode3 0).p.v9 :=
-    NRowSpec_eq (makeNode3_p 0 (by omega) 9 (by omega)) rfl (by omega)
-  have c1 : NRowSpec 1000 2000 (makeNode3 1000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 1000 (by omega) 9 (by omega)) rfl (by omega)
-  have c2 : NRowSpec 2000 3000 (makeNode3 2000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 2000 (by omega) 9 (by omega)) rfl (by omega)
-  have c3 : NRowSpec 3000 4000 (makeNode3 3000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 3000 (by omega) 9 (by omega)) rfl (by omega)
-  have c4 : NRowSpec 4000 5000 (makeNode3 4000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 4000 (by omega) 9 (by omega)) rfl (by omega)
-  have c5 : NRowSpec 5000 6000 (makeNode3 5000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 5000 (by omega) 9 (by omega)) rfl (by omega)
-  have c6 : NRowSpec 6000 7000 (makeNode3 6000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 6000 (by omega) 9 (by omega)) rfl (by omega)
-  have c7 : NRowSpec 7000 8000 (makeNode3 7000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 7000 (by omega) 9 (by omega)) rfl (by omega)
-  have c8 : NRowSpec 8000 9000 (makeNode3 8000).p.v9 :=
-    NRowSpec_eq (makeNode3_p 8000 (by omega) 9 (by omega)) rfl (by omega)
-  have s0 := c0
-  have s1 := NRowSpec_add s0 c1 (by omega) (by omega)
-  have s2 := NRowSpec_add s1 c2 (by omega) (by omega)
-  have s3 := NRowSpec_add s2 c3 (by omega) (by omega)
-  have s4 := NRowSpec_add s3 c4 (by omega) (by omega)
-  have s5 := NRowSpec_add s4 c5 (by omega) (by omega)
-  have s6 := NRowSpec_add s5 c6 (by omega) (by omega)
-  have s7 := NRowSpec_add s6 c7 (by omega) (by omega)
-  have s8 := NRowSpec_add s7 c8 (by omega) (by omega)
-  interval_cases i
-  · exact NRowSpec_eq s0 rfl (by omega)
-  · exact NRowSpec_eq s1 rfl (by omega)
-  · exact NRowSpec_eq s2 rfl (by omega)
-  · exact NRowSpec_eq s3 rfl (by omega)
-  · exact NRowSpec_eq s4 rfl (by omega)
-  · exact NRowSpec_eq s5 rfl (by omega)
-  · exact NRowSpec_eq s6 rfl (by omega)
-  · exact NRowSpec_eq s7 rfl (by omega)
-  · exact NRowSpec_eq s8 rfl (by omega)
+lemma makeNode4_p (base : ℕ) (hb : base + 8999 ≤ 9000) (i : ℕ) (hi : i < 9) :
+    NRowSpec base (base + 1000 * (i + 1)) (Vec10.get (makeNode4 base).p i) :=
+  mkNode9_p makeNode3 (fun c => c.p.v9) 1000 base
+    (fun j hj => by
+      change NRowSpec _ _ (makeNode3 (base + j * 1000)).p.v9
+      rw [← vec10_get_9]
+      exact NRowSpec_eq (makeNode3_p (base + j * 1000) (by omega) 9 (by omega)) (by omega) (by omega)) i hi
 
 lemma prefixRow_spec (k : ℕ) (hk : k ≤ 8999) :
     NRowSpec 0 (k + 1) (segTable.prefixRow k) := by
@@ -3179,7 +3376,7 @@ lemma prefixRow_spec (k : ℕ) (hk : k ≤ 8999) :
   have hd2 : d2 < 10 := by omega
   have hd1 : d1 < 10 := by omega
   have hd0 : d0 < 10 := by omega
-  rw [makeNode4_ch d3 hd3, makeNode3_ch _ d2 hd2, makeNode2_ch _ d1 hd1]
+  rw [makeNode4_ch 0 d3 hd3, zero_add, makeNode3_ch _ d2 hd2, makeNode2_ch _ d1 hd1]
   set r0 := Vec10.get (makeNode1 (1000 * d3 + 100 * d2 + 10 * d1)).p d0
   have hr0 : NRowSpec (1000 * d3 + 100 * d2 + 10 * d1) (k + 1) r0 :=
     NRowSpec_eq (makeNode1_spec (1000 * d3 + 100 * d2 + 10 * d1) (by omega) d0 hd0) rfl (by omega)
@@ -3203,13 +3400,13 @@ lemma prefixRow_spec (k : ℕ) (hk : k ≤ 8999) :
       have hp := NRowSpec_eq (makeNode3_p (1000 * d3) (by omega) (d2 - 1) (by omega))
         rfl (by omega : 1000 * d3 + 100 * (d2 - 1 + 1) = 1000 * d3 + 100 * d2)
       exact NRowSpec_add hp hr1 (by omega) (by omega)
-  change NRowSpec _ _ (if d3 == 0 then r2 else (Vec10.get makeNode4.p (d3 - 1)).add r2)
+  change NRowSpec _ _ (if d3 == 0 then r2 else (Vec10.get (makeNode4 0).p (d3 - 1)).add r2)
   by_cases h0 : d3 = 0
   · rw [if_pos (beq_iff_eq.mpr h0)]
     exact NRowSpec_eq hr2 (by omega) rfl
   · rw [if_neg (by rw [beq_iff_eq]; exact h0)]
-    have hp := NRowSpec_eq (makeNode4_p (d3 - 1) (by omega))
-      rfl (by omega : 1000 * (d3 - 1 + 1) = 1000 * d3)
+    have hp := NRowSpec_eq (makeNode4_p 0 (by omega) (d3 - 1) (by omega))
+      rfl (by omega : 0 + 1000 * (d3 - 1 + 1) = 1000 * d3)
     exact NRowSpec_add hp hr2 (by omega) (by omega)
 
 def RowSpec (k : ℕ) (r : Row) : Prop :=
@@ -3232,7 +3429,7 @@ lemma sum_Ico_zero_eq_Icc {α : Type} [AddCommMonoid α] (f : ℕ → α) (hf0 :
 
 lemma rowTable_spec (k : ℕ) (hk : k ≤ 8999) : RowSpec k (getRow segTable k) := by
   have hn := prefixRow_spec k hk
-  rcases hn with ⟨ht, hcp, hcm, h2pl, h2ph, h2ml, h2mh, hspl, hsph, hsml, hsmh⟩
+  rcases hn with ⟨ht, hcp, hcm, h2pl, h2ph, h2ml, h2mh, hspl, hsph, hsml, hsmh, _⟩
   have htot_eq : ∑ g ∈ Ico 0 (k + 1), (if 1 ≤ g then Nat.totient g else 0) = tot k := by
     rw [sum_Ico_zero_eq_Icc _ (by simp)]
     refine Finset.sum_congr rfl fun g hg => ?_
@@ -3300,85 +3497,23 @@ lemma rowTable_spec (k : ℕ) (hk : k ≤ 8999) : RowSpec k (getRow segTable k) 
   · dsimp only; rw [hcp, hpcp_eq]
   · dsimp only; rw [hcm, hpcm_eq]
 
-def Node4.prefixTot (t : Node4) (k : ℕ) : ℕ :=
-  let d3 := k / 1000
-  let d2 := (k / 100) % 10
-  let d1 := (k / 10) % 10
-  let d0 := k % 10
-  let n3 := Vec10.get t.ch d3
-  let n2 := Vec10.get n3.ch d2
-  let n1 := Vec10.get n2.ch d1
-  (Vec10.get n1.p d0).tot +
-  (if d1 == 0 then 0 else (Vec10.get n2.p (d1 - 1)).tot) +
-  (if d2 == 0 then 0 else (Vec10.get n3.p (d2 - 1)).tot) +
-  (if d3 == 0 then 0 else (Vec10.get t.p (d3 - 1)).tot)
-
-def Node4.prefixPcp (t : Node4) (k : ℕ) : ℕ :=
-  let d3 := k / 1000
-  let d2 := (k / 100) % 10
-  let d1 := (k / 10) % 10
-  let d0 := k % 10
-  let n3 := Vec10.get t.ch d3
-  let n2 := Vec10.get n3.ch d2
-  let n1 := Vec10.get n2.ch d1
-  (Vec10.get n1.p d0).pcp +
-  (if d1 == 0 then 0 else (Vec10.get n2.p (d1 - 1)).pcp) +
-  (if d2 == 0 then 0 else (Vec10.get n3.p (d2 - 1)).pcp) +
-  (if d3 == 0 then 0 else (Vec10.get t.p (d3 - 1)).pcp)
-
-def Node4.prefixPcm (t : Node4) (k : ℕ) : ℕ :=
-  let d3 := k / 1000
-  let d2 := (k / 100) % 10
-  let d1 := (k / 10) % 10
-  let d0 := k % 10
-  let n3 := Vec10.get t.ch d3
-  let n2 := Vec10.get n3.ch d2
-  let n1 := Vec10.get n2.ch d1
-  (Vec10.get n1.p d0).pcm +
-  (if d1 == 0 then 0 else (Vec10.get n2.p (d1 - 1)).pcm) +
-  (if d2 == 0 then 0 else (Vec10.get n3.p (d2 - 1)).pcm) +
-  (if d3 == 0 then 0 else (Vec10.get t.p (d3 - 1)).pcm)
-
+def Node4.prefixTot (t : Node4) (k : ℕ) : ℕ := (t.prefixRow k).tot
+def Node4.prefixPcp (t : Node4) (k : ℕ) : ℕ := (t.prefixRow k).pcp
+def Node4.prefixPcm (t : Node4) (k : ℕ) : ℕ := (t.prefixRow k).pcm
 def Node4.prefixMert (t : Node4) (k : ℕ) : ℤ :=
-  let d3 := k / 1000
-  let d2 := (k / 100) % 10
-  let d1 := (k / 10) % 10
-  let d0 := k % 10
-  let n3 := Vec10.get t.ch d3
-  let n2 := Vec10.get n3.ch d2
-  let n1 := Vec10.get n2.ch d1
-  let r0 := Vec10.get n1.p d0
-  let cp := r0.pcp +
-    (if d1 == 0 then 0 else (Vec10.get n2.p (d1 - 1)).pcp) +
-    (if d2 == 0 then 0 else (Vec10.get n3.p (d2 - 1)).pcp) +
-    (if d3 == 0 then 0 else (Vec10.get t.p (d3 - 1)).pcp)
-  let cm := r0.pcm +
-    (if d1 == 0 then 0 else (Vec10.get n2.p (d1 - 1)).pcm) +
-    (if d2 == 0 then 0 else (Vec10.get n3.p (d2 - 1)).pcm) +
-    (if d3 == 0 then 0 else (Vec10.get t.p (d3 - 1)).pcm)
-  (cp : ℤ) - (cm : ℤ)
+  let r := t.prefixRow k
+  (r.pcp : ℤ) - (r.pcm : ℤ)
 
-lemma prefixTot_eq (t : Node4) (k : ℕ) : t.prefixTot k = (getRow t k).tot := by
-  unfold Node4.prefixTot getRow Node4.prefixRow
+lemma prefixTot_eq (t : Node4) (k : ℕ) : t.prefixTot k = (getRow t k).tot := rfl
+lemma prefixPcp_eq (t : Node4) (k : ℕ) : (t.prefixPcp k : ℤ) = (getRow t k).pcp := rfl
+lemma prefixPcm_eq (t : Node4) (k : ℕ) : (t.prefixPcm k : ℤ) = (getRow t k).pcm := rfl
+lemma prefixMert_eq (t : Node4) (k : ℕ) : t.prefixMert k = (getRow t k).mert := rfl
+
+lemma prefixRow_zero : segTable.prefixRow 0 = NRow.zero := by
+  unfold segTable Node4.prefixRow
   dsimp only
-  split_ifs <;> simp [NRow.add] <;> omega
-
-lemma prefixPcp_eq (t : Node4) (k : ℕ) : (t.prefixPcp k : ℤ) = (getRow t k).pcp := by
-  unfold Node4.prefixPcp getRow Node4.prefixRow
-  dsimp only
-  split_ifs <;> simp [NRow.add] <;> omega
-
-lemma prefixPcm_eq (t : Node4) (k : ℕ) : (t.prefixPcm k : ℤ) = (getRow t k).pcm := by
-  unfold Node4.prefixPcm getRow Node4.prefixRow
-  dsimp only
-  split_ifs <;> simp [NRow.add] <;> omega
-
-lemma prefixMert_eq (t : Node4) (k : ℕ) : t.prefixMert k = (getRow t k).mert := by
-  unfold Node4.prefixMert getRow Node4.prefixRow
-  dsimp only
-  split_ifs <;> simp [NRow.add] <;> omega
-
-lemma prefixRow_zero : segTable.prefixRow 0 = NRow.zero := rfl
+  rw [makeNode4_ch 0 0 (by omega), makeNode3_ch 0 0 (by omega), makeNode2_ch 0 0 (by omega)]
+  rfl
 
 /-! ### SWAR W=36, B=64 exact packed reciprocal sum, oracle square root, and exact/interval checkers -/
 
@@ -4654,186 +4789,440 @@ def sc0 : List (ℕ × ℕ × ℕ) := [
   (256,70,3), (257,17,15), (258,67,3), (259,17,15), (260,67,3), (261,67,3), (262,67,3), (263,17,15), (264,62,3), (265,17,15),
   (266,65,3), (267,59,3), (268,59,3), (269,17,15), (270,65,3), (271,18,15), (272,18,15), (273,18,15), (274,59,3), (275,18,15),
   (276,53,3), (277,18,15), (278,18,15), (279,18,15), (280,57,3), (281,18,15), (282,58,3), (283,18,15), (284,18,15), (285,19,15),
-  (286,58,3), (287,19,15), (288,62,3), (289,19,15), (290,55,3), (291,19,15), (292,53,3), (293,19,15), (294,53,3), (295,19,15),
-  (296,19,15), (297,19,15), (298,57,3), (299,19,15), (300,66,3), (301,20,15), (302,58,3), (303,58,3), (304,59,3), (305,20,15),
-  (306,57,3), (307,20,15), (308,59,3), (309,59,3), (310,55,3), (311,20,15), (312,53,3), (313,20,15), (314,20,15), (315,62,3),
-  (316,67,3), (317,21,15), (318,61,3), (319,21,15), (320,69,3), (321,21,15), (322,71,3), (323,21,15), (324,65,3), (325,70,3),
-  (326,74,3), (327,71,3), (328,73,3), (329,21,15), (330,62,3), (331,22,15), (332,69,3), (333,70,3), (334,67,3), (335,22,15),
-  (336,71,3), (337,22,15), (338,70,3), (339,22,15), (340,67,3), (341,22,15), (342,70,3), (343,22,15), (344,66,3), (345,66,3),
-  (346,69,3), (347,23,15), (348,82,3), (349,23,15), (350,61,3), (351,69,3), (352,66,3), (353,23,15), (354,61,3), (355,23,15),
-  (356,61,3), (357,67,3), (358,69,3), (359,23,15), (360,70,3), (361,24,15), (362,24,15), (363,24,15), (364,69,3), (365,73,3),
-  (366,71,3), (367,24,15), (368,66,3), (369,24,15), (370,78,3), (371,24,15), (372,69,3), (373,24,15), (374,74,3), (375,69,3),
-  (376,66,3), (377,25,15), (378,74,3), (379,25,15), (380,83,3), (381,69,3), (382,74,3), (383,25,15), (384,74,3), (385,77,3),
-  (386,69,3), (387,67,3), (388,67,3), (389,25,15), (390,67,3), (391,26,15), (392,71,3), (393,77,3), (394,71,3), (395,26,15),
-  (396,73,3), (397,26,15), (398,74,3), (399,42,5), (400,78,3), (401,26,15), (402,78,3), (403,26,15), (404,93,3), (405,83,3),
-  (406,79,3), (407,77,3), (408,73,3), (409,27,15), (410,74,3), (411,78,3), (412,85,3), (413,27,15), (414,78,3), (415,82,3),
-  (416,87,3), (417,83,3), (418,79,3), (419,27,15), (420,85,3), (421,28,15), (422,77,3), (423,79,3), (424,77,3), (425,73,3),
-  (426,73,3), (427,70,3), (428,69,3), (429,67,3), (430,71,3), (431,73,3), (432,69,3), (433,28,15), (434,77,3), (435,78,3),
-  (436,73,3), (437,59,3), (438,71,3), (439,29,15), (440,67,3), (441,69,3), (442,69,3), (443,29,15), (444,65,3), (445,70,3),
-  (446,55,3), (447,66,3), (448,66,3), (449,29,15), (450,67,3), (451,62,3), (452,66,3), (453,70,3), (454,67,3), (455,70,3),
-  (456,74,3), (457,66,3), (458,66,3), (459,66,3), (460,66,3), (461,30,15), (462,73,3), (463,30,15), (464,71,3), (465,73,3),
-  (466,73,3), (467,31,15), (468,58,3), (469,31,15), (470,57,3)
+  (286,58,3), (287,19,15), (288,62,3), (289,19,15), (290,55,3)
 ]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_0 :
+    PLift (checkSchedV2 segTable recipPack 246 sc0 291 = true) :=
+  ⟨by decide +kernel⟩
+
 def sc1 : List (ℕ × ℕ × ℕ) := [
-  (471,57,3), (472,58,3), (473,31,15), (474,67,3), (475,66,3), (476,65,3), (477,67,3), (478,73,3), (479,31,15), (480,73,3),
-  (481,77,3), (482,67,3), (483,73,3), (484,69,3), (485,78,3), (486,71,3), (487,61,3), (488,69,3), (489,73,3), (490,67,3),
-  (491,32,15), (492,73,3), (493,32,15), (494,73,3), (495,67,3), (496,77,3), (497,65,3), (498,65,3), (499,69,3), (500,59,3),
-  (501,67,3), (502,66,3), (503,33,15), (504,57,3), (505,59,3), (506,59,3), (507,65,3), (508,55,3), (509,33,15), (510,57,3),
-  (511,61,3), (512,71,3), (513,58,3), (514,62,3), (515,59,3), (516,62,3), (517,57,3), (518,57,3), (519,71,3), (520,73,3),
-  (521,66,3), (522,66,3), (523,34,15), (524,61,3), (525,59,3), (526,58,3), (527,67,3), (528,65,3), (529,65,3), (530,73,3),
-  (531,71,3), (532,77,3), (533,70,3), (534,73,3), (535,69,3), (536,62,3), (537,69,3), (538,83,3), (539,69,3), (540,78,3),
-  (541,69,3), (542,61,3), (543,62,3), (544,62,3), (545,62,3), (546,69,3), (547,71,3), (548,62,3), (549,41,5), (550,78,3),
-  (551,70,3), (552,70,3), (553,69,3), (554,73,3), (555,78,3), (556,86,3), (557,69,3), (558,69,3), (559,86,3), (560,71,3),
-  (561,83,3), (562,74,3), (563,77,3), (564,71,3), (565,77,3), (566,83,3), (567,78,3), (568,79,3), (569,74,3), (570,85,3),
-  (571,70,3), (572,83,3), (573,78,3), (574,77,3), (575,71,3), (576,74,3), (577,83,3), (578,70,3), (579,77,3), (580,74,3),
-  (581,46,5), (582,82,3), (583,70,3), (584,70,3), (585,77,3), (586,39,5), (587,74,3), (588,78,3), (589,77,3), (590,71,3),
-  (591,70,3), (592,77,3), (593,78,3), (594,77,3), (595,73,3), (596,74,3), (597,83,3), (598,71,3), (599,78,3), (600,74,3),
-  (601,65,3), (602,69,3), (603,70,3), (604,67,3), (605,66,3), (606,69,3), (607,69,3), (608,82,3), (609,67,3), (610,67,3),
-  (611,70,3), (612,71,3), (613,71,3), (614,71,3), (615,67,3), (616,73,3), (617,74,3), (618,71,3), (619,69,3), (620,61,3),
-  (621,74,3), (622,70,3), (623,66,3), (624,69,3), (625,69,3), (626,71,3), (627,66,3), (628,67,3), (629,70,3), (630,69,3),
-  (631,67,3), (632,66,3), (633,66,3), (634,67,3), (635,74,3), (636,71,3), (637,74,3), (638,71,3), (639,82,3), (640,66,3),
-  (641,59,3), (642,59,3), (643,71,3), (644,77,3), (645,59,3), (646,67,3), (647,69,3), (648,71,3), (649,73,3), (650,65,3),
-  (651,71,3), (652,74,3), (653,73,3), (654,69,3), (655,70,3), (656,67,3), (657,66,3), (658,61,3), (659,65,3), (660,70,3),
-  (661,62,3), (662,66,3), (663,62,3), (664,65,3), (665,67,3), (666,62,3), (667,66,3), (668,61,3), (669,61,3), (670,62,3),
-  (671,62,3), (672,66,3), (673,62,3), (674,66,3), (675,62,3), (676,62,3), (677,61,3), (678,59,3), (679,59,3), (680,66,3),
-  (681,66,3), (682,66,3), (683,62,3), (684,69,3), (685,65,3), (686,57,3), (687,66,3), (688,66,3), (689,53,3), (690,59,3),
-  (691,66,3), (692,62,3), (693,65,3), (694,59,3), (695,69,3)
+  (291,19,15), (292,53,3), (293,19,15), (294,53,3), (295,19,15), (296,19,15), (297,19,15), (298,57,3), (299,19,15), (300,66,3),
+  (301,20,15), (302,58,3), (303,58,3), (304,59,3), (305,20,15), (306,57,3), (307,20,15), (308,59,3), (309,59,3), (310,55,3),
+  (311,20,15), (312,53,3), (313,20,15), (314,20,15), (315,62,3), (316,67,3), (317,21,15), (318,61,3), (319,21,15), (320,69,3),
+  (321,21,15), (322,71,3), (323,21,15), (324,65,3), (325,70,3), (326,74,3), (327,71,3), (328,73,3), (329,21,15), (330,62,3),
+  (331,22,15), (332,69,3), (333,70,3)
 ]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_1 :
+    PLift (checkSchedV2 segTable recipPack 291 sc1 334 = true) :=
+  ⟨by decide +kernel⟩
+
 def sc2 : List (ℕ × ℕ × ℕ) := [
-  (696,65,3), (697,59,3), (698,58,3), (699,65,3), (700,66,3), (701,62,3), (702,67,3), (703,67,3), (704,65,3), (705,62,3),
-  (706,61,3), (707,62,3), (708,57,3), (709,53,3), (710,61,3), (711,57,3), (712,58,3), (713,65,3), (714,58,3), (715,57,3),
-  (716,61,3), (717,66,3), (718,65,3), (719,62,3), (720,69,3), (721,57,3), (722,61,3), (723,57,3), (724,59,3), (725,55,3),
-  (726,58,3), (727,57,3), (728,62,3), (729,51,3), (730,53,3), (731,53,3), (732,51,3), (733,58,3), (734,55,3), (735,53,3),
-  (736,59,3), (737,51,3), (738,66,3), (739,58,3), (740,47,3), (741,47,3), (742,58,3), (743,51,3), (744,51,3), (745,57,3),
-  (746,59,3), (747,58,3), (748,69,3), (749,59,3), (750,59,3), (751,61,3), (752,58,3), (753,67,3), (754,55,3), (755,58,3),
-  (756,57,3), (757,59,3), (758,55,3), (759,51,3), (760,57,3), (761,62,3), (762,61,3), (763,62,3), (764,59,3), (765,57,3),
-  (766,57,3), (767,51,3), (768,57,3), (769,47,3), (770,58,3), (771,55,3), (772,58,3), (773,51,3), (774,59,3), (775,55,3),
-  (776,61,3), (777,61,3), (778,62,3), (779,66,3), (780,58,3), (781,69,3), (782,61,3), (783,55,3), (784,57,3), (785,58,3),
-  (786,59,3), (787,51,3), (788,55,3), (789,59,3), (790,53,3), (791,51,3), (792,51,3), (793,55,3), (794,51,3), (795,57,3),
-  (796,43,3), (797,47,3), (798,51,3), (799,51,3), (800,55,3), (801,47,3), (802,58,3), (803,58,3), (804,51,3), (805,51,3),
-  (806,58,3), (807,51,3), (808,58,3), (809,53,3), (810,51,3), (811,42,3), (812,46,3), (813,47,3), (814,46,3), (815,46,3),
-  (816,43,3), (817,47,3), (818,41,3), (819,46,3), (820,47,3), (821,51,3), (822,47,3), (823,53,3), (824,47,3), (825,47,3),
-  (826,53,3), (827,46,3), (828,57,3), (829,57,3), (830,53,3), (831,57,3), (832,53,3), (833,53,3), (834,58,3), (835,53,3),
-  (836,53,3), (837,46,3), (838,51,3), (839,47,3), (840,42,3), (841,46,3), (842,55,3), (843,46,3), (844,53,3), (845,51,3),
-  (846,53,3), (847,53,3), (848,58,3), (849,47,3), (850,53,3), (851,59,3), (852,55,3), (853,57,3), (854,51,3), (855,58,3),
-  (856,57,3), (857,47,3), (858,55,3), (859,53,3), (860,59,3), (861,57,3), (862,47,3), (863,57,3), (864,61,3), (865,53,3),
-  (866,57,3), (867,53,3), (868,51,3), (869,57,3), (870,59,3), (871,57,3), (872,51,3), (873,57,3), (874,61,3), (875,57,3),
-  (876,55,3), (877,51,3), (878,53,3), (879,53,3), (880,61,3), (881,57,3), (882,58,3), (883,46,3), (884,53,3), (885,53,3),
-  (886,62,3), (887,58,3), (888,61,3), (889,62,3), (890,55,3), (891,58,3), (892,57,3), (893,43,3), (894,42,3), (895,51,3),
-  (896,47,3), (897,59,3), (898,51,3), (899,59,3), (900,53,3), (901,51,3), (902,55,3), (903,46,3), (904,57,3), (905,51,3),
-  (906,51,3), (907,47,3), (908,42,3), (909,43,3), (910,43,3), (911,46,3), (912,42,3), (913,43,3), (914,42,3), (915,51,3),
-  (916,42,3), (917,51,3), (918,47,3), (919,41,3), (920,46,3)
+  (334,67,3), (335,22,15), (336,71,3), (337,22,15), (338,70,3), (339,22,15), (340,67,3), (341,22,15), (342,70,3), (343,22,15),
+  (344,66,3), (345,66,3), (346,69,3), (347,23,15), (348,82,3), (349,23,15), (350,61,3), (351,69,3), (352,66,3), (353,23,15),
+  (354,61,3), (355,23,15), (356,61,3), (357,67,3), (358,69,3), (359,23,15), (360,70,3), (361,24,15), (362,24,15), (363,24,15),
+  (364,69,3), (365,73,3), (366,71,3), (367,24,15), (368,66,3), (369,24,15), (370,78,3), (371,24,15), (372,69,3)
 ]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_2 :
+    PLift (checkSchedV2 segTable recipPack 334 sc2 373 = true) :=
+  ⟨by decide +kernel⟩
+
 def sc3 : List (ℕ × ℕ × ℕ) := [
-  (921,51,3), (922,51,3), (923,43,3), (924,53,3), (925,38,3), (926,43,3), (927,42,3), (928,43,3), (929,42,3), (930,41,3),
-  (931,46,3), (932,47,3), (933,51,3), (934,47,3), (935,47,3), (936,47,3), (937,46,3), (938,47,3), (939,46,3), (940,46,3),
-  (941,42,3), (942,53,3), (943,47,3), (944,46,3), (945,42,3), (946,43,3), (947,41,3), (948,41,3), (949,42,3), (950,42,3),
-  (951,46,3), (952,42,3), (953,47,3), (954,42,3), (955,51,3), (956,41,3), (957,47,3), (958,42,3), (959,39,3), (960,42,3),
-  (961,42,3), (962,51,3), (963,42,3), (964,41,3), (965,38,3), (966,38,3), (967,46,3), (968,43,3), (969,47,3), (970,42,3),
-  (971,42,3), (972,43,3), (973,41,3), (974,39,3), (975,38,3), (976,39,3), (977,43,3), (978,41,3), (979,41,3), (980,43,3),
-  (981,41,3), (982,46,3), (983,47,3), (984,47,3), (985,47,3), (986,41,3), (987,39,3), (988,39,3), (989,43,3), (990,43,3),
-  (991,42,3), (992,41,3), (993,42,3), (994,42,3), (995,47,3), (996,43,3), (997,42,3), (998,42,3), (999,43,3), (1000,43,3),
-  (1001,41,3), (1002,41,3), (1003,42,3), (1004,39,3), (1005,42,3), (1006,42,3), (1007,43,3), (1008,39,3), (1009,39,3), (1010,38,3),
-  (1011,47,3), (1012,43,3), (1013,43,3), (1014,41,3), (1015,41,3), (1016,41,3), (1017,42,3), (1018,42,3), (1019,39,3), (1020,46,3),
-  (1021,41,3), (1022,42,3), (1023,39,3), (1024,42,3), (1025,41,3), (1026,42,3), (1027,43,3), (1028,43,3), (1029,42,3), (1030,42,3),
-  (1031,41,3), (1032,41,3), (1033,41,3), (1034,41,3), (1035,39,3), (1036,41,3), (1037,41,3), (1038,41,3), (1039,41,3), (1040,42,3),
-  (1041,41,3), (1042,38,3), (1043,51,3), (1044,41,3), (1045,39,3), (1046,41,3), (1047,41,3), (1048,38,3), (1049,43,3), (1050,42,3),
-  (1051,41,3), (1052,41,3), (1053,43,3), (1054,41,3), (1055,41,3), (1056,41,3), (1057,41,3), (1058,42,3), (1059,41,3), (1060,42,3),
+  (373,24,15), (374,74,3), (375,69,3), (376,66,3), (377,25,15), (378,74,3), (379,25,15), (380,83,3), (381,69,3), (382,74,3),
+  (383,25,15), (384,74,3), (385,77,3), (386,69,3), (387,67,3), (388,67,3), (389,25,15), (390,67,3), (391,26,15), (392,71,3),
+  (393,77,3), (394,71,3), (395,26,15), (396,73,3), (397,26,15), (398,74,3), (399,42,5), (400,78,3), (401,26,15), (402,78,3),
+  (403,26,15), (404,93,3), (405,83,3), (406,79,3), (407,77,3), (408,73,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_3 :
+    PLift (checkSchedV2 segTable recipPack 373 sc3 409 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc4 : List (ℕ × ℕ × ℕ) := [
+  (409,27,15), (410,74,3), (411,78,3), (412,85,3), (413,27,15), (414,78,3), (415,82,3), (416,87,3), (417,83,3), (418,79,3),
+  (419,27,15), (420,85,3), (421,28,15), (422,77,3), (423,79,3), (424,77,3), (425,73,3), (426,73,3), (427,70,3), (428,69,3),
+  (429,67,3), (430,71,3), (431,73,3), (432,69,3), (433,28,15), (434,77,3), (435,78,3), (436,73,3), (437,59,3), (438,71,3),
+  (439,29,15), (440,67,3), (441,69,3), (442,69,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_4 :
+    PLift (checkSchedV2 segTable recipPack 409 sc4 443 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc5 : List (ℕ × ℕ × ℕ) := [
+  (443,29,15), (444,65,3), (445,70,3), (446,55,3), (447,66,3), (448,66,3), (449,29,15), (450,67,3), (451,62,3), (452,66,3),
+  (453,70,3), (454,67,3), (455,70,3), (456,74,3), (457,66,3), (458,66,3), (459,66,3), (460,66,3), (461,30,15), (462,73,3),
+  (463,30,15), (464,71,3), (465,73,3), (466,73,3), (467,31,15), (468,58,3), (469,31,15), (470,57,3), (471,57,3), (472,58,3),
+  (473,31,15), (474,67,3), (475,66,3), (476,65,3), (477,67,3), (478,73,3), (479,31,15)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_5 :
+    PLift (checkSchedV2 segTable recipPack 443 sc5 480 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc6 : List (ℕ × ℕ × ℕ) := [
+  (480,73,3), (481,77,3), (482,67,3), (483,73,3), (484,69,3), (485,78,3), (486,71,3), (487,61,3), (488,69,3), (489,73,3),
+  (490,67,3), (491,32,15), (492,73,3), (493,32,15), (494,73,3), (495,67,3), (496,77,3), (497,65,3), (498,65,3), (499,69,3),
+  (500,59,3), (501,67,3), (502,66,3), (503,33,15), (504,57,3), (505,59,3), (506,59,3), (507,65,3), (508,55,3), (509,33,15),
+  (510,57,3), (511,61,3), (512,71,3), (513,58,3), (514,62,3), (515,59,3), (516,62,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_6 :
+    PLift (checkSchedV2 segTable recipPack 480 sc6 517 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc7 : List (ℕ × ℕ × ℕ) := [
+  (517,57,3), (518,57,3), (519,71,3), (520,73,3), (521,66,3), (522,66,3), (523,34,15), (524,61,3), (525,59,3), (526,58,3),
+  (527,67,3), (528,65,3), (529,65,3), (530,73,3), (531,71,3), (532,77,3), (533,70,3), (534,73,3), (535,69,3), (536,62,3),
+  (537,69,3), (538,83,3), (539,69,3), (540,78,3), (541,69,3), (542,61,3), (543,62,3), (544,62,3), (545,62,3), (546,69,3),
+  (547,71,3), (548,62,3), (549,41,5), (550,78,3), (551,70,3), (552,70,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_7 :
+    PLift (checkSchedV2 segTable recipPack 517 sc7 553 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc8 : List (ℕ × ℕ × ℕ) := [
+  (553,69,3), (554,73,3), (555,78,3), (556,86,3), (557,69,3), (558,69,3), (559,86,3), (560,71,3), (561,83,3), (562,74,3),
+  (563,77,3), (564,71,3), (565,77,3), (566,83,3), (567,78,3), (568,79,3), (569,74,3), (570,85,3), (571,70,3), (572,83,3),
+  (573,78,3), (574,77,3), (575,71,3), (576,74,3), (577,83,3), (578,70,3), (579,77,3), (580,74,3), (581,46,5), (582,82,3),
+  (583,70,3), (584,70,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_8 :
+    PLift (checkSchedV2 segTable recipPack 553 sc8 585 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc9 : List (ℕ × ℕ × ℕ) := [
+  (585,77,3), (586,39,5), (587,74,3), (588,78,3), (589,77,3), (590,71,3), (591,70,3), (592,77,3), (593,78,3), (594,77,3),
+  (595,73,3), (596,74,3), (597,83,3), (598,71,3), (599,78,3), (600,74,3), (601,65,3), (602,69,3), (603,70,3), (604,67,3),
+  (605,66,3), (606,69,3), (607,69,3), (608,82,3), (609,67,3), (610,67,3), (611,70,3), (612,71,3), (613,71,3), (614,71,3),
+  (615,67,3), (616,73,3), (617,74,3), (618,71,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_9 :
+    PLift (checkSchedV2 segTable recipPack 585 sc9 619 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc10 : List (ℕ × ℕ × ℕ) := [
+  (619,69,3), (620,61,3), (621,74,3), (622,70,3), (623,66,3), (624,69,3), (625,69,3), (626,71,3), (627,66,3), (628,67,3),
+  (629,70,3), (630,69,3), (631,67,3), (632,66,3), (633,66,3), (634,67,3), (635,74,3), (636,71,3), (637,74,3), (638,71,3),
+  (639,82,3), (640,66,3), (641,59,3), (642,59,3), (643,71,3), (644,77,3), (645,59,3), (646,67,3), (647,69,3), (648,71,3),
+  (649,73,3), (650,65,3), (651,71,3), (652,74,3), (653,73,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_10 :
+    PLift (checkSchedV2 segTable recipPack 619 sc10 654 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc11 : List (ℕ × ℕ × ℕ) := [
+  (654,69,3), (655,70,3), (656,67,3), (657,66,3), (658,61,3), (659,65,3), (660,70,3), (661,62,3), (662,66,3), (663,62,3),
+  (664,65,3), (665,67,3), (666,62,3), (667,66,3), (668,61,3), (669,61,3), (670,62,3), (671,62,3), (672,66,3), (673,62,3),
+  (674,66,3), (675,62,3), (676,62,3), (677,61,3), (678,59,3), (679,59,3), (680,66,3), (681,66,3), (682,66,3), (683,62,3),
+  (684,69,3), (685,65,3), (686,57,3), (687,66,3), (688,66,3), (689,53,3), (690,59,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_11 :
+    PLift (checkSchedV2 segTable recipPack 654 sc11 691 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc12 : List (ℕ × ℕ × ℕ) := [
+  (691,66,3), (692,62,3), (693,65,3), (694,59,3), (695,69,3), (696,65,3), (697,59,3), (698,58,3), (699,65,3), (700,66,3),
+  (701,62,3), (702,67,3), (703,67,3), (704,65,3), (705,62,3), (706,61,3), (707,62,3), (708,57,3), (709,53,3), (710,61,3),
+  (711,57,3), (712,58,3), (713,65,3), (714,58,3), (715,57,3), (716,61,3), (717,66,3), (718,65,3), (719,62,3), (720,69,3),
+  (721,57,3), (722,61,3), (723,57,3), (724,59,3), (725,55,3), (726,58,3), (727,57,3), (728,62,3), (729,51,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_12 :
+    PLift (checkSchedV2 segTable recipPack 691 sc12 730 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc13 : List (ℕ × ℕ × ℕ) := [
+  (730,53,3), (731,53,3), (732,51,3), (733,58,3), (734,55,3), (735,53,3), (736,59,3), (737,51,3), (738,66,3), (739,58,3),
+  (740,47,3), (741,47,3), (742,58,3), (743,51,3), (744,51,3), (745,57,3), (746,59,3), (747,58,3), (748,69,3), (749,59,3),
+  (750,59,3), (751,61,3), (752,58,3), (753,67,3), (754,55,3), (755,58,3), (756,57,3), (757,59,3), (758,55,3), (759,51,3),
+  (760,57,3), (761,62,3), (762,61,3), (763,62,3), (764,59,3), (765,57,3), (766,57,3), (767,51,3), (768,57,3), (769,47,3),
+  (770,58,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_13 :
+    PLift (checkSchedV2 segTable recipPack 730 sc13 771 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc14 : List (ℕ × ℕ × ℕ) := [
+  (771,55,3), (772,58,3), (773,51,3), (774,59,3), (775,55,3), (776,61,3), (777,61,3), (778,62,3), (779,66,3), (780,58,3),
+  (781,69,3), (782,61,3), (783,55,3), (784,57,3), (785,58,3), (786,59,3), (787,51,3), (788,55,3), (789,59,3), (790,53,3),
+  (791,51,3), (792,51,3), (793,55,3), (794,51,3), (795,57,3), (796,43,3), (797,47,3), (798,51,3), (799,51,3), (800,55,3),
+  (801,47,3), (802,58,3), (803,58,3), (804,51,3), (805,51,3), (806,58,3), (807,51,3), (808,58,3), (809,53,3), (810,51,3),
+  (811,42,3), (812,46,3), (813,47,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_14 :
+    PLift (checkSchedV2 segTable recipPack 771 sc14 814 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc15 : List (ℕ × ℕ × ℕ) := [
+  (814,46,3), (815,46,3), (816,43,3), (817,47,3), (818,41,3), (819,46,3), (820,47,3), (821,51,3), (822,47,3), (823,53,3),
+  (824,47,3), (825,47,3), (826,53,3), (827,46,3), (828,57,3), (829,57,3), (830,53,3), (831,57,3), (832,53,3), (833,53,3),
+  (834,58,3), (835,53,3), (836,53,3), (837,46,3), (838,51,3), (839,47,3), (840,42,3), (841,46,3), (842,55,3), (843,46,3),
+  (844,53,3), (845,51,3), (846,53,3), (847,53,3), (848,58,3), (849,47,3), (850,53,3), (851,59,3), (852,55,3), (853,57,3),
+  (854,51,3), (855,58,3), (856,57,3), (857,47,3), (858,55,3), (859,53,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_15 :
+    PLift (checkSchedV2 segTable recipPack 814 sc15 860 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc16 : List (ℕ × ℕ × ℕ) := [
+  (860,59,3), (861,57,3), (862,47,3), (863,57,3), (864,61,3), (865,53,3), (866,57,3), (867,53,3), (868,51,3), (869,57,3),
+  (870,59,3), (871,57,3), (872,51,3), (873,57,3), (874,61,3), (875,57,3), (876,55,3), (877,51,3), (878,53,3), (879,53,3),
+  (880,61,3), (881,57,3), (882,58,3), (883,46,3), (884,53,3), (885,53,3), (886,62,3), (887,58,3), (888,61,3), (889,62,3),
+  (890,55,3), (891,58,3), (892,57,3), (893,43,3), (894,42,3), (895,51,3), (896,47,3), (897,59,3), (898,51,3), (899,59,3),
+  (900,53,3), (901,51,3), (902,55,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_16 :
+    PLift (checkSchedV2 segTable recipPack 860 sc16 903 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc17 : List (ℕ × ℕ × ℕ) := [
+  (903,46,3), (904,57,3), (905,51,3), (906,51,3), (907,47,3), (908,42,3), (909,43,3), (910,43,3), (911,46,3), (912,42,3),
+  (913,43,3), (914,42,3), (915,51,3), (916,42,3), (917,51,3), (918,47,3), (919,41,3), (920,46,3), (921,51,3), (922,51,3),
+  (923,43,3), (924,53,3), (925,38,3), (926,43,3), (927,42,3), (928,43,3), (929,42,3), (930,41,3), (931,46,3), (932,47,3),
+  (933,51,3), (934,47,3), (935,47,3), (936,47,3), (937,46,3), (938,47,3), (939,46,3), (940,46,3), (941,42,3), (942,53,3),
+  (943,47,3), (944,46,3), (945,42,3), (946,43,3), (947,41,3), (948,41,3), (949,42,3), (950,42,3), (951,46,3), (952,42,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_17 :
+    PLift (checkSchedV2 segTable recipPack 903 sc17 953 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc18 : List (ℕ × ℕ × ℕ) := [
+  (953,47,3), (954,42,3), (955,51,3), (956,41,3), (957,47,3), (958,42,3), (959,39,3), (960,42,3), (961,42,3), (962,51,3),
+  (963,42,3), (964,41,3), (965,38,3), (966,38,3), (967,46,3), (968,43,3), (969,47,3), (970,42,3), (971,42,3), (972,43,3),
+  (973,41,3), (974,39,3), (975,38,3), (976,39,3), (977,43,3), (978,41,3), (979,41,3), (980,43,3), (981,41,3), (982,46,3),
+  (983,47,3), (984,47,3), (985,47,3), (986,41,3), (987,39,3), (988,39,3), (989,43,3), (990,43,3), (991,42,3), (992,41,3),
+  (993,42,3), (994,42,3), (995,47,3), (996,43,3), (997,42,3), (998,42,3), (999,43,3), (1000,43,3), (1001,41,3), (1002,41,3),
+  (1003,42,3), (1004,39,3), (1005,42,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_18 :
+    PLift (checkSchedV2 segTable recipPack 953 sc18 1006 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc19 : List (ℕ × ℕ × ℕ) := [
+  (1006,42,3), (1007,43,3), (1008,39,3), (1009,39,3), (1010,38,3), (1011,47,3), (1012,43,3), (1013,43,3), (1014,41,3), (1015,41,3),
+  (1016,41,3), (1017,42,3), (1018,42,3), (1019,39,3), (1020,46,3), (1021,41,3), (1022,42,3), (1023,39,3), (1024,42,3), (1025,41,3),
+  (1026,42,3), (1027,43,3), (1028,43,3), (1029,42,3), (1030,42,3), (1031,41,3), (1032,41,3), (1033,41,3), (1034,41,3), (1035,39,3),
+  (1036,41,3), (1037,41,3), (1038,41,3), (1039,41,3), (1040,42,3), (1041,41,3), (1042,38,3), (1043,51,3), (1044,41,3), (1045,39,3),
+  (1046,41,3), (1047,41,3), (1048,38,3), (1049,43,3), (1050,42,3), (1051,41,3), (1052,41,3), (1053,43,3), (1054,41,3), (1055,41,3),
+  (1056,41,3), (1057,41,3), (1058,42,3), (1059,41,3), (1060,42,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_19 :
+    PLift (checkSchedV2 segTable recipPack 1006 sc19 1061 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc20 : List (ℕ × ℕ × ℕ) := [
   (1061,41,3), (1062,42,3), (1063,41,3), (1064,41,3), (1065,41,3), (1066,41,3), (1067,41,3), (1068,41,3), (1069,39,3), (1070,42,3),
   (1071,42,3), (1072,42,3), (1073,39,3), (1074,41,3), (1075,41,3), (1076,42,3), (1077,42,3), (1078,43,3), (1079,41,3), (1080,42,3),
   (1081,41,3), (1082,41,3), (1083,41,3), (1084,43,3), (1085,41,3), (1086,41,3), (1087,42,3), (1088,42,3), (1089,42,3), (1090,42,3),
   (1091,41,3), (1092,39,3), (1093,41,3), (1094,39,3), (1095,38,3), (1096,38,3), (1097,39,3), (1098,39,3), (1099,41,3), (1100,41,3),
   (1101,41,3), (1102,41,3), (1103,41,3), (1104,41,3), (1105,42,3), (1106,41,3), (1107,41,3), (1108,39,3), (1109,38,3), (1110,38,3),
-  (1111,38,3), (1112,38,3), (1113,37,3), (1114,37,3), (1115,39,3), (1116,39,3), (1117,39,3), (1118,37,3), (1119,38,3), (1120,38,3),
-  (1121,38,3), (1122,39,3), (1123,37,3), (1124,37,3), (1125,37,3), (1126,35,3), (1127,38,3), (1128,38,3), (1129,35,3), (1130,41,3),
-  (1131,39,3), (1132,37,3), (1133,37,3), (1134,35,3), (1135,37,3), (1136,37,3), (1137,34,3), (1138,38,3), (1139,37,3), (1140,37,3),
-  (1141,37,3), (1142,38,3), (1143,41,3), (1144,37,3), (1145,37,3)
+  (1111,38,3), (1112,38,3), (1113,37,3), (1114,37,3), (1115,39,3), (1116,39,3)
 ]
-def sc4 : List (ℕ × ℕ × ℕ) := [
-  (1146,39,3), (1147,37,3), (1148,35,3), (1149,35,3), (1150,37,3), (1151,35,3), (1152,35,3), (1153,34,3), (1154,37,3), (1155,37,3),
-  (1156,37,3), (1157,37,3), (1158,37,3), (1159,37,3), (1160,37,3), (1161,38,3), (1162,39,3), (1163,37,3), (1164,35,3), (1165,37,3),
-  (1166,38,3), (1167,35,3), (1168,37,3), (1169,35,3), (1170,34,3), (1171,37,3), (1172,37,3), (1173,37,3), (1174,37,3), (1175,37,3),
-  (1176,37,3), (1177,37,3), (1178,37,3), (1179,37,3), (1180,37,3), (1181,39,3), (1182,37,3), (1183,35,3), (1184,38,3), (1185,38,3),
-  (1186,37,3), (1187,37,3), (1188,37,3), (1189,34,3), (1190,35,3), (1191,34,3), (1192,34,3), (1193,34,3), (1194,34,3), (1195,34,3),
-  (1196,35,3), (1197,38,3), (1198,38,3), (1199,37,3), (1200,38,3), (1201,37,3), (1202,35,3), (1203,39,3), (1204,37,3), (1205,35,3),
-  (1206,35,3), (1207,34,3), (1208,34,3), (1209,35,3), (1210,37,3), (1211,37,3), (1212,35,3), (1213,37,3), (1214,35,3), (1215,37,3),
-  (1216,34,3), (1217,34,3), (1218,34,3), (1219,37,3), (1220,35,3), (1221,35,3), (1222,35,3), (1223,35,3), (1224,37,3), (1225,37,3),
-  (1226,37,3), (1227,35,3), (1228,35,3), (1229,34,3), (1230,34,3), (1231,37,3), (1232,37,3), (1233,33,3), (1234,35,3), (1235,34,3),
-  (1236,37,3), (1237,35,3), (1238,35,3), (1239,35,3), (1240,37,3), (1241,35,3), (1242,37,3), (1243,35,3), (1244,37,3), (1245,37,3),
-  (1246,37,3), (1247,34,3), (1248,35,3), (1249,35,3), (1250,34,3), (1251,34,3), (1252,34,3), (1253,33,3), (1254,34,3), (1255,35,3),
-  (1256,35,3), (1257,35,3), (1258,37,3), (1260,62,5), (1261,35,3), (1262,34,3), (1263,34,3), (1264,33,3), (1265,34,3), (1266,33,3),
-  (1267,33,3), (1268,33,3), (1269,35,3), (1270,33,3), (1271,35,3), (1272,34,3), (1273,31,3), (1274,34,3), (1275,33,3), (1276,33,3),
-  (1277,33,3), (1278,37,3), (1279,34,3), (1280,34,3), (1281,35,3), (1282,35,3), (1283,33,3), (1284,34,3), (1285,34,3), (1286,33,3),
-  (1287,31,3), (1288,33,3), (1290,70,5), (1291,34,3), (1292,34,3), (1293,33,3), (1294,34,3), (1295,34,3), (1296,37,3), (1297,35,3),
-  (1298,33,3), (1299,35,3), (1300,37,3), (1301,33,3), (1302,33,3), (1303,34,3), (1304,35,3), (1305,34,3), (1306,35,3), (1307,35,3),
-  (1308,33,3), (1309,34,3), (1310,34,3), (1311,35,3), (1312,34,3), (1313,35,3), (1314,34,3), (1315,31,3), (1316,34,3), (1317,34,3),
-  (1318,35,3), (1320,71,5), (1321,34,3), (1322,34,3), (1323,37,3), (1324,34,3), (1325,34,3), (1326,35,3), (1327,34,3), (1328,35,3),
-  (1329,34,3), (1330,35,3), (1331,35,3), (1332,35,3), (1333,34,3), (1334,38,3), (1335,37,3), (1336,37,3), (1337,37,3), (1338,35,3),
-  (1339,37,3), (1340,35,3), (1341,34,3), (1342,34,3), (1343,33,3), (1344,33,3), (1345,33,3), (1346,34,3), (1347,35,3), (1348,34,3),
-  (1349,34,3), (1350,34,3), (1351,33,3), (1352,34,3), (1353,31,3), (1354,33,3), (1355,34,3), (1356,33,3), (1357,35,3), (1358,33,3),
-  (1359,35,3), (1360,33,3), (1361,33,3), (1362,33,3), (1363,31,3), (1364,31,3), (1365,31,3), (1366,33,3), (1367,34,3), (1368,33,3),
-  (1369,33,3), (1370,37,3), (1371,34,3), (1372,33,3), (1373,33,3)
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_20 :
+    PLift (checkSchedV2 segTable recipPack 1061 sc20 1117 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc21 : List (ℕ × ℕ × ℕ) := [
+  (1117,39,3), (1118,37,3), (1119,38,3), (1120,38,3), (1121,38,3), (1122,39,3), (1123,37,3), (1124,37,3), (1125,37,3), (1126,35,3),
+  (1127,38,3), (1128,38,3), (1129,35,3), (1130,41,3), (1131,39,3), (1132,37,3), (1133,37,3), (1134,35,3), (1135,37,3), (1136,37,3),
+  (1137,34,3), (1138,38,3), (1139,37,3), (1140,37,3), (1141,37,3), (1142,38,3), (1143,41,3), (1144,37,3), (1145,37,3), (1146,39,3),
+  (1147,37,3), (1148,35,3), (1149,35,3), (1150,37,3), (1151,35,3), (1152,35,3), (1153,34,3), (1154,37,3), (1155,37,3), (1156,37,3),
+  (1157,37,3), (1158,37,3), (1159,37,3), (1160,37,3), (1161,38,3), (1162,39,3), (1163,37,3), (1164,35,3), (1165,37,3), (1166,38,3),
+  (1167,35,3), (1168,37,3), (1169,35,3), (1170,34,3), (1171,37,3), (1172,37,3), (1173,37,3), (1174,37,3), (1175,37,3), (1176,37,3)
 ]
-def sc5 : List (ℕ × ℕ × ℕ) := [
-  (1374,34,3), (1375,34,3), (1376,31,3), (1377,34,3), (1378,33,3), (1379,31,3), (1380,33,3), (1381,33,3), (1382,31,3), (1383,33,3),
-  (1384,34,3), (1385,34,3), (1386,34,3), (1387,33,3), (1388,33,3), (1389,33,3), (1390,33,3), (1391,31,3), (1392,34,3), (1393,33,3),
-  (1394,33,3), (1395,33,3), (1396,31,3), (1397,34,3), (1398,31,3), (1399,34,3), (1400,33,3), (1401,31,3), (1402,31,3), (1403,33,3),
-  (1404,31,3), (1405,31,3), (1406,31,3), (1407,31,3), (1408,33,3), (1409,31,3), (1410,34,3), (1411,31,3), (1412,31,3), (1413,31,3),
-  (1414,31,3), (1415,31,3), (1416,31,3), (1417,31,3), (1418,30,3), (1419,33,3), (1420,30,3), (1421,31,3), (1422,31,3), (1423,31,3),
-  (1424,31,3), (1425,31,3), (1426,31,3), (1427,30,3), (1428,31,3), (1429,30,3), (1430,33,3), (1431,31,3), (1432,33,3), (1433,30,3),
-  (1434,31,3), (1435,31,3), (1436,31,3), (1437,31,3), (1438,31,3), (1439,31,3), (1440,31,3), (1441,31,3), (1442,31,3), (1443,33,3),
-  (1444,31,3), (1445,31,3), (1446,31,3), (1447,30,3), (1448,30,3), (1449,30,3), (1450,30,3), (1451,30,3), (1452,31,3), (1453,33,3),
-  (1454,31,3), (1455,31,3), (1456,31,3), (1457,33,3), (1458,33,3), (1459,29,3), (1460,30,3), (1461,31,3), (1462,31,3), (1463,31,3),
-  (1464,31,3), (1465,30,3), (1466,30,3), (1467,30,3), (1468,31,3), (1470,57,5), (1471,30,3), (1472,29,3), (1473,30,3), (1474,30,3),
-  (1475,31,3), (1476,31,3), (1477,30,3), (1478,30,3), (1479,31,3), (1480,30,3), (1481,30,3), (1482,31,3), (1483,30,3), (1484,31,3),
-  (1485,31,3), (1486,31,3), (1487,30,3), (1488,31,3), (1489,31,3), (1490,30,3), (1491,29,3), (1492,31,3), (1493,30,3), (1494,29,3),
-  (1495,30,3), (1496,31,3), (1497,31,3), (1498,31,3), (1499,30,3), (1500,31,3), (1501,30,3), (1502,30,3), (1503,30,3), (1504,29,3),
-  (1505,29,3), (1506,29,3), (1507,31,3), (1508,31,3), (1509,31,3), (1510,30,3), (1511,31,3), (1512,31,3), (1513,30,3), (1514,30,3),
-  (1515,31,3), (1516,29,3), (1517,29,3), (1518,29,3), (1519,30,3), (1520,30,3), (1521,30,3), (1522,30,3), (1523,29,3), (1524,31,3),
-  (1525,30,3), (1526,29,3), (1527,30,3), (1528,31,3), (1530,59,5), (1531,29,3), (1532,30,3), (1533,31,3), (1534,29,3), (1535,30,3),
-  (1536,29,3), (1537,29,3), (1538,30,3), (1539,30,3), (1540,31,3), (1541,29,3), (1542,29,3), (1543,30,3), (1544,29,3), (1545,29,3),
-  (1546,30,3), (1547,29,3), (1548,29,3), (1549,26,3), (1550,30,3), (1551,30,3), (1552,29,3), (1554,62,5), (1555,29,3), (1556,29,3),
-  (1557,26,3), (1558,26,3), (1560,53,5), (1561,26,3), (1562,26,3), (1563,29,3), (1564,29,3), (1565,29,3), (1566,29,3), (1567,23,3),
-  (1568,23,3), (1569,26,3), (1570,26,3), (1571,29,3), (1572,26,3), (1573,26,3), (1574,26,3), (1575,26,3), (1576,23,3), (1577,29,3),
-  (1578,29,3), (1579,29,3), (1580,26,3), (1581,26,3), (1582,29,3), (1583,23,3), (1584,26,3), (1585,23,3), (1586,26,3), (1587,23,3),
-  (1588,23,3), (1590,58,5), (1591,26,3), (1592,26,3), (1593,23,3), (1594,22,3), (1595,23,3), (1596,23,3), (1597,26,3), (1598,23,3),
-  (1599,23,3), (1600,26,3), (1601,23,3), (1602,23,3), (1603,23,3)
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_21 :
+    PLift (checkSchedV2 segTable recipPack 1117 sc21 1177 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc22 : List (ℕ × ℕ × ℕ) := [
+  (1177,37,3), (1178,37,3), (1179,37,3), (1180,37,3), (1181,39,3), (1182,37,3), (1183,35,3), (1184,38,3), (1185,38,3), (1186,37,3),
+  (1187,37,3), (1188,37,3), (1189,34,3), (1190,35,3), (1191,34,3), (1192,34,3), (1193,34,3), (1194,34,3), (1195,34,3), (1196,35,3),
+  (1197,38,3), (1198,38,3), (1199,37,3), (1200,38,3), (1201,37,3), (1202,35,3), (1203,39,3), (1204,37,3), (1205,35,3), (1206,35,3),
+  (1207,34,3), (1208,34,3), (1209,35,3), (1210,37,3), (1211,37,3), (1212,35,3), (1213,37,3), (1214,35,3), (1215,37,3), (1216,34,3),
+  (1217,34,3), (1218,34,3), (1219,37,3), (1220,35,3), (1221,35,3), (1222,35,3), (1223,35,3), (1224,37,3), (1225,37,3), (1226,37,3),
+  (1227,35,3), (1228,35,3), (1229,34,3), (1230,34,3), (1231,37,3), (1232,37,3), (1233,33,3), (1234,35,3), (1235,34,3), (1236,37,3),
+  (1237,35,3), (1238,35,3)
 ]
-def sc6 : List (ℕ × ℕ × ℕ) := [
-  (1604,23,3), (1605,23,3), (1606,26,3), (1607,23,3), (1608,23,3), (1609,23,3), (1610,23,3), (1611,26,3), (1612,23,3), (1613,22,3),
-  (1614,23,3), (1615,23,3), (1616,23,3), (1617,26,3), (1618,23,3), (1619,22,3), (1620,22,3), (1621,22,3), (1622,23,3), (1623,23,3),
-  (1624,23,3), (1625,22,3), (1626,23,3), (1627,26,3), (1628,23,3), (1629,23,3), (1630,23,3), (1631,22,3), (1632,23,3), (1633,22,3),
-  (1634,26,3), (1635,23,3), (1636,23,3), (1637,22,3), (1638,23,3), (1639,26,3), (1640,23,3), (1641,23,3), (1642,26,3), (1643,22,3),
-  (1644,23,3), (1645,22,3), (1646,22,3), (1647,22,3), (1648,22,3), (1650,85,3), (1651,22,3), (1652,22,3), (1653,23,3), (1654,23,3),
-  (1655,22,3), (1656,22,3), (1657,22,3), (1658,22,3), (1659,23,3), (1660,21,3), (1661,23,3), (1662,22,3), (1663,21,3), (1664,22,3),
-  (1665,22,3), (1666,23,3), (1667,21,3), (1668,21,3), (1669,21,3), (1670,22,3), (1671,22,3), (1672,23,3), (1673,22,3), (1674,21,3),
-  (1675,22,3), (1676,22,3), (1677,23,3), (1678,23,3), (1680,73,3), (1681,21,3), (1682,21,3), (1683,21,3), (1684,22,3), (1685,21,3),
-  (1686,22,3), (1687,22,3), (1688,21,3), (1689,21,3), (1690,21,3), (1691,22,3), (1692,21,3), (1693,22,3), (1694,21,3), (1695,21,3),
-  (1696,22,3), (1697,21,3), (1698,22,3), (1699,22,3), (1700,21,3), (1701,21,3), (1702,21,3), (1703,22,3), (1704,22,3), (1705,22,3),
-  (1706,19,3), (1707,21,3), (1708,21,3), (1710,73,3), (1711,19,3), (1712,21,3), (1713,21,3), (1714,19,3), (1715,21,3), (1716,21,3),
-  (1717,21,3), (1718,21,3), (1719,21,3), (1720,21,3), (1721,19,3), (1722,21,3), (1723,21,3), (1724,21,3), (1725,21,3), (1726,21,3),
-  (1727,21,3), (1728,19,3), (1729,21,3), (1730,19,3), (1731,21,3), (1732,22,3), (1733,19,3), (1734,19,3), (1735,17,3), (1736,19,3),
-  (1737,19,3), (1738,21,3), (1740,77,3), (1741,19,3), (1742,19,3), (1743,19,3), (1744,19,3), (1745,19,3), (1746,19,3), (1747,19,3),
-  (1748,19,3), (1749,19,3), (1750,21,3), (1751,21,3), (1752,19,3), (1753,21,3), (1754,19,3), (1755,19,3), (1756,19,3), (1757,19,3),
-  (1758,19,3), (1759,19,3), (1760,19,3), (1761,21,3), (1762,19,3), (1764,85,3), (1765,21,3), (1766,19,3), (1767,19,3), (1768,19,3),
-  (1770,78,3), (1771,19,3), (1772,19,3), (1773,19,3), (1774,19,3), (1775,19,3), (1776,19,3), (1777,19,3), (1778,21,3), (1779,19,3),
-  (1780,19,3), (1781,19,3), (1782,21,3), (1783,19,3), (1784,19,3), (1785,19,3), (1786,21,3), (1787,19,3), (1788,19,3), (1789,21,3),
-  (1790,19,3), (1791,19,3), (1792,19,3), (1793,19,3), (1794,21,3), (1795,19,3), (1796,21,3), (1797,22,3), (1798,21,3), (1800,82,3),
-  (1801,19,3), (1802,19,3), (1803,19,3), (1804,17,3), (1806,78,3), (1807,21,3), (1808,19,3), (1809,17,3), (1810,19,3), (1811,19,3),
-  (1812,19,3), (1813,19,3), (1814,19,3), (1815,19,3), (1816,17,3), (1817,17,3), (1818,17,3), (1819,17,3), (1820,17,3), (1821,17,3),
-  (1822,19,3), (1823,19,3), (1824,19,3), (1825,19,3), (1826,19,3), (1827,33,2), (1828,33,2), (1830,71,3), (1831,17,3), (1832,19,3),
-  (1833,19,3), (1834,17,3), (1835,17,3), (1836,17,3), (1837,17,3)
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_22 :
+    PLift (checkSchedV2 segTable recipPack 1177 sc22 1239 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc23 : List (ℕ × ℕ × ℕ) := [
+  (1239,35,3), (1240,37,3), (1241,35,3), (1242,37,3), (1243,35,3), (1244,37,3), (1245,37,3), (1246,37,3), (1247,34,3), (1248,35,3),
+  (1249,35,3), (1250,34,3), (1251,34,3), (1252,34,3), (1253,33,3), (1254,34,3), (1255,35,3), (1256,35,3), (1257,35,3), (1258,37,3),
+  (1260,62,5), (1261,35,3), (1262,34,3), (1263,34,3), (1264,33,3), (1265,34,3), (1266,33,3), (1267,33,3), (1268,33,3), (1269,35,3),
+  (1270,33,3), (1271,35,3), (1272,34,3), (1273,31,3), (1274,34,3), (1275,33,3), (1276,33,3), (1277,33,3), (1278,37,3), (1279,34,3),
+  (1280,34,3), (1281,35,3), (1282,35,3), (1283,33,3), (1284,34,3), (1285,34,3), (1286,33,3), (1287,31,3), (1288,33,3), (1290,70,5),
+  (1291,34,3), (1292,34,3), (1293,33,3), (1294,34,3), (1295,34,3), (1296,37,3), (1297,35,3), (1298,33,3), (1299,35,3), (1300,37,3),
+  (1301,33,3), (1302,33,3)
 ]
-def sc7 : List (ℕ × ℕ × ℕ) := [
-  (1838,19,3), (1839,19,3), (1840,19,3), (1841,17,3), (1842,17,3), (1843,19,3), (1844,17,3), (1845,31,2), (1846,17,3), (1848,67,3),
-  (1849,17,3), (1850,31,2), (1851,17,3), (1852,31,2), (1853,31,2), (1854,31,2), (1855,31,2), (1856,31,2), (1857,31,2), (1858,33,2),
-  (1860,69,3), (1861,17,3), (1862,17,3), (1863,15,3), (1864,31,2), (1865,17,3), (1866,17,3), (1867,31,2), (1868,15,3), (1869,31,2),
-  (1870,17,3), (1872,77,3), (1873,31,2), (1874,17,3), (1875,31,2), (1876,31,2), (1877,31,2), (1878,33,2), (1879,31,2), (1880,30,2),
-  (1881,31,2), (1882,31,2), (1883,31,2), (1884,31,2), (1885,31,2), (1886,15,3), (1887,17,3), (1888,31,2), (1890,59,3), (1891,15,3),
-  (1892,17,3), (1893,31,2), (1894,17,3), (1895,15,3), (1896,31,2), (1897,31,2), (1898,30,2), (1899,29,2), (1900,31,2), (1901,31,2),
-  (1902,30,2), (1903,31,2), (1904,31,2), (1905,17,3), (1906,15,3), (1907,15,3), (1908,30,2), (1909,30,2), (1910,30,2), (1911,30,2),
-  (1912,30,2), (1914,71,3), (1915,31,2), (1916,30,2), (1917,30,2), (1918,30,2), (1920,66,3), (1921,30,2), (1922,30,2), (1923,30,2),
-  (1924,14,3), (1925,15,3), (1926,29,2), (1927,29,2), (1928,30,2), (1929,30,2), (1930,29,2), (1932,67,3), (1933,29,2), (1934,14,3),
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_23 :
+    PLift (checkSchedV2 segTable recipPack 1239 sc23 1303 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc24 : List (ℕ × ℕ × ℕ) := [
+  (1303,34,3), (1304,35,3), (1305,34,3), (1306,35,3), (1307,35,3), (1308,33,3), (1309,34,3), (1310,34,3), (1311,35,3), (1312,34,3),
+  (1313,35,3), (1314,34,3), (1315,31,3), (1316,34,3), (1317,34,3), (1318,35,3), (1320,71,5), (1321,34,3), (1322,34,3), (1323,37,3),
+  (1324,34,3), (1325,34,3), (1326,35,3), (1327,34,3), (1328,35,3), (1329,34,3), (1330,35,3), (1331,35,3), (1332,35,3), (1333,34,3),
+  (1334,38,3), (1335,37,3), (1336,37,3), (1337,37,3), (1338,35,3), (1339,37,3), (1340,35,3), (1341,34,3), (1342,34,3), (1343,33,3),
+  (1344,33,3), (1345,33,3), (1346,34,3), (1347,35,3), (1348,34,3), (1349,34,3), (1350,34,3), (1351,33,3), (1352,34,3), (1353,31,3),
+  (1354,33,3), (1355,34,3), (1356,33,3), (1357,35,3), (1358,33,3), (1359,35,3), (1360,33,3), (1361,33,3), (1362,33,3), (1363,31,3),
+  (1364,31,3), (1365,31,3), (1366,33,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_24 :
+    PLift (checkSchedV2 segTable recipPack 1303 sc24 1367 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc25 : List (ℕ × ℕ × ℕ) := [
+  (1367,34,3), (1368,33,3), (1369,33,3), (1370,37,3), (1371,34,3), (1372,33,3), (1373,33,3), (1374,34,3), (1375,34,3), (1376,31,3),
+  (1377,34,3), (1378,33,3), (1379,31,3), (1380,33,3), (1381,33,3), (1382,31,3), (1383,33,3), (1384,34,3), (1385,34,3), (1386,34,3),
+  (1387,33,3), (1388,33,3), (1389,33,3), (1390,33,3), (1391,31,3), (1392,34,3), (1393,33,3), (1394,33,3), (1395,33,3), (1396,31,3),
+  (1397,34,3), (1398,31,3), (1399,34,3), (1400,33,3), (1401,31,3), (1402,31,3), (1403,33,3), (1404,31,3), (1405,31,3), (1406,31,3),
+  (1407,31,3), (1408,33,3), (1409,31,3), (1410,34,3), (1411,31,3), (1412,31,3), (1413,31,3), (1414,31,3), (1415,31,3), (1416,31,3),
+  (1417,31,3), (1418,30,3), (1419,33,3), (1420,30,3), (1421,31,3), (1422,31,3), (1423,31,3), (1424,31,3), (1425,31,3), (1426,31,3),
+  (1427,30,3), (1428,31,3), (1429,30,3), (1430,33,3), (1431,31,3), (1432,33,3), (1433,30,3), (1434,31,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_25 :
+    PLift (checkSchedV2 segTable recipPack 1367 sc25 1435 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc26 : List (ℕ × ℕ × ℕ) := [
+  (1435,31,3), (1436,31,3), (1437,31,3), (1438,31,3), (1439,31,3), (1440,31,3), (1441,31,3), (1442,31,3), (1443,33,3), (1444,31,3),
+  (1445,31,3), (1446,31,3), (1447,30,3), (1448,30,3), (1449,30,3), (1450,30,3), (1451,30,3), (1452,31,3), (1453,33,3), (1454,31,3),
+  (1455,31,3), (1456,31,3), (1457,33,3), (1458,33,3), (1459,29,3), (1460,30,3), (1461,31,3), (1462,31,3), (1463,31,3), (1464,31,3),
+  (1465,30,3), (1466,30,3), (1467,30,3), (1468,31,3), (1470,57,5), (1471,30,3), (1472,29,3), (1473,30,3), (1474,30,3), (1475,31,3),
+  (1476,31,3), (1477,30,3), (1478,30,3), (1479,31,3), (1480,30,3), (1481,30,3), (1482,31,3), (1483,30,3), (1484,31,3), (1485,31,3),
+  (1486,31,3), (1487,30,3), (1488,31,3), (1489,31,3), (1490,30,3), (1491,29,3), (1492,31,3), (1493,30,3), (1494,29,3), (1495,30,3),
+  (1496,31,3), (1497,31,3), (1498,31,3), (1499,30,3), (1500,31,3), (1501,30,3), (1502,30,3), (1503,30,3), (1504,29,3), (1505,29,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_26 :
+    PLift (checkSchedV2 segTable recipPack 1435 sc26 1506 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc27 : List (ℕ × ℕ × ℕ) := [
+  (1506,29,3), (1507,31,3), (1508,31,3), (1509,31,3), (1510,30,3), (1511,31,3), (1512,31,3), (1513,30,3), (1514,30,3), (1515,31,3),
+  (1516,29,3), (1517,29,3), (1518,29,3), (1519,30,3), (1520,30,3), (1521,30,3), (1522,30,3), (1523,29,3), (1524,31,3), (1525,30,3),
+  (1526,29,3), (1527,30,3), (1528,31,3), (1530,59,5), (1531,29,3), (1532,30,3), (1533,31,3), (1534,29,3), (1535,30,3), (1536,29,3),
+  (1537,29,3), (1538,30,3), (1539,30,3), (1540,31,3), (1541,29,3), (1542,29,3), (1543,30,3), (1544,29,3), (1545,29,3), (1546,30,3),
+  (1547,29,3), (1548,29,3), (1549,26,3), (1550,30,3), (1551,30,3), (1552,29,3), (1554,62,5), (1555,29,3), (1556,29,3), (1557,26,3),
+  (1558,26,3), (1560,53,5), (1561,26,3), (1562,26,3), (1563,29,3), (1564,29,3), (1565,29,3), (1566,29,3), (1567,23,3), (1568,23,3),
+  (1569,26,3), (1570,26,3), (1571,29,3), (1572,26,3), (1573,26,3), (1574,26,3), (1575,26,3), (1576,23,3), (1577,29,3), (1578,29,3),
+  (1579,29,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_27 :
+    PLift (checkSchedV2 segTable recipPack 1506 sc27 1580 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc28 : List (ℕ × ℕ × ℕ) := [
+  (1580,26,3), (1581,26,3), (1582,29,3), (1583,23,3), (1584,26,3), (1585,23,3), (1586,26,3), (1587,23,3), (1588,23,3), (1590,58,5),
+  (1591,26,3), (1592,26,3), (1593,23,3), (1594,22,3), (1595,23,3), (1596,23,3), (1597,26,3), (1598,23,3), (1599,23,3), (1600,26,3),
+  (1601,23,3), (1602,23,3), (1603,23,3), (1604,23,3), (1605,23,3), (1606,26,3), (1607,23,3), (1608,23,3), (1609,23,3), (1610,23,3),
+  (1611,26,3), (1612,23,3), (1613,22,3), (1614,23,3), (1615,23,3), (1616,23,3), (1617,26,3), (1618,23,3), (1619,22,3), (1620,22,3),
+  (1621,22,3), (1622,23,3), (1623,23,3), (1624,23,3), (1625,22,3), (1626,23,3), (1627,26,3), (1628,23,3), (1629,23,3), (1630,23,3),
+  (1631,22,3), (1632,23,3), (1633,22,3), (1634,26,3), (1635,23,3), (1636,23,3), (1637,22,3), (1638,23,3), (1639,26,3), (1640,23,3),
+  (1641,23,3), (1642,26,3), (1643,22,3), (1644,23,3), (1645,22,3), (1646,22,3), (1647,22,3), (1648,22,3), (1650,85,3), (1651,22,3),
+  (1652,22,3), (1653,23,3), (1654,23,3), (1655,22,3), (1656,22,3), (1657,22,3), (1658,22,3), (1659,23,3), (1660,21,3), (1661,23,3),
+  (1662,22,3), (1663,21,3), (1664,22,3), (1665,22,3), (1666,23,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_28 :
+    PLift (checkSchedV2 segTable recipPack 1580 sc28 1667 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc29 : List (ℕ × ℕ × ℕ) := [
+  (1667,21,3), (1668,21,3), (1669,21,3), (1670,22,3), (1671,22,3), (1672,23,3), (1673,22,3), (1674,21,3), (1675,22,3), (1676,22,3),
+  (1677,23,3), (1678,23,3), (1680,73,3), (1681,21,3), (1682,21,3), (1683,21,3), (1684,22,3), (1685,21,3), (1686,22,3), (1687,22,3),
+  (1688,21,3), (1689,21,3), (1690,21,3), (1691,22,3), (1692,21,3), (1693,22,3), (1694,21,3), (1695,21,3), (1696,22,3), (1697,21,3),
+  (1698,22,3), (1699,22,3), (1700,21,3), (1701,21,3), (1702,21,3), (1703,22,3), (1704,22,3), (1705,22,3), (1706,19,3), (1707,21,3),
+  (1708,21,3), (1710,73,3), (1711,19,3), (1712,21,3), (1713,21,3), (1714,19,3), (1715,21,3), (1716,21,3), (1717,21,3), (1718,21,3),
+  (1719,21,3), (1720,21,3), (1721,19,3), (1722,21,3), (1723,21,3), (1724,21,3), (1725,21,3), (1726,21,3), (1727,21,3), (1728,19,3),
+  (1729,21,3), (1730,19,3), (1731,21,3), (1732,22,3), (1733,19,3), (1734,19,3), (1735,17,3), (1736,19,3), (1737,19,3), (1738,21,3),
+  (1740,77,3), (1741,19,3), (1742,19,3), (1743,19,3), (1744,19,3), (1745,19,3), (1746,19,3), (1747,19,3), (1748,19,3), (1749,19,3),
+  (1750,21,3), (1751,21,3), (1752,19,3), (1753,21,3), (1754,19,3), (1755,19,3), (1756,19,3), (1757,19,3), (1758,19,3), (1759,19,3),
+  (1760,19,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_29 :
+    PLift (checkSchedV2 segTable recipPack 1667 sc29 1761 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc30 : List (ℕ × ℕ × ℕ) := [
+  (1761,21,3), (1762,19,3), (1764,85,3), (1765,21,3), (1766,19,3), (1767,19,3), (1768,19,3), (1770,78,3), (1771,19,3), (1772,19,3),
+  (1773,19,3), (1774,19,3), (1775,19,3), (1776,19,3), (1777,19,3), (1778,21,3), (1779,19,3), (1780,19,3), (1781,19,3), (1782,21,3),
+  (1783,19,3), (1784,19,3), (1785,19,3), (1786,21,3), (1787,19,3), (1788,19,3), (1789,21,3), (1790,19,3), (1791,19,3), (1792,19,3),
+  (1793,19,3), (1794,21,3), (1795,19,3), (1796,21,3), (1797,22,3), (1798,21,3), (1800,82,3), (1801,19,3), (1802,19,3), (1803,19,3),
+  (1804,17,3), (1806,78,3), (1807,21,3), (1808,19,3), (1809,17,3), (1810,19,3), (1811,19,3), (1812,19,3), (1813,19,3), (1814,19,3),
+  (1815,19,3), (1816,17,3), (1817,17,3), (1818,17,3), (1819,17,3), (1820,17,3), (1821,17,3), (1822,19,3), (1823,19,3), (1824,19,3),
+  (1825,19,3), (1826,19,3), (1827,33,2), (1828,33,2), (1830,71,3), (1831,17,3), (1832,19,3), (1833,19,3), (1834,17,3), (1835,17,3),
+  (1836,17,3), (1837,17,3), (1838,19,3), (1839,19,3), (1840,19,3), (1841,17,3), (1842,17,3), (1843,19,3), (1844,17,3), (1845,31,2),
+  (1846,17,3), (1848,67,3), (1849,17,3), (1850,31,2), (1851,17,3), (1852,31,2), (1853,31,2)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_30 :
+    PLift (checkSchedV2 segTable recipPack 1761 sc30 1854 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc31 : List (ℕ × ℕ × ℕ) := [
+  (1854,31,2), (1855,31,2), (1856,31,2), (1857,31,2), (1858,33,2), (1860,69,3), (1861,17,3), (1862,17,3), (1863,15,3), (1864,31,2),
+  (1865,17,3), (1866,17,3), (1867,31,2), (1868,15,3), (1869,31,2), (1870,17,3), (1872,77,3), (1873,31,2), (1874,17,3), (1875,31,2),
+  (1876,31,2), (1877,31,2), (1878,33,2), (1879,31,2), (1880,30,2), (1881,31,2), (1882,31,2), (1883,31,2), (1884,31,2), (1885,31,2),
+  (1886,15,3), (1887,17,3), (1888,31,2), (1890,59,3), (1891,15,3), (1892,17,3), (1893,31,2), (1894,17,3), (1895,15,3), (1896,31,2),
+  (1897,31,2), (1898,30,2), (1899,29,2), (1900,31,2), (1901,31,2), (1902,30,2), (1903,31,2), (1904,31,2), (1905,17,3), (1906,15,3),
+  (1907,15,3), (1908,30,2), (1909,30,2), (1910,30,2), (1911,30,2), (1912,30,2), (1914,71,3), (1915,31,2), (1916,30,2), (1917,30,2),
+  (1918,30,2), (1920,66,3), (1921,30,2), (1922,30,2), (1923,30,2), (1924,14,3), (1925,15,3), (1926,29,2), (1927,29,2), (1928,30,2),
+  (1929,30,2), (1930,29,2), (1932,67,3), (1933,29,2), (1934,14,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_31 :
+    PLift (checkSchedV2 segTable recipPack 1854 sc31 1935 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc32 : List (ℕ × ℕ × ℕ) := [
   (1935,29,2), (1936,15,3), (1938,73,3), (1939,30,2), (1940,26,2), (1941,29,2), (1942,29,2), (1943,30,2), (1944,30,2), (1945,29,2),
   (1946,29,2), (1947,14,3), (1948,30,2), (1950,61,3), (1951,29,2), (1952,30,2), (1953,29,2), (1954,29,2), (1955,14,3), (1956,14,3),
   (1957,14,3), (1958,30,2), (1959,29,2), (1960,30,2), (1961,29,2), (1962,26,2), (1963,29,2), (1964,29,2), (1965,30,2), (1966,29,2),
@@ -4841,17 +5230,32 @@ def sc7 : List (ℕ × ℕ × ℕ) := [
   (1980,59,3), (1981,29,2), (1982,29,2), (1983,29,2), (1984,26,2), (1985,29,2), (1986,30,2), (1987,26,2), (1988,23,2), (1989,26,2),
   (1990,29,2), (1992,74,3), (1993,29,2), (1994,29,2), (1995,29,2), (1996,29,2), (1997,26,2), (1998,26,2), (1999,26,2), (2000,26,2),
   (2001,29,2), (2002,29,2), (2003,29,2), (2004,26,2), (2005,26,2), (2006,26,2), (2007,26,2), (2008,26,2), (2010,61,3), (2011,26,2),
-  (2012,26,2), (2013,26,2), (2014,29,2), (2016,69,3), (2017,26,2), (2018,23,2), (2019,26,2), (2020,23,2), (2021,23,2), (2022,23,2),
-  (2023,26,2), (2024,23,2), (2025,23,2), (2026,23,2), (2028,70,3), (2029,23,2), (2030,26,2), (2031,26,2), (2032,29,2), (2033,23,2),
-  (2034,23,2), (2035,23,2), (2036,23,2), (2037,26,2), (2038,23,2), (2040,58,3), (2041,23,2), (2042,26,2), (2043,23,2), (2044,26,2),
-  (2046,66,3), (2047,26,2), (2048,23,2), (2049,23,2), (2050,22,2), (2052,71,3), (2053,22,2), (2054,23,2), (2055,23,2), (2056,23,2),
-  (2058,67,3), (2059,23,2), (2060,23,2), (2061,23,2), (2062,23,2), (2063,22,2), (2064,22,2), (2065,23,2), (2066,22,2), (2067,23,2),
-  (2068,23,2), (2070,57,3), (2071,21,2), (2072,23,2), (2073,23,2), (2074,23,2), (2075,23,2), (2076,23,2), (2077,23,2), (2078,26,2),
-  (2079,23,2), (2080,23,2), (2081,22,2), (2082,23,2), (2083,22,2)
+  (2012,26,2), (2013,26,2), (2014,29,2)
 ]
-def sc8 : List (ℕ × ℕ × ℕ) := [
-  (2084,22,2), (2085,23,2), (2086,23,2), (2087,22,2), (2088,22,2), (2089,23,2), (2090,23,2), (2091,22,2), (2092,23,2), (2093,22,2),
-  (2094,23,2), (2095,22,2), (2096,23,2), (2097,22,2), (2098,23,2), (2100,51,3), (2101,22,2), (2102,22,2), (2103,21,2), (2104,22,2),
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_32 :
+    PLift (checkSchedV2 segTable recipPack 1935 sc32 2015 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc33 : List (ℕ × ℕ × ℕ) := [
+  (2016,69,3), (2017,26,2), (2018,23,2), (2019,26,2), (2020,23,2), (2021,23,2), (2022,23,2), (2023,26,2), (2024,23,2), (2025,23,2),
+  (2026,23,2), (2028,70,3), (2029,23,2), (2030,26,2), (2031,26,2), (2032,29,2), (2033,23,2), (2034,23,2), (2035,23,2), (2036,23,2),
+  (2037,26,2), (2038,23,2), (2040,58,3), (2041,23,2), (2042,26,2), (2043,23,2), (2044,26,2), (2046,66,3), (2047,26,2), (2048,23,2),
+  (2049,23,2), (2050,22,2), (2052,71,3), (2053,22,2), (2054,23,2), (2055,23,2), (2056,23,2), (2058,67,3), (2059,23,2), (2060,23,2),
+  (2061,23,2), (2062,23,2), (2063,22,2), (2064,22,2), (2065,23,2), (2066,22,2), (2067,23,2), (2068,23,2), (2070,57,3), (2071,21,2),
+  (2072,23,2), (2073,23,2), (2074,23,2), (2075,23,2), (2076,23,2), (2077,23,2), (2078,26,2), (2079,23,2), (2080,23,2), (2081,22,2),
+  (2082,23,2), (2083,22,2), (2084,22,2), (2085,23,2), (2086,23,2), (2087,22,2), (2088,22,2), (2089,23,2), (2090,23,2), (2091,22,2),
+  (2092,23,2), (2093,22,2), (2094,23,2), (2095,22,2), (2096,23,2), (2097,22,2), (2098,23,2), (2100,51,3), (2101,22,2), (2102,22,2),
+  (2103,21,2), (2104,22,2)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_33 :
+    PLift (checkSchedV2 segTable recipPack 2015 sc33 2105 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc34 : List (ℕ × ℕ × ℕ) := [
   (2106,67,3), (2107,23,2), (2108,22,2), (2109,22,2), (2110,21,2), (2112,69,3), (2113,22,2), (2114,22,2), (2115,22,2), (2116,23,2),
   (2117,22,2), (2118,21,2), (2119,21,2), (2120,21,2), (2121,23,2), (2122,21,2), (2123,21,2), (2124,22,2), (2125,21,2), (2126,21,2),
   (2127,22,2), (2128,21,2), (2130,55,3), (2131,21,2), (2132,21,2), (2133,22,2), (2134,22,2), (2135,22,2), (2136,22,2), (2137,22,2),
@@ -4861,70 +5265,105 @@ def sc8 : List (ℕ × ℕ × ℕ) := [
   (2170,21,2), (2171,19,2), (2172,19,2), (2173,19,2), (2174,21,2), (2175,19,2), (2176,21,2), (2178,66,3), (2179,21,2), (2180,19,2),
   (2181,19,2), (2182,21,2), (2184,47,3), (2185,19,2), (2186,21,2), (2187,21,2), (2188,19,2), (2190,53,3), (2191,17,2), (2192,21,2),
   (2193,19,2), (2194,19,2), (2195,17,2), (2196,17,2), (2197,21,2), (2198,19,2), (2199,19,2), (2200,19,2), (2201,19,2), (2202,19,2),
-  (2203,19,2), (2204,19,2), (2205,19,2), (2206,19,2), (2207,17,2), (2208,19,2), (2209,17,2), (2210,19,2), (2211,19,2), (2212,19,2),
-  (2213,21,2), (2214,22,2), (2215,19,2), (2216,19,2), (2217,19,2), (2218,17,2), (2220,46,3), (2221,19,2), (2222,17,2), (2223,17,2),
-  (2224,17,2), (2226,53,3), (2227,17,2), (2228,19,2), (2229,17,2), (2230,19,2), (2231,19,2), (2232,19,2), (2233,17,2), (2234,17,2),
-  (2235,17,2), (2236,17,2), (2237,19,2), (2238,17,2), (2239,17,2), (2240,17,2), (2241,17,2), (2242,17,2), (2244,53,3), (2245,19,2),
-  (2246,19,2), (2247,17,2), (2248,19,2), (2250,47,3), (2251,19,2), (2252,17,2), (2253,17,2), (2254,17,2), (2255,17,2), (2256,17,2),
-  (2257,17,2), (2258,17,2), (2259,17,2), (2260,17,2), (2262,55,3), (2263,17,2), (2264,15,2), (2265,15,2), (2266,17,2), (2268,51,3),
-  (2269,17,2), (2270,17,2), (2271,17,2), (2272,17,2), (2273,17,2), (2274,17,2), (2275,17,2), (2276,17,2), (2277,19,2), (2278,17,2),
-  (2280,39,3), (2281,17,2), (2282,17,2), (2283,17,2), (2284,15,2), (2285,15,2), (2286,17,2), (2287,15,2), (2288,17,2), (2289,17,2),
-  (2290,19,2), (2291,17,2), (2292,15,2), (2293,17,2), (2294,15,2), (2295,17,2), (2296,15,2), (2297,17,2), (2298,15,2), (2299,15,2),
-  (2300,17,2), (2301,15,2), (2302,17,2), (2303,15,2), (2304,15,2), (2305,17,2), (2306,17,2), (2307,15,2), (2308,15,2), (2310,31,3),
-  (2311,17,2), (2312,15,2), (2313,17,2), (2314,15,2), (2315,15,2), (2316,15,2), (2317,15,2), (2318,15,2), (2319,15,2), (2320,15,2),
-  (2321,15,2), (2322,15,2), (2323,14,2), (2324,15,2), (2325,15,2)
+  (2203,19,2)
 ]
-def sc9 : List (ℕ × ℕ × ℕ) := [
-  (2326,15,2), (2327,14,2), (2328,15,2), (2329,15,2), (2330,14,2), (2331,14,2), (2332,15,2), (2333,15,2), (2334,14,2), (2335,14,2),
-  (2336,15,2), (2337,14,2), (2338,14,2), (2340,38,3), (2341,15,2), (2342,15,2), (2343,14,2), (2344,15,2), (2346,46,3), (2347,15,2),
-  (2348,15,2), (2349,14,2), (2350,14,2), (2352,43,3), (2353,14,2), (2354,14,2), (2355,15,2), (2356,14,2), (2357,14,2), (2358,14,2),
-  (2359,14,2), (2360,14,2), (2361,14,2), (2362,14,2), (2363,13,2), (2364,14,2), (2365,14,2), (2366,15,2), (2367,14,2), (2368,14,2),
-  (2370,38,3), (2371,14,2), (2372,14,2), (2373,15,2), (2374,14,2), (2376,46,3), (2377,14,2), (2378,14,2), (2379,14,2), (2380,14,2),
-  (2381,14,2), (2382,14,2), (2383,13,2), (2384,14,2), (2385,14,2), (2386,14,2), (2387,14,2), (2388,14,2), (2389,14,2), (2390,14,2),
-  (2391,14,2), (2392,13,2), (2394,41,3), (2395,13,2), (2396,14,2), (2397,13,2), (2398,13,2), (2400,39,3), (2401,14,2), (2402,13,2),
-  (2403,14,2), (2404,14,2), (2405,13,2), (2406,14,2), (2407,13,2), (2408,13,2), (2409,14,2), (2410,14,2), (2411,13,2), (2412,14,2),
-  (2413,13,2), (2414,13,2), (2415,13,2), (2416,13,2), (2418,42,3), (2419,13,2), (2420,13,2), (2421,13,2), (2422,14,2), (2424,47,3),
-  (2425,13,2), (2426,13,2), (2427,13,2), (2428,13,2), (2430,35,3), (2431,13,2), (2432,14,2), (2433,13,2), (2434,13,2), (2436,39,3),
-  (2437,13,2), (2438,13,2), (2439,13,2), (2440,13,2), (2442,43,3), (2443,13,2), (2444,13,2), (2445,13,2), (2446,13,2), (2448,43,3),
-  (2449,13,2), (2450,13,2), (2451,13,2), (2452,13,2), (2453,11,2), (2454,13,2), (2455,13,2), (2456,13,2), (2457,13,2), (2458,13,2),
-  (2460,34,3), (2461,13,2), (2462,13,2), (2463,13,2), (2464,13,2), (2465,13,2), (2466,13,2), (2467,13,2), (2468,13,2), (2469,13,2),
-  (2470,11,2), (2471,11,2), (2472,13,2), (2473,11,2), (2474,13,2), (2475,13,2), (2476,11,2), (2478,38,3), (2479,13,2), (2480,13,2),
-  (2481,13,2), (2482,13,2), (2484,43,3), (2485,11,2), (2486,13,2), (2487,11,2), (2488,11,2), (2490,35,3), (2491,11,2), (2492,11,2),
-  (2493,11,2), (2494,11,2), (2496,41,3), (2497,11,2), (2498,11,2), (2499,11,2), (2500,11,2), (2501,11,2), (2502,11,2), (2503,11,2),
-  (2504,11,2), (2505,11,2), (2506,11,2), (2508,35,3), (2509,11,2), (2510,11,2), (2511,10,2), (2512,11,2), (2513,11,2), (2514,10,2),
-  (2515,11,2), (2516,10,2), (2517,10,2), (2518,11,2), (2520,23,3), (2521,11,2), (2522,11,2), (2523,11,2), (2524,11,2), (2526,42,3),
-  (2527,11,2), (2528,11,2), (2529,11,2), (2530,11,2), (2532,43,3), (2533,10,2), (2534,11,2), (2535,11,2), (2536,11,2), (2538,41,3),
-  (2539,10,2), (2540,11,2), (2541,11,2), (2542,11,2), (2543,10,2), (2544,10,2), (2545,11,2), (2546,11,2), (2547,11,2), (2548,11,2),
-  (2550,29,3), (2551,11,2), (2552,10,2), (2553,11,2), (2554,11,2), (2556,41,3), (2557,10,2), (2558,11,2), (2559,11,2), (2560,11,2),
-  (2562,33,3), (2563,10,2), (2564,11,2), (2565,10,2), (2566,11,2), (2568,41,3), (2569,11,2), (2570,11,2), (2571,10,2), (2572,10,2),
-  (2574,31,3), (2575,11,2), (2576,10,2), (2577,11,2), (2578,10,2)
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_34 :
+    PLift (checkSchedV2 segTable recipPack 2105 sc34 2204 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc35 : List (ℕ × ℕ × ℕ) := [
+  (2204,19,2), (2205,19,2), (2206,19,2), (2207,17,2), (2208,19,2), (2209,17,2), (2210,19,2), (2211,19,2), (2212,19,2), (2213,21,2),
+  (2214,22,2), (2215,19,2), (2216,19,2), (2217,19,2), (2218,17,2), (2220,46,3), (2221,19,2), (2222,17,2), (2223,17,2), (2224,17,2),
+  (2226,53,3), (2227,17,2), (2228,19,2), (2229,17,2), (2230,19,2), (2231,19,2), (2232,19,2), (2233,17,2), (2234,17,2), (2235,17,2),
+  (2236,17,2), (2237,19,2), (2238,17,2), (2239,17,2), (2240,17,2), (2241,17,2), (2242,17,2), (2244,53,3), (2245,19,2), (2246,19,2),
+  (2247,17,2), (2248,19,2), (2250,47,3), (2251,19,2), (2252,17,2), (2253,17,2), (2254,17,2), (2255,17,2), (2256,17,2), (2257,17,2),
+  (2258,17,2), (2259,17,2), (2260,17,2), (2262,55,3), (2263,17,2), (2264,15,2), (2265,15,2), (2266,17,2), (2268,51,3), (2269,17,2),
+  (2270,17,2), (2271,17,2), (2272,17,2), (2273,17,2), (2274,17,2), (2275,17,2), (2276,17,2), (2277,19,2), (2278,17,2), (2280,39,3),
+  (2281,17,2), (2282,17,2), (2283,17,2), (2284,15,2), (2285,15,2), (2286,17,2), (2287,15,2), (2288,17,2), (2289,17,2), (2290,19,2),
+  (2291,17,2), (2292,15,2), (2293,17,2), (2294,15,2), (2295,17,2), (2296,15,2), (2297,17,2), (2298,15,2), (2299,15,2), (2300,17,2),
+  (2301,15,2), (2302,17,2), (2303,15,2), (2304,15,2), (2305,17,2), (2306,17,2), (2307,15,2), (2308,15,2), (2310,31,3), (2311,17,2),
+  (2312,15,2), (2313,17,2), (2314,15,2), (2315,15,2), (2316,15,2), (2317,15,2), (2318,15,2), (2319,15,2), (2320,15,2), (2321,15,2)
 ]
-def sc10 : List (ℕ × ℕ × ℕ) := [
-  (2580,30,3), (2581,10,2), (2582,10,2), (2583,10,2), (2584,10,2), (2585,10,2), (2586,10,2), (2587,10,2), (2588,10,2), (2590,41,3),
-  (2592,41,3), (2593,10,2), (2594,10,2), (2595,10,2), (2596,10,2), (2598,41,3), (2599,10,2), (2600,10,2), (2601,10,2), (2602,10,2),
-  (2604,30,3), (2605,11,2), (2606,10,2), (2607,10,2), (2608,10,2), (2610,23,3), (2611,10,2), (2612,10,2), (2613,10,2), (2614,10,2),
-  (2615,7,2), (2616,7,2), (2617,10,2), (2618,10,2), (2619,10,2), (2620,10,2), (2622,33,3), (2623,10,2), (2624,10,2), (2625,10,2),
-  (2626,10,2), (2628,37,3), (2629,7,2), (2630,10,2), (2631,10,2), (2632,10,2), (2634,37,3), (2635,7,2), (2636,10,2), (2637,10,2),
-  (2638,10,2), (2640,23,3), (2641,7,2), (2642,7,2), (2643,7,2), (2644,7,2), (2646,29,3), (2647,7,2), (2648,7,2), (2649,7,2),
-  (2650,7,2), (2652,29,3), (2653,7,2), (2654,7,2), (2655,7,2), (2656,7,2), (2658,37,3), (2660,35,3), (2661,10,2), (2662,7,2),
-  (2664,35,3), (2665,7,2), (2666,7,2), (2667,7,2), (2668,7,2), (2670,23,3), (2671,7,2), (2672,7,2), (2673,7,2), (2674,7,2),
-  (2676,37,3), (2677,7,2), (2678,7,2), (2679,7,2), (2680,7,2), (2682,35,3), (2683,7,2), (2684,7,2), (2685,7,2), (2686,7,2),
-  (2688,26,3), (2689,7,2), (2690,7,2), (2691,7,2), (2692,7,2), (2694,37,3), (2695,7,2), (2696,7,2), (2697,7,2), (2698,7,2),
-  (2700,22,3), (2701,7,2), (2702,7,2), (2703,7,2), (2704,7,2), (2706,30,3), (2707,7,2), (2708,7,2), (2709,7,2), (2710,7,2),
-  (2712,33,3), (2713,7,2), (2714,7,2), (2715,7,2), (2716,7,2), (2718,33,3), (2719,7,2), (2720,7,2), (2721,7,2), (2722,7,2),
-  (2724,34,3), (2725,7,2), (2726,7,2), (2727,7,2), (2728,7,2), (2730,15,3), (2731,7,2), (2732,7,2), (2733,7,2), (2734,7,2),
-  (2736,30,3), (2737,7,2), (2738,6,2), (2739,7,2), (2740,7,2), (2742,33,3), (2743,7,2), (2744,6,2), (2745,7,2), (2746,7,2),
-  (2748,33,3), (2749,7,2), (2750,7,2), (2751,7,2), (2752,7,2), (2754,31,3), (2755,7,2), (2756,7,2), (2757,6,2), (2758,7,2),
-  (2760,19,3), (2761,7,2), (2762,7,2), (2763,7,2), (2764,7,2), (2766,34,3), (2767,7,2), (2768,6,2), (2769,7,2), (2770,6,2),
-  (2772,19,3), (2773,6,2), (2774,7,2), (2775,6,2), (2776,6,2), (2778,30,3), (2779,7,2), (2780,6,2), (2781,7,2), (2782,6,2),
-  (2784,29,3), (2785,6,2), (2786,6,2), (2787,6,2), (2788,6,2), (2790,19,3), (2791,6,2), (2792,7,2), (2793,6,2), (2794,6,2),
-  (2796,30,3), (2797,6,2), (2798,6,2), (2800,31,3), (2802,30,3), (2803,6,2), (2804,6,2), (2805,6,2), (2806,6,2), (2808,26,3),
-  (2809,6,2), (2810,6,2), (2811,6,2), (2812,6,2), (2814,21,3), (2815,6,2), (2816,6,2), (2817,6,2), (2818,6,2), (2820,17,3),
-  (2821,6,2), (2822,6,2), (2823,6,2), (2824,6,2), (2826,29,3), (2827,6,2), (2828,6,2), (2829,6,2), (2830,6,2), (2832,29,3),
-  (2833,6,2), (2834,6,2), (2835,6,2), (2836,6,2), (2838,22,3), (2839,6,2), (2840,6,2), (2841,6,2), (2842,6,2), (2844,26,3),
-  (2845,6,2), (2846,6,2), (2847,6,2), (2848,6,2), (2850,15,3)
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_35 :
+    PLift (checkSchedV2 segTable recipPack 2204 sc35 2322 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc36 : List (ℕ × ℕ × ℕ) := [
+  (2322,15,2), (2323,14,2), (2324,15,2), (2325,15,2), (2326,15,2), (2327,14,2), (2328,15,2), (2329,15,2), (2330,14,2), (2331,14,2),
+  (2332,15,2), (2333,15,2), (2334,14,2), (2335,14,2), (2336,15,2), (2337,14,2), (2338,14,2), (2340,38,3), (2341,15,2), (2342,15,2),
+  (2343,14,2), (2344,15,2), (2346,46,3), (2347,15,2), (2348,15,2), (2349,14,2), (2350,14,2), (2352,43,3), (2353,14,2), (2354,14,2),
+  (2355,15,2), (2356,14,2), (2357,14,2), (2358,14,2), (2359,14,2), (2360,14,2), (2361,14,2), (2362,14,2), (2363,13,2), (2364,14,2),
+  (2365,14,2), (2366,15,2), (2367,14,2), (2368,14,2), (2370,38,3), (2371,14,2), (2372,14,2), (2373,15,2), (2374,14,2), (2376,46,3),
+  (2377,14,2), (2378,14,2), (2379,14,2), (2380,14,2), (2381,14,2), (2382,14,2), (2383,13,2), (2384,14,2), (2385,14,2), (2386,14,2),
+  (2387,14,2), (2388,14,2), (2389,14,2), (2390,14,2), (2391,14,2), (2392,13,2), (2394,41,3), (2395,13,2), (2396,14,2), (2397,13,2),
+  (2398,13,2), (2400,39,3), (2401,14,2), (2402,13,2), (2403,14,2), (2404,14,2), (2405,13,2), (2406,14,2), (2407,13,2), (2408,13,2),
+  (2409,14,2), (2410,14,2), (2411,13,2), (2412,14,2), (2413,13,2), (2414,13,2), (2415,13,2), (2416,13,2), (2418,42,3), (2419,13,2),
+  (2420,13,2), (2421,13,2), (2422,14,2), (2424,47,3), (2425,13,2), (2426,13,2), (2427,13,2), (2428,13,2), (2430,35,3), (2431,13,2),
+  (2432,14,2), (2433,13,2), (2434,13,2), (2436,39,3), (2437,13,2), (2438,13,2), (2439,13,2), (2440,13,2), (2442,43,3), (2443,13,2),
+  (2444,13,2), (2445,13,2), (2446,13,2), (2448,43,3), (2449,13,2), (2450,13,2), (2451,13,2), (2452,13,2), (2453,11,2), (2454,13,2),
+  (2455,13,2), (2456,13,2), (2457,13,2)
 ]
-def sc11 : List (ℕ × ℕ × ℕ) := [
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_36 :
+    PLift (checkSchedV2 segTable recipPack 2322 sc36 2458 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc37 : List (ℕ × ℕ × ℕ) := [
+  (2458,13,2), (2460,34,3), (2461,13,2), (2462,13,2), (2463,13,2), (2464,13,2), (2465,13,2), (2466,13,2), (2467,13,2), (2468,13,2),
+  (2469,13,2), (2470,11,2), (2471,11,2), (2472,13,2), (2473,11,2), (2474,13,2), (2475,13,2), (2476,11,2), (2478,38,3), (2479,13,2),
+  (2480,13,2), (2481,13,2), (2482,13,2), (2484,43,3), (2485,11,2), (2486,13,2), (2487,11,2), (2488,11,2), (2490,35,3), (2491,11,2),
+  (2492,11,2), (2493,11,2), (2494,11,2), (2496,41,3), (2497,11,2), (2498,11,2), (2499,11,2), (2500,11,2), (2501,11,2), (2502,11,2),
+  (2503,11,2), (2504,11,2), (2505,11,2), (2506,11,2), (2508,35,3), (2509,11,2), (2510,11,2), (2511,10,2), (2512,11,2), (2513,11,2),
+  (2514,10,2), (2515,11,2), (2516,10,2), (2517,10,2), (2518,11,2), (2520,23,3), (2521,11,2), (2522,11,2), (2523,11,2), (2524,11,2),
+  (2526,42,3), (2527,11,2), (2528,11,2), (2529,11,2), (2530,11,2), (2532,43,3), (2533,10,2), (2534,11,2), (2535,11,2), (2536,11,2),
+  (2538,41,3), (2539,10,2), (2540,11,2), (2541,11,2), (2542,11,2), (2543,10,2), (2544,10,2), (2545,11,2), (2546,11,2), (2547,11,2),
+  (2548,11,2), (2550,29,3), (2551,11,2), (2552,10,2), (2553,11,2), (2554,11,2), (2556,41,3), (2557,10,2), (2558,11,2), (2559,11,2),
+  (2560,11,2), (2562,33,3), (2563,10,2), (2564,11,2), (2565,10,2), (2566,11,2), (2568,41,3), (2569,11,2), (2570,11,2), (2571,10,2),
+  (2572,10,2), (2574,31,3), (2575,11,2), (2576,10,2), (2577,11,2), (2578,10,2), (2580,30,3), (2581,10,2), (2582,10,2), (2583,10,2),
+  (2584,10,2), (2585,10,2), (2586,10,2), (2587,10,2), (2588,10,2), (2590,41,3), (2592,41,3), (2593,10,2), (2594,10,2), (2595,10,2),
+  (2596,10,2), (2598,41,3), (2599,10,2), (2600,10,2), (2601,10,2), (2602,10,2), (2604,30,3), (2605,11,2), (2606,10,2), (2607,10,2),
+  (2608,10,2), (2610,23,3), (2611,10,2), (2612,10,2)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_37 :
+    PLift (checkSchedV2 segTable recipPack 2458 sc37 2613 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc38 : List (ℕ × ℕ × ℕ) := [
+  (2613,10,2), (2614,10,2), (2615,7,2), (2616,7,2), (2617,10,2), (2618,10,2), (2619,10,2), (2620,10,2), (2622,33,3), (2623,10,2),
+  (2624,10,2), (2625,10,2), (2626,10,2), (2628,37,3), (2629,7,2), (2630,10,2), (2631,10,2), (2632,10,2), (2634,37,3), (2635,7,2),
+  (2636,10,2), (2637,10,2), (2638,10,2), (2640,23,3), (2641,7,2), (2642,7,2), (2643,7,2), (2644,7,2), (2646,29,3), (2647,7,2),
+  (2648,7,2), (2649,7,2), (2650,7,2), (2652,29,3), (2653,7,2), (2654,7,2), (2655,7,2), (2656,7,2), (2658,37,3), (2660,35,3),
+  (2661,10,2), (2662,7,2), (2664,35,3), (2665,7,2), (2666,7,2), (2667,7,2), (2668,7,2), (2670,23,3), (2671,7,2), (2672,7,2),
+  (2673,7,2), (2674,7,2), (2676,37,3), (2677,7,2), (2678,7,2), (2679,7,2), (2680,7,2), (2682,35,3), (2683,7,2), (2684,7,2),
+  (2685,7,2), (2686,7,2), (2688,26,3), (2689,7,2), (2690,7,2), (2691,7,2), (2692,7,2), (2694,37,3), (2695,7,2), (2696,7,2),
+  (2697,7,2), (2698,7,2), (2700,22,3), (2701,7,2), (2702,7,2), (2703,7,2), (2704,7,2), (2706,30,3), (2707,7,2), (2708,7,2),
+  (2709,7,2), (2710,7,2), (2712,33,3), (2713,7,2), (2714,7,2), (2715,7,2), (2716,7,2), (2718,33,3), (2719,7,2), (2720,7,2),
+  (2721,7,2), (2722,7,2), (2724,34,3), (2725,7,2), (2726,7,2), (2727,7,2), (2728,7,2), (2730,15,3), (2731,7,2), (2732,7,2),
+  (2733,7,2), (2734,7,2), (2736,30,3), (2737,7,2), (2738,6,2), (2739,7,2), (2740,7,2), (2742,33,3), (2743,7,2), (2744,6,2),
+  (2745,7,2), (2746,7,2), (2748,33,3), (2749,7,2), (2750,7,2), (2751,7,2), (2752,7,2), (2754,31,3), (2755,7,2), (2756,7,2),
+  (2757,6,2), (2758,7,2), (2760,19,3), (2761,7,2), (2762,7,2), (2763,7,2), (2764,7,2), (2766,34,3), (2767,7,2), (2768,6,2),
+  (2769,7,2), (2770,6,2), (2772,19,3), (2773,6,2), (2774,7,2), (2775,6,2), (2776,6,2), (2778,30,3), (2779,7,2), (2780,6,2),
+  (2781,7,2), (2782,6,2), (2784,29,3), (2785,6,2), (2786,6,2), (2787,6,2), (2788,6,2), (2790,19,3), (2791,6,2), (2792,7,2),
+  (2793,6,2), (2794,6,2), (2796,30,3), (2797,6,2), (2798,6,2), (2800,31,3), (2802,30,3)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_38 :
+    PLift (checkSchedV2 segTable recipPack 2613 sc38 2803 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc39 : List (ℕ × ℕ × ℕ) := [
+  (2803,6,2), (2804,6,2), (2805,6,2), (2806,6,2), (2808,26,3), (2809,6,2), (2810,6,2), (2811,6,2), (2812,6,2), (2814,21,3),
+  (2815,6,2), (2816,6,2), (2817,6,2), (2818,6,2), (2820,17,3), (2821,6,2), (2822,6,2), (2823,6,2), (2824,6,2), (2826,29,3),
+  (2827,6,2), (2828,6,2), (2829,6,2), (2830,6,2), (2832,29,3), (2833,6,2), (2834,6,2), (2835,6,2), (2836,6,2), (2838,22,3),
+  (2839,6,2), (2840,6,2), (2841,6,2), (2842,6,2), (2844,26,3), (2845,6,2), (2846,6,2), (2847,6,2), (2848,6,2), (2850,15,3),
   (2851,6,2), (2852,6,2), (2853,6,2), (2854,6,2), (2856,19,3), (2857,6,2), (2858,6,2), (2860,29,3), (2862,26,3), (2863,6,2),
   (2864,6,2), (2865,6,2), (2866,6,2), (2868,29,3), (2870,26,3), (2871,6,2), (2872,6,2), (2874,30,3), (2875,6,2), (2876,6,2),
   (2877,6,2), (2878,5,2), (2880,15,3), (2881,6,2), (2882,6,2), (2883,6,2), (2884,5,2), (2886,19,3), (2887,6,2), (2888,6,2),
@@ -4938,25 +5377,40 @@ def sc11 : List (ℕ × ℕ × ℕ) := [
   (2980,33,3), (2982,30,2), (2983,5,2), (2984,5,2), (2985,5,2), (2986,5,2), (2988,21,3), (2990,26,3), (2991,5,2), (2992,5,2),
   (2994,22,3), (2995,5,2), (2996,5,2), (2997,5,2), (2998,5,2), (3000,26,2), (3001,5,2), (3002,5,2), (3003,3,2), (3004,5,2),
   (3006,21,3), (3007,5,2), (3008,5,2), (3010,21,3), (3012,21,3), (3013,5,2), (3014,5,2), (3015,5,2), (3016,5,2), (3018,19,3),
-  (3020,31,3), (3021,5,2), (3022,5,2), (3024,29,2), (3025,3,2), (3026,5,2), (3027,5,2), (3028,5,2), (3030,23,2), (3031,3,2),
-  (3032,3,2), (3033,3,2), (3034,5,2), (3036,14,3), (3038,33,3), (3040,26,3), (3042,14,3), (3043,5,2), (3044,5,2), (3045,3,2),
-  (3046,3,2), (3048,21,3), (3050,30,3), (3051,3,2), (3052,3,2), (3054,19,3), (3055,3,2), (3056,3,2), (3057,3,2), (3058,3,2),
-  (3060,22,2), (3061,3,2), (3062,3,2), (3063,3,2), (3064,3,2), (3066,26,2), (3067,3,2), (3068,3,2), (3070,29,3), (3072,17,3),
-  (3073,3,2), (3074,3,2), (3075,3,2), (3076,3,2), (3078,15,3), (3080,15,3), (3081,3,2), (3082,3,2), (3084,15,3), (3085,3,2),
-  (3086,3,2), (3087,3,2), (3088,3,2), (3090,22,2), (3091,3,2), (3092,3,2), (3094,23,3), (3096,15,3), (3097,3,2), (3098,3,2),
-  (3100,23,3), (3102,13,3), (3103,3,2), (3104,3,2), (3105,3,2), (3106,3,2), (3108,23,2), (3110,23,3), (3111,3,2), (3112,3,2),
-  (3114,15,3), (3115,3,2), (3116,3,2), (3117,3,2), (3118,3,2), (3120,17,2), (3121,3,2), (3122,3,2), (3123,3,2), (3124,3,2),
-  (3126,17,3), (3127,3,2), (3128,3,2), (3130,26,3), (3132,14,3), (3133,3,2), (3134,15,1), (3135,3,2), (3136,3,2), (3138,15,3),
-  (3140,26,3), (3141,3,2), (3142,15,1), (3144,15,3), (3146,29,3)
+  (3020,31,3)
 ]
-def sc12 : List (ℕ × ℕ × ℕ) := [
-  (3147,3,2), (3148,3,2), (3150,15,2), (3151,15,1), (3152,15,1), (3153,15,1), (3154,15,1), (3156,14,3), (3157,15,1), (3158,15,1),
-  (3160,22,3), (3162,22,2), (3164,29,3), (3165,14,1), (3166,15,1), (3168,23,2), (3170,22,3), (3171,3,2), (3172,15,1), (3174,13,3),
-  (3175,15,1), (3176,15,1), (3178,29,3), (3180,17,2), (3181,15,1), (3182,15,1), (3183,14,1), (3184,15,1), (3186,29,2), (3187,14,1),
-  (3188,15,1), (3190,15,3), (3192,17,2), (3193,14,1), (3194,15,1), (3195,15,1), (3196,14,1), (3197,14,1), (3198,15,1), (3199,14,1),
-  (3200,14,1), (3201,14,1), (3202,14,1), (3203,14,1), (3204,15,1), (3205,14,1), (3206,14,1), (3207,14,1), (3208,14,1), (3209,14,1),
-  (3210,14,1), (3211,14,1), (3212,14,1), (3213,15,1), (3214,14,1), (3215,14,1), (3216,14,1), (3217,14,1), (3218,14,1), (3219,14,1),
-  (3220,14,1), (3221,14,1), (3222,14,1), (3223,14,1), (3224,14,1), (3225,14,1), (3226,14,1), (3228,29,2), (3229,14,1), (3230,14,1),
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_39 :
+    PLift (checkSchedV2 segTable recipPack 2803 sc39 3021 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc40 : List (ℕ × ℕ × ℕ) := [
+  (3021,5,2), (3022,5,2), (3024,29,2), (3025,3,2), (3026,5,2), (3027,5,2), (3028,5,2), (3030,23,2), (3031,3,2), (3032,3,2),
+  (3033,3,2), (3034,5,2), (3036,14,3), (3038,33,3), (3040,26,3), (3042,14,3), (3043,5,2), (3044,5,2), (3045,3,2), (3046,3,2),
+  (3048,21,3), (3050,30,3), (3051,3,2), (3052,3,2), (3054,19,3), (3055,3,2), (3056,3,2), (3057,3,2), (3058,3,2), (3060,22,2),
+  (3061,3,2), (3062,3,2), (3063,3,2), (3064,3,2), (3066,26,2), (3067,3,2), (3068,3,2), (3070,29,3), (3072,17,3), (3073,3,2),
+  (3074,3,2), (3075,3,2), (3076,3,2), (3078,15,3), (3080,15,3), (3081,3,2), (3082,3,2), (3084,15,3), (3085,3,2), (3086,3,2),
+  (3087,3,2), (3088,3,2), (3090,22,2), (3091,3,2), (3092,3,2), (3094,23,3), (3096,15,3), (3097,3,2), (3098,3,2), (3100,23,3),
+  (3102,13,3), (3103,3,2), (3104,3,2), (3105,3,2), (3106,3,2), (3108,23,2), (3110,23,3), (3111,3,2), (3112,3,2), (3114,15,3),
+  (3115,3,2), (3116,3,2), (3117,3,2), (3118,3,2), (3120,17,2), (3121,3,2), (3122,3,2), (3123,3,2), (3124,3,2), (3126,17,3),
+  (3127,3,2), (3128,3,2), (3130,26,3), (3132,14,3), (3133,3,2), (3134,15,1), (3135,3,2), (3136,3,2), (3138,15,3), (3140,26,3),
+  (3141,3,2), (3142,15,1), (3144,15,3), (3146,29,3), (3147,3,2), (3148,3,2), (3150,15,2), (3151,15,1), (3152,15,1), (3153,15,1),
+  (3154,15,1), (3156,14,3), (3157,15,1), (3158,15,1), (3160,22,3), (3162,22,2), (3164,29,3), (3165,14,1), (3166,15,1), (3168,23,2),
+  (3170,22,3), (3171,3,2), (3172,15,1), (3174,13,3), (3175,15,1), (3176,15,1), (3178,29,3), (3180,17,2), (3181,15,1), (3182,15,1),
+  (3183,14,1), (3184,15,1), (3186,29,2), (3187,14,1), (3188,15,1), (3190,15,3), (3192,17,2), (3193,14,1), (3194,15,1), (3195,15,1),
+  (3196,14,1), (3197,14,1), (3198,15,1), (3199,14,1), (3200,14,1), (3201,14,1), (3202,14,1), (3203,14,1), (3204,15,1), (3205,14,1),
+  (3206,14,1), (3207,14,1), (3208,14,1), (3209,14,1), (3210,14,1), (3211,14,1), (3212,14,1), (3213,15,1), (3214,14,1), (3215,14,1),
+  (3216,14,1), (3217,14,1), (3218,14,1), (3219,14,1), (3220,14,1), (3221,14,1), (3222,14,1), (3223,14,1), (3224,14,1), (3225,14,1),
+  (3226,14,1), (3228,29,2), (3229,14,1), (3230,14,1)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_40 :
+    PLift (checkSchedV2 segTable recipPack 3021 sc40 3231 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc41 : List (ℕ × ℕ × ℕ) := [
   (3231,14,1), (3232,13,1), (3233,13,1), (3234,14,1), (3235,14,1), (3236,14,1), (3237,14,1), (3238,13,1), (3239,14,1), (3240,14,1),
   (3241,14,1), (3242,13,1), (3243,13,1), (3244,13,1), (3245,13,1), (3246,13,1), (3247,14,1), (3248,13,1), (3249,13,1), (3250,14,1),
   (3251,13,1), (3252,13,1), (3253,13,1), (3254,13,1), (3255,14,1), (3256,14,1), (3257,14,1), (3258,14,1), (3259,13,1), (3260,13,1),
@@ -4972,109 +5426,122 @@ def sc12 : List (ℕ × ℕ × ℕ) := [
   (3351,11,1), (3352,11,1), (3353,11,1), (3354,11,1), (3355,11,1), (3356,11,1), (3357,11,1), (3358,11,1), (3359,11,1), (3360,11,1),
   (3361,11,1), (3362,11,1), (3363,11,1), (3364,11,1), (3365,11,1), (3366,11,1), (3367,11,1), (3368,11,1), (3369,11,1), (3370,11,1),
   (3371,11,1), (3372,10,1), (3373,11,1), (3374,11,1), (3375,11,1), (3376,11,1), (3377,11,1), (3378,11,1), (3379,11,1), (3380,10,1),
-  (3381,11,1), (3382,11,1), (3383,11,1), (3384,10,1), (3385,11,1)
+  (3381,11,1), (3382,11,1), (3383,11,1), (3384,10,1), (3385,11,1), (3386,11,1), (3387,11,1), (3388,11,1), (3389,10,1), (3390,11,1),
+  (3391,11,1), (3392,11,1), (3393,11,1), (3394,11,1), (3395,11,1), (3396,10,1), (3397,10,1), (3398,10,1), (3399,10,1), (3400,10,1),
+  (3401,10,1), (3402,11,1), (3403,10,1), (3404,11,1), (3405,10,1), (3406,10,1), (3407,10,1), (3408,10,1), (3409,10,1), (3410,10,1),
+  (3411,10,1), (3412,10,1), (3413,10,1), (3414,10,1)
 ]
-def sc13 : List (ℕ × ℕ × ℕ) := [
-  (3386,11,1), (3387,11,1), (3388,11,1), (3389,10,1), (3390,11,1), (3391,11,1), (3392,11,1), (3393,11,1), (3394,11,1), (3395,11,1),
-  (3396,10,1), (3397,10,1), (3398,10,1), (3399,10,1), (3400,10,1), (3401,10,1), (3402,11,1), (3403,10,1), (3404,11,1), (3405,10,1),
-  (3406,10,1), (3407,10,1), (3408,10,1), (3409,10,1), (3410,10,1), (3411,10,1), (3412,10,1), (3413,10,1), (3414,10,1), (3415,10,1),
-  (3416,10,1), (3417,10,1), (3418,10,1), (3419,10,1), (3420,10,1), (3421,10,1), (3422,10,1), (3423,10,1), (3424,10,1), (3425,10,1),
-  (3426,10,1), (3427,10,1), (3428,10,1), (3429,10,1), (3430,10,1), (3431,10,1), (3432,10,1), (3433,10,1), (3434,10,1), (3435,10,1),
-  (3436,10,1), (3437,10,1), (3438,10,1), (3439,10,1), (3440,10,1), (3441,10,1), (3442,10,1), (3443,10,1), (3444,10,1), (3445,10,1),
-  (3446,10,1), (3447,7,1), (3448,10,1), (3449,7,1), (3450,10,1), (3451,10,1), (3452,10,1), (3453,10,1), (3454,10,1), (3455,10,1),
-  (3456,10,1), (3457,7,1), (3458,7,1), (3459,10,1), (3460,7,1), (3461,10,1), (3462,10,1), (3463,7,1), (3464,10,1), (3465,10,1),
-  (3466,10,1), (3467,10,1), (3468,10,1), (3469,10,1), (3470,10,1), (3471,10,1), (3472,10,1), (3473,10,1), (3474,10,1), (3475,10,1),
-  (3476,10,1), (3477,10,1), (3478,10,1), (3479,7,1), (3480,7,1), (3481,10,1), (3482,7,1), (3483,10,1), (3484,7,1), (3485,7,1),
-  (3486,7,1), (3487,7,1), (3488,7,1), (3489,7,1), (3490,7,1), (3491,7,1), (3492,7,1), (3493,7,1), (3494,10,1), (3495,7,1),
-  (3496,7,1), (3497,7,1), (3498,7,1), (3499,7,1), (3500,7,1), (3501,7,1), (3502,7,1), (3503,7,1), (3504,7,1), (3505,7,1),
-  (3506,7,1), (3507,7,1), (3508,7,1), (3509,7,1), (3510,7,1), (3511,7,1), (3512,7,1), (3513,7,1), (3514,7,1), (3515,7,1),
-  (3516,7,1), (3517,7,1), (3518,7,1), (3519,7,1), (3520,7,1), (3521,7,1), (3522,7,1), (3523,7,1), (3524,7,1), (3525,7,1),
-  (3526,7,1), (3527,7,1), (3528,7,1), (3529,7,1), (3530,7,1), (3531,7,1), (3532,7,1), (3533,7,1), (3534,7,1), (3535,7,1),
-  (3536,7,1), (3537,7,1), (3538,7,1), (3539,7,1), (3540,7,1), (3541,7,1), (3542,7,1), (3543,7,1), (3544,7,1), (3545,7,1),
-  (3546,7,1), (3547,7,1), (3548,7,1), (3549,7,1), (3550,7,1), (3551,7,1), (3552,7,1), (3553,7,1), (3554,7,1), (3555,7,1),
-  (3556,7,1), (3557,7,1), (3558,7,1), (3559,7,1), (3560,7,1), (3561,7,1), (3562,7,1), (3563,7,1), (3564,7,1), (3565,7,1),
-  (3566,7,1), (3567,7,1), (3568,6,1), (3569,6,1), (3570,7,1), (3571,7,1), (3572,7,1), (3573,7,1), (3574,7,1), (3575,7,1),
-  (3576,7,1), (3577,6,1), (3578,6,1), (3579,6,1), (3580,6,1), (3581,7,1), (3582,7,1), (3583,6,1), (3584,6,1), (3585,7,1),
-  (3586,6,1), (3587,6,1), (3588,6,1), (3589,6,1), (3590,7,1), (3591,6,1), (3592,6,1), (3593,6,1), (3594,6,1), (3595,6,1),
-  (3596,6,1), (3597,6,1), (3598,6,1), (3599,6,1), (3600,6,1), (3601,6,1), (3602,6,1), (3603,6,1), (3604,6,1), (3605,6,1),
-  (3606,6,1), (3607,6,1), (3608,6,1), (3609,6,1), (3610,6,1)
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_41 :
+    PLift (checkSchedV2 segTable recipPack 3231 sc41 3415 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc42 : List (ℕ × ℕ × ℕ) := [
+  (3415,10,1), (3416,10,1), (3417,10,1), (3418,10,1), (3419,10,1), (3420,10,1), (3421,10,1), (3422,10,1), (3423,10,1), (3424,10,1),
+  (3425,10,1), (3426,10,1), (3427,10,1), (3428,10,1), (3429,10,1), (3430,10,1), (3431,10,1), (3432,10,1), (3433,10,1), (3434,10,1),
+  (3435,10,1), (3436,10,1), (3437,10,1), (3438,10,1), (3439,10,1), (3440,10,1), (3441,10,1), (3442,10,1), (3443,10,1), (3444,10,1),
+  (3445,10,1), (3446,10,1), (3447,7,1), (3448,10,1), (3449,7,1), (3450,10,1), (3451,10,1), (3452,10,1), (3453,10,1), (3454,10,1),
+  (3455,10,1), (3456,10,1), (3457,7,1), (3458,7,1), (3459,10,1), (3460,7,1), (3461,10,1), (3462,10,1), (3463,7,1), (3464,10,1),
+  (3465,10,1), (3466,10,1), (3467,10,1), (3468,10,1), (3469,10,1), (3470,10,1), (3471,10,1), (3472,10,1), (3473,10,1), (3474,10,1),
+  (3475,10,1), (3476,10,1), (3477,10,1), (3478,10,1), (3479,7,1), (3480,7,1), (3481,10,1), (3482,7,1), (3483,10,1), (3484,7,1),
+  (3485,7,1), (3486,7,1), (3487,7,1), (3488,7,1), (3489,7,1), (3490,7,1), (3491,7,1), (3492,7,1), (3493,7,1), (3494,10,1),
+  (3495,7,1), (3496,7,1), (3497,7,1), (3498,7,1), (3499,7,1), (3500,7,1), (3501,7,1), (3502,7,1), (3503,7,1), (3504,7,1),
+  (3505,7,1), (3506,7,1), (3507,7,1), (3508,7,1), (3509,7,1), (3510,7,1), (3511,7,1), (3512,7,1), (3513,7,1), (3514,7,1),
+  (3515,7,1), (3516,7,1), (3517,7,1), (3518,7,1), (3519,7,1), (3520,7,1), (3521,7,1), (3522,7,1), (3523,7,1), (3524,7,1),
+  (3525,7,1), (3526,7,1), (3527,7,1), (3528,7,1), (3529,7,1), (3530,7,1), (3531,7,1), (3532,7,1), (3533,7,1), (3534,7,1),
+  (3535,7,1), (3536,7,1), (3537,7,1), (3538,7,1), (3539,7,1), (3540,7,1), (3541,7,1), (3542,7,1), (3543,7,1), (3544,7,1),
+  (3545,7,1), (3546,7,1), (3547,7,1), (3548,7,1), (3549,7,1), (3550,7,1), (3551,7,1), (3552,7,1), (3553,7,1), (3554,7,1),
+  (3555,7,1), (3556,7,1), (3557,7,1), (3558,7,1), (3559,7,1), (3560,7,1), (3561,7,1), (3562,7,1), (3563,7,1), (3564,7,1),
+  (3565,7,1), (3566,7,1), (3567,7,1), (3568,6,1), (3569,6,1), (3570,7,1), (3571,7,1), (3572,7,1), (3573,7,1), (3574,7,1),
+  (3575,7,1), (3576,7,1), (3577,6,1), (3578,6,1), (3579,6,1), (3580,6,1), (3581,7,1), (3582,7,1), (3583,6,1), (3584,6,1),
+  (3585,7,1), (3586,6,1), (3587,6,1), (3588,6,1), (3589,6,1), (3590,7,1), (3591,6,1), (3592,6,1), (3593,6,1), (3594,6,1),
+  (3595,6,1), (3596,6,1), (3597,6,1), (3598,6,1), (3599,6,1), (3600,6,1), (3601,6,1), (3602,6,1), (3603,6,1), (3604,6,1),
+  (3605,6,1), (3606,6,1), (3607,6,1), (3608,6,1), (3609,6,1), (3610,6,1), (3611,6,1), (3612,6,1), (3613,6,1), (3614,6,1),
+  (3615,6,1), (3616,6,1), (3617,6,1), (3618,6,1), (3619,6,1), (3620,6,1), (3621,6,1), (3622,6,1), (3623,6,1), (3624,6,1),
+  (3625,6,1), (3626,6,1), (3627,6,1), (3628,6,1), (3629,6,1), (3630,6,1), (3631,6,1), (3632,6,1), (3633,6,1), (3634,6,1),
+  (3635,6,1), (3636,6,1), (3637,6,1), (3638,6,1), (3639,6,1), (3640,6,1), (3641,6,1), (3642,6,1), (3643,6,1), (3644,6,1),
+  (3645,6,1), (3646,6,1), (3647,6,1), (3648,6,1), (3649,6,1), (3650,6,1), (3651,6,1), (3652,6,1), (3653,6,1), (3654,6,1),
+  (3655,6,1), (3656,6,1), (3657,6,1), (3658,6,1), (3659,6,1), (3660,6,1), (3661,6,1), (3662,6,1), (3663,6,1), (3664,6,1),
+  (3665,6,1), (3666,6,1), (3667,6,1), (3668,6,1), (3669,6,1), (3670,6,1), (3671,6,1), (3672,6,1), (3673,6,1), (3674,6,1),
+  (3675,6,1), (3676,6,1), (3677,6,1), (3678,6,1), (3679,6,1), (3680,6,1), (3681,6,1), (3682,5,1), (3683,5,1), (3684,6,1),
+  (3685,6,1), (3686,6,1), (3687,6,1), (3688,6,1), (3689,5,1), (3690,6,1), (3691,5,1), (3692,6,1)
 ]
-def sc14 : List (ℕ × ℕ × ℕ) := [
-  (3611,6,1), (3612,6,1), (3613,6,1), (3614,6,1), (3615,6,1), (3616,6,1), (3617,6,1), (3618,6,1), (3619,6,1), (3620,6,1),
-  (3621,6,1), (3622,6,1), (3623,6,1), (3624,6,1), (3625,6,1), (3626,6,1), (3627,6,1), (3628,6,1), (3629,6,1), (3630,6,1),
-  (3631,6,1), (3632,6,1), (3633,6,1), (3634,6,1), (3635,6,1), (3636,6,1), (3637,6,1), (3638,6,1), (3639,6,1), (3640,6,1),
-  (3641,6,1), (3642,6,1), (3643,6,1), (3644,6,1), (3645,6,1), (3646,6,1), (3647,6,1), (3648,6,1), (3649,6,1), (3650,6,1),
-  (3651,6,1), (3652,6,1), (3653,6,1), (3654,6,1), (3655,6,1), (3656,6,1), (3657,6,1), (3658,6,1), (3659,6,1), (3660,6,1),
-  (3661,6,1), (3662,6,1), (3663,6,1), (3664,6,1), (3665,6,1), (3666,6,1), (3667,6,1), (3668,6,1), (3669,6,1), (3670,6,1),
-  (3671,6,1), (3672,6,1), (3673,6,1), (3674,6,1), (3675,6,1), (3676,6,1), (3677,6,1), (3678,6,1), (3679,6,1), (3680,6,1),
-  (3681,6,1), (3682,5,1), (3683,5,1), (3684,6,1), (3685,6,1), (3686,6,1), (3687,6,1), (3688,6,1), (3689,5,1), (3690,6,1),
-  (3691,5,1), (3692,6,1), (3693,6,1), (3694,5,1), (3695,6,1), (3696,6,1), (3697,5,1), (3698,6,1), (3699,5,1), (3700,6,1),
-  (3701,6,1), (3702,6,1), (3703,5,1), (3704,6,1), (3705,5,1), (3706,5,1), (3707,5,1), (3708,5,1), (3709,5,1), (3710,5,1),
-  (3711,5,1), (3712,5,1), (3713,5,1), (3714,5,1), (3715,6,1), (3716,5,1), (3717,5,1), (3718,5,1), (3719,5,1), (3720,6,1),
-  (3721,5,1), (3722,5,1), (3723,5,1), (3724,5,1), (3725,5,1), (3726,5,1), (3727,5,1), (3728,5,1), (3729,5,1), (3730,6,1),
-  (3731,5,1), (3732,5,1), (3733,5,1), (3734,5,1), (3735,5,1), (3736,5,1), (3737,5,1), (3738,5,1), (3739,5,1), (3740,5,1),
-  (3741,5,1), (3742,5,1), (3743,5,1), (3744,5,1), (3745,5,1), (3746,5,1), (3747,5,1), (3748,5,1), (3749,5,1), (3750,5,1),
-  (3751,5,1), (3752,5,1), (3753,5,1), (3754,5,1), (3755,5,1), (3756,5,1), (3757,5,1), (3758,5,1), (3759,5,1), (3760,5,1),
-  (3761,5,1), (3762,5,1), (3763,5,1), (3764,5,1), (3765,5,1), (3766,5,1), (3767,5,1), (3768,5,1), (3769,5,1), (3770,5,1),
-  (3771,5,1), (3772,5,1), (3773,5,1), (3774,5,1), (3775,5,1), (3776,5,1), (3777,5,1), (3778,5,1), (3779,5,1), (3780,5,1),
-  (3781,5,1), (3782,5,1), (3783,5,1), (3784,5,1), (3785,5,1), (3786,5,1), (3787,5,1), (3788,5,1), (3789,5,1), (3790,5,1),
-  (3791,5,1), (3792,5,1), (3793,5,1), (3794,5,1), (3795,5,1), (3796,5,1), (3797,5,1), (3798,5,1), (3799,5,1), (3800,5,1),
-  (3801,5,1), (3802,5,1), (3803,5,1), (3804,5,1), (3805,5,1), (3806,5,1), (3807,5,1), (3808,5,1), (3809,5,1), (3810,5,1),
-  (3811,5,1), (3812,5,1), (3813,5,1), (3814,5,1), (3815,5,1), (3816,5,1), (3817,5,1), (3818,5,1), (3819,5,1), (3820,3,1),
-  (3821,5,1), (3822,5,1), (3823,5,1), (3824,5,1), (3825,5,1), (3826,5,1), (3827,5,1), (3828,5,1), (3829,5,1), (3830,5,1),
-  (3831,3,1), (3832,5,1), (3833,5,1), (3834,5,1), (3835,5,1)
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_42 :
+    PLift (checkSchedV2 segTable recipPack 3415 sc42 3693 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc43 : List (ℕ × ℕ × ℕ) := [
+  (3693,6,1), (3694,5,1), (3695,6,1), (3696,6,1), (3697,5,1), (3698,6,1), (3699,5,1), (3700,6,1), (3701,6,1), (3702,6,1),
+  (3703,5,1), (3704,6,1), (3705,5,1), (3706,5,1), (3707,5,1), (3708,5,1), (3709,5,1), (3710,5,1), (3711,5,1), (3712,5,1),
+  (3713,5,1), (3714,5,1), (3715,6,1), (3716,5,1), (3717,5,1), (3718,5,1), (3719,5,1), (3720,6,1), (3721,5,1), (3722,5,1),
+  (3723,5,1), (3724,5,1), (3725,5,1), (3726,5,1), (3727,5,1), (3728,5,1), (3729,5,1), (3730,6,1), (3731,5,1), (3732,5,1),
+  (3733,5,1), (3734,5,1), (3735,5,1), (3736,5,1), (3737,5,1), (3738,5,1), (3739,5,1), (3740,5,1), (3741,5,1), (3742,5,1),
+  (3743,5,1), (3744,5,1), (3745,5,1), (3746,5,1), (3747,5,1), (3748,5,1), (3749,5,1), (3750,5,1), (3751,5,1), (3752,5,1),
+  (3753,5,1), (3754,5,1), (3755,5,1), (3756,5,1), (3757,5,1), (3758,5,1), (3759,5,1), (3760,5,1), (3761,5,1), (3762,5,1),
+  (3763,5,1), (3764,5,1), (3765,5,1), (3766,5,1), (3767,5,1), (3768,5,1), (3769,5,1), (3770,5,1), (3771,5,1), (3772,5,1),
+  (3773,5,1), (3774,5,1), (3775,5,1), (3776,5,1), (3777,5,1), (3778,5,1), (3779,5,1), (3780,5,1), (3781,5,1), (3782,5,1),
+  (3783,5,1), (3784,5,1), (3785,5,1), (3786,5,1), (3787,5,1), (3788,5,1), (3789,5,1), (3790,5,1), (3791,5,1), (3792,5,1),
+  (3793,5,1), (3794,5,1), (3795,5,1), (3796,5,1), (3797,5,1), (3798,5,1), (3799,5,1), (3800,5,1), (3801,5,1), (3802,5,1),
+  (3803,5,1), (3804,5,1), (3805,5,1), (3806,5,1), (3807,5,1), (3808,5,1), (3809,5,1), (3810,5,1), (3811,5,1), (3812,5,1),
+  (3813,5,1), (3814,5,1), (3815,5,1), (3816,5,1), (3817,5,1), (3818,5,1), (3819,5,1), (3820,3,1), (3821,5,1), (3822,5,1),
+  (3823,5,1), (3824,5,1), (3825,5,1), (3826,5,1), (3827,5,1), (3828,5,1), (3829,5,1), (3830,5,1), (3831,3,1), (3832,5,1),
+  (3833,5,1), (3834,5,1), (3835,5,1), (3836,3,1), (3837,5,1), (3838,5,1), (3839,3,1), (3840,5,1), (3841,3,1), (3842,3,1),
+  (3843,3,1), (3844,3,1), (3845,3,1), (3846,5,1), (3847,3,1), (3848,5,1), (3849,5,1), (3850,3,1), (3851,3,1), (3852,5,1),
+  (3853,5,1), (3854,5,1), (3855,3,1), (3856,5,1), (3857,3,1), (3858,3,1), (3859,5,1), (3860,3,1), (3861,3,1), (3862,3,1),
+  (3863,3,1), (3864,5,1), (3865,3,1), (3866,3,1), (3867,3,1), (3868,3,1), (3869,3,1), (3870,3,1), (3871,3,1), (3872,3,1),
+  (3873,3,1), (3874,3,1), (3875,3,1), (3876,3,1), (3877,3,1), (3878,3,1), (3879,3,1), (3880,3,1), (3881,3,1), (3882,3,1),
+  (3883,3,1), (3884,3,1), (3885,3,1), (3886,3,1), (3887,3,1), (3888,3,1), (3889,3,1), (3890,3,1), (3891,3,1), (3892,3,1),
+  (3893,3,1), (3894,3,1), (3895,3,1), (3896,3,1), (3897,3,1), (3898,3,1), (3899,3,1), (3900,3,1), (3901,3,1), (3902,3,1),
+  (3903,3,1), (3904,3,1), (3905,3,1), (3906,3,1), (3907,3,1), (3908,3,1), (3909,3,1), (3910,3,1), (3911,3,1), (3912,3,1),
+  (3913,3,1), (3914,3,1), (3915,3,1), (3916,3,1), (3917,3,1), (3918,3,1), (3919,3,1), (3920,3,1), (3921,3,1), (3922,3,1),
+  (3923,3,1), (3924,3,1), (3925,3,1), (3926,3,1), (3927,3,1), (3928,3,1), (3929,3,1), (3930,3,1), (3931,3,1), (3932,3,1),
+  (3933,3,1), (3934,3,1), (3935,3,1), (3936,3,1), (3937,3,1), (3938,3,1), (3939,3,1), (3940,3,1), (3941,3,1), (3942,3,1),
+  (3943,3,1), (3944,3,1), (3945,3,1), (3946,3,1), (3947,3,1), (3948,3,1), (3949,3,1), (3950,3,1), (3951,3,1), (3952,3,1),
+  (3953,3,1), (3954,3,1), (3955,3,1), (3956,3,1), (3957,3,1), (3958,3,1), (3959,3,1), (3960,3,1), (3961,3,1), (3962,3,1),
+  (3963,3,1), (3964,3,1), (3965,3,1), (3966,3,1), (3967,3,1), (3968,3,1), (3969,3,1), (3970,3,1), (3971,3,1), (3972,3,1),
+  (3973,3,1), (3974,3,1), (3975,3,1), (3976,3,1), (3977,3,1), (3978,3,1), (3979,3,1), (3980,3,1), (3981,3,1), (3982,3,1),
+  (3983,3,1), (3984,3,1), (3985,3,1), (3986,3,1), (3987,3,1), (3988,3,1), (3989,3,1), (3990,3,1), (3991,3,1), (3992,3,1),
+  (3993,3,1), (3994,3,1), (3995,3,1), (3996,3,1), (3997,3,1), (3998,3,1), (3999,3,1), (4000,3,1), (4001,3,1), (4002,3,1),
+  (4003,3,1), (4004,3,1), (4005,3,1), (4006,3,1), (4007,3,1), (4008,3,1), (4009,3,1), (4010,3,1), (4011,3,1), (4012,3,1),
+  (4013,3,1), (4014,3,1), (4015,3,1), (4016,3,1), (4017,3,1), (4018,3,1), (4019,3,1), (4020,3,1), (4021,3,1), (4022,3,1),
+  (4023,3,1), (4024,3,1), (4025,3,1), (4026,3,1), (4027,3,1), (4028,3,1), (4029,3,1), (4030,3,1), (4031,3,1), (4032,3,1),
+  (4033,3,1), (4034,3,1), (4035,3,1), (4036,3,1), (4037,3,1), (4038,3,1), (4039,3,1), (4040,3,1), (4041,3,1), (4042,3,1),
+  (4043,3,1), (4044,3,1), (4045,3,1), (4046,3,1), (4047,3,1), (4048,3,1), (4049,3,1), (4050,3,1), (4051,3,1), (4052,3,1),
+  (4053,3,1), (4054,3,1), (4055,3,1), (4056,3,1), (4057,3,1), (4058,3,1), (4059,3,1), (4060,3,1), (4061,3,1), (4062,3,1),
+  (4063,3,1), (4064,3,1), (4065,2,1), (4066,3,1), (4067,3,1), (4068,3,1), (4069,3,1), (4070,3,1), (4071,2,1), (4072,3,1),
+  (4073,3,1), (4074,3,1), (4075,3,1), (4076,3,1), (4077,2,1), (4078,3,1), (4079,3,1), (4080,3,1), (4081,3,1), (4082,3,1),
+  (4083,2,1), (4084,3,1), (4085,2,1), (4086,2,1), (4087,3,1), (4088,3,1), (4089,2,1), (4090,2,1), (4091,2,1), (4092,2,1),
+  (4093,2,1), (4094,3,1), (4095,2,1), (4096,2,1), (4097,2,1), (4098,2,1), (4099,3,1), (4100,3,1), (4101,2,1), (4102,3,1),
+  (4103,3,1), (4104,2,1), (4105,2,1), (4106,3,1), (4107,2,1), (4108,2,1), (4109,2,1), (4110,2,1), (4111,2,1), (4112,2,1),
+  (4113,2,1), (4114,2,1), (4115,2,1), (4116,2,1), (4117,2,1), (4118,2,1), (4119,2,1), (4120,2,1), (4121,2,1), (4122,2,1),
+  (4123,2,1), (4124,2,1), (4125,2,1), (4126,2,1), (4127,2,1), (4128,2,1), (4129,2,1), (4130,2,1), (4131,2,1), (4132,2,1),
+  (4133,2,1), (4134,2,1), (4135,2,1), (4136,2,1), (4137,2,1), (4138,2,1), (4139,2,1), (4140,2,1), (4141,2,1), (4142,2,1),
+  (4143,2,1), (4144,2,1), (4145,2,1), (4146,2,1), (4147,2,1), (4148,2,1), (4149,2,1), (4150,2,1), (4151,2,1), (4152,2,1),
+  (4153,2,1), (4154,2,1), (4155,2,1)
 ]
-def sc15 : List (ℕ × ℕ × ℕ) := [
-  (3836,3,1), (3837,5,1), (3838,5,1), (3839,3,1), (3840,5,1), (3841,3,1), (3842,3,1), (3843,3,1), (3844,3,1), (3845,3,1),
-  (3846,5,1), (3847,3,1), (3848,5,1), (3849,5,1), (3850,3,1), (3851,3,1), (3852,5,1), (3853,5,1), (3854,5,1), (3855,3,1),
-  (3856,5,1), (3857,3,1), (3858,3,1), (3859,5,1), (3860,3,1), (3861,3,1), (3862,3,1), (3863,3,1), (3864,5,1), (3865,3,1),
-  (3866,3,1), (3867,3,1), (3868,3,1), (3869,3,1), (3870,3,1), (3871,3,1), (3872,3,1), (3873,3,1), (3874,3,1), (3875,3,1),
-  (3876,3,1), (3877,3,1), (3878,3,1), (3879,3,1), (3880,3,1), (3881,3,1), (3882,3,1), (3883,3,1), (3884,3,1), (3885,3,1),
-  (3886,3,1), (3887,3,1), (3888,3,1), (3889,3,1), (3890,3,1), (3891,3,1), (3892,3,1), (3893,3,1), (3894,3,1), (3895,3,1),
-  (3896,3,1), (3897,3,1), (3898,3,1), (3899,3,1), (3900,3,1), (3901,3,1), (3902,3,1), (3903,3,1), (3904,3,1), (3905,3,1),
-  (3906,3,1), (3907,3,1), (3908,3,1), (3909,3,1), (3910,3,1), (3911,3,1), (3912,3,1), (3913,3,1), (3914,3,1), (3915,3,1),
-  (3916,3,1), (3917,3,1), (3918,3,1), (3919,3,1), (3920,3,1), (3921,3,1), (3922,3,1), (3923,3,1), (3924,3,1), (3925,3,1),
-  (3926,3,1), (3927,3,1), (3928,3,1), (3929,3,1), (3930,3,1), (3931,3,1), (3932,3,1), (3933,3,1), (3934,3,1), (3935,3,1),
-  (3936,3,1), (3937,3,1), (3938,3,1), (3939,3,1), (3940,3,1), (3941,3,1), (3942,3,1), (3943,3,1), (3944,3,1), (3945,3,1),
-  (3946,3,1), (3947,3,1), (3948,3,1), (3949,3,1), (3950,3,1), (3951,3,1), (3952,3,1), (3953,3,1), (3954,3,1), (3955,3,1),
-  (3956,3,1), (3957,3,1), (3958,3,1), (3959,3,1), (3960,3,1), (3961,3,1), (3962,3,1), (3963,3,1), (3964,3,1), (3965,3,1),
-  (3966,3,1), (3967,3,1), (3968,3,1), (3969,3,1), (3970,3,1), (3971,3,1), (3972,3,1), (3973,3,1), (3974,3,1), (3975,3,1),
-  (3976,3,1), (3977,3,1), (3978,3,1), (3979,3,1), (3980,3,1), (3981,3,1), (3982,3,1), (3983,3,1), (3984,3,1), (3985,3,1),
-  (3986,3,1), (3987,3,1), (3988,3,1), (3989,3,1), (3990,3,1), (3991,3,1), (3992,3,1), (3993,3,1), (3994,3,1), (3995,3,1),
-  (3996,3,1), (3997,3,1), (3998,3,1), (3999,3,1), (4000,3,1), (4001,3,1), (4002,3,1), (4003,3,1), (4004,3,1), (4005,3,1),
-  (4006,3,1), (4007,3,1), (4008,3,1), (4009,3,1), (4010,3,1), (4011,3,1), (4012,3,1), (4013,3,1), (4014,3,1), (4015,3,1),
-  (4016,3,1), (4017,3,1), (4018,3,1), (4019,3,1), (4020,3,1), (4021,3,1), (4022,3,1), (4023,3,1), (4024,3,1), (4025,3,1),
-  (4026,3,1), (4027,3,1), (4028,3,1), (4029,3,1), (4030,3,1), (4031,3,1), (4032,3,1), (4033,3,1), (4034,3,1), (4035,3,1),
-  (4036,3,1), (4037,3,1), (4038,3,1), (4039,3,1), (4040,3,1), (4041,3,1), (4042,3,1), (4043,3,1), (4044,3,1), (4045,3,1),
-  (4046,3,1), (4047,3,1), (4048,3,1), (4049,3,1), (4050,3,1), (4051,3,1), (4052,3,1), (4053,3,1), (4054,3,1), (4055,3,1),
-  (4056,3,1), (4057,3,1), (4058,3,1), (4059,3,1), (4060,3,1)
-]
-def sc16 : List (ℕ × ℕ × ℕ) := [
-  (4061,3,1), (4062,3,1), (4063,3,1), (4064,3,1), (4065,2,1), (4066,3,1), (4067,3,1), (4068,3,1), (4069,3,1), (4070,3,1),
-  (4071,2,1), (4072,3,1), (4073,3,1), (4074,3,1), (4075,3,1), (4076,3,1), (4077,2,1), (4078,3,1), (4079,3,1), (4080,3,1),
-  (4081,3,1), (4082,3,1), (4083,2,1), (4084,3,1), (4085,2,1), (4086,2,1), (4087,3,1), (4088,3,1), (4089,2,1), (4090,2,1),
-  (4091,2,1), (4092,2,1), (4093,2,1), (4094,3,1), (4095,2,1), (4096,2,1), (4097,2,1), (4098,2,1), (4099,3,1), (4100,3,1),
-  (4101,2,1), (4102,3,1), (4103,3,1), (4104,2,1), (4105,2,1), (4106,3,1), (4107,2,1), (4108,2,1), (4109,2,1), (4110,2,1),
-  (4111,2,1), (4112,2,1), (4113,2,1), (4114,2,1), (4115,2,1), (4116,2,1), (4117,2,1), (4118,2,1), (4119,2,1), (4120,2,1),
-  (4121,2,1), (4122,2,1), (4123,2,1), (4124,2,1), (4125,2,1), (4126,2,1), (4127,2,1), (4128,2,1), (4129,2,1), (4130,2,1),
-  (4131,2,1), (4132,2,1), (4133,2,1), (4134,2,1), (4135,2,1), (4136,2,1), (4137,2,1), (4138,2,1), (4139,2,1), (4140,2,1),
-  (4141,2,1), (4142,2,1), (4143,2,1), (4144,2,1), (4145,2,1), (4146,2,1), (4147,2,1), (4148,2,1), (4149,2,1), (4150,2,1),
-  (4151,2,1), (4152,2,1), (4153,2,1), (4154,2,1), (4155,2,1), (4156,2,1), (4157,2,1), (4158,2,1), (4159,2,1), (4160,2,1),
-  (4161,2,1), (4162,2,1), (4163,2,1), (4164,2,1), (4165,2,1), (4166,2,1), (4167,2,1), (4168,2,1), (4169,2,1), (4170,2,1),
-  (4171,2,1), (4172,2,1), (4173,2,1), (4174,2,1), (4175,2,1), (4176,2,1), (4177,2,1), (4178,2,1), (4179,2,1), (4180,2,1),
-  (4181,2,1), (4182,2,1), (4183,2,1), (4184,2,1), (4185,2,1), (4186,2,1), (4187,2,1), (4188,2,1), (4189,2,1), (4190,2,1),
-  (4191,2,1), (4192,2,1), (4193,2,1), (4194,2,1), (4195,2,1), (4196,2,1), (4197,2,1), (4198,2,1), (4199,2,1), (4200,2,1),
-  (4201,2,1), (4202,2,1), (4203,2,1), (4204,2,1), (4205,2,1), (4206,2,1), (4207,2,1), (4208,2,1), (4209,2,1), (4210,2,1),
-  (4211,2,1), (4212,2,1), (4213,2,1), (4214,2,1), (4215,2,1), (4216,2,1), (4217,2,1), (4218,2,1), (4219,2,1), (4220,2,1),
-  (4221,2,1), (4222,2,1), (4223,2,1), (4224,2,1), (4225,2,1), (4226,2,1), (4227,2,1), (4228,2,1), (4229,2,1), (4230,2,1),
-  (4231,2,1), (4232,2,1), (4233,2,1), (4234,2,1), (4235,2,1), (4236,2,1), (4237,2,1), (4238,2,1), (4239,2,1), (4240,2,1),
-  (4241,2,1), (4242,2,1), (4243,2,1), (4244,2,1), (4245,2,1), (4246,2,1), (4247,2,1), (4248,2,1), (4249,2,1), (4250,2,1),
-  (4251,2,1), (4252,2,1), (4253,2,1), (4254,2,1), (4255,2,1), (4256,2,1), (4257,2,1), (4258,2,1), (4259,2,1), (4260,2,1),
-  (4261,2,1), (4262,2,1), (4263,2,1), (4264,2,1), (4265,2,1), (4266,2,1), (4267,2,1), (4268,2,1), (4269,2,1), (4270,2,1),
-  (4271,2,1), (4272,2,1), (4273,2,1), (4274,2,1), (4275,2,1), (4276,2,1), (4277,2,1), (4278,2,1), (4279,2,1), (4280,2,1),
-  (4281,2,1), (4282,2,1), (4283,2,1), (4284,2,1), (4285,2,1)
-]
-def sc17 : List (ℕ × ℕ × ℕ) := [
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_43 :
+    PLift (checkSchedV2 segTable recipPack 3693 sc43 4156 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc44 : List (ℕ × ℕ × ℕ) := [
+  (4156,2,1), (4157,2,1), (4158,2,1), (4159,2,1), (4160,2,1), (4161,2,1), (4162,2,1), (4163,2,1), (4164,2,1), (4165,2,1),
+  (4166,2,1), (4167,2,1), (4168,2,1), (4169,2,1), (4170,2,1), (4171,2,1), (4172,2,1), (4173,2,1), (4174,2,1), (4175,2,1),
+  (4176,2,1), (4177,2,1), (4178,2,1), (4179,2,1), (4180,2,1), (4181,2,1), (4182,2,1), (4183,2,1), (4184,2,1), (4185,2,1),
+  (4186,2,1), (4187,2,1), (4188,2,1), (4189,2,1), (4190,2,1), (4191,2,1), (4192,2,1), (4193,2,1), (4194,2,1), (4195,2,1),
+  (4196,2,1), (4197,2,1), (4198,2,1), (4199,2,1), (4200,2,1), (4201,2,1), (4202,2,1), (4203,2,1), (4204,2,1), (4205,2,1),
+  (4206,2,1), (4207,2,1), (4208,2,1), (4209,2,1), (4210,2,1), (4211,2,1), (4212,2,1), (4213,2,1), (4214,2,1), (4215,2,1),
+  (4216,2,1), (4217,2,1), (4218,2,1), (4219,2,1), (4220,2,1), (4221,2,1), (4222,2,1), (4223,2,1), (4224,2,1), (4225,2,1),
+  (4226,2,1), (4227,2,1), (4228,2,1), (4229,2,1), (4230,2,1), (4231,2,1), (4232,2,1), (4233,2,1), (4234,2,1), (4235,2,1),
+  (4236,2,1), (4237,2,1), (4238,2,1), (4239,2,1), (4240,2,1), (4241,2,1), (4242,2,1), (4243,2,1), (4244,2,1), (4245,2,1),
+  (4246,2,1), (4247,2,1), (4248,2,1), (4249,2,1), (4250,2,1), (4251,2,1), (4252,2,1), (4253,2,1), (4254,2,1), (4255,2,1),
+  (4256,2,1), (4257,2,1), (4258,2,1), (4259,2,1), (4260,2,1), (4261,2,1), (4262,2,1), (4263,2,1), (4264,2,1), (4265,2,1),
+  (4266,2,1), (4267,2,1), (4268,2,1), (4269,2,1), (4270,2,1), (4271,2,1), (4272,2,1), (4273,2,1), (4274,2,1), (4275,2,1),
+  (4276,2,1), (4277,2,1), (4278,2,1), (4279,2,1), (4280,2,1), (4281,2,1), (4282,2,1), (4283,2,1), (4284,2,1), (4285,2,1),
   (4286,2,1), (4287,2,1), (4288,2,1), (4289,2,1), (4290,2,1), (4291,2,1), (4292,2,1), (4293,2,1), (4294,2,1), (4295,2,1),
   (4296,2,1), (4297,2,1), (4298,2,1), (4299,2,1), (4300,2,1), (4301,2,1), (4302,2,1), (4303,2,1), (4304,2,1), (4305,2,1),
   (4306,2,1), (4307,2,1), (4308,2,1), (4309,2,1), (4310,2,1), (4311,2,1), (4312,2,1), (4313,2,1), (4314,2,1), (4315,2,1),
@@ -5097,463 +5564,452 @@ def sc17 : List (ℕ × ℕ × ℕ) := [
   (4476,0,2), (4477,0,2), (4478,0,2), (4479,0,2), (4480,0,2), (4481,0,2), (4482,0,2), (4483,0,2), (4484,0,2), (4485,0,2),
   (4486,0,2), (4487,0,2), (4488,0,2), (4489,0,2), (4490,0,2), (4491,0,2), (4492,0,2), (4493,0,2), (4494,0,2), (4495,0,2),
   (4496,0,2), (4497,0,2), (4498,0,2), (4499,0,2), (4500,0,2), (4501,0,2), (4502,0,2), (4503,0,2), (4504,0,2), (4505,0,2),
-  (4506,0,2), (4507,0,2), (4508,0,2), (4509,0,2), (4510,0,2)
-]
-def sc18 : List (ℕ × ℕ × ℕ) := [
-  (4511,0,2), (4512,0,2), (4513,0,2), (4514,0,2), (4515,0,2), (4516,0,2), (4517,0,2), (4518,0,2), (4519,0,2), (4520,0,2),
-  (4521,0,2), (4522,0,2), (4523,0,2), (4524,0,2), (4525,0,2), (4526,0,2), (4527,0,2), (4528,0,2), (4529,0,2), (4530,0,2),
-  (4531,0,2), (4532,0,2), (4533,0,2), (4534,0,2), (4535,0,2), (4536,0,2), (4537,0,2), (4538,0,2), (4539,0,2), (4540,0,2),
-  (4541,0,2), (4542,0,2), (4543,0,2), (4544,0,2), (4545,0,2), (4546,0,2), (4547,0,2), (4548,0,2), (4549,0,2), (4550,0,2),
-  (4551,0,2), (4552,0,2), (4553,0,2), (4554,0,2), (4555,0,2), (4556,0,2), (4557,0,2), (4558,0,2), (4559,0,2), (4560,0,2),
-  (4561,0,2), (4562,0,2), (4563,0,2), (4564,0,2), (4565,0,2), (4566,0,2), (4567,0,2), (4568,0,2), (4569,0,2), (4570,0,2),
-  (4571,0,2), (4572,0,2), (4573,0,2), (4574,0,2), (4575,0,2), (4576,0,2), (4577,0,2), (4578,0,2), (4579,0,2), (4580,0,2),
-  (4581,0,2), (4582,0,2), (4583,0,2), (4584,0,2), (4585,0,2), (4586,0,2), (4587,0,2), (4588,0,2), (4589,0,2), (4590,0,2),
-  (4591,0,2), (4592,0,2), (4593,0,2), (4594,0,2), (4595,0,2), (4596,0,2), (4597,0,2), (4598,0,2), (4599,0,2), (4600,0,2),
-  (4601,0,2), (4602,0,2), (4603,0,2), (4604,0,2), (4605,0,2), (4606,0,2), (4607,0,2), (4608,0,2), (4609,0,2), (4610,0,2),
-  (4611,0,2), (4612,0,2), (4613,0,2), (4614,0,2), (4615,0,2), (4616,0,2), (4617,0,2), (4618,0,2), (4620,0,4), (4621,0,2),
-  (4622,0,2), (4623,0,2), (4624,0,2), (4625,0,2), (4626,0,2), (4627,0,2), (4628,0,2), (4629,0,2), (4630,0,2), (4631,0,2),
-  (4632,0,2), (4633,0,2), (4634,0,2), (4635,0,2), (4636,0,2), (4637,0,2), (4638,0,2), (4639,0,2), (4640,0,2), (4641,0,2),
-  (4642,0,2), (4643,0,2), (4644,0,2), (4645,0,2), (4646,0,2), (4647,0,2), (4648,0,2), (4649,0,2), (4650,0,2), (4651,0,2),
-  (4652,0,2), (4653,0,2), (4654,0,2), (4655,0,2), (4656,0,2), (4657,0,2), (4658,0,2), (4659,0,2), (4660,0,2), (4661,0,2),
-  (4662,0,2), (4663,0,2), (4664,0,2), (4665,0,2), (4666,0,2), (4667,0,2), (4668,0,2), (4669,0,2), (4670,0,2), (4671,0,2),
-  (4672,0,2), (4673,0,2), (4674,0,2), (4675,0,2), (4676,0,2), (4677,0,2), (4678,0,2), (4680,0,4), (4681,0,2), (4682,0,2),
-  (4683,0,2), (4684,0,2), (4685,0,2), (4686,0,2), (4687,0,2), (4688,0,2), (4689,0,2), (4690,0,2), (4691,0,2), (4692,0,2),
-  (4693,0,2), (4694,0,2), (4695,0,2), (4696,0,2), (4697,0,2), (4698,0,2), (4699,0,2), (4700,0,2), (4701,0,2), (4702,0,2),
-  (4703,0,2), (4704,0,2), (4705,0,2), (4706,0,2), (4707,0,2), (4708,0,2), (4709,0,2), (4710,0,2), (4711,0,2), (4712,0,2),
-  (4713,0,2), (4714,0,2), (4715,0,2), (4716,0,2), (4717,0,2), (4718,0,2), (4719,0,2), (4720,0,2), (4721,0,2), (4722,0,2),
-  (4723,0,2), (4724,0,2), (4725,0,2), (4726,0,2), (4727,0,2), (4728,0,2), (4729,0,2), (4730,0,2), (4731,0,2), (4732,0,2),
-  (4733,0,2), (4734,0,2), (4735,0,2), (4736,0,2), (4737,0,2)
-]
-def sc19 : List (ℕ × ℕ × ℕ) := [
+  (4506,0,2), (4507,0,2), (4508,0,2), (4509,0,2), (4510,0,2), (4511,0,2), (4512,0,2), (4513,0,2), (4514,0,2), (4515,0,2),
+  (4516,0,2), (4517,0,2), (4518,0,2), (4519,0,2), (4520,0,2), (4521,0,2), (4522,0,2), (4523,0,2), (4524,0,2), (4525,0,2),
+  (4526,0,2), (4527,0,2), (4528,0,2), (4529,0,2), (4530,0,2), (4531,0,2), (4532,0,2), (4533,0,2), (4534,0,2), (4535,0,2),
+  (4536,0,2), (4537,0,2), (4538,0,2), (4539,0,2), (4540,0,2), (4541,0,2), (4542,0,2), (4543,0,2), (4544,0,2), (4545,0,2),
+  (4546,0,2), (4547,0,2), (4548,0,2), (4549,0,2), (4550,0,2), (4551,0,2), (4552,0,2), (4553,0,2), (4554,0,2), (4555,0,2),
+  (4556,0,2), (4557,0,2), (4558,0,2), (4559,0,2), (4560,0,2), (4561,0,2), (4562,0,2), (4563,0,2), (4564,0,2), (4565,0,2),
+  (4566,0,2), (4567,0,2), (4568,0,2), (4569,0,2), (4570,0,2), (4571,0,2), (4572,0,2), (4573,0,2), (4574,0,2), (4575,0,2),
+  (4576,0,2), (4577,0,2), (4578,0,2), (4579,0,2), (4580,0,2), (4581,0,2), (4582,0,2), (4583,0,2), (4584,0,2), (4585,0,2),
+  (4586,0,2), (4587,0,2), (4588,0,2), (4589,0,2), (4590,0,2), (4591,0,2), (4592,0,2), (4593,0,2), (4594,0,2), (4595,0,2),
+  (4596,0,2), (4597,0,2), (4598,0,2), (4599,0,2), (4600,0,2), (4601,0,2), (4602,0,2), (4603,0,2), (4604,0,2), (4605,0,2),
+  (4606,0,2), (4607,0,2), (4608,0,2), (4609,0,2), (4610,0,2), (4611,0,2), (4612,0,2), (4613,0,2), (4614,0,2), (4615,0,2),
+  (4616,0,2), (4617,0,2), (4618,0,2), (4620,0,4), (4621,0,2), (4622,0,2), (4623,0,2), (4624,0,2), (4625,0,2), (4626,0,2),
+  (4627,0,2), (4628,0,2), (4629,0,2), (4630,0,2), (4631,0,2), (4632,0,2), (4633,0,2), (4634,0,2), (4635,0,2), (4636,0,2),
+  (4637,0,2), (4638,0,2), (4639,0,2), (4640,0,2), (4641,0,2), (4642,0,2), (4643,0,2), (4644,0,2), (4645,0,2), (4646,0,2),
+  (4647,0,2), (4648,0,2), (4649,0,2), (4650,0,2), (4651,0,2), (4652,0,2), (4653,0,2), (4654,0,2), (4655,0,2), (4656,0,2),
+  (4657,0,2), (4658,0,2), (4659,0,2), (4660,0,2), (4661,0,2), (4662,0,2), (4663,0,2), (4664,0,2), (4665,0,2), (4666,0,2),
+  (4667,0,2), (4668,0,2), (4669,0,2), (4670,0,2), (4671,0,2), (4672,0,2), (4673,0,2), (4674,0,2), (4675,0,2), (4676,0,2),
+  (4677,0,2), (4678,0,2), (4680,0,4), (4681,0,2), (4682,0,2), (4683,0,2), (4684,0,2), (4685,0,2), (4686,0,2), (4687,0,2),
+  (4688,0,2), (4689,0,2), (4690,0,2), (4691,0,2), (4692,0,2), (4693,0,2), (4694,0,2), (4695,0,2), (4696,0,2), (4697,0,2),
+  (4698,0,2), (4699,0,2), (4700,0,2), (4701,0,2), (4702,0,2), (4703,0,2), (4704,0,2), (4705,0,2), (4706,0,2), (4707,0,2),
+  (4708,0,2), (4709,0,2), (4710,0,2), (4711,0,2), (4712,0,2), (4713,0,2), (4714,0,2), (4715,0,2), (4716,0,2), (4717,0,2),
+  (4718,0,2), (4719,0,2), (4720,0,2), (4721,0,2), (4722,0,2), (4723,0,2), (4724,0,2), (4725,0,2), (4726,0,2), (4727,0,2),
+  (4728,0,2), (4729,0,2), (4730,0,2), (4731,0,2), (4732,0,2), (4733,0,2), (4734,0,2), (4735,0,2), (4736,0,2), (4737,0,2),
   (4738,0,2), (4740,0,4), (4741,0,2), (4742,0,2), (4743,0,2), (4744,0,2), (4745,0,2), (4746,0,2), (4747,0,2), (4748,0,2),
   (4749,0,2), (4750,0,2), (4751,0,2), (4752,0,2), (4753,0,2), (4754,0,2), (4755,0,2), (4756,0,2), (4757,0,2), (4758,0,2),
   (4759,0,2), (4760,0,2), (4761,0,2), (4762,0,2), (4763,0,2), (4764,0,2), (4765,0,2), (4766,0,2), (4767,0,2), (4768,0,2),
   (4770,0,4), (4771,0,2), (4772,0,2), (4773,0,2), (4774,0,2), (4775,0,2), (4776,0,2), (4777,0,2), (4778,0,2), (4779,0,2),
   (4780,0,2), (4781,0,2), (4782,0,2), (4783,0,2), (4784,0,2), (4785,0,2), (4786,0,2), (4788,0,4), (4789,0,2), (4790,0,2),
-  (4791,0,2), (4792,0,2), (4793,0,2), (4794,0,2), (4795,0,2), (4796,0,2), (4797,0,2), (4798,0,2), (4800,0,4), (4801,0,2),
-  (4802,0,2), (4803,0,2), (4804,0,2), (4805,0,2), (4806,0,2), (4807,0,2), (4808,0,2), (4809,0,2), (4810,0,2), (4811,0,2),
-  (4812,0,2), (4813,0,2), (4814,0,2), (4815,0,2), (4816,0,2), (4817,0,2), (4818,0,2), (4819,0,2), (4820,0,2), (4821,0,2),
-  (4822,0,2), (4823,0,2), (4824,0,2), (4825,0,2), (4826,0,2), (4827,0,2), (4828,0,2), (4830,0,3), (4831,0,2), (4832,0,2),
-  (4833,0,2), (4834,0,2), (4835,0,2), (4836,0,2), (4837,0,2), (4838,0,2), (4839,0,2), (4840,0,2), (4841,0,2), (4842,0,2),
-  (4843,0,2), (4844,0,2), (4845,0,2), (4846,0,2), (4847,0,2), (4848,0,2), (4849,0,2), (4850,0,2), (4851,0,2), (4852,0,2),
-  (4853,0,2), (4854,0,2), (4855,0,2), (4856,0,2), (4857,0,2), (4858,0,2), (4860,0,4), (4861,0,2), (4862,0,2), (4863,0,2),
-  (4864,0,2), (4865,0,2), (4866,0,2), (4867,0,2), (4868,0,2), (4869,0,2), (4870,0,2), (4872,0,4), (4873,0,2), (4874,0,2),
-  (4875,0,2), (4876,0,2), (4877,0,2), (4878,0,2), (4879,0,2), (4880,0,2), (4881,0,2), (4882,0,2), (4884,0,4), (4885,0,2),
-  (4886,0,2), (4887,0,2), (4888,0,2), (4890,0,4), (4891,0,2), (4892,0,2), (4893,0,2), (4894,0,2), (4896,0,4), (4897,0,2),
-  (4898,0,2), (4899,0,2), (4900,0,2), (4902,0,4), (4903,0,2), (4904,0,2), (4905,0,2), (4906,0,2), (4907,0,2), (4908,0,2),
-  (4909,0,2), (4910,0,2), (4911,0,2), (4912,0,2), (4914,0,4), (4915,0,2), (4916,0,2), (4917,0,2), (4918,0,2), (4920,0,4),
-  (4921,0,2), (4922,0,2), (4923,0,2), (4924,0,2), (4925,0,2), (4926,0,2), (4927,0,2), (4928,0,2), (4929,0,2), (4930,0,2),
-  (4931,0,2), (4932,0,2), (4933,0,2), (4934,0,2), (4935,0,2), (4936,0,2), (4937,0,2), (4938,0,2), (4939,0,2), (4940,0,2),
-  (4941,0,2), (4942,0,2), (4943,0,2), (4944,0,2), (4945,0,2), (4946,0,2), (4947,0,2), (4948,0,2), (4950,0,3), (4951,0,2),
-  (4952,0,2), (4953,0,2), (4954,0,2), (4956,0,4), (4957,0,2), (4958,0,2), (4959,0,2), (4960,0,2), (4962,0,4), (4963,0,2),
-  (4964,0,2), (4965,0,2), (4966,0,2), (4968,0,4), (4969,0,2), (4970,0,2), (4971,0,2), (4972,0,2), (4974,0,4), (4975,0,2),
-  (4976,0,2), (4977,0,2), (4978,0,2), (4980,0,3), (4981,0,2)
+  (4791,0,2), (4792,0,2), (4793,0,2), (4794,0,2), (4795,0,2), (4796,0,2), (4797,0,2)
 ]
-def sc20 : List (ℕ × ℕ × ℕ) := [
-  (4982,0,2), (4983,0,2), (4984,0,2), (4986,0,4), (4987,0,2), (4988,0,2), (4989,0,2), (4990,0,2), (4992,0,4), (4993,0,2),
-  (4994,0,2), (4995,0,2), (4996,0,2), (4998,0,3), (4999,0,2), (5000,0,2), (5001,0,2), (5002,0,2), (5004,0,4), (5005,0,2),
-  (5006,0,2), (5007,0,2), (5008,0,2), (5010,0,3), (5011,0,2), (5012,0,2), (5013,0,2), (5014,0,2), (5016,0,3), (5017,0,2),
-  (5018,0,2), (5019,0,2), (5020,0,2), (5022,0,4), (5023,0,2), (5024,0,2), (5025,0,2), (5026,0,2), (5028,0,4), (5029,0,2),
-  (5030,0,2), (5031,0,2), (5032,0,2), (5034,0,4), (5035,0,2), (5036,0,2), (5037,0,2), (5038,0,2), (5040,0,3), (5041,0,2),
-  (5042,0,2), (5043,0,2), (5044,0,2), (5046,0,4), (5047,0,2), (5048,0,2), (5049,0,2), (5050,0,2), (5052,0,4), (5053,0,2),
-  (5054,0,2), (5055,0,2), (5056,0,2), (5058,0,4), (5060,0,4), (5061,0,2), (5062,0,2), (5064,0,4), (5065,0,2), (5066,0,2),
-  (5067,0,2), (5068,0,2), (5070,0,3), (5071,0,2), (5072,0,2), (5073,0,2), (5074,0,2), (5076,0,4), (5077,0,2), (5078,0,2),
-  (5079,0,2), (5080,0,2), (5082,0,3), (5083,0,2), (5084,0,2), (5085,0,2), (5086,0,2), (5088,0,4), (5089,0,2), (5090,0,2),
-  (5091,0,2), (5092,0,2), (5094,0,4), (5095,0,2), (5096,0,2), (5097,0,2), (5098,0,2), (5100,0,3), (5101,0,2), (5102,0,2),
-  (5103,0,2), (5104,0,2), (5106,0,3), (5107,0,2), (5108,0,2), (5110,0,4), (5112,0,4), (5113,0,2), (5114,0,2), (5115,0,2),
-  (5116,0,2), (5118,0,4), (5119,0,2), (5120,0,2), (5121,0,2), (5122,0,2), (5124,0,3), (5125,0,2), (5126,0,2), (5127,0,2),
-  (5128,0,2), (5130,0,3), (5131,0,2), (5132,0,2), (5133,0,2), (5134,0,2), (5136,0,3), (5137,0,2), (5138,0,2), (5139,0,2),
-  (5140,0,2), (5142,0,4), (5143,0,2), (5144,0,2), (5145,0,2), (5146,0,2), (5148,0,3), (5149,0,2), (5150,0,2), (5151,0,2),
-  (5152,0,2), (5154,0,4), (5155,0,2), (5156,0,2), (5157,0,2), (5158,0,2), (5160,0,3), (5161,0,2), (5162,0,2), (5163,0,2),
-  (5164,0,2), (5166,0,3), (5167,0,2), (5168,0,2), (5170,0,4), (5172,0,3), (5173,0,2), (5174,0,2), (5175,0,2), (5176,0,2),
-  (5178,0,3), (5180,0,3), (5181,0,2), (5182,0,2), (5184,0,3), (5185,0,2), (5186,0,2), (5187,0,2), (5188,0,1), (5190,0,3),
-  (5191,0,2), (5192,0,2), (5193,0,2), (5194,0,1), (5196,0,3), (5197,0,2), (5198,0,2), (5200,0,4), (5202,0,3), (5203,0,2),
-  (5204,0,2), (5205,0,1), (5206,0,1), (5208,0,3), (5210,0,4), (5211,0,2), (5212,0,1), (5214,0,3), (5215,0,1), (5216,0,1),
-  (5217,0,1), (5218,0,1), (5220,0,3), (5221,0,2), (5222,0,1), (5223,0,1), (5224,0,1), (5225,0,1), (5226,0,1), (5227,0,1),
-  (5228,0,1), (5229,0,1), (5230,0,1), (5231,0,1), (5232,0,1), (5233,0,2), (5234,0,1), (5235,0,1), (5236,0,1), (5237,0,2),
-  (5238,0,1), (5239,0,1), (5240,0,1), (5241,0,1), (5242,0,1), (5243,0,1), (5244,0,1), (5245,0,1), (5246,0,1), (5247,0,1),
-  (5248,0,1), (5249,0,1), (5250,0,1), (5251,0,1), (5252,0,1)
-]
-def sc21 : List (ℕ × ℕ × ℕ) := [
-  (5253,0,1), (5254,0,1), (5255,0,1), (5256,0,1), (5257,0,1), (5258,0,1), (5259,0,1), (5260,0,1), (5261,0,1), (5262,0,1),
-  (5263,0,1), (5264,0,1), (5265,0,1), (5266,0,1), (5267,0,1), (5268,0,1), (5269,0,1), (5270,0,1), (5271,0,1), (5272,0,1),
-  (5273,0,1), (5274,0,1), (5275,0,1), (5276,0,1), (5277,0,1), (5278,0,1), (5279,0,1), (5280,0,1), (5281,0,1), (5282,0,1),
-  (5283,0,1), (5284,0,1), (5285,0,1), (5286,0,1), (5287,0,1), (5288,0,1), (5289,0,1), (5290,0,1), (5291,0,1), (5292,0,1),
-  (5293,0,1), (5294,0,1), (5295,0,1), (5296,0,1), (5297,0,1), (5298,0,1), (5299,0,1), (5300,0,1), (5301,0,1), (5302,0,1),
-  (5303,0,1), (5304,0,1), (5305,0,1), (5306,0,1), (5307,0,1), (5308,0,1), (5309,0,1), (5310,0,1), (5311,0,1), (5312,0,1),
-  (5313,0,1), (5314,0,1), (5315,0,1), (5316,0,1), (5317,0,1), (5318,0,1), (5319,0,1), (5320,0,1), (5321,0,1), (5322,0,1),
-  (5323,0,1), (5324,0,1), (5325,0,1), (5326,0,1), (5327,0,1), (5328,0,1), (5329,0,1), (5330,0,1), (5331,0,1), (5332,0,1),
-  (5333,0,1), (5334,0,1), (5335,0,1), (5336,0,1), (5337,0,1), (5338,0,1), (5339,0,1), (5340,0,1), (5341,0,1), (5342,0,1),
-  (5343,0,1), (5344,0,1), (5345,0,1), (5346,0,1), (5347,0,1), (5348,0,1), (5349,0,1), (5350,0,1), (5351,0,1), (5352,0,1),
-  (5353,0,1), (5354,0,1), (5355,0,1), (5356,0,1), (5357,0,1), (5358,0,1), (5359,0,1), (5360,0,1), (5361,0,1), (5362,0,1),
-  (5363,0,1), (5364,0,1), (5365,0,1), (5366,0,1), (5367,0,1), (5368,0,1), (5369,0,1), (5370,0,1), (5371,0,1), (5372,0,1),
-  (5373,0,1), (5374,0,1), (5375,0,1), (5376,0,1), (5377,0,1), (5378,0,1), (5379,0,1), (5380,0,1), (5381,0,1), (5382,0,1),
-  (5383,0,1), (5384,0,1), (5385,0,1), (5386,0,1), (5387,0,1), (5388,0,1), (5389,0,1), (5390,0,1), (5391,0,1), (5392,0,1),
-  (5393,0,1), (5394,0,1), (5395,0,1), (5396,0,1), (5397,0,1), (5398,0,1), (5399,0,1), (5400,0,1), (5401,0,1), (5402,0,1),
-  (5403,0,1), (5404,0,1), (5405,0,1), (5406,0,1), (5407,0,1), (5408,0,1), (5409,0,1), (5410,0,1), (5411,0,1), (5412,0,1),
-  (5413,0,1), (5414,0,1), (5415,0,1), (5416,0,1), (5417,0,1), (5418,0,1), (5419,0,1), (5420,0,1), (5421,0,1), (5422,0,1),
-  (5423,0,1), (5424,0,1), (5425,0,1), (5426,0,1), (5427,0,1), (5428,0,1), (5429,0,1), (5430,0,1), (5431,0,1), (5432,0,1),
-  (5433,0,1), (5434,0,1), (5435,0,1), (5436,0,1), (5437,0,1), (5438,0,1), (5439,0,1), (5440,0,1), (5441,0,1), (5442,0,1),
-  (5443,0,1), (5444,0,1), (5445,0,1), (5446,0,1), (5447,0,1), (5448,0,1), (5449,0,1), (5450,0,1), (5451,0,1), (5452,0,1),
-  (5453,0,1), (5454,0,1), (5455,0,1), (5456,0,1), (5457,0,1), (5458,0,1), (5459,0,1), (5460,0,1), (5461,0,1), (5462,0,1),
-  (5463,0,1), (5464,0,1), (5465,0,1), (5466,0,1), (5467,0,1), (5468,0,1), (5469,0,1), (5470,0,1), (5471,0,1), (5472,0,1),
-  (5473,0,1), (5474,0,1), (5475,0,1), (5476,0,1), (5477,0,1)
-]
-def sc22 : List (ℕ × ℕ × ℕ) := [
-  (5478,0,1), (5479,0,1), (5480,0,1), (5481,0,1), (5482,0,1), (5483,0,1), (5484,0,1), (5485,0,1), (5486,0,1), (5487,0,1),
-  (5488,0,1), (5489,0,1), (5490,0,1), (5491,0,1), (5492,0,1), (5493,0,1), (5494,0,1), (5495,0,1), (5496,0,1), (5497,0,1),
-  (5498,0,1), (5499,0,1), (5500,0,1), (5501,0,1), (5502,0,1), (5503,0,1), (5504,0,1), (5505,0,1), (5506,0,1), (5507,0,1),
-  (5508,0,1), (5509,0,1), (5510,0,1), (5511,0,1), (5512,0,1), (5513,0,1), (5514,0,1), (5515,0,1), (5516,0,1), (5517,0,1),
-  (5518,0,1), (5519,0,1), (5520,0,1), (5521,0,1), (5522,0,1), (5523,0,1), (5524,0,1), (5525,0,1), (5526,0,1), (5527,0,1),
-  (5528,0,1), (5529,0,1), (5530,0,1), (5531,0,1), (5532,0,1), (5533,0,1), (5534,0,1), (5535,0,1), (5536,0,1), (5537,0,1),
-  (5538,0,1), (5539,0,1), (5540,0,1), (5541,0,1), (5542,0,1), (5543,0,1), (5544,0,1), (5545,0,1), (5546,0,1), (5547,0,1),
-  (5548,0,1), (5549,0,1), (5550,0,1), (5551,0,1), (5552,0,1), (5553,0,1), (5554,0,1), (5555,0,1), (5556,0,1), (5557,0,1),
-  (5558,0,1), (5559,0,1), (5560,0,1), (5561,0,1), (5562,0,1), (5563,0,1), (5564,0,1), (5565,0,1), (5566,0,1), (5567,0,1),
-  (5568,0,1), (5569,0,1), (5570,0,1), (5571,0,1), (5572,0,1), (5573,0,1), (5574,0,1), (5575,0,1), (5576,0,1), (5577,0,1),
-  (5578,0,1), (5579,0,1), (5580,0,1), (5581,0,1), (5582,0,1), (5583,0,1), (5584,0,1), (5585,0,1), (5586,0,1), (5587,0,1),
-  (5588,0,1), (5589,0,1), (5590,0,1), (5591,0,1), (5592,0,1), (5593,0,1), (5594,0,1), (5595,0,1), (5596,0,1), (5597,0,1),
-  (5598,0,1), (5599,0,1), (5600,0,1), (5601,0,1), (5602,0,1), (5603,0,1), (5604,0,1), (5605,0,1), (5606,0,1), (5607,0,1),
-  (5608,0,1), (5609,0,1), (5610,0,1), (5611,0,1), (5612,0,1), (5613,0,1), (5614,0,1), (5615,0,1), (5616,0,1), (5617,0,1),
-  (5618,0,1), (5619,0,1), (5620,0,1), (5621,0,1), (5622,0,1), (5623,0,1), (5624,0,1), (5625,0,1), (5626,0,1), (5627,0,1),
-  (5628,0,1), (5629,0,1), (5630,0,1), (5631,0,1), (5632,0,1), (5633,0,1), (5634,0,1), (5635,0,1), (5636,0,1), (5637,0,1),
-  (5638,0,1), (5639,0,1), (5640,0,1), (5641,0,1), (5642,0,1), (5643,0,1), (5644,0,1), (5645,0,1), (5646,0,1), (5647,0,1),
-  (5648,0,1), (5649,0,1), (5650,0,1), (5651,0,1), (5652,0,1), (5653,0,1), (5654,0,1), (5655,0,1), (5656,0,1), (5657,0,1),
-  (5658,0,1), (5659,0,1), (5660,0,1), (5661,0,1), (5662,0,1), (5663,0,1), (5664,0,1), (5665,0,1), (5666,0,1), (5667,0,1),
-  (5668,0,1), (5669,0,1), (5670,0,1), (5671,0,1), (5672,0,1), (5673,0,1), (5674,0,1), (5675,0,1), (5676,0,1), (5677,0,1),
-  (5678,0,1), (5679,0,1), (5680,0,1), (5681,0,1), (5682,0,1), (5683,0,1), (5684,0,1), (5685,0,1), (5686,0,1), (5687,0,1),
-  (5688,0,1), (5689,0,1), (5690,0,1), (5691,0,1), (5692,0,1), (5693,0,1), (5694,0,1), (5695,0,1), (5696,0,1), (5697,0,1),
-  (5698,0,1), (5699,0,1), (5700,0,1), (5701,0,1), (5702,0,1)
-]
-def sc23 : List (ℕ × ℕ × ℕ) := [
-  (5703,0,1), (5704,0,1), (5705,0,1), (5706,0,1), (5707,0,1), (5708,0,1), (5709,0,1), (5710,0,1), (5711,0,1), (5712,0,1),
-  (5713,0,1), (5714,0,1), (5715,0,1), (5716,0,1), (5717,0,1), (5718,0,1), (5719,0,1), (5720,0,1), (5721,0,1), (5722,0,1),
-  (5723,0,1), (5724,0,1), (5725,0,1), (5726,0,1), (5727,0,1), (5728,0,1), (5729,0,1), (5730,0,1), (5731,0,1), (5732,0,1),
-  (5733,0,1), (5734,0,1), (5735,0,1), (5736,0,1), (5737,0,1), (5738,0,1), (5739,0,1), (5740,0,1), (5741,0,1), (5742,0,1),
-  (5743,0,1), (5744,0,1), (5745,0,1), (5746,0,1), (5747,0,1), (5748,0,1), (5749,0,1), (5750,0,1), (5751,0,1), (5752,0,1),
-  (5753,0,1), (5754,0,1), (5755,0,1), (5756,0,1), (5757,0,1), (5758,0,1), (5759,0,1), (5760,0,1), (5761,0,1), (5762,0,1),
-  (5763,0,1), (5764,0,1), (5765,0,1), (5766,0,1), (5767,0,1), (5768,0,1), (5769,0,1), (5770,0,1), (5771,0,1), (5772,0,1),
-  (5773,0,1), (5774,0,1), (5775,0,1), (5776,0,1), (5777,0,1), (5778,0,1), (5779,0,1), (5780,0,1), (5781,0,1), (5782,0,1),
-  (5783,0,1), (5784,0,1), (5785,0,1), (5786,0,1), (5787,0,1), (5788,0,1), (5789,0,1), (5790,0,1), (5791,0,1), (5792,0,1),
-  (5793,0,1), (5794,0,1), (5795,0,1), (5796,0,1), (5797,0,1), (5798,0,1), (5799,0,1), (5800,0,1), (5801,0,1), (5802,0,1),
-  (5803,0,1), (5804,0,1), (5805,0,1), (5806,0,1), (5807,0,1), (5808,0,1), (5809,0,1), (5810,0,1), (5811,0,1), (5812,0,1),
-  (5813,0,1), (5814,0,1), (5815,0,1), (5816,0,1), (5817,0,1), (5818,0,1), (5819,0,1), (5820,0,1), (5821,0,1), (5822,0,1),
-  (5823,0,1), (5824,0,1), (5825,0,1), (5826,0,1), (5827,0,1), (5828,0,1), (5829,0,1), (5830,0,1), (5831,0,1), (5832,0,1),
-  (5833,0,1), (5834,0,1), (5835,0,1), (5836,0,1), (5837,0,1), (5838,0,1), (5839,0,1), (5840,0,1), (5841,0,1), (5842,0,1),
-  (5843,0,1), (5844,0,1), (5845,0,1), (5846,0,1), (5847,0,1), (5848,0,1), (5849,0,1), (5850,0,1), (5851,0,1), (5852,0,1),
-  (5853,0,1), (5854,0,1), (5855,0,1), (5856,0,1), (5857,0,1), (5858,0,1), (5859,0,1), (5860,0,1), (5861,0,1), (5862,0,1),
-  (5863,0,1), (5864,0,1), (5865,0,1), (5866,0,1), (5867,0,1), (5868,0,1), (5869,0,1), (5870,0,1), (5871,0,1), (5872,0,1),
-  (5873,0,1), (5874,0,1), (5875,0,1), (5876,0,1), (5877,0,1), (5878,0,1), (5879,0,1), (5880,0,1), (5881,0,1), (5882,0,1),
-  (5883,0,1), (5884,0,1), (5885,0,1), (5886,0,1), (5887,0,1), (5888,0,1), (5889,0,1), (5890,0,1), (5891,0,1), (5892,0,1),
-  (5893,0,1), (5894,0,1), (5895,0,1), (5896,0,1), (5897,0,1), (5898,0,1), (5899,0,1), (5900,0,1), (5901,0,1), (5902,0,1),
-  (5903,0,1), (5904,0,1), (5905,0,1), (5906,0,1), (5907,0,1), (5908,0,1), (5909,0,1), (5910,0,1), (5911,0,1), (5912,0,1),
-  (5913,0,1), (5914,0,1), (5915,0,1), (5916,0,1), (5917,0,1), (5918,0,1), (5919,0,1), (5920,0,1), (5921,0,1), (5922,0,1),
-  (5923,0,1), (5924,0,1), (5925,0,1), (5926,0,1), (5927,0,1)
-]
-def sc24 : List (ℕ × ℕ × ℕ) := [
-  (5928,0,1), (5929,0,1), (5930,0,1), (5931,0,1), (5932,0,1), (5933,0,1), (5934,0,1), (5935,0,1), (5936,0,1), (5937,0,1),
-  (5938,0,1), (5939,0,1), (5940,0,1), (5941,0,1), (5942,0,1), (5943,0,1), (5944,0,1), (5945,0,1), (5946,0,1), (5947,0,1),
-  (5948,0,1), (5949,0,1), (5950,0,1), (5951,0,1), (5952,0,1), (5953,0,1), (5954,0,1), (5955,0,1), (5956,0,1), (5957,0,1),
-  (5958,0,1), (5959,0,1), (5960,0,1), (5961,0,1), (5962,0,1), (5963,0,1), (5964,0,1), (5965,0,1), (5966,0,1), (5967,0,1),
-  (5968,0,1), (5969,0,1), (5970,0,1), (5971,0,1), (5972,0,1), (5973,0,1), (5974,0,1), (5975,0,1), (5976,0,1), (5977,0,1),
-  (5978,0,1), (5979,0,1), (5980,0,1), (5981,0,1), (5982,0,1), (5983,0,1), (5984,0,1), (5985,0,1), (5986,0,1), (5987,0,1),
-  (5988,0,1), (5989,0,1), (5990,0,1), (5991,0,1), (5992,0,1), (5993,0,1), (5994,0,1), (5995,0,1), (5996,0,1), (5997,0,1),
-  (5998,0,1), (5999,0,1), (6000,0,1), (6001,0,1), (6002,0,1), (6003,0,1), (6004,0,1), (6006,0,1), (6007,0,1), (6008,0,1),
-  (6009,0,1), (6010,0,1), (6011,0,1), (6012,0,1), (6013,0,1), (6014,0,1), (6015,0,1), (6016,0,1), (6017,0,1), (6018,0,1),
-  (6019,0,1), (6020,0,1), (6021,0,1), (6022,0,1), (6023,0,1), (6024,0,1), (6025,0,1), (6026,0,1), (6027,0,1), (6028,0,1),
-  (6029,0,1), (6030,0,1), (6031,0,1), (6032,0,1), (6033,0,1), (6034,0,1), (6035,0,1), (6036,0,1), (6037,0,1), (6038,0,1),
-  (6039,0,1), (6040,0,1), (6041,0,1), (6042,0,1), (6043,0,1), (6044,0,1), (6045,0,1), (6046,0,1), (6047,0,1), (6048,0,1),
-  (6049,0,1), (6050,0,1), (6051,0,1), (6052,0,1), (6053,0,1), (6054,0,1), (6055,0,1), (6056,0,1), (6057,0,1), (6058,0,1),
-  (6060,0,1), (6061,0,1), (6062,0,1), (6063,0,1), (6064,0,1), (6065,0,1), (6066,0,1), (6067,0,1), (6068,0,1), (6069,0,1),
-  (6070,0,1), (6071,0,1), (6072,0,1), (6073,0,1), (6074,0,1), (6075,0,1), (6076,0,1), (6077,0,1), (6078,0,1), (6079,0,1),
-  (6080,0,1), (6081,0,1), (6082,0,1), (6083,0,1), (6084,0,1), (6085,0,1), (6086,0,1), (6087,0,1), (6088,0,1), (6090,0,1),
-  (6091,0,1), (6092,0,1), (6093,0,1), (6094,0,1), (6095,0,1), (6096,0,1), (6097,0,1), (6098,0,1), (6099,0,1), (6100,0,1),
-  (6101,0,1), (6102,0,1), (6103,0,1), (6104,0,1), (6105,0,1), (6106,0,1), (6107,0,1), (6108,0,1), (6109,0,1), (6110,0,1),
-  (6111,0,1), (6112,0,1), (6113,0,1), (6114,0,1), (6115,0,1), (6116,0,1), (6117,0,1), (6118,0,1), (6120,0,1), (6121,0,1),
-  (6122,0,1), (6123,0,1), (6124,0,1), (6125,0,1), (6126,0,1), (6127,0,1), (6128,0,1), (6129,0,1), (6130,0,1), (6132,0,1),
-  (6133,0,1), (6134,0,1), (6135,0,1), (6136,0,1), (6137,0,1), (6138,0,1), (6139,0,1), (6140,0,1), (6141,0,1), (6142,0,1),
-  (6143,0,1), (6144,0,1), (6145,0,1), (6146,0,1), (6147,0,1), (6148,0,1), (6150,0,1), (6151,0,1), (6152,0,1), (6153,0,1),
-  (6154,0,1), (6155,0,1), (6156,0,1), (6157,0,1), (6158,0,1)
-]
-def sc25 : List (ℕ × ℕ × ℕ) := [
-  (6159,0,1), (6160,0,1), (6161,0,1), (6162,0,1), (6163,0,1), (6164,0,1), (6165,0,1), (6166,0,1), (6167,0,1), (6168,0,1),
-  (6169,0,1), (6170,0,1), (6171,0,1), (6172,0,1), (6174,0,1), (6175,0,1), (6176,0,1), (6177,0,1), (6178,0,1), (6180,0,1),
-  (6181,0,1), (6182,0,1), (6183,0,1), (6184,0,1), (6185,0,1), (6186,0,1), (6187,0,1), (6188,0,1), (6189,0,1), (6190,0,1),
-  (6191,0,1), (6192,0,1), (6193,0,1), (6194,0,1), (6195,0,1), (6196,0,1), (6197,0,1), (6198,0,1), (6199,0,1), (6200,0,1),
-  (6201,0,1), (6202,0,1), (6204,0,1), (6205,0,1), (6206,0,1), (6207,0,1), (6208,0,1), (6210,0,1), (6211,0,1), (6212,0,1),
-  (6213,0,1), (6214,0,1), (6216,0,1), (6217,0,1), (6218,0,1), (6219,0,1), (6220,0,1), (6222,0,1), (6223,0,1), (6224,0,1),
-  (6225,0,1), (6226,0,1), (6227,0,1), (6228,0,1), (6229,0,1), (6230,0,1), (6231,0,1), (6232,0,1), (6233,0,1), (6234,0,1),
-  (6235,0,1), (6236,0,1), (6237,0,1), (6238,0,1), (6240,0,1), (6241,0,1), (6242,0,1), (6243,0,1), (6244,0,1), (6245,0,1),
-  (6246,0,1), (6247,0,1), (6248,0,1), (6249,0,1), (6250,0,1), (6251,0,1), (6252,0,1), (6253,0,1), (6254,0,1), (6255,0,1),
-  (6256,0,1), (6258,0,1), (6259,0,1), (6260,0,1), (6261,0,1), (6262,0,1), (6264,0,1), (6265,0,1), (6266,0,1), (6267,0,1),
-  (6268,0,1), (6270,0,1), (6271,0,1), (6272,0,1), (6273,0,1), (6274,0,1), (6276,0,1), (6277,0,1), (6278,0,1), (6279,0,1),
-  (6280,0,1), (6282,0,1), (6283,0,1), (6284,0,1), (6285,0,1), (6286,0,1), (6288,0,1), (6289,0,1), (6290,0,1), (6291,0,1),
-  (6292,0,1), (6294,0,1), (6295,0,1), (6296,0,1), (6297,0,1), (6298,0,1), (6300,0,1), (6301,0,1), (6302,0,1), (6303,0,1),
-  (6304,0,1), (6306,0,1), (6307,0,1), (6308,0,1), (6309,0,1), (6310,0,1), (6312,0,1), (6313,0,1), (6314,0,1), (6315,0,1),
-  (6316,0,1), (6318,0,1), (6319,0,1), (6320,0,1), (6321,0,1), (6322,0,1), (6324,0,1), (6325,0,1), (6326,0,1), (6327,0,1),
-  (6328,0,1), (6330,0,1), (6331,0,1), (6332,0,1), (6333,0,1), (6334,0,1), (6336,0,1), (6337,0,1), (6338,0,1), (6339,0,1),
-  (6340,0,1), (6342,0,1), (6343,0,1), (6344,0,1), (6345,0,1), (6346,0,1), (6348,0,1), (6349,0,1), (6350,0,1), (6351,0,1),
-  (6352,0,1), (6354,0,1), (6355,0,1), (6356,0,1), (6357,0,1), (6358,0,1), (6360,0,1), (6361,0,1), (6362,0,1), (6363,0,1),
-  (6364,0,1), (6366,0,1), (6367,0,1), (6368,0,1), (6370,0,1), (6372,0,1), (6373,0,1), (6374,0,1), (6375,0,1), (6376,0,1),
-  (6378,0,1), (6380,0,1), (6381,0,1), (6382,0,1), (6384,0,1), (6385,0,1), (6386,0,1), (6387,0,1), (6388,0,1), (6390,0,1),
-  (6391,0,1), (6392,0,1), (6393,0,1), (6394,0,1), (6396,0,1), (6397,0,1), (6398,0,1), (6399,0,1), (6400,0,1), (6402,0,1),
-  (6403,0,1), (6404,0,1), (6405,0,1), (6406,0,1), (6408,0,1), (6409,0,1), (6410,0,1), (6411,0,1), (6412,0,1), (6414,0,1),
-  (6415,0,1), (6416,0,1), (6417,0,1), (6418,0,1), (6420,0,1)
-]
-def sc26 : List (ℕ × ℕ × ℕ) := [
-  (6421,0,1), (6422,0,1), (6423,0,1), (6424,0,1), (6426,0,1), (6427,0,1), (6428,0,1), (6429,0,1), (6430,0,1), (6432,0,1),
-  (6433,0,1), (6434,0,1), (6435,0,1), (6436,0,1), (6438,0,1), (6440,0,1), (6441,0,1), (6442,0,1), (6444,0,1), (6445,0,1),
-  (6446,0,1), (6447,0,1), (6448,0,1), (6450,0,1), (6451,0,1), (6452,0,1), (6453,0,1), (6454,0,1), (6456,0,1), (6457,0,1),
-  (6458,0,1), (6460,0,1), (6462,0,1), (6463,0,1), (6464,0,1), (6465,0,1), (6466,0,1), (6468,0,1), (6469,0,1), (6470,0,1),
-  (6471,0,1), (6472,0,1), (6474,0,1), (6475,0,1), (6476,0,1), (6477,0,1), (6478,0,1), (6480,0,1), (6481,0,1), (6482,0,1),
-  (6483,0,1), (6484,0,1), (6486,0,1), (6487,0,1), (6488,0,1), (6490,0,1), (6492,0,1), (6493,0,1), (6494,0,1), (6495,0,1),
-  (6496,0,1), (6498,0,1), (6500,0,1), (6501,0,1), (6502,0,1), (6504,0,1), (6505,0,1), (6506,0,1), (6507,0,1), (6508,0,1),
-  (6510,0,1), (6511,0,1), (6512,0,1), (6513,0,1), (6514,0,1), (6516,0,1), (6517,0,1), (6518,0,1), (6520,0,1), (6522,0,1),
-  (6523,0,1), (6524,0,1), (6525,0,1), (6526,0,1), (6528,0,1), (6530,0,1), (6531,0,1), (6532,0,1), (6534,0,1), (6535,0,1),
-  (6536,0,1), (6537,0,1), (6538,0,1), (6540,0,1), (6541,0,1), (6542,0,1), (6543,0,1), (6544,0,1), (6546,0,1), (6547,0,1),
-  (6548,0,1), (6550,0,1), (6552,0,1), (6553,0,1), (6554,0,1), (6555,0,1), (6556,0,1), (6558,0,1), (6560,0,1), (6561,0,1),
-  (6562,0,1), (6564,0,1), (6565,0,1), (6566,0,1), (6567,0,1), (6568,0,1), (6570,0,1), (6571,0,1), (6572,0,1), (6573,0,1),
-  (6574,0,1), (6576,0,1), (6578,0,1), (6580,0,1), (6582,0,1), (6583,0,1), (6584,0,1), (6585,0,1), (6586,0,1), (6588,0,1),
-  (6590,0,1), (6591,0,1), (6592,0,1), (6594,0,1), (6595,0,1), (6596,0,1), (6597,0,1), (6598,0,1), (6600,0,1), (6601,0,1),
-  (6602,0,1), (6603,0,1), (6604,0,1), (6606,0,1), (6608,0,1), (6610,0,1), (6612,0,1), (6613,0,1), (6614,0,1), (6615,0,1),
-  (6616,0,1), (6618,0,1), (6620,0,1), (6622,0,1), (6624,0,1), (6625,0,1), (6626,0,1), (6627,0,1), (6628,0,1), (6630,0,1),
-  (6631,0,1), (6632,0,1), (6633,0,1), (6634,0,1), (6636,0,1), (6637,0,1), (6638,0,1), (6640,0,1), (6642,0,1), (6643,0,1),
-  (6644,0,1), (6645,0,1), (6646,0,1), (6648,0,1), (6650,0,1), (6651,0,1), (6652,0,1), (6654,0,1), (6655,0,1), (6656,0,1),
-  (6657,0,1), (6658,0,1), (6660,0,1), (6661,0,1), (6662,0,1), (6664,0,1), (6666,0,1), (6667,0,1), (6668,0,1), (6670,0,1),
-  (6672,0,1), (6673,0,1), (6674,0,1), (6675,0,1), (6676,0,1), (6678,0,1), (6680,0,1), (6681,0,1), (6682,0,1), (6684,0,1),
-  (6685,0,1), (6686,0,1), (6688,0,1), (6690,0,1), (6692,0,1), (6693,0,1), (6694,0,1), (6696,0,1), (6697,0,1), (6698,0,1),
-  (6700,0,1), (6702,0,1), (6703,0,1), (6704,0,1), (6706,0,1), (6708,0,1), (6710,0,1), (6711,0,1), (6712,0,1), (6714,0,1),
-  (6715,0,1), (6716,0,1), (6717,0,1), (6718,0,1), (6720,0,1)
-]
-def sc27 : List (ℕ × ℕ × ℕ) := [
-  (6721,0,1), (6722,0,1), (6723,0,1), (6724,0,1), (6726,0,1), (6727,0,1), (6728,0,1), (6730,0,1), (6732,0,1), (6734,0,1),
-  (6735,0,1), (6736,0,1), (6738,0,1), (6740,0,1), (6741,0,1), (6742,0,1), (6744,0,1), (6745,0,1), (6746,0,1), (6748,0,1),
-  (6750,0,1), (6751,0,1), (6752,0,1), (6754,0,1), (6756,0,1), (6757,0,1), (6758,0,1), (6760,0,1), (6762,0,1), (6764,0,1),
-  (6766,0,1), (6768,0,1), (6770,0,1), (6771,0,1), (6772,0,1), (6774,0,1), (6776,0,1), (6777,0,1), (6778,0,1), (6780,0,1),
-  (6781,0,1), (6782,0,1), (6783,0,1), (6784,0,1), (6786,0,1), (6787,0,1), (6788,0,1), (6790,0,1), (6792,0,1), (6794,0,1),
-  (6795,0,1), (6796,0,1), (6798,0,1), (6800,0,1), (6802,0,1), (6804,0,1), (6806,0,1), (6808,0,1), (6810,0,1), (6812,0,1),
-  (6813,0,1), (6814,0,1), (6816,0,1), (6818,0,1), (6820,0,1), (6822,0,1), (6823,0,1), (6825,0,1), (6826,0,1), (6828,0,1),
-  (6830,0,1), (6832,0,1), (6834,0,1), (6835,0,1), (6836,0,1), (6838,0,1), (6840,0,1), (6842,0,1), (6844,0,1), (6846,0,1),
-  (6848,0,1), (6850,0,1), (6852,0,1), (6854,0,1), (6856,0,1), (6858,0,1), (6860,0,1), (6862,0,1), (6864,0,1), (6866,0,1),
-  (6868,0,1), (6870,0,1), (6872,0,1), (6874,0,1), (6876,0,1), (6878,0,1), (6880,0,1), (6882,0,1), (6884,0,1), (6886,0,1),
-  (6888,0,1), (6890,0,1), (6892,0,1), (6894,0,1), (6896,0,1), (6898,0,1), (6900,0,1), (6902,0,1), (6904,0,1), (6906,0,1),
-  (6908,0,1), (6910,0,1), (6912,0,1), (6914,0,1), (6916,0,1), (6918,0,1), (6920,0,1), (6922,0,1), (6924,0,1), (6926,0,1),
-  (6928,0,1), (6930,0,1), (6932,0,1), (6934,0,1), (6936,0,1), (6938,0,1), (6940,0,1), (6942,0,1), (6944,0,1), (6946,0,1),
-  (6948,0,1), (6950,0,1), (6952,0,1), (6954,0,1), (6956,0,1), (6958,0,1), (6960,0,1), (6962,0,1), (6964,0,1), (6966,0,1),
-  (6968,0,1), (6970,0,1), (6972,0,1), (6974,0,1), (6976,0,1), (6978,0,1), (6980,0,1), (6982,0,1), (6984,0,1), (6986,0,1),
-  (6988,0,1), (6990,0,1), (6992,0,1), (6994,0,1), (6996,0,1), (6998,0,1), (7000,0,1), (7002,0,1), (7004,0,1), (7006,0,1),
-  (7008,0,1), (7010,0,1), (7012,0,1), (7014,0,1), (7016,0,1), (7018,0,1), (7020,0,1), (7022,0,1), (7024,0,1), (7026,0,1),
-  (7028,0,1), (7030,0,1), (7032,0,1), (7034,0,1), (7036,0,1), (7038,0,1), (7040,0,1), (7042,0,1), (7044,0,1), (7046,0,1),
-  (7048,0,1), (7050,0,1), (7052,0,1), (7054,0,1), (7056,0,1), (7058,0,1), (7060,0,1), (7062,0,1), (7064,0,1), (7066,0,1),
-  (7068,0,1), (7070,0,1), (7072,0,1), (7074,0,1), (7076,0,1), (7078,0,1), (7080,0,1), (7082,0,1), (7084,0,1), (7086,0,1),
-  (7088,0,1), (7090,0,1), (7092,0,1), (7094,0,1), (7096,0,1), (7098,0,1), (7100,0,1), (7102,0,1), (7104,0,1), (7106,0,1),
-  (7108,0,1), (7110,0,1), (7112,0,1), (7114,0,1), (7116,0,1), (7118,0,1), (7120,0,1), (7122,0,1), (7124,0,1), (7126,0,1),
-  (7128,0,1), (7130,0,1), (7132,0,1), (7134,0,1), (7136,0,1)
-]
-def sc28 : List (ℕ × ℕ × ℕ) := [
-  (7138,0,1), (7140,0,1), (7142,0,1), (7144,0,1), (7146,0,1), (7148,0,1), (7150,0,1), (7152,0,1), (7154,0,1), (7156,0,1),
-  (7158,0,1), (7160,0,1), (7162,0,1), (7164,0,1), (7166,0,1), (7168,0,1), (7170,0,1), (7172,0,1), (7174,0,1), (7176,0,1),
-  (7178,0,1), (7180,0,1), (7182,0,1), (7184,0,1), (7186,0,1), (7188,0,1), (7190,0,1), (7192,0,1), (7194,0,1), (7196,0,1),
-  (7198,0,1), (7200,0,1), (7202,0,1), (7204,0,1), (7206,0,1), (7208,0,1), (7210,0,1), (7212,0,1), (7214,0,1), (7216,0,1),
-  (7218,0,1), (7220,0,1), (7222,0,1), (7224,0,1), (7226,0,1), (7228,0,1), (7230,0,1), (7232,0,1), (7234,0,1), (7236,0,1),
-  (7238,0,1), (7240,0,1), (7242,0,1), (7244,0,1), (7246,0,1), (7248,0,1), (7250,0,1), (7252,0,1), (7254,0,1), (7256,0,1),
-  (7258,0,1), (7260,0,1), (7262,0,1), (7264,0,1), (7266,0,1), (7268,0,1), (7270,0,1), (7272,0,1), (7274,0,1), (7276,0,1),
-  (7278,0,1), (7280,0,1), (7282,0,1), (7284,0,1), (7286,0,1), (7288,0,1), (7290,0,1), (7292,0,1), (7294,0,1), (7296,0,1),
-  (7298,0,1), (7300,0,1), (7302,0,1), (7304,0,1), (7306,0,1), (7308,0,1), (7310,0,1), (7312,0,1), (7314,0,1), (7316,0,1),
-  (7318,0,1), (7320,0,1), (7322,0,1), (7324,0,1), (7326,0,1), (7328,0,1), (7330,0,1), (7332,0,1), (7334,0,1), (7336,0,1),
-  (7338,0,1), (7340,0,1), (7342,0,1), (7344,0,1), (7346,0,1), (7348,0,1), (7350,0,1), (7352,0,1), (7354,0,1), (7356,0,1),
-  (7358,0,1), (7360,0,1), (7362,0,1), (7364,0,1), (7366,0,1), (7368,0,1), (7370,0,1), (7372,0,1), (7374,0,1), (7376,0,1),
-  (7378,0,1), (7380,0,1), (7382,0,1), (7384,0,1), (7386,0,1), (7388,0,1), (7390,0,1), (7392,0,1), (7394,0,1), (7396,0,1),
-  (7398,0,1), (7400,0,1), (7402,0,1), (7404,0,1), (7406,0,1), (7408,0,1), (7410,0,1), (7412,0,1), (7414,0,1), (7416,0,1),
-  (7418,0,1), (7420,0,1), (7422,0,1), (7424,0,1), (7426,0,1), (7428,0,1), (7430,0,1), (7432,0,1), (7434,0,1), (7436,0,1),
-  (7438,0,1), (7440,0,1), (7442,0,1), (7444,0,1), (7446,0,1), (7448,0,1), (7450,0,1), (7452,0,1), (7454,0,1), (7456,0,1),
-  (7458,0,1), (7460,0,1), (7462,0,1), (7464,0,1), (7466,0,1), (7468,0,1), (7470,0,1), (7472,0,1), (7474,0,1), (7476,0,1),
-  (7478,0,1), (7480,0,1), (7482,0,1), (7484,0,1), (7486,0,1), (7488,0,1), (7490,0,1), (7492,0,1), (7494,0,1), (7496,0,1),
-  (7498,0,1), (7500,0,1), (7502,0,1), (7504,0,1), (7506,0,1), (7508,0,1), (7510,0,1), (7512,0,1), (7514,0,1), (7516,0,1),
-  (7518,0,1), (7520,0,1), (7522,0,1), (7524,0,1), (7526,0,1), (7528,0,1), (7530,0,1), (7532,0,1), (7534,0,1), (7536,0,1),
-  (7538,0,1), (7540,0,1), (7542,0,1), (7544,0,1), (7546,0,1), (7548,0,1), (7550,0,1), (7552,0,1), (7554,0,1), (7556,0,1),
-  (7558,0,1), (7560,0,1), (7562,0,1), (7564,0,1), (7566,0,1), (7568,0,1), (7570,0,1), (7572,0,1), (7574,0,1), (7576,0,1),
-  (7578,0,1), (7580,0,1), (7582,0,1), (7584,0,1), (7586,0,1)
-]
-def sc29 : List (ℕ × ℕ × ℕ) := [
-  (7588,0,1), (7590,0,1), (7592,0,1), (7594,0,1), (7596,0,1), (7598,0,1), (7600,0,1), (7602,0,1), (7604,0,1), (7606,0,1),
-  (7608,0,1), (7610,0,1), (7612,0,1), (7614,0,1), (7616,0,1), (7618,0,1), (7620,0,1), (7622,0,1), (7624,0,1), (7626,0,1),
-  (7628,0,1), (7630,0,1), (7632,0,1), (7634,0,1), (7636,0,1), (7638,0,1), (7640,0,1), (7642,0,1), (7644,0,1), (7646,0,1),
-  (7648,0,1), (7650,0,1), (7652,0,1), (7654,0,1), (7656,0,1), (7658,0,1), (7660,0,1), (7662,0,1), (7664,0,1), (7666,0,1),
-  (7668,0,1), (7670,0,1), (7672,0,1), (7674,0,1), (7676,0,1), (7678,0,1), (7680,0,1), (7682,0,1), (7684,0,1), (7686,0,1),
-  (7688,0,1), (7690,0,1), (7692,0,1), (7694,0,1), (7696,0,1), (7698,0,1), (7700,0,1), (7702,0,1), (7704,0,1), (7706,0,1),
-  (7708,0,1), (7710,0,1), (7712,0,1), (7714,0,1), (7716,0,1), (7718,0,1), (7720,0,1), (7722,0,1), (7724,0,1), (7726,0,1),
-  (7728,0,1), (7730,0,1), (7732,0,1), (7734,0,1), (7736,0,1), (7738,0,1), (7740,0,1), (7742,0,1), (7744,0,1), (7746,0,1),
-  (7748,0,1), (7750,0,1), (7752,0,1), (7754,0,1), (7756,0,1), (7758,0,1), (7760,0,1), (7762,0,1), (7764,0,1), (7766,0,1),
-  (7768,0,1), (7770,0,1), (7772,0,1), (7774,0,1), (7776,0,1), (7778,0,1), (7780,0,1), (7782,0,1), (7784,0,1), (7786,0,1),
-  (7788,0,1), (7790,0,1), (7792,0,1), (7794,0,1), (7796,0,1), (7798,0,1), (7800,0,1), (7802,0,1), (7804,0,1), (7806,0,1),
-  (7808,0,1), (7810,0,1), (7812,0,1), (7814,0,1), (7816,0,1), (7818,0,1), (7820,0,1), (7822,0,1), (7824,0,1), (7826,0,1),
-  (7828,0,1), (7830,0,1), (7832,0,1), (7834,0,1), (7836,0,1), (7838,0,1), (7840,0,1), (7842,0,1), (7844,0,1), (7846,0,1),
-  (7848,0,1), (7850,0,1), (7852,0,1), (7854,0,1), (7856,0,1), (7858,0,1), (7860,0,1), (7862,0,1), (7864,0,1), (7866,0,1),
-  (7868,0,1), (7870,0,1), (7872,0,1), (7874,0,1), (7876,0,1), (7878,0,1), (7880,0,1), (7882,0,1), (7884,0,1), (7886,0,1),
-  (7888,0,1), (7890,0,1), (7892,0,1), (7894,0,1), (7896,0,1), (7898,0,1), (7900,0,1), (7902,0,1), (7904,0,1), (7906,0,1),
-  (7908,0,1), (7910,0,1), (7912,0,1), (7914,0,1), (7916,0,1), (7918,0,1), (7920,0,1), (7922,0,1), (7924,0,1), (7926,0,1),
-  (7928,0,1), (7930,0,1), (7932,0,1), (7934,0,1), (7936,0,1), (7938,0,1), (7940,0,1), (7942,0,1), (7944,0,1), (7946,0,1),
-  (7948,0,1), (7950,0,1), (7952,0,1), (7954,0,1), (7956,0,1), (7958,0,1), (7960,0,1), (7962,0,1), (7964,0,1), (7966,0,1),
-  (7968,0,1), (7970,0,1), (7972,0,1), (7974,0,1), (7976,0,1), (7978,0,1), (7980,0,1), (7982,0,1), (7984,0,1), (7986,0,1),
-  (7988,0,1), (7990,0,1), (7992,0,1), (7994,0,1), (7996,0,1), (7998,0,1), (8000,0,1), (8002,0,1), (8004,0,1), (8006,0,1),
-  (8008,0,1), (8010,0,1), (8012,0,1), (8014,0,1), (8016,0,1), (8018,0,1), (8020,0,1), (8022,0,1), (8024,0,1), (8026,0,1),
-  (8028,0,1), (8030,0,1), (8032,0,1), (8034,0,1), (8036,0,1)
-]
-def sc30 : List (ℕ × ℕ × ℕ) := [
-  (8038,0,1), (8040,0,1), (8042,0,1), (8044,0,1), (8046,0,1), (8048,0,1), (8050,0,1), (8052,0,1), (8054,0,1), (8056,0,1),
-  (8058,0,1), (8060,0,1), (8062,0,1), (8064,0,1), (8066,0,1), (8068,0,1), (8070,0,1), (8072,0,1), (8074,0,1), (8076,0,1),
-  (8078,0,1), (8080,0,1), (8082,0,1), (8085,0,1), (8086,0,1), (8088,0,1), (8090,0,1), (8092,0,1), (8094,0,1), (8096,0,1),
-  (8098,0,1), (8100,0,1), (8102,0,1), (8104,0,1), (8106,0,1), (8108,0,1), (8110,0,1), (8112,0,1), (8114,0,1), (8116,0,1),
-  (8118,0,1), (8120,0,1), (8122,0,1), (8124,0,1), (8126,0,1), (8128,0,1), (8130,0,1), (8132,0,1), (8134,0,1), (8136,0,1),
-  (8138,0,1), (8140,0,1), (8142,0,1), (8144,0,1), (8146,0,1), (8148,0,1), (8150,0,1), (8152,0,1), (8154,0,1), (8156,0,1),
-  (8158,0,1), (8160,0,1), (8162,0,1), (8164,0,1), (8166,0,1), (8168,0,1), (8170,0,1), (8172,0,1), (8174,0,1), (8176,0,1),
-  (8178,0,1), (8180,0,1), (8182,0,1), (8184,0,1), (8186,0,1), (8188,0,1), (8190,0,1), (8192,0,1), (8194,0,1), (8196,0,1),
-  (8198,0,1), (8200,0,1), (8202,0,1), (8204,0,1), (8206,0,1), (8208,0,1), (8211,0,1), (8212,0,1), (8214,0,1), (8216,0,1),
-  (8218,0,1), (8220,0,1), (8222,0,1), (8224,0,1), (8226,0,1), (8228,0,1), (8230,0,1), (8232,0,1), (8234,0,1), (8236,0,1),
-  (8238,0,1), (8240,0,1), (8242,0,1), (8244,0,1), (8246,0,1), (8248,0,1), (8250,0,1), (8252,0,1), (8254,0,1), (8256,0,1),
-  (8258,0,1), (8260,0,1), (8262,0,1), (8264,0,1), (8266,0,1), (8268,0,1), (8270,0,1), (8272,0,1), (8274,0,1), (8276,0,1),
-  (8278,0,1), (8280,0,1), (8282,0,1), (8284,0,1), (8286,0,1), (8288,0,1), (8290,0,1), (8292,0,1), (8295,0,1), (8296,0,1),
-  (8298,0,1), (8300,0,1), (8302,0,1), (8304,0,1), (8306,0,1), (8308,0,1), (8310,0,1), (8312,0,1), (8314,0,1), (8316,0,1),
-  (8318,0,1), (8320,0,1), (8322,0,1), (8324,0,1), (8326,0,1), (8328,0,1), (8330,0,1), (8332,0,1), (8334,0,1), (8336,0,1),
-  (8338,0,1), (8340,0,1), (8342,0,1), (8344,0,1), (8346,0,1), (8348,0,1), (8350,0,1), (8352,0,1), (8354,0,1), (8356,0,1),
-  (8358,0,1), (8360,0,1), (8362,0,1), (8364,0,1), (8366,0,1), (8368,0,1), (8370,0,1), (8372,0,1), (8374,0,1), (8376,0,1),
-  (8378,0,1), (8380,0,1), (8382,0,1), (8385,0,1), (8386,0,1), (8388,0,1), (8390,0,1), (8392,0,1), (8394,0,1), (8396,0,1),
-  (8398,0,1), (8400,0,1), (8402,0,1), (8404,0,1), (8406,0,1), (8408,0,1), (8410,0,1), (8412,0,1), (8415,0,1), (8417,0,1),
-  (8418,0,1), (8421,0,1), (8422,0,1), (8424,0,1), (8426,0,1), (8428,0,1), (8430,0,1), (8432,0,1), (8434,0,1), (8436,0,1),
-  (8438,0,1), (8440,0,1), (8442,0,1), (8444,0,1), (8446,0,1), (8448,0,1), (8450,0,1), (8452,0,1), (8454,0,1), (8456,0,1),
-  (8458,0,1), (8460,0,1), (8463,0,1), (8465,0,1), (8467,0,1), (8470,0,1), (8472,0,1), (8475,0,1), (8477,0,1), (8479,0,1),
-  (8481,0,1), (8483,0,1), (8485,0,1), (8487,0,1), (8489,0,1)
-]
-def sc31 : List (ℕ × ℕ × ℕ) := [
-  (8491,0,1), (8493,0,1), (8495,0,1), (8497,0,1), (8499,0,1), (8501,0,1), (8503,0,1), (8506,0,1), (8508,0,1), (8510,0,1),
-  (8512,0,1), (8514,0,1), (8516,0,1), (8518,0,1), (8520,0,1), (8522,0,1), (8524,0,1), (8526,0,1), (8528,0,1), (8530,0,1),
-  (8532,0,1), (8535,0,1), (8537,0,1), (8539,0,1), (8541,0,1), (8543,0,1), (8545,0,1), (8548,0,1), (8550,0,1), (8552,0,1),
-  (8554,0,1), (8556,0,1), (8558,0,1), (8560,0,1), (8562,0,1), (8565,0,1), (8567,0,1), (8569,0,1), (8571,0,1), (8573,0,1),
-  (8575,0,1), (8577,0,1), (8579,0,1), (8581,0,1), (8583,0,1), (8585,0,1), (8587,0,1), (8590,0,1), (8592,0,1), (8595,0,1),
-  (8597,0,1), (8599,0,1), (8602,0,1), (8604,0,1), (8606,0,1), (8608,0,1), (8610,0,1), (8612,0,1), (8614,0,1), (8616,0,1),
-  (8619,0,1), (8621,0,1), (8623,0,1), (8626,0,1), (8628,0,1), (8631,0,1), (8633,0,1), (8635,0,1), (8637,0,1), (8639,0,1),
-  (8641,0,1), (8643,0,1), (8646,0,1), (8648,0,1), (8650,0,1), (8652,0,1), (8655,0,1), (8657,0,1), (8659,0,1), (8661,0,1),
-  (8663,0,1), (8665,0,1), (8667,0,1), (8669,0,1), (8671,0,1), (8674,0,1), (8676,0,1), (8678,0,1), (8680,0,1), (8682,0,1),
-  (8685,0,1), (8687,0,1), (8689,0,1), (8691,0,1), (8693,0,1), (8695,0,1), (8697,0,1), (8699,0,1), (8701,0,1), (8703,0,1),
-  (8705,0,1), (8707,0,1), (8710,0,1), (8712,0,1), (8715,0,1), (8717,0,1), (8719,0,1), (8722,0,1), (8724,0,1), (8726,0,1),
-  (8728,0,1), (8730,0,1), (8732,0,1), (8734,0,1), (8736,0,1), (8738,0,1), (8740,0,1), (8742,0,1), (8745,0,1), (8747,0,1),
-  (8749,0,1), (8751,0,1), (8753,0,1), (8755,0,1), (8758,0,1), (8760,0,1), (8763,0,1), (8765,0,1), (8767,0,1), (8770,0,1),
-  (8772,0,1), (8775,0,1), (8777,0,1), (8779,0,1), (8781,0,1), (8783,0,1), (8785,0,1), (8788,0,1), (8790,0,1), (8793,0,1),
-  (8795,0,1), (8797,0,1), (8800,0,1), (8802,0,1), (8805,0,1), (8807,0,1), (8809,0,1), (8812,0,1), (8815,0,1), (8817,0,1),
-  (8819,0,1), (8821,0,1), (8824,0,1), (8827,0,1), (8830,0,1), (8832,0,1), (8835,0,1), (8837,0,1), (8839,0,1), (8842,0,1),
-  (8845,0,1), (8848,0,1), (8850,0,1), (8853,0,1), (8856,0,1), (8858,0,1), (8860,0,1), (8862,0,1), (8865,0,1), (8867,0,1),
-  (8869,0,1), (8871,0,1), (8873,0,1), (8875,0,1), (8878,0,1), (8880,0,1), (8883,0,1), (8886,0,1), (8889,0,1), (8891,0,1),
-  (8893,0,1), (8896,0,1), (8898,0,1), (8901,0,1), (8903,0,1), (8905,0,1), (8908,0,1), (8911,0,1), (8913,0,1), (8916,0,1),
-  (8919,0,1), (8921,0,1), (8923,0,1), (8926,0,1), (8928,0,1), (8931,0,1), (8933,0,1), (8935,0,1), (8938,0,1), (8940,0,1),
-  (8943,0,1), (8946,0,1), (8949,0,1), (8951,0,1), (8953,0,1), (8956,0,1), (8958,0,1), (8961,0,1), (8963,0,1), (8965,0,1),
-  (8968,0,1), (8970,0,1), (8973,0,1), (8976,0,1), (8979,0,1), (8981,0,1), (8983,0,1), (8986,0,1), (8988,0,1), (8991,0,1),
-  (8993,0,1), (8996,0,1), (8998,0,1), (8999,0,1)
-]
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 1000000 in
 set_option maxRecDepth 20000 in
-theorem part3_cert :
-    (checkSchedV2 segTable recipPack 246 sc0 471 &&
-    checkSchedV2 segTable recipPack 471 sc1 696 &&
-    checkSchedV2 segTable recipPack 696 sc2 921 &&
-    checkSchedV2 segTable recipPack 921 sc3 1146 &&
-    checkSchedV2 segTable recipPack 1146 sc4 1374 &&
-    checkSchedV2 segTable recipPack 1374 sc5 1604 &&
-    checkSchedV2 segTable recipPack 1604 sc6 1838 &&
-    checkSchedV2 segTable recipPack 1838 sc7 2084 &&
-    checkSchedV2 segTable recipPack 2084 sc8 2326 &&
-    checkSchedV2 segTable recipPack 2326 sc9 2579 &&
-    checkSchedV2 segTable recipPack 2579 sc10 2851 &&
-    checkSchedV2 segTable recipPack 2851 sc11 3147 &&
-    checkSchedV2 segTable recipPack 3147 sc12 3386 &&
-    checkSchedV2 segTable recipPack 3386 sc13 3611 &&
-    checkSchedV2 segTable recipPack 3611 sc14 3836 &&
-    checkSchedV2 segTable recipPack 3836 sc15 4061 &&
-    checkSchedV2 segTable recipPack 4061 sc16 4286 &&
-    checkSchedV2 segTable recipPack 4286 sc17 4511 &&
-    checkSchedV2 segTable recipPack 4511 sc18 4738 &&
-    checkSchedV2 segTable recipPack 4738 sc19 4982 &&
-    checkSchedV2 segTable recipPack 4982 sc20 5253 &&
-    checkSchedV2 segTable recipPack 5253 sc21 5478 &&
-    checkSchedV2 segTable recipPack 5478 sc22 5703 &&
-    checkSchedV2 segTable recipPack 5703 sc23 5928 &&
-    checkSchedV2 segTable recipPack 5928 sc24 6159 &&
-    checkSchedV2 segTable recipPack 6159 sc25 6421 &&
-    checkSchedV2 segTable recipPack 6421 sc26 6721 &&
-    checkSchedV2 segTable recipPack 6721 sc27 7137 &&
-    checkSchedV2 segTable recipPack 7137 sc28 7587 &&
-    checkSchedV2 segTable recipPack 7587 sc29 8037 &&
-    checkSchedV2 segTable recipPack 8037 sc30 8490 &&
-    checkSchedV2 segTable recipPack 8490 sc31 9000) = true := by
-  decide +kernel
+def part3_cert_44 :
+    PLift (checkSchedV2 segTable recipPack 4156 sc44 4798 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc45 : List (ℕ × ℕ × ℕ) := [
+  (4798,0,2), (4800,0,4), (4801,0,2), (4802,0,2), (4803,0,2), (4804,0,2), (4805,0,2), (4806,0,2), (4807,0,2), (4808,0,2),
+  (4809,0,2), (4810,0,2), (4811,0,2), (4812,0,2), (4813,0,2), (4814,0,2), (4815,0,2), (4816,0,2), (4817,0,2), (4818,0,2),
+  (4819,0,2), (4820,0,2), (4821,0,2), (4822,0,2), (4823,0,2), (4824,0,2), (4825,0,2), (4826,0,2), (4827,0,2), (4828,0,2),
+  (4830,0,3), (4831,0,2), (4832,0,2), (4833,0,2), (4834,0,2), (4835,0,2), (4836,0,2), (4837,0,2), (4838,0,2), (4839,0,2),
+  (4840,0,2), (4841,0,2), (4842,0,2), (4843,0,2), (4844,0,2), (4845,0,2), (4846,0,2), (4847,0,2), (4848,0,2), (4849,0,2),
+  (4850,0,2), (4851,0,2), (4852,0,2), (4853,0,2), (4854,0,2), (4855,0,2), (4856,0,2), (4857,0,2), (4858,0,2), (4860,0,4),
+  (4861,0,2), (4862,0,2), (4863,0,2), (4864,0,2), (4865,0,2), (4866,0,2), (4867,0,2), (4868,0,2), (4869,0,2), (4870,0,2),
+  (4872,0,4), (4873,0,2), (4874,0,2), (4875,0,2), (4876,0,2), (4877,0,2), (4878,0,2), (4879,0,2), (4880,0,2), (4881,0,2),
+  (4882,0,2), (4884,0,4), (4885,0,2), (4886,0,2), (4887,0,2), (4888,0,2), (4890,0,4), (4891,0,2), (4892,0,2), (4893,0,2),
+  (4894,0,2), (4896,0,4), (4897,0,2), (4898,0,2), (4899,0,2), (4900,0,2), (4902,0,4), (4903,0,2), (4904,0,2), (4905,0,2),
+  (4906,0,2), (4907,0,2), (4908,0,2), (4909,0,2), (4910,0,2), (4911,0,2), (4912,0,2), (4914,0,4), (4915,0,2), (4916,0,2),
+  (4917,0,2), (4918,0,2), (4920,0,4), (4921,0,2), (4922,0,2), (4923,0,2), (4924,0,2), (4925,0,2), (4926,0,2), (4927,0,2),
+  (4928,0,2), (4929,0,2), (4930,0,2), (4931,0,2), (4932,0,2), (4933,0,2), (4934,0,2), (4935,0,2), (4936,0,2), (4937,0,2),
+  (4938,0,2), (4939,0,2), (4940,0,2), (4941,0,2), (4942,0,2), (4943,0,2), (4944,0,2), (4945,0,2), (4946,0,2), (4947,0,2),
+  (4948,0,2), (4950,0,3), (4951,0,2), (4952,0,2), (4953,0,2), (4954,0,2), (4956,0,4), (4957,0,2), (4958,0,2), (4959,0,2),
+  (4960,0,2), (4962,0,4), (4963,0,2), (4964,0,2), (4965,0,2), (4966,0,2), (4968,0,4), (4969,0,2), (4970,0,2), (4971,0,2),
+  (4972,0,2), (4974,0,4), (4975,0,2), (4976,0,2), (4977,0,2), (4978,0,2), (4980,0,3), (4981,0,2), (4982,0,2), (4983,0,2),
+  (4984,0,2), (4986,0,4), (4987,0,2), (4988,0,2), (4989,0,2), (4990,0,2), (4992,0,4), (4993,0,2), (4994,0,2), (4995,0,2),
+  (4996,0,2), (4998,0,3), (4999,0,2), (5000,0,2), (5001,0,2), (5002,0,2), (5004,0,4), (5005,0,2), (5006,0,2), (5007,0,2),
+  (5008,0,2), (5010,0,3), (5011,0,2), (5012,0,2), (5013,0,2), (5014,0,2), (5016,0,3), (5017,0,2), (5018,0,2), (5019,0,2),
+  (5020,0,2), (5022,0,4), (5023,0,2), (5024,0,2), (5025,0,2), (5026,0,2), (5028,0,4), (5029,0,2), (5030,0,2), (5031,0,2),
+  (5032,0,2), (5034,0,4), (5035,0,2), (5036,0,2), (5037,0,2), (5038,0,2), (5040,0,3), (5041,0,2), (5042,0,2), (5043,0,2),
+  (5044,0,2), (5046,0,4), (5047,0,2), (5048,0,2), (5049,0,2), (5050,0,2), (5052,0,4), (5053,0,2), (5054,0,2), (5055,0,2),
+  (5056,0,2), (5058,0,4), (5060,0,4), (5061,0,2), (5062,0,2), (5064,0,4), (5065,0,2), (5066,0,2), (5067,0,2), (5068,0,2),
+  (5070,0,3), (5071,0,2), (5072,0,2), (5073,0,2), (5074,0,2), (5076,0,4), (5077,0,2), (5078,0,2), (5079,0,2), (5080,0,2),
+  (5082,0,3), (5083,0,2), (5084,0,2), (5085,0,2), (5086,0,2), (5088,0,4), (5089,0,2), (5090,0,2), (5091,0,2), (5092,0,2),
+  (5094,0,4), (5095,0,2), (5096,0,2), (5097,0,2), (5098,0,2), (5100,0,3), (5101,0,2), (5102,0,2), (5103,0,2), (5104,0,2),
+  (5106,0,3), (5107,0,2), (5108,0,2), (5110,0,4), (5112,0,4), (5113,0,2), (5114,0,2), (5115,0,2), (5116,0,2), (5118,0,4),
+  (5119,0,2), (5120,0,2), (5121,0,2), (5122,0,2), (5124,0,3), (5125,0,2), (5126,0,2), (5127,0,2), (5128,0,2), (5130,0,3),
+  (5131,0,2), (5132,0,2), (5133,0,2), (5134,0,2), (5136,0,3), (5137,0,2), (5138,0,2), (5139,0,2), (5140,0,2), (5142,0,4),
+  (5143,0,2), (5144,0,2), (5145,0,2), (5146,0,2), (5148,0,3), (5149,0,2), (5150,0,2), (5151,0,2), (5152,0,2), (5154,0,4),
+  (5155,0,2), (5156,0,2), (5157,0,2), (5158,0,2), (5160,0,3), (5161,0,2), (5162,0,2), (5163,0,2), (5164,0,2), (5166,0,3),
+  (5167,0,2), (5168,0,2), (5170,0,4), (5172,0,3), (5173,0,2), (5174,0,2), (5175,0,2), (5176,0,2), (5178,0,3), (5180,0,3),
+  (5181,0,2), (5182,0,2), (5184,0,3), (5185,0,2), (5186,0,2), (5187,0,2), (5188,0,1), (5190,0,3), (5191,0,2), (5192,0,2),
+  (5193,0,2), (5194,0,1), (5196,0,3), (5197,0,2), (5198,0,2), (5200,0,4), (5202,0,3), (5203,0,2), (5204,0,2), (5205,0,1),
+  (5206,0,1), (5208,0,3), (5210,0,4), (5211,0,2), (5212,0,1), (5214,0,3), (5215,0,1), (5216,0,1), (5217,0,1), (5218,0,1),
+  (5220,0,3), (5221,0,2), (5222,0,1), (5223,0,1), (5224,0,1), (5225,0,1), (5226,0,1), (5227,0,1), (5228,0,1), (5229,0,1),
+  (5230,0,1), (5231,0,1), (5232,0,1), (5233,0,2), (5234,0,1), (5235,0,1), (5236,0,1), (5237,0,2), (5238,0,1), (5239,0,1),
+  (5240,0,1), (5241,0,1), (5242,0,1), (5243,0,1), (5244,0,1), (5245,0,1), (5246,0,1), (5247,0,1), (5248,0,1), (5249,0,1),
+  (5250,0,1), (5251,0,1), (5252,0,1), (5253,0,1), (5254,0,1), (5255,0,1), (5256,0,1), (5257,0,1), (5258,0,1), (5259,0,1),
+  (5260,0,1), (5261,0,1), (5262,0,1), (5263,0,1), (5264,0,1), (5265,0,1), (5266,0,1), (5267,0,1), (5268,0,1), (5269,0,1),
+  (5270,0,1), (5271,0,1), (5272,0,1), (5273,0,1), (5274,0,1), (5275,0,1), (5276,0,1), (5277,0,1), (5278,0,1), (5279,0,1),
+  (5280,0,1), (5281,0,1), (5282,0,1), (5283,0,1), (5284,0,1), (5285,0,1), (5286,0,1), (5287,0,1), (5288,0,1), (5289,0,1),
+  (5290,0,1), (5291,0,1), (5292,0,1), (5293,0,1), (5294,0,1), (5295,0,1), (5296,0,1), (5297,0,1), (5298,0,1), (5299,0,1),
+  (5300,0,1), (5301,0,1), (5302,0,1), (5303,0,1), (5304,0,1), (5305,0,1), (5306,0,1), (5307,0,1), (5308,0,1), (5309,0,1),
+  (5310,0,1), (5311,0,1), (5312,0,1), (5313,0,1), (5314,0,1), (5315,0,1), (5316,0,1), (5317,0,1), (5318,0,1), (5319,0,1),
+  (5320,0,1), (5321,0,1), (5322,0,1), (5323,0,1), (5324,0,1), (5325,0,1), (5326,0,1), (5327,0,1), (5328,0,1), (5329,0,1),
+  (5330,0,1), (5331,0,1), (5332,0,1), (5333,0,1), (5334,0,1), (5335,0,1), (5336,0,1), (5337,0,1), (5338,0,1), (5339,0,1),
+  (5340,0,1), (5341,0,1), (5342,0,1), (5343,0,1), (5344,0,1), (5345,0,1), (5346,0,1), (5347,0,1), (5348,0,1), (5349,0,1),
+  (5350,0,1), (5351,0,1), (5352,0,1), (5353,0,1), (5354,0,1), (5355,0,1), (5356,0,1), (5357,0,1), (5358,0,1), (5359,0,1),
+  (5360,0,1), (5361,0,1), (5362,0,1), (5363,0,1), (5364,0,1), (5365,0,1), (5366,0,1), (5367,0,1), (5368,0,1), (5369,0,1),
+  (5370,0,1), (5371,0,1), (5372,0,1), (5373,0,1), (5374,0,1), (5375,0,1), (5376,0,1), (5377,0,1), (5378,0,1), (5379,0,1),
+  (5380,0,1), (5381,0,1), (5382,0,1), (5383,0,1), (5384,0,1), (5385,0,1), (5386,0,1), (5387,0,1), (5388,0,1), (5389,0,1),
+  (5390,0,1), (5391,0,1), (5392,0,1), (5393,0,1), (5394,0,1), (5395,0,1), (5396,0,1), (5397,0,1), (5398,0,1), (5399,0,1),
+  (5400,0,1), (5401,0,1), (5402,0,1), (5403,0,1), (5404,0,1), (5405,0,1), (5406,0,1), (5407,0,1), (5408,0,1), (5409,0,1),
+  (5410,0,1), (5411,0,1), (5412,0,1), (5413,0,1), (5414,0,1), (5415,0,1), (5416,0,1), (5417,0,1), (5418,0,1), (5419,0,1),
+  (5420,0,1), (5421,0,1), (5422,0,1), (5423,0,1), (5424,0,1), (5425,0,1), (5426,0,1), (5427,0,1), (5428,0,1), (5429,0,1),
+  (5430,0,1), (5431,0,1), (5432,0,1), (5433,0,1), (5434,0,1), (5435,0,1), (5436,0,1), (5437,0,1), (5438,0,1), (5439,0,1),
+  (5440,0,1), (5441,0,1), (5442,0,1), (5443,0,1), (5444,0,1), (5445,0,1), (5446,0,1), (5447,0,1), (5448,0,1), (5449,0,1),
+  (5450,0,1), (5451,0,1), (5452,0,1), (5453,0,1), (5454,0,1), (5455,0,1), (5456,0,1), (5457,0,1), (5458,0,1), (5459,0,1),
+  (5460,0,1), (5461,0,1), (5462,0,1), (5463,0,1), (5464,0,1), (5465,0,1), (5466,0,1), (5467,0,1), (5468,0,1), (5469,0,1),
+  (5470,0,1), (5471,0,1), (5472,0,1), (5473,0,1), (5474,0,1), (5475,0,1), (5476,0,1), (5477,0,1), (5478,0,1), (5479,0,1),
+  (5480,0,1), (5481,0,1), (5482,0,1), (5483,0,1), (5484,0,1), (5485,0,1), (5486,0,1), (5487,0,1), (5488,0,1), (5489,0,1),
+  (5490,0,1), (5491,0,1), (5492,0,1), (5493,0,1), (5494,0,1), (5495,0,1), (5496,0,1), (5497,0,1), (5498,0,1), (5499,0,1),
+  (5500,0,1), (5501,0,1), (5502,0,1), (5503,0,1), (5504,0,1), (5505,0,1), (5506,0,1), (5507,0,1), (5508,0,1), (5509,0,1),
+  (5510,0,1), (5511,0,1), (5512,0,1), (5513,0,1), (5514,0,1), (5515,0,1), (5516,0,1), (5517,0,1), (5518,0,1), (5519,0,1),
+  (5520,0,1), (5521,0,1), (5522,0,1), (5523,0,1), (5524,0,1), (5525,0,1), (5526,0,1), (5527,0,1), (5528,0,1), (5529,0,1),
+  (5530,0,1), (5531,0,1), (5532,0,1), (5533,0,1), (5534,0,1), (5535,0,1), (5536,0,1), (5537,0,1), (5538,0,1), (5539,0,1),
+  (5540,0,1), (5541,0,1), (5542,0,1), (5543,0,1), (5544,0,1), (5545,0,1), (5546,0,1), (5547,0,1), (5548,0,1), (5549,0,1),
+  (5550,0,1), (5551,0,1), (5552,0,1), (5553,0,1), (5554,0,1), (5555,0,1), (5556,0,1), (5557,0,1), (5558,0,1), (5559,0,1),
+  (5560,0,1), (5561,0,1), (5562,0,1), (5563,0,1), (5564,0,1), (5565,0,1), (5566,0,1), (5567,0,1), (5568,0,1), (5569,0,1),
+  (5570,0,1), (5571,0,1), (5572,0,1), (5573,0,1), (5574,0,1), (5575,0,1), (5576,0,1), (5577,0,1), (5578,0,1), (5579,0,1),
+  (5580,0,1), (5581,0,1), (5582,0,1), (5583,0,1), (5584,0,1), (5585,0,1), (5586,0,1), (5587,0,1), (5588,0,1), (5589,0,1),
+  (5590,0,1), (5591,0,1), (5592,0,1), (5593,0,1), (5594,0,1), (5595,0,1), (5596,0,1), (5597,0,1), (5598,0,1), (5599,0,1),
+  (5600,0,1), (5601,0,1), (5602,0,1), (5603,0,1), (5604,0,1), (5605,0,1), (5606,0,1), (5607,0,1), (5608,0,1), (5609,0,1),
+  (5610,0,1), (5611,0,1), (5612,0,1), (5613,0,1), (5614,0,1), (5615,0,1), (5616,0,1), (5617,0,1), (5618,0,1), (5619,0,1),
+  (5620,0,1), (5621,0,1), (5622,0,1), (5623,0,1), (5624,0,1), (5625,0,1), (5626,0,1), (5627,0,1), (5628,0,1), (5629,0,1),
+  (5630,0,1), (5631,0,1), (5632,0,1), (5633,0,1), (5634,0,1), (5635,0,1), (5636,0,1), (5637,0,1), (5638,0,1), (5639,0,1),
+  (5640,0,1), (5641,0,1), (5642,0,1), (5643,0,1), (5644,0,1), (5645,0,1), (5646,0,1), (5647,0,1), (5648,0,1), (5649,0,1),
+  (5650,0,1), (5651,0,1), (5652,0,1), (5653,0,1), (5654,0,1), (5655,0,1), (5656,0,1), (5657,0,1), (5658,0,1), (5659,0,1),
+  (5660,0,1), (5661,0,1), (5662,0,1), (5663,0,1), (5664,0,1), (5665,0,1), (5666,0,1), (5667,0,1), (5668,0,1), (5669,0,1),
+  (5670,0,1), (5671,0,1), (5672,0,1), (5673,0,1), (5674,0,1), (5675,0,1), (5676,0,1), (5677,0,1), (5678,0,1), (5679,0,1),
+  (5680,0,1), (5681,0,1), (5682,0,1), (5683,0,1), (5684,0,1), (5685,0,1), (5686,0,1), (5687,0,1), (5688,0,1), (5689,0,1),
+  (5690,0,1)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_45 :
+    PLift (checkSchedV2 segTable recipPack 4798 sc45 5691 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc46 : List (ℕ × ℕ × ℕ) := [
+  (5691,0,1), (5692,0,1), (5693,0,1), (5694,0,1), (5695,0,1), (5696,0,1), (5697,0,1), (5698,0,1), (5699,0,1), (5700,0,1),
+  (5701,0,1), (5702,0,1), (5703,0,1), (5704,0,1), (5705,0,1), (5706,0,1), (5707,0,1), (5708,0,1), (5709,0,1), (5710,0,1),
+  (5711,0,1), (5712,0,1), (5713,0,1), (5714,0,1), (5715,0,1), (5716,0,1), (5717,0,1), (5718,0,1), (5719,0,1), (5720,0,1),
+  (5721,0,1), (5722,0,1), (5723,0,1), (5724,0,1), (5725,0,1), (5726,0,1), (5727,0,1), (5728,0,1), (5729,0,1), (5730,0,1),
+  (5731,0,1), (5732,0,1), (5733,0,1), (5734,0,1), (5735,0,1), (5736,0,1), (5737,0,1), (5738,0,1), (5739,0,1), (5740,0,1),
+  (5741,0,1), (5742,0,1), (5743,0,1), (5744,0,1), (5745,0,1), (5746,0,1), (5747,0,1), (5748,0,1), (5749,0,1), (5750,0,1),
+  (5751,0,1), (5752,0,1), (5753,0,1), (5754,0,1), (5755,0,1), (5756,0,1), (5757,0,1), (5758,0,1), (5759,0,1), (5760,0,1),
+  (5761,0,1), (5762,0,1), (5763,0,1), (5764,0,1), (5765,0,1), (5766,0,1), (5767,0,1), (5768,0,1), (5769,0,1), (5770,0,1),
+  (5771,0,1), (5772,0,1), (5773,0,1), (5774,0,1), (5775,0,1), (5776,0,1), (5777,0,1), (5778,0,1), (5779,0,1), (5780,0,1),
+  (5781,0,1), (5782,0,1), (5783,0,1), (5784,0,1), (5785,0,1), (5786,0,1), (5787,0,1), (5788,0,1), (5789,0,1), (5790,0,1),
+  (5791,0,1), (5792,0,1), (5793,0,1), (5794,0,1), (5795,0,1), (5796,0,1), (5797,0,1), (5798,0,1), (5799,0,1), (5800,0,1),
+  (5801,0,1), (5802,0,1), (5803,0,1), (5804,0,1), (5805,0,1), (5806,0,1), (5807,0,1), (5808,0,1), (5809,0,1), (5810,0,1),
+  (5811,0,1), (5812,0,1), (5813,0,1), (5814,0,1), (5815,0,1), (5816,0,1), (5817,0,1), (5818,0,1), (5819,0,1), (5820,0,1),
+  (5821,0,1), (5822,0,1), (5823,0,1), (5824,0,1), (5825,0,1), (5826,0,1), (5827,0,1), (5828,0,1), (5829,0,1), (5830,0,1),
+  (5831,0,1), (5832,0,1), (5833,0,1), (5834,0,1), (5835,0,1), (5836,0,1), (5837,0,1), (5838,0,1), (5839,0,1), (5840,0,1),
+  (5841,0,1), (5842,0,1), (5843,0,1), (5844,0,1), (5845,0,1), (5846,0,1), (5847,0,1), (5848,0,1), (5849,0,1), (5850,0,1),
+  (5851,0,1), (5852,0,1), (5853,0,1), (5854,0,1), (5855,0,1), (5856,0,1), (5857,0,1), (5858,0,1), (5859,0,1), (5860,0,1),
+  (5861,0,1), (5862,0,1), (5863,0,1), (5864,0,1), (5865,0,1), (5866,0,1), (5867,0,1), (5868,0,1), (5869,0,1), (5870,0,1),
+  (5871,0,1), (5872,0,1), (5873,0,1), (5874,0,1), (5875,0,1), (5876,0,1), (5877,0,1), (5878,0,1), (5879,0,1), (5880,0,1),
+  (5881,0,1), (5882,0,1), (5883,0,1), (5884,0,1), (5885,0,1), (5886,0,1), (5887,0,1), (5888,0,1), (5889,0,1), (5890,0,1),
+  (5891,0,1), (5892,0,1), (5893,0,1), (5894,0,1), (5895,0,1), (5896,0,1), (5897,0,1), (5898,0,1), (5899,0,1), (5900,0,1),
+  (5901,0,1), (5902,0,1), (5903,0,1), (5904,0,1), (5905,0,1), (5906,0,1), (5907,0,1), (5908,0,1), (5909,0,1), (5910,0,1),
+  (5911,0,1), (5912,0,1), (5913,0,1), (5914,0,1), (5915,0,1), (5916,0,1), (5917,0,1), (5918,0,1), (5919,0,1), (5920,0,1),
+  (5921,0,1), (5922,0,1), (5923,0,1), (5924,0,1), (5925,0,1), (5926,0,1), (5927,0,1), (5928,0,1), (5929,0,1), (5930,0,1),
+  (5931,0,1), (5932,0,1), (5933,0,1), (5934,0,1), (5935,0,1), (5936,0,1), (5937,0,1), (5938,0,1), (5939,0,1), (5940,0,1),
+  (5941,0,1), (5942,0,1), (5943,0,1), (5944,0,1), (5945,0,1), (5946,0,1), (5947,0,1), (5948,0,1), (5949,0,1), (5950,0,1),
+  (5951,0,1), (5952,0,1), (5953,0,1), (5954,0,1), (5955,0,1), (5956,0,1), (5957,0,1), (5958,0,1), (5959,0,1), (5960,0,1),
+  (5961,0,1), (5962,0,1), (5963,0,1), (5964,0,1), (5965,0,1), (5966,0,1), (5967,0,1), (5968,0,1), (5969,0,1), (5970,0,1),
+  (5971,0,1), (5972,0,1), (5973,0,1), (5974,0,1), (5975,0,1), (5976,0,1), (5977,0,1), (5978,0,1), (5979,0,1), (5980,0,1),
+  (5981,0,1), (5982,0,1), (5983,0,1), (5984,0,1), (5985,0,1), (5986,0,1), (5987,0,1), (5988,0,1), (5989,0,1), (5990,0,1),
+  (5991,0,1), (5992,0,1), (5993,0,1), (5994,0,1), (5995,0,1), (5996,0,1), (5997,0,1), (5998,0,1), (5999,0,1), (6000,0,1),
+  (6001,0,1), (6002,0,1), (6003,0,1), (6004,0,1), (6006,0,1), (6007,0,1), (6008,0,1), (6009,0,1), (6010,0,1), (6011,0,1),
+  (6012,0,1), (6013,0,1), (6014,0,1), (6015,0,1), (6016,0,1), (6017,0,1), (6018,0,1), (6019,0,1), (6020,0,1), (6021,0,1),
+  (6022,0,1), (6023,0,1), (6024,0,1), (6025,0,1), (6026,0,1), (6027,0,1), (6028,0,1), (6029,0,1), (6030,0,1), (6031,0,1),
+  (6032,0,1), (6033,0,1), (6034,0,1), (6035,0,1), (6036,0,1), (6037,0,1), (6038,0,1), (6039,0,1), (6040,0,1), (6041,0,1),
+  (6042,0,1), (6043,0,1), (6044,0,1), (6045,0,1), (6046,0,1), (6047,0,1), (6048,0,1), (6049,0,1), (6050,0,1), (6051,0,1),
+  (6052,0,1), (6053,0,1), (6054,0,1), (6055,0,1), (6056,0,1), (6057,0,1), (6058,0,1), (6060,0,1), (6061,0,1), (6062,0,1),
+  (6063,0,1), (6064,0,1), (6065,0,1), (6066,0,1), (6067,0,1), (6068,0,1), (6069,0,1), (6070,0,1), (6071,0,1), (6072,0,1),
+  (6073,0,1), (6074,0,1), (6075,0,1), (6076,0,1), (6077,0,1), (6078,0,1), (6079,0,1), (6080,0,1), (6081,0,1), (6082,0,1),
+  (6083,0,1), (6084,0,1), (6085,0,1), (6086,0,1), (6087,0,1), (6088,0,1), (6090,0,1), (6091,0,1), (6092,0,1), (6093,0,1),
+  (6094,0,1), (6095,0,1), (6096,0,1), (6097,0,1), (6098,0,1), (6099,0,1), (6100,0,1), (6101,0,1), (6102,0,1), (6103,0,1),
+  (6104,0,1), (6105,0,1), (6106,0,1), (6107,0,1), (6108,0,1), (6109,0,1), (6110,0,1), (6111,0,1), (6112,0,1), (6113,0,1),
+  (6114,0,1), (6115,0,1), (6116,0,1), (6117,0,1), (6118,0,1), (6120,0,1), (6121,0,1), (6122,0,1), (6123,0,1), (6124,0,1),
+  (6125,0,1), (6126,0,1), (6127,0,1), (6128,0,1), (6129,0,1), (6130,0,1), (6132,0,1), (6133,0,1), (6134,0,1), (6135,0,1),
+  (6136,0,1), (6137,0,1), (6138,0,1), (6139,0,1), (6140,0,1), (6141,0,1), (6142,0,1), (6143,0,1), (6144,0,1), (6145,0,1),
+  (6146,0,1), (6147,0,1), (6148,0,1), (6150,0,1), (6151,0,1), (6152,0,1), (6153,0,1), (6154,0,1), (6155,0,1), (6156,0,1),
+  (6157,0,1), (6158,0,1), (6159,0,1), (6160,0,1), (6161,0,1), (6162,0,1), (6163,0,1), (6164,0,1), (6165,0,1), (6166,0,1),
+  (6167,0,1), (6168,0,1), (6169,0,1), (6170,0,1), (6171,0,1), (6172,0,1), (6174,0,1), (6175,0,1), (6176,0,1), (6177,0,1),
+  (6178,0,1), (6180,0,1), (6181,0,1), (6182,0,1), (6183,0,1), (6184,0,1), (6185,0,1), (6186,0,1), (6187,0,1), (6188,0,1),
+  (6189,0,1), (6190,0,1), (6191,0,1), (6192,0,1), (6193,0,1), (6194,0,1), (6195,0,1), (6196,0,1), (6197,0,1), (6198,0,1),
+  (6199,0,1), (6200,0,1), (6201,0,1), (6202,0,1), (6204,0,1), (6205,0,1), (6206,0,1), (6207,0,1), (6208,0,1), (6210,0,1),
+  (6211,0,1), (6212,0,1), (6213,0,1), (6214,0,1), (6216,0,1), (6217,0,1), (6218,0,1), (6219,0,1), (6220,0,1), (6222,0,1),
+  (6223,0,1), (6224,0,1), (6225,0,1), (6226,0,1), (6227,0,1), (6228,0,1), (6229,0,1), (6230,0,1), (6231,0,1), (6232,0,1),
+  (6233,0,1), (6234,0,1), (6235,0,1), (6236,0,1), (6237,0,1), (6238,0,1), (6240,0,1), (6241,0,1), (6242,0,1), (6243,0,1),
+  (6244,0,1), (6245,0,1), (6246,0,1), (6247,0,1), (6248,0,1), (6249,0,1), (6250,0,1), (6251,0,1), (6252,0,1), (6253,0,1),
+  (6254,0,1), (6255,0,1), (6256,0,1), (6258,0,1), (6259,0,1), (6260,0,1), (6261,0,1), (6262,0,1), (6264,0,1), (6265,0,1),
+  (6266,0,1), (6267,0,1), (6268,0,1), (6270,0,1), (6271,0,1), (6272,0,1), (6273,0,1), (6274,0,1), (6276,0,1), (6277,0,1),
+  (6278,0,1), (6279,0,1), (6280,0,1), (6282,0,1), (6283,0,1), (6284,0,1), (6285,0,1), (6286,0,1), (6288,0,1), (6289,0,1),
+  (6290,0,1), (6291,0,1), (6292,0,1), (6294,0,1), (6295,0,1), (6296,0,1), (6297,0,1), (6298,0,1), (6300,0,1), (6301,0,1),
+  (6302,0,1), (6303,0,1), (6304,0,1), (6306,0,1), (6307,0,1), (6308,0,1), (6309,0,1), (6310,0,1), (6312,0,1), (6313,0,1),
+  (6314,0,1), (6315,0,1), (6316,0,1), (6318,0,1), (6319,0,1), (6320,0,1), (6321,0,1), (6322,0,1), (6324,0,1), (6325,0,1),
+  (6326,0,1), (6327,0,1), (6328,0,1), (6330,0,1), (6331,0,1), (6332,0,1), (6333,0,1), (6334,0,1), (6336,0,1), (6337,0,1),
+  (6338,0,1), (6339,0,1), (6340,0,1), (6342,0,1), (6343,0,1), (6344,0,1), (6345,0,1), (6346,0,1), (6348,0,1), (6349,0,1),
+  (6350,0,1), (6351,0,1), (6352,0,1), (6354,0,1), (6355,0,1), (6356,0,1), (6357,0,1), (6358,0,1), (6360,0,1), (6361,0,1),
+  (6362,0,1), (6363,0,1), (6364,0,1), (6366,0,1), (6367,0,1), (6368,0,1), (6370,0,1), (6372,0,1), (6373,0,1), (6374,0,1),
+  (6375,0,1), (6376,0,1), (6378,0,1), (6380,0,1), (6381,0,1), (6382,0,1), (6384,0,1), (6385,0,1), (6386,0,1), (6387,0,1),
+  (6388,0,1), (6390,0,1), (6391,0,1), (6392,0,1), (6393,0,1), (6394,0,1), (6396,0,1), (6397,0,1), (6398,0,1), (6399,0,1),
+  (6400,0,1), (6402,0,1), (6403,0,1), (6404,0,1), (6405,0,1), (6406,0,1), (6408,0,1), (6409,0,1), (6410,0,1), (6411,0,1),
+  (6412,0,1), (6414,0,1), (6415,0,1), (6416,0,1), (6417,0,1), (6418,0,1), (6420,0,1), (6421,0,1), (6422,0,1), (6423,0,1),
+  (6424,0,1), (6426,0,1), (6427,0,1), (6428,0,1), (6429,0,1), (6430,0,1), (6432,0,1), (6433,0,1), (6434,0,1), (6435,0,1),
+  (6436,0,1), (6438,0,1), (6440,0,1), (6441,0,1), (6442,0,1), (6444,0,1), (6445,0,1), (6446,0,1), (6447,0,1), (6448,0,1),
+  (6450,0,1), (6451,0,1), (6452,0,1), (6453,0,1), (6454,0,1), (6456,0,1), (6457,0,1), (6458,0,1), (6460,0,1), (6462,0,1),
+  (6463,0,1), (6464,0,1), (6465,0,1), (6466,0,1), (6468,0,1), (6469,0,1), (6470,0,1), (6471,0,1), (6472,0,1), (6474,0,1),
+  (6475,0,1), (6476,0,1), (6477,0,1), (6478,0,1), (6480,0,1), (6481,0,1), (6482,0,1), (6483,0,1), (6484,0,1), (6486,0,1),
+  (6487,0,1), (6488,0,1), (6490,0,1), (6492,0,1), (6493,0,1), (6494,0,1), (6495,0,1), (6496,0,1), (6498,0,1), (6500,0,1),
+  (6501,0,1), (6502,0,1), (6504,0,1), (6505,0,1), (6506,0,1), (6507,0,1), (6508,0,1), (6510,0,1), (6511,0,1), (6512,0,1),
+  (6513,0,1), (6514,0,1), (6516,0,1), (6517,0,1), (6518,0,1), (6520,0,1), (6522,0,1), (6523,0,1), (6524,0,1), (6525,0,1),
+  (6526,0,1), (6528,0,1), (6530,0,1), (6531,0,1), (6532,0,1), (6534,0,1), (6535,0,1), (6536,0,1), (6537,0,1), (6538,0,1),
+  (6540,0,1), (6541,0,1), (6542,0,1), (6543,0,1), (6544,0,1), (6546,0,1), (6547,0,1), (6548,0,1), (6550,0,1), (6552,0,1),
+  (6553,0,1), (6554,0,1), (6555,0,1), (6556,0,1), (6558,0,1), (6560,0,1), (6561,0,1), (6562,0,1), (6564,0,1), (6565,0,1),
+  (6566,0,1), (6567,0,1), (6568,0,1), (6570,0,1), (6571,0,1), (6572,0,1), (6573,0,1), (6574,0,1), (6576,0,1), (6578,0,1),
+  (6580,0,1), (6582,0,1), (6583,0,1), (6584,0,1), (6585,0,1), (6586,0,1), (6588,0,1), (6590,0,1), (6591,0,1), (6592,0,1),
+  (6594,0,1), (6595,0,1), (6596,0,1), (6597,0,1), (6598,0,1), (6600,0,1), (6601,0,1), (6602,0,1), (6603,0,1), (6604,0,1),
+  (6606,0,1), (6608,0,1), (6610,0,1), (6612,0,1), (6613,0,1), (6614,0,1), (6615,0,1), (6616,0,1), (6618,0,1), (6620,0,1),
+  (6622,0,1), (6624,0,1), (6625,0,1), (6626,0,1), (6627,0,1), (6628,0,1), (6630,0,1), (6631,0,1), (6632,0,1), (6633,0,1),
+  (6634,0,1), (6636,0,1), (6637,0,1), (6638,0,1), (6640,0,1), (6642,0,1), (6643,0,1), (6644,0,1), (6645,0,1), (6646,0,1),
+  (6648,0,1), (6650,0,1), (6651,0,1), (6652,0,1), (6654,0,1), (6655,0,1), (6656,0,1), (6657,0,1), (6658,0,1), (6660,0,1),
+  (6661,0,1), (6662,0,1), (6664,0,1), (6666,0,1), (6667,0,1), (6668,0,1), (6670,0,1), (6672,0,1), (6673,0,1), (6674,0,1),
+  (6675,0,1), (6676,0,1), (6678,0,1), (6680,0,1), (6681,0,1), (6682,0,1), (6684,0,1), (6685,0,1), (6686,0,1), (6688,0,1),
+  (6690,0,1), (6692,0,1), (6693,0,1), (6694,0,1), (6696,0,1), (6697,0,1), (6698,0,1), (6700,0,1), (6702,0,1), (6703,0,1),
+  (6704,0,1), (6706,0,1), (6708,0,1), (6710,0,1), (6711,0,1), (6712,0,1), (6714,0,1), (6715,0,1), (6716,0,1), (6717,0,1),
+  (6718,0,1), (6720,0,1), (6721,0,1), (6722,0,1), (6723,0,1), (6724,0,1), (6726,0,1), (6727,0,1), (6728,0,1), (6730,0,1),
+  (6732,0,1), (6734,0,1), (6735,0,1), (6736,0,1), (6738,0,1), (6740,0,1), (6741,0,1), (6742,0,1), (6744,0,1), (6745,0,1),
+  (6746,0,1), (6748,0,1), (6750,0,1), (6751,0,1), (6752,0,1), (6754,0,1), (6756,0,1), (6757,0,1), (6758,0,1), (6760,0,1),
+  (6762,0,1), (6764,0,1), (6766,0,1), (6768,0,1), (6770,0,1), (6771,0,1), (6772,0,1), (6774,0,1), (6776,0,1), (6777,0,1),
+  (6778,0,1), (6780,0,1), (6781,0,1), (6782,0,1), (6783,0,1), (6784,0,1), (6786,0,1), (6787,0,1), (6788,0,1), (6790,0,1),
+  (6792,0,1), (6794,0,1), (6795,0,1), (6796,0,1), (6798,0,1), (6800,0,1), (6802,0,1), (6804,0,1), (6806,0,1), (6808,0,1),
+  (6810,0,1), (6812,0,1), (6813,0,1), (6814,0,1), (6816,0,1), (6818,0,1), (6820,0,1), (6822,0,1), (6823,0,1), (6825,0,1),
+  (6826,0,1), (6828,0,1), (6830,0,1), (6832,0,1), (6834,0,1), (6835,0,1), (6836,0,1), (6838,0,1), (6840,0,1), (6842,0,1),
+  (6844,0,1), (6846,0,1), (6848,0,1), (6850,0,1), (6852,0,1), (6854,0,1), (6856,0,1), (6858,0,1), (6860,0,1), (6862,0,1),
+  (6864,0,1), (6866,0,1), (6868,0,1), (6870,0,1), (6872,0,1), (6874,0,1), (6876,0,1), (6878,0,1), (6880,0,1), (6882,0,1),
+  (6884,0,1), (6886,0,1), (6888,0,1), (6890,0,1), (6892,0,1), (6894,0,1), (6896,0,1), (6898,0,1), (6900,0,1), (6902,0,1),
+  (6904,0,1), (6906,0,1), (6908,0,1), (6910,0,1), (6912,0,1), (6914,0,1), (6916,0,1), (6918,0,1), (6920,0,1), (6922,0,1),
+  (6924,0,1), (6926,0,1), (6928,0,1), (6930,0,1), (6932,0,1), (6934,0,1), (6936,0,1), (6938,0,1), (6940,0,1), (6942,0,1),
+  (6944,0,1), (6946,0,1), (6948,0,1), (6950,0,1), (6952,0,1), (6954,0,1), (6956,0,1), (6958,0,1), (6960,0,1), (6962,0,1),
+  (6964,0,1), (6966,0,1), (6968,0,1), (6970,0,1), (6972,0,1), (6974,0,1), (6976,0,1), (6978,0,1), (6980,0,1), (6982,0,1),
+  (6984,0,1), (6986,0,1), (6988,0,1), (6990,0,1), (6992,0,1), (6994,0,1), (6996,0,1), (6998,0,1), (7000,0,1), (7002,0,1),
+  (7004,0,1), (7006,0,1), (7008,0,1), (7010,0,1), (7012,0,1), (7014,0,1), (7016,0,1), (7018,0,1), (7020,0,1), (7022,0,1),
+  (7024,0,1), (7026,0,1), (7028,0,1), (7030,0,1), (7032,0,1), (7034,0,1), (7036,0,1), (7038,0,1), (7040,0,1), (7042,0,1),
+  (7044,0,1), (7046,0,1), (7048,0,1), (7050,0,1), (7052,0,1), (7054,0,1), (7056,0,1), (7058,0,1), (7060,0,1), (7062,0,1),
+  (7064,0,1), (7066,0,1), (7068,0,1), (7070,0,1), (7072,0,1), (7074,0,1), (7076,0,1), (7078,0,1), (7080,0,1), (7082,0,1),
+  (7084,0,1), (7086,0,1), (7088,0,1), (7090,0,1), (7092,0,1), (7094,0,1), (7096,0,1), (7098,0,1), (7100,0,1), (7102,0,1),
+  (7104,0,1), (7106,0,1), (7108,0,1), (7110,0,1), (7112,0,1), (7114,0,1), (7116,0,1), (7118,0,1), (7120,0,1), (7122,0,1),
+  (7124,0,1), (7126,0,1), (7128,0,1), (7130,0,1), (7132,0,1), (7134,0,1), (7136,0,1), (7138,0,1), (7140,0,1), (7142,0,1),
+  (7144,0,1), (7146,0,1), (7148,0,1), (7150,0,1), (7152,0,1), (7154,0,1), (7156,0,1), (7158,0,1), (7160,0,1), (7162,0,1),
+  (7164,0,1), (7166,0,1), (7168,0,1), (7170,0,1), (7172,0,1), (7174,0,1), (7176,0,1), (7178,0,1), (7180,0,1), (7182,0,1),
+  (7184,0,1), (7186,0,1), (7188,0,1), (7190,0,1), (7192,0,1), (7194,0,1), (7196,0,1), (7198,0,1), (7200,0,1), (7202,0,1),
+  (7204,0,1), (7206,0,1), (7208,0,1), (7210,0,1), (7212,0,1), (7214,0,1), (7216,0,1), (7218,0,1), (7220,0,1), (7222,0,1),
+  (7224,0,1), (7226,0,1), (7228,0,1), (7230,0,1), (7232,0,1), (7234,0,1), (7236,0,1), (7238,0,1), (7240,0,1), (7242,0,1),
+  (7244,0,1), (7246,0,1), (7248,0,1), (7250,0,1), (7252,0,1), (7254,0,1), (7256,0,1), (7258,0,1), (7260,0,1), (7262,0,1),
+  (7264,0,1), (7266,0,1), (7268,0,1), (7270,0,1), (7272,0,1), (7274,0,1), (7276,0,1), (7278,0,1), (7280,0,1), (7282,0,1),
+  (7284,0,1), (7286,0,1), (7288,0,1), (7290,0,1), (7292,0,1), (7294,0,1), (7296,0,1), (7298,0,1), (7300,0,1), (7302,0,1),
+  (7304,0,1), (7306,0,1), (7308,0,1), (7310,0,1), (7312,0,1), (7314,0,1), (7316,0,1), (7318,0,1), (7320,0,1), (7322,0,1),
+  (7324,0,1), (7326,0,1), (7328,0,1), (7330,0,1), (7332,0,1), (7334,0,1), (7336,0,1), (7338,0,1), (7340,0,1), (7342,0,1),
+  (7344,0,1), (7346,0,1), (7348,0,1), (7350,0,1), (7352,0,1), (7354,0,1), (7356,0,1), (7358,0,1), (7360,0,1), (7362,0,1),
+  (7364,0,1), (7366,0,1), (7368,0,1), (7370,0,1), (7372,0,1), (7374,0,1), (7376,0,1), (7378,0,1), (7380,0,1), (7382,0,1),
+  (7384,0,1), (7386,0,1), (7388,0,1), (7390,0,1), (7392,0,1), (7394,0,1), (7396,0,1), (7398,0,1), (7400,0,1), (7402,0,1),
+  (7404,0,1), (7406,0,1), (7408,0,1), (7410,0,1), (7412,0,1), (7414,0,1), (7416,0,1), (7418,0,1), (7420,0,1), (7422,0,1),
+  (7424,0,1), (7426,0,1), (7428,0,1)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_46 :
+    PLift (checkSchedV2 segTable recipPack 5691 sc46 7429 = true) :=
+  ⟨by decide +kernel⟩
+
+def sc47 : List (ℕ × ℕ × ℕ) := [
+  (7430,0,1), (7432,0,1), (7434,0,1), (7436,0,1), (7438,0,1), (7440,0,1), (7442,0,1), (7444,0,1), (7446,0,1), (7448,0,1),
+  (7450,0,1), (7452,0,1), (7454,0,1), (7456,0,1), (7458,0,1), (7460,0,1), (7462,0,1), (7464,0,1), (7466,0,1), (7468,0,1),
+  (7470,0,1), (7472,0,1), (7474,0,1), (7476,0,1), (7478,0,1), (7480,0,1), (7482,0,1), (7484,0,1), (7486,0,1), (7488,0,1),
+  (7490,0,1), (7492,0,1), (7494,0,1), (7496,0,1), (7498,0,1), (7500,0,1), (7502,0,1), (7504,0,1), (7506,0,1), (7508,0,1),
+  (7510,0,1), (7512,0,1), (7514,0,1), (7516,0,1), (7518,0,1), (7520,0,1), (7522,0,1), (7524,0,1), (7526,0,1), (7528,0,1),
+  (7530,0,1), (7532,0,1), (7534,0,1), (7536,0,1), (7538,0,1), (7540,0,1), (7542,0,1), (7544,0,1), (7546,0,1), (7548,0,1),
+  (7550,0,1), (7552,0,1), (7554,0,1), (7556,0,1), (7558,0,1), (7560,0,1), (7562,0,1), (7564,0,1), (7566,0,1), (7568,0,1),
+  (7570,0,1), (7572,0,1), (7574,0,1), (7576,0,1), (7578,0,1), (7580,0,1), (7582,0,1), (7584,0,1), (7586,0,1), (7588,0,1),
+  (7590,0,1), (7592,0,1), (7594,0,1), (7596,0,1), (7598,0,1), (7600,0,1), (7602,0,1), (7604,0,1), (7606,0,1), (7608,0,1),
+  (7610,0,1), (7612,0,1), (7614,0,1), (7616,0,1), (7618,0,1), (7620,0,1), (7622,0,1), (7624,0,1), (7626,0,1), (7628,0,1),
+  (7630,0,1), (7632,0,1), (7634,0,1), (7636,0,1), (7638,0,1), (7640,0,1), (7642,0,1), (7644,0,1), (7646,0,1), (7648,0,1),
+  (7650,0,1), (7652,0,1), (7654,0,1), (7656,0,1), (7658,0,1), (7660,0,1), (7662,0,1), (7664,0,1), (7666,0,1), (7668,0,1),
+  (7670,0,1), (7672,0,1), (7674,0,1), (7676,0,1), (7678,0,1), (7680,0,1), (7682,0,1), (7684,0,1), (7686,0,1), (7688,0,1),
+  (7690,0,1), (7692,0,1), (7694,0,1), (7696,0,1), (7698,0,1), (7700,0,1), (7702,0,1), (7704,0,1), (7706,0,1), (7708,0,1),
+  (7710,0,1), (7712,0,1), (7714,0,1), (7716,0,1), (7718,0,1), (7720,0,1), (7722,0,1), (7724,0,1), (7726,0,1), (7728,0,1),
+  (7730,0,1), (7732,0,1), (7734,0,1), (7736,0,1), (7738,0,1), (7740,0,1), (7742,0,1), (7744,0,1), (7746,0,1), (7748,0,1),
+  (7750,0,1), (7752,0,1), (7754,0,1), (7756,0,1), (7758,0,1), (7760,0,1), (7762,0,1), (7764,0,1), (7766,0,1), (7768,0,1),
+  (7770,0,1), (7772,0,1), (7774,0,1), (7776,0,1), (7778,0,1), (7780,0,1), (7782,0,1), (7784,0,1), (7786,0,1), (7788,0,1),
+  (7790,0,1), (7792,0,1), (7794,0,1), (7796,0,1), (7798,0,1), (7800,0,1), (7802,0,1), (7804,0,1), (7806,0,1), (7808,0,1),
+  (7810,0,1), (7812,0,1), (7814,0,1), (7816,0,1), (7818,0,1), (7820,0,1), (7822,0,1), (7824,0,1), (7826,0,1), (7828,0,1),
+  (7830,0,1), (7832,0,1), (7834,0,1), (7836,0,1), (7838,0,1), (7840,0,1), (7842,0,1), (7844,0,1), (7846,0,1), (7848,0,1),
+  (7850,0,1), (7852,0,1), (7854,0,1), (7856,0,1), (7858,0,1), (7860,0,1), (7862,0,1), (7864,0,1), (7866,0,1), (7868,0,1),
+  (7870,0,1), (7872,0,1), (7874,0,1), (7876,0,1), (7878,0,1), (7880,0,1), (7882,0,1), (7884,0,1), (7886,0,1), (7888,0,1),
+  (7890,0,1), (7892,0,1), (7894,0,1), (7896,0,1), (7898,0,1), (7900,0,1), (7902,0,1), (7904,0,1), (7906,0,1), (7908,0,1),
+  (7910,0,1), (7912,0,1), (7914,0,1), (7916,0,1), (7918,0,1), (7920,0,1), (7922,0,1), (7924,0,1), (7926,0,1), (7928,0,1),
+  (7930,0,1), (7932,0,1), (7934,0,1), (7936,0,1), (7938,0,1), (7940,0,1), (7942,0,1), (7944,0,1), (7946,0,1), (7948,0,1),
+  (7950,0,1), (7952,0,1), (7954,0,1), (7956,0,1), (7958,0,1), (7960,0,1), (7962,0,1), (7964,0,1), (7966,0,1), (7968,0,1),
+  (7970,0,1), (7972,0,1), (7974,0,1), (7976,0,1), (7978,0,1), (7980,0,1), (7982,0,1), (7984,0,1), (7986,0,1), (7988,0,1),
+  (7990,0,1), (7992,0,1), (7994,0,1), (7996,0,1), (7998,0,1), (8000,0,1), (8002,0,1), (8004,0,1), (8006,0,1), (8008,0,1),
+  (8010,0,1), (8012,0,1), (8014,0,1), (8016,0,1), (8018,0,1), (8020,0,1), (8022,0,1), (8024,0,1), (8026,0,1), (8028,0,1),
+  (8030,0,1), (8032,0,1), (8034,0,1), (8036,0,1), (8038,0,1), (8040,0,1), (8042,0,1), (8044,0,1), (8046,0,1), (8048,0,1),
+  (8050,0,1), (8052,0,1), (8054,0,1), (8056,0,1), (8058,0,1), (8060,0,1), (8062,0,1), (8064,0,1), (8066,0,1), (8068,0,1),
+  (8070,0,1), (8072,0,1), (8074,0,1), (8076,0,1), (8078,0,1), (8080,0,1), (8082,0,1), (8085,0,1), (8086,0,1), (8088,0,1),
+  (8090,0,1), (8092,0,1), (8094,0,1), (8096,0,1), (8098,0,1), (8100,0,1), (8102,0,1), (8104,0,1), (8106,0,1), (8108,0,1),
+  (8110,0,1), (8112,0,1), (8114,0,1), (8116,0,1), (8118,0,1), (8120,0,1), (8122,0,1), (8124,0,1), (8126,0,1), (8128,0,1),
+  (8130,0,1), (8132,0,1), (8134,0,1), (8136,0,1), (8138,0,1), (8140,0,1), (8142,0,1), (8144,0,1), (8146,0,1), (8148,0,1),
+  (8150,0,1), (8152,0,1), (8154,0,1), (8156,0,1), (8158,0,1), (8160,0,1), (8162,0,1), (8164,0,1), (8166,0,1), (8168,0,1),
+  (8170,0,1), (8172,0,1), (8174,0,1), (8176,0,1), (8178,0,1), (8180,0,1), (8182,0,1), (8184,0,1), (8186,0,1), (8188,0,1),
+  (8190,0,1), (8192,0,1), (8194,0,1), (8196,0,1), (8198,0,1), (8200,0,1), (8202,0,1), (8204,0,1), (8206,0,1), (8208,0,1),
+  (8211,0,1), (8212,0,1), (8214,0,1), (8216,0,1), (8218,0,1), (8220,0,1), (8222,0,1), (8224,0,1), (8226,0,1), (8228,0,1),
+  (8230,0,1), (8232,0,1), (8234,0,1), (8236,0,1), (8238,0,1), (8240,0,1), (8242,0,1), (8244,0,1), (8246,0,1), (8248,0,1),
+  (8250,0,1), (8252,0,1), (8254,0,1), (8256,0,1), (8258,0,1), (8260,0,1), (8262,0,1), (8264,0,1), (8266,0,1), (8268,0,1),
+  (8270,0,1), (8272,0,1), (8274,0,1), (8276,0,1), (8278,0,1), (8280,0,1), (8282,0,1), (8284,0,1), (8286,0,1), (8288,0,1),
+  (8290,0,1), (8292,0,1), (8295,0,1), (8296,0,1), (8298,0,1), (8300,0,1), (8302,0,1), (8304,0,1), (8306,0,1), (8308,0,1),
+  (8310,0,1), (8312,0,1), (8314,0,1), (8316,0,1), (8318,0,1), (8320,0,1), (8322,0,1), (8324,0,1), (8326,0,1), (8328,0,1),
+  (8330,0,1), (8332,0,1), (8334,0,1), (8336,0,1), (8338,0,1), (8340,0,1), (8342,0,1), (8344,0,1), (8346,0,1), (8348,0,1),
+  (8350,0,1), (8352,0,1), (8354,0,1), (8356,0,1), (8358,0,1), (8360,0,1), (8362,0,1), (8364,0,1), (8366,0,1), (8368,0,1),
+  (8370,0,1), (8372,0,1), (8374,0,1), (8376,0,1), (8378,0,1), (8380,0,1), (8382,0,1), (8385,0,1), (8386,0,1), (8388,0,1),
+  (8390,0,1), (8392,0,1), (8394,0,1), (8396,0,1), (8398,0,1), (8400,0,1), (8402,0,1), (8404,0,1), (8406,0,1), (8408,0,1),
+  (8410,0,1), (8412,0,1), (8415,0,1), (8417,0,1), (8418,0,1), (8421,0,1), (8422,0,1), (8424,0,1), (8426,0,1), (8428,0,1),
+  (8430,0,1), (8432,0,1), (8434,0,1), (8436,0,1), (8438,0,1), (8440,0,1), (8442,0,1), (8444,0,1), (8446,0,1), (8448,0,1),
+  (8450,0,1), (8452,0,1), (8454,0,1), (8456,0,1), (8458,0,1), (8460,0,1), (8463,0,1), (8465,0,1), (8467,0,1), (8470,0,1),
+  (8472,0,1), (8475,0,1), (8477,0,1), (8479,0,1), (8481,0,1), (8483,0,1), (8485,0,1), (8487,0,1), (8489,0,1), (8491,0,1),
+  (8493,0,1), (8495,0,1), (8497,0,1), (8499,0,1), (8501,0,1), (8503,0,1), (8506,0,1), (8508,0,1), (8510,0,1), (8512,0,1),
+  (8514,0,1), (8516,0,1), (8518,0,1), (8520,0,1), (8522,0,1), (8524,0,1), (8526,0,1), (8528,0,1), (8530,0,1), (8532,0,1),
+  (8535,0,1), (8537,0,1), (8539,0,1), (8541,0,1), (8543,0,1), (8545,0,1), (8548,0,1), (8550,0,1), (8552,0,1), (8554,0,1),
+  (8556,0,1), (8558,0,1), (8560,0,1), (8562,0,1), (8565,0,1), (8567,0,1), (8569,0,1), (8571,0,1), (8573,0,1), (8575,0,1),
+  (8577,0,1), (8579,0,1), (8581,0,1), (8583,0,1), (8585,0,1), (8587,0,1), (8590,0,1), (8592,0,1), (8595,0,1), (8597,0,1),
+  (8599,0,1), (8602,0,1), (8604,0,1), (8606,0,1), (8608,0,1), (8610,0,1), (8612,0,1), (8614,0,1), (8616,0,1), (8619,0,1),
+  (8621,0,1), (8623,0,1), (8626,0,1), (8628,0,1), (8631,0,1), (8633,0,1), (8635,0,1), (8637,0,1), (8639,0,1), (8641,0,1),
+  (8643,0,1), (8646,0,1), (8648,0,1), (8650,0,1), (8652,0,1), (8655,0,1), (8657,0,1), (8659,0,1), (8661,0,1), (8663,0,1),
+  (8665,0,1), (8667,0,1), (8669,0,1), (8671,0,1), (8674,0,1), (8676,0,1), (8678,0,1), (8680,0,1), (8682,0,1), (8685,0,1),
+  (8687,0,1), (8689,0,1), (8691,0,1), (8693,0,1), (8695,0,1), (8697,0,1), (8699,0,1), (8701,0,1), (8703,0,1), (8705,0,1),
+  (8707,0,1), (8710,0,1), (8712,0,1), (8715,0,1), (8717,0,1), (8719,0,1), (8722,0,1), (8724,0,1), (8726,0,1), (8728,0,1),
+  (8730,0,1), (8732,0,1), (8734,0,1), (8736,0,1), (8738,0,1), (8740,0,1), (8742,0,1), (8745,0,1), (8747,0,1), (8749,0,1),
+  (8751,0,1), (8753,0,1), (8755,0,1), (8758,0,1), (8760,0,1), (8763,0,1), (8765,0,1), (8767,0,1), (8770,0,1), (8772,0,1),
+  (8775,0,1), (8777,0,1), (8779,0,1), (8781,0,1), (8783,0,1), (8785,0,1), (8788,0,1), (8790,0,1), (8793,0,1), (8795,0,1),
+  (8797,0,1), (8800,0,1), (8802,0,1), (8805,0,1), (8807,0,1), (8809,0,1), (8812,0,1), (8815,0,1), (8817,0,1), (8819,0,1),
+  (8821,0,1), (8824,0,1), (8827,0,1), (8830,0,1), (8832,0,1), (8835,0,1), (8837,0,1), (8839,0,1), (8842,0,1), (8845,0,1),
+  (8848,0,1), (8850,0,1), (8853,0,1), (8856,0,1), (8858,0,1), (8860,0,1), (8862,0,1), (8865,0,1), (8867,0,1), (8869,0,1),
+  (8871,0,1), (8873,0,1), (8875,0,1), (8878,0,1), (8880,0,1), (8883,0,1), (8886,0,1), (8889,0,1), (8891,0,1), (8893,0,1),
+  (8896,0,1), (8898,0,1), (8901,0,1), (8903,0,1), (8905,0,1), (8908,0,1), (8911,0,1), (8913,0,1), (8916,0,1), (8919,0,1),
+  (8921,0,1), (8923,0,1), (8926,0,1), (8928,0,1), (8931,0,1), (8933,0,1), (8935,0,1), (8938,0,1), (8940,0,1), (8943,0,1),
+  (8946,0,1), (8949,0,1), (8951,0,1), (8953,0,1), (8956,0,1), (8958,0,1), (8961,0,1), (8963,0,1), (8965,0,1), (8968,0,1),
+  (8970,0,1), (8973,0,1), (8976,0,1), (8979,0,1), (8981,0,1), (8983,0,1), (8986,0,1), (8988,0,1), (8991,0,1), (8993,0,1),
+  (8996,0,1), (8998,0,1), (8999,0,1)
+]
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 20000 in
+def part3_cert_47 :
+    PLift (checkSchedV2 segTable recipPack 7429 sc47 9000 = true) :=
+  ⟨by decide +kernel⟩
 
 theorem H3_lt_9000 (n : ℕ) (hn1 : 246 ≤ n) (hn2 : n < 9000) :
     (long n).card + 2 * (atLeastAverage n).card ≤ tot n := by
-  have hall := part3_cert
-  simp only [Bool.and_eq_true] at hall
-  rcases hall with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h_c0, h_c1⟩, h_c2⟩, h_c3⟩, h_c4⟩, h_c5⟩, h_c6⟩, h_c7⟩, h_c8⟩, h_c9⟩, h_c10⟩, h_c11⟩, h_c12⟩, h_c13⟩, h_c14⟩, h_c15⟩, h_c16⟩, h_c17⟩, h_c18⟩, h_c19⟩, h_c20⟩, h_c21⟩, h_c22⟩, h_c23⟩, h_c24⟩, h_c25⟩, h_c26⟩, h_c27⟩, h_c28⟩, h_c29⟩, h_c30⟩, h_c31⟩
-  if h0 : n < 471 then exact checkSchedV2_sound 246 471 sc0 h_c0 n (by omega) h0
+  if h0 : n < 291 then exact checkSchedV2_sound 246 291 sc0 part3_cert_0.down n (by omega) h0
   else
-  if h1 : n < 696 then exact checkSchedV2_sound 471 696 sc1 h_c1 n (by omega) h1
+  if h1 : n < 334 then exact checkSchedV2_sound 291 334 sc1 part3_cert_1.down n (by omega) h1
   else
-  if h2 : n < 921 then exact checkSchedV2_sound 696 921 sc2 h_c2 n (by omega) h2
+  if h2 : n < 373 then exact checkSchedV2_sound 334 373 sc2 part3_cert_2.down n (by omega) h2
   else
-  if h3 : n < 1146 then exact checkSchedV2_sound 921 1146 sc3 h_c3 n (by omega) h3
+  if h3 : n < 409 then exact checkSchedV2_sound 373 409 sc3 part3_cert_3.down n (by omega) h3
   else
-  if h4 : n < 1374 then exact checkSchedV2_sound 1146 1374 sc4 h_c4 n (by omega) h4
+  if h4 : n < 443 then exact checkSchedV2_sound 409 443 sc4 part3_cert_4.down n (by omega) h4
   else
-  if h5 : n < 1604 then exact checkSchedV2_sound 1374 1604 sc5 h_c5 n (by omega) h5
+  if h5 : n < 480 then exact checkSchedV2_sound 443 480 sc5 part3_cert_5.down n (by omega) h5
   else
-  if h6 : n < 1838 then exact checkSchedV2_sound 1604 1838 sc6 h_c6 n (by omega) h6
+  if h6 : n < 517 then exact checkSchedV2_sound 480 517 sc6 part3_cert_6.down n (by omega) h6
   else
-  if h7 : n < 2084 then exact checkSchedV2_sound 1838 2084 sc7 h_c7 n (by omega) h7
+  if h7 : n < 553 then exact checkSchedV2_sound 517 553 sc7 part3_cert_7.down n (by omega) h7
   else
-  if h8 : n < 2326 then exact checkSchedV2_sound 2084 2326 sc8 h_c8 n (by omega) h8
+  if h8 : n < 585 then exact checkSchedV2_sound 553 585 sc8 part3_cert_8.down n (by omega) h8
   else
-  if h9 : n < 2579 then exact checkSchedV2_sound 2326 2579 sc9 h_c9 n (by omega) h9
+  if h9 : n < 619 then exact checkSchedV2_sound 585 619 sc9 part3_cert_9.down n (by omega) h9
   else
-  if h10 : n < 2851 then exact checkSchedV2_sound 2579 2851 sc10 h_c10 n (by omega) h10
+  if h10 : n < 654 then exact checkSchedV2_sound 619 654 sc10 part3_cert_10.down n (by omega) h10
   else
-  if h11 : n < 3147 then exact checkSchedV2_sound 2851 3147 sc11 h_c11 n (by omega) h11
+  if h11 : n < 691 then exact checkSchedV2_sound 654 691 sc11 part3_cert_11.down n (by omega) h11
   else
-  if h12 : n < 3386 then exact checkSchedV2_sound 3147 3386 sc12 h_c12 n (by omega) h12
+  if h12 : n < 730 then exact checkSchedV2_sound 691 730 sc12 part3_cert_12.down n (by omega) h12
   else
-  if h13 : n < 3611 then exact checkSchedV2_sound 3386 3611 sc13 h_c13 n (by omega) h13
+  if h13 : n < 771 then exact checkSchedV2_sound 730 771 sc13 part3_cert_13.down n (by omega) h13
   else
-  if h14 : n < 3836 then exact checkSchedV2_sound 3611 3836 sc14 h_c14 n (by omega) h14
+  if h14 : n < 814 then exact checkSchedV2_sound 771 814 sc14 part3_cert_14.down n (by omega) h14
   else
-  if h15 : n < 4061 then exact checkSchedV2_sound 3836 4061 sc15 h_c15 n (by omega) h15
+  if h15 : n < 860 then exact checkSchedV2_sound 814 860 sc15 part3_cert_15.down n (by omega) h15
   else
-  if h16 : n < 4286 then exact checkSchedV2_sound 4061 4286 sc16 h_c16 n (by omega) h16
+  if h16 : n < 903 then exact checkSchedV2_sound 860 903 sc16 part3_cert_16.down n (by omega) h16
   else
-  if h17 : n < 4511 then exact checkSchedV2_sound 4286 4511 sc17 h_c17 n (by omega) h17
+  if h17 : n < 953 then exact checkSchedV2_sound 903 953 sc17 part3_cert_17.down n (by omega) h17
   else
-  if h18 : n < 4738 then exact checkSchedV2_sound 4511 4738 sc18 h_c18 n (by omega) h18
+  if h18 : n < 1006 then exact checkSchedV2_sound 953 1006 sc18 part3_cert_18.down n (by omega) h18
   else
-  if h19 : n < 4982 then exact checkSchedV2_sound 4738 4982 sc19 h_c19 n (by omega) h19
+  if h19 : n < 1061 then exact checkSchedV2_sound 1006 1061 sc19 part3_cert_19.down n (by omega) h19
   else
-  if h20 : n < 5253 then exact checkSchedV2_sound 4982 5253 sc20 h_c20 n (by omega) h20
+  if h20 : n < 1117 then exact checkSchedV2_sound 1061 1117 sc20 part3_cert_20.down n (by omega) h20
   else
-  if h21 : n < 5478 then exact checkSchedV2_sound 5253 5478 sc21 h_c21 n (by omega) h21
+  if h21 : n < 1177 then exact checkSchedV2_sound 1117 1177 sc21 part3_cert_21.down n (by omega) h21
   else
-  if h22 : n < 5703 then exact checkSchedV2_sound 5478 5703 sc22 h_c22 n (by omega) h22
+  if h22 : n < 1239 then exact checkSchedV2_sound 1177 1239 sc22 part3_cert_22.down n (by omega) h22
   else
-  if h23 : n < 5928 then exact checkSchedV2_sound 5703 5928 sc23 h_c23 n (by omega) h23
+  if h23 : n < 1303 then exact checkSchedV2_sound 1239 1303 sc23 part3_cert_23.down n (by omega) h23
   else
-  if h24 : n < 6159 then exact checkSchedV2_sound 5928 6159 sc24 h_c24 n (by omega) h24
+  if h24 : n < 1367 then exact checkSchedV2_sound 1303 1367 sc24 part3_cert_24.down n (by omega) h24
   else
-  if h25 : n < 6421 then exact checkSchedV2_sound 6159 6421 sc25 h_c25 n (by omega) h25
+  if h25 : n < 1435 then exact checkSchedV2_sound 1367 1435 sc25 part3_cert_25.down n (by omega) h25
   else
-  if h26 : n < 6721 then exact checkSchedV2_sound 6421 6721 sc26 h_c26 n (by omega) h26
+  if h26 : n < 1506 then exact checkSchedV2_sound 1435 1506 sc26 part3_cert_26.down n (by omega) h26
   else
-  if h27 : n < 7137 then exact checkSchedV2_sound 6721 7137 sc27 h_c27 n (by omega) h27
+  if h27 : n < 1580 then exact checkSchedV2_sound 1506 1580 sc27 part3_cert_27.down n (by omega) h27
   else
-  if h28 : n < 7587 then exact checkSchedV2_sound 7137 7587 sc28 h_c28 n (by omega) h28
+  if h28 : n < 1667 then exact checkSchedV2_sound 1580 1667 sc28 part3_cert_28.down n (by omega) h28
   else
-  if h29 : n < 8037 then exact checkSchedV2_sound 7587 8037 sc29 h_c29 n (by omega) h29
+  if h29 : n < 1761 then exact checkSchedV2_sound 1667 1761 sc29 part3_cert_29.down n (by omega) h29
   else
-  if h30 : n < 8490 then exact checkSchedV2_sound 8037 8490 sc30 h_c30 n (by omega) h30
+  if h30 : n < 1854 then exact checkSchedV2_sound 1761 1854 sc30 part3_cert_30.down n (by omega) h30
   else
-  exact checkSchedV2_sound 8490 9000 sc31 h_c31 n (by omega) hn2
+  if h31 : n < 1935 then exact checkSchedV2_sound 1854 1935 sc31 part3_cert_31.down n (by omega) h31
+  else
+  if h32 : n < 2015 then exact checkSchedV2_sound 1935 2015 sc32 part3_cert_32.down n (by omega) h32
+  else
+  if h33 : n < 2105 then exact checkSchedV2_sound 2015 2105 sc33 part3_cert_33.down n (by omega) h33
+  else
+  if h34 : n < 2204 then exact checkSchedV2_sound 2105 2204 sc34 part3_cert_34.down n (by omega) h34
+  else
+  if h35 : n < 2322 then exact checkSchedV2_sound 2204 2322 sc35 part3_cert_35.down n (by omega) h35
+  else
+  if h36 : n < 2458 then exact checkSchedV2_sound 2322 2458 sc36 part3_cert_36.down n (by omega) h36
+  else
+  if h37 : n < 2613 then exact checkSchedV2_sound 2458 2613 sc37 part3_cert_37.down n (by omega) h37
+  else
+  if h38 : n < 2803 then exact checkSchedV2_sound 2613 2803 sc38 part3_cert_38.down n (by omega) h38
+  else
+  if h39 : n < 3021 then exact checkSchedV2_sound 2803 3021 sc39 part3_cert_39.down n (by omega) h39
+  else
+  if h40 : n < 3231 then exact checkSchedV2_sound 3021 3231 sc40 part3_cert_40.down n (by omega) h40
+  else
+  if h41 : n < 3415 then exact checkSchedV2_sound 3231 3415 sc41 part3_cert_41.down n (by omega) h41
+  else
+  if h42 : n < 3693 then exact checkSchedV2_sound 3415 3693 sc42 part3_cert_42.down n (by omega) h42
+  else
+  if h43 : n < 4156 then exact checkSchedV2_sound 3693 4156 sc43 part3_cert_43.down n (by omega) h43
+  else
+  if h44 : n < 4798 then exact checkSchedV2_sound 4156 4798 sc44 part3_cert_44.down n (by omega) h44
+  else
+  if h45 : n < 5691 then exact checkSchedV2_sound 4798 5691 sc45 part3_cert_45.down n (by omega) h45
+  else
+  if h46 : n < 7429 then exact checkSchedV2_sound 5691 7429 sc46 part3_cert_46.down n (by omega) h46
+  else
+  exact checkSchedV2_sound 7429 9000 sc47 part3_cert_47.down n (by omega) hn2
 
 theorem H3_holds : OMA.R_oeis_a262669_R1.H3 := by
   unfold OMA.R_oeis_a262669_R1.H3

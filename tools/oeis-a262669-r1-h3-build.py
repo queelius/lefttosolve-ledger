@@ -28,13 +28,24 @@ assert '"' not in nosmoke, "Double quote in nosmoke!"
 print(f"Wrote H3Part123_nosmoke.lean ({len(nosmoke)} bytes)")
 
 # 2) Full submission file proofs/oeis-a262669.R1.H3.lean
-CHUNKS = 32
-sz = (len(sched) + CHUNKS - 1) // CHUNKS
+# Partition the 7199 blocks DIRECTLY into 48 equal-weight sequential `def ... : PLift (...)`
+# chunks so every `decide +kernel` runs sequentially with ~1/48th of total WHNF cache (~1.5 GB anon)!
+N_CHUNKS = 48
+block_weights = [K + 2 * mc for _, _, K, mc in sched]
+total_w = sum(block_weights)
+target_w = total_w / N_CHUNKS
 chunks = []
-for i in range(CHUNKS):
-    sub = sched[i * sz : (i + 1) * sz]
-    if sub:
-        chunks.append((sub[0][0], sub[-1][1] + 1, [(b, K, mc) for a, b, K, mc in sub]))
+cur_sub, cur_w = [], 0
+for blk, w in zip(sched, block_weights):
+    cur_sub.append(blk)
+    cur_w += w
+    if len(chunks) < N_CHUNKS - 1 and cur_w >= target_w:
+        chunks.append((cur_sub[0][0], cur_sub[-1][1] + 1, [(b, K, mc) for _, b, K, mc in cur_sub]))
+        cur_sub, cur_w = [], 0
+if cur_sub:
+    chunks.append((cur_sub[0][0], cur_sub[-1][1] + 1, [(b, K, mc) for _, b, K, mc in cur_sub]))
+chunk_ws = [sum(K + 2 * mc for _, K, mc in tr) for _, _, tr in chunks]
+print(f"Partitioned into {len(chunks)} equal-weight chunks: min_w={min(chunk_ws)}, max_w={max(chunk_ws)}, total_w={sum(chunk_ws)}")
 
 lines = ["/-! ### Part 4: SWAR finite-range certificates for 246 <= n < 9000 and final assembly -/\n"]
 for i, (start, end, triples) in enumerate(chunks):
@@ -43,32 +54,23 @@ for i, (start, end, triples) in enumerate(chunks):
         rows.append(", ".join(f"({b},{k},{m})" for b, k, m in triples[j:j+10]))
     body = ",\n  ".join(rows)
     lines.append(f"def sc{i} : List (ℕ × ℕ × ℕ) := [\n  {body}\n]\n")
-
-conds = [f"checkSchedV2 segTable recipPack {start} sc{i} {end}" for i, (start, end, _) in enumerate(chunks)]
-cond_expr = " &&\n    ".join(conds)
-
-lines.append(f"""set_option maxHeartbeats 2000000 in
+    lines.append(f"""set_option maxHeartbeats 1000000 in
 set_option maxRecDepth 20000 in
-theorem part3_cert :
-    ({cond_expr}) = true := by
-  decide +kernel
+def part3_cert_{i} :
+    PLift (checkSchedV2 segTable recipPack {start} sc{i} {end} = true) :=
+  ⟨by decide +kernel⟩
 
-theorem H3_lt_9000 (n : ℕ) (hn1 : 246 ≤ n) (hn2 : n < 9000) :
-    (long n).card + 2 * (atLeastAverage n).card ≤ tot n := by
-  have hall := part3_cert
-  simp only [Bool.and_eq_true] at hall
 """)
 
-names = [f"h_c{i}" for i in range(len(chunks))]
-pat = names[0]
-for nm in names[1:]:
-    pat = f"⟨{pat}, {nm}⟩"
-lines.append(f"  rcases hall with {pat}\n")
+lines.append("""theorem H3_lt_9000 (n : ℕ) (hn1 : 246 ≤ n) (hn2 : n < 9000) :
+    (long n).card + 2 * (atLeastAverage n).card ≤ tot n := by
+""")
+
 for i, (start, end, _) in enumerate(chunks):
     if i < len(chunks) - 1:
-        lines.append(f"  if h{i} : n < {end} then exact checkSchedV2_sound {start} {end} sc{i} h_c{i} n (by omega) h{i}\n  else\n")
+        lines.append(f"  if h{i} : n < {end} then exact checkSchedV2_sound {start} {end} sc{i} part3_cert_{i}.down n (by omega) h{i}\n  else\n")
     else:
-        lines.append(f"  exact checkSchedV2_sound {start} {end} sc{i} h_c{i} n (by omega) hn2\n")
+        lines.append(f"  exact checkSchedV2_sound {start} {end} sc{i} part3_cert_{i}.down n (by omega) hn2\n")
 
 lines.append("""
 theorem H3_holds : OMA.R_oeis_a262669_R1.H3 := by
