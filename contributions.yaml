@@ -3944,8 +3944,10 @@ contributions:
   - id: oeis-a282175.R1.H3.R1.H1
     kind: open
     source: OEIS
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-27T04:40:22Z"
+    merge_commit: 51e44fd9a5331af2a3568960ce376ec70468db3d
     branch: queelius:oma/oeis-a282175-R1-H3-R1-H1
     branch_commit: 957b59b5b25d09f42762f8edfe25998f4ae33979
     pr: https://github.com/lefttosolve2/open-math-agents/pull/382201
@@ -3978,8 +3980,10 @@ contributions:
   - id: oeis-a282175.R1.H3.R1.H2
     kind: open
     source: OEIS
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-27T04:35:58Z"
+    merge_commit: 8123f06ee4f89fff29c655a634b538b1126f6c7d
     branch: queelius:oma/oeis-a282175-R1-H3-R1-H2
     branch_commit: 23f8bf077e7ce8eaaa48e9b56b4695a0e35007ce
     pr: https://github.com/lefttosolve2/open-math-agents/pull/382202
@@ -4011,8 +4015,10 @@ contributions:
   - id: oeis-a282175.R1.H3.R1.H3
     kind: open
     source: OEIS
-    outcome: pr_open
-    status: pr_open
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-27T04:35:58Z"
+    merge_commit: 7584a6a86a9b09eaaa7c6a70f61a97e15ff76104
     branch: queelius:oma/oeis-a282175-R1-H3-R1-H3
     branch_commit: 264e3c9c6e3316160b1ec4323af13ac0fb0320f3
     pr: https://github.com/lefttosolve2/open-math-agents/pull/382203
