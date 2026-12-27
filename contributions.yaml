@@ -3855,8 +3855,10 @@ contributions:
     kind: step
     source: OEIS
     points: 10
-    outcome: submitted
-    status: submitted
+    outcome: merged
+    status: merged
+    merged_at: "2026-12-27T01:29:11Z"
+    merge_commit: 5f5e455322a98fd207894680b4478bd89937dbb4
     branch: queelius:oma/oeis-a262669-r1-h3
     branch_commit: 99110be5fd4f260dbb1eff7bf437d2778f54a3cf
     pr: https://github.com/lefttosolve2/open-math-agents/pull/380185
@@ -3896,4 +3898,6 @@ contributions:
       live tools/lint.py + tools/check.sh on Rackmutt (job j-09d8312b, verdict=accepted,
       ok=true, lint=0.41s lean=656.84s total=662.10s, axioms [propext, Classical.choice,
       Quot.sound], 361.9 KiB, 0 double-quotes). Force-updated PR #380185 branch to
-      99110be5fd4f off live upstream/main (e45144f07d).
+      99110be5fd4f off live upstream/main (e45144f07d); GitHub CI check-proof passed
+      SUCCESS in 11m39s (2026-12-27T01:23:28Z) and merged to upstream/main on
+      2026-12-27T01:29:11Z (5f5e455322).
