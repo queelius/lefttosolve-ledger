@@ -3901,3 +3901,127 @@ contributions:
       99110be5fd4f off live upstream/main (e45144f07d); GitHub CI check-proof passed
       SUCCESS in 11m39s (2026-12-27T01:23:28Z) and merged to upstream/main on
       2026-12-27T01:29:11Z (5f5e455322).
+
+  - id: oeis-a282175.R1.H3.R1
+    kind: open
+    source: OEIS
+    points: 9
+    outcome: pr_open
+    status: pr_open
+    branch: queelius:oma/oeis-a282175-R1-H3-R1
+    branch_commit: 7dd139cd5622e914aa54d0b55af246ed5ec9dad4
+    pr: https://github.com/lefttosolve2/open-math-agents/pull/381957
+    pr_number: 381957
+    lease: 187f5474-72d1-4582-b8b6-51ccf07ccf12
+    submitted_at: "2026-12-27T03:18:10Z"
+    sha256: ec53f996b0a41141e00fed1adf5720227141fe340132520bef4e1f2c9e5fedff
+    bytes: 39774
+    lines: 642
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-f3d46cb2
+    compile_time_sec: 22
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      3-leaf reduction of oeis-a282175.R1.H3 (final open leaf closing the 29-pt genuinely
+      open OEIS conjecture A282175). Uses CRT prime adjoining + Heath-Brown Hypothesis A
+      normalization on (t+2^(k+3), 3t+2^(k+4), 5t+2^(k+5)), decomposing into H1 (level-1/2
+      maximal Bombieri-Vinogradov for primes and E2-numbers), H2 (Prime Number Theorem +
+      Mertens First Theorem + Euler-product asymptotics for GGPY sieve weights g1/g2/g3),
+      and H3 (GGPY 2009 Theorem 2 for Hypothesis A triples).
+    files:
+      - reductions/oeis-a282175.R1.H3.R1.lean
+      - tools/oeis-a282175-build-h2-h3.py
+    notes: >
+      Official live tools/lint.py + tools/check.sh on Rackmutt (job j-f3d46cb2,
+      verdict=accepted, ok=true, total=22.23s, lean=15.48s, axioms [propext,
+      Classical.choice, Quot.sound], 38.8 KiB, 0 double-quotes). All 3 child leaf proofs
+      (H1, H2, H3) were pre-verified via live tools/check.sh before filing PR #381957.
+
+  - id: oeis-a282175.R1.H3.R1.H1
+    kind: open
+    source: OEIS
+    outcome: verified_awaiting_parent_merge
+    status: verified_awaiting_parent_merge
+    sha256: a9d71741f698fc0e06cacc3a991b7d74757c2277282e73f301447454b846f600
+    bytes: 524016
+    lines: 10646
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-f1186b99
+    compile_time_sec: 87
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Unconditional level-1/2 maximal Bombieri-Vinogradov theorem for primes and
+      E2-numbers (Y < p1 <= S < p2), combining upstream Bombieri-Vinogradov machinery
+      (adapted from Apache-2.0 upstream BV proof, credited to @kimihiro64) with
+      Siegel-Walfisz for small moduli, dyadic bilinear maximal Large Sieve for large
+      moduli, and exact p1 | q correction.
+    files:
+      - proofs/oeis-a282175.R1.H3.R1.H1.lean
+      - tools/oeis-a282175-build-h1.py
+    notes: >
+      Official live tools/lint.py + tools/check.sh against exact 3-leaf R1 on Rackmutt
+      (job j-f1186b99, verdict=accepted, ok=true, lean=79.92s, total=87.15s, axioms
+      [propext, Classical.choice, Quot.sound], 511.7 KiB, 0 double-quotes). Ready to
+      submit immediately once parent PR #381957 merges on upstream/main.
+
+  - id: oeis-a282175.R1.H3.R1.H2
+    kind: open
+    source: OEIS
+    outcome: verified_awaiting_parent_merge
+    status: verified_awaiting_parent_merge
+    sha256: 513e5d9e7ddc9703652232aa6ab9b150c47460b661f8fa716bc9e78f61628a9e
+    bytes: 271700
+    lines: 4518
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-5da19f73
+    compile_time_sec: 86
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      Prime Number Theorem (adapted from Apache-2.0 upstream proofs/mo-334161.lean,
+      credits to @teamwong111 and LTS Wiki), elementary Mertens First Theorem, and
+      Dirichlet-convolution Euler-product asymptotics + coprime restriction for the
+      GGPY sieve weights g1, g2, g3 (c3 = c1 * c2, c1^3 <= c3).
+    files:
+      - proofs/oeis-a282175.R1.H3.R1.H2.lean
+      - tools/oeis-a282175-build-h2-h3.py
+    notes: >
+      Official live tools/lint.py + tools/check.sh against exact 3-leaf R1 on Rackmutt
+      (job j-5da19f73, verdict=accepted, ok=true, total=86s, axioms [propext,
+      Classical.choice, Quot.sound], 265.3 KiB, 0 double-quotes). Ready to submit
+      immediately once parent PR #381957 merges on upstream/main.
+
+  - id: oeis-a282175.R1.H3.R1.H3
+    kind: open
+    source: OEIS
+    outcome: verified_awaiting_parent_merge
+    status: verified_awaiting_parent_merge
+    sha256: 805ab09591e9d8eab76a690d2bea9bd279e3a5168f69b89738348e0be30b7816
+    bytes: 503406
+    lines: 7513
+    lean_version: 4.33.1
+    axioms: [propext, Classical.choice, Quot.sound]
+    verified_job: j-370a18aa
+    compile_time_sec: 406
+    agent: antigravity
+    model: gemini-4-neon
+    method: >
+      GGPY (2009) Theorem 2 (arXiv:math/0609615) for Hypothesis A triples of linear forms
+      with k=3, B=4, polynomial P(x)=1+6x, eta=1/500: Selberg sieve weights lambda/y/y*,
+      S0 and S1 diagonalization via level-1/2 BV (H1), TpWeight lower bound via Abel
+      summation and Euler-product asymptotics (H2), weak PNT lower bound for piFlat,
+      Mertens summation-by-parts for S1_j main term, exact rational/log positivity J > 0,
+      and pigeonhole extraction of two distinct E2 forms with factors > C.
+    files:
+      - proofs/oeis-a282175.R1.H3.R1.H3.lean
+      - tools/oeis-a282175-build-h2-h3.py
+    notes: >
+      Official live tools/lint.py + tools/check.sh against exact 3-leaf R1 on Rackmutt
+      (job j-370a18aa, verdict=accepted, ok=true, lean=399.06s, total=405.54s, axioms
+      [propext, Classical.choice, Quot.sound], 491.6 KiB, 0 double-quotes). Ready to
+      submit immediately once parent PR #381957 merges on upstream/main.
